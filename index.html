@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뭐먹을래! 남해 맛집 지도</title>
+<meta name="description" content="남해 10개 읍·면 지역민 추천 맛집 38곳 · 내 위치 가까운순, 메뉴, 영업시간, 전화, 길찾기 한번에!">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/">
+<meta name="theme-color" content="#F26B21">
+
+<!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="뭐먹을래! 남해 맛집 지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="뭐먹을래! 남해 맛집 지도">
+<meta property="og:description" content="남해 10개 읍·면 지역민 추천 맛집 38곳 · 내 위치 가까운순, 메뉴, 영업시간, 전화, 길찾기 한번에!">
+<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/what-to-eat-orange-banner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남해에서 뭐먹을래! 남해 맛집 지도 배너">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="뭐먹을래! 남해 맛집 지도">
+<meta name="twitter:description" content="남해 10개 읍·면 지역민 추천 맛집 38곳 · 내 위치 가까운순, 메뉴, 영업시간, 전화, 길찾기 한번에!">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/what-to-eat-orange-banner.png">
+<meta name="twitter:image:alt" content="남해에서 뭐먹을래! 남해 맛집 지도 배너">
+
+<!-- 이미지 미리보기 보조 (네이버·밴드 등) -->
+<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/what-to-eat-orange-banner.png">
+
+<style>
+  :root {
+    --orange: #F26B21;
+    --orange-deep: #D9540F;
+    --ink: #1F1300;
+    --sub: #5A4636;
+    --bg: #FFF6EE;
+    --bg-glow: #FFE2CC;
+    --card: #FFFFFF;
+    --line: #F5D3B8;
+    --shadow: 0 18px 44px rgba(242, 107, 33, .20), 0 2px 8px rgba(70, 30, 0, .08);
+    --chip-bg: #FFF0E3;
+    --chip-ink: #8A3E0C;
+    --footer: #7A6656;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --orange: #FF7A2A;
+      --orange-deep: #F26B21;
+      --ink: #FFF4EA;
+      --sub: #D9C6B6;
+      --bg: #140D08;
+      --bg-glow: #2B1A0E;
+      --card: #20150D;
+      --line: #4A2E1B;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+      --chip-bg: #33200F;
+      --chip-ink: #FFC79A;
+      --footer: #A8917F;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .banner-link {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--orange);
+    background: var(--orange);
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .banner-link:active { transform: scale(.985); }
+  .banner-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    user-select: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 6px 18px rgba(70, 30, 0, .06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    display: inline-block;
+    align-self: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 7.4vw, 36px);
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+  }
+  .lead {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sub);
+    word-break: keep-all;
+  }
+  .facts {
+    list-style: none;
+    margin: 4px 0 2px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .facts li {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    line-height: 1.2;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 16px 20px;
+    margin-top: 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--orange) 0%, var(--orange-deep) 100%);
+    color: #FFFFFF;
+    font-size: clamp(19px, 5.4vw, 22px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(242, 107, 33, .38), inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: transform .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:active { transform: scale(.98); filter: brightness(.96); }
+  .cta .arrow {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  .hint {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--footer);
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  footer {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--footer);
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (min-width: 700px) {
+    body { padding-top: 44px; }
+    .card { padding: 28px 30px 30px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="banner-link" href="https://pickle.com/m/vsKjCu6aCagv4CHHglA-dQ" aria-label="뭐먹을래! 남해 맛집 지도 바로 열기">
+    <img src="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/what-to-eat-orange-banner.png"
+         width="1200" height="630"
+         alt="남해에서 뭐먹을래! 남해 맛집 지도 — 남해 10개 읍·면 지역민 추천업체"
+         decoding="async">
+  </a>
+
+  <section class="card">
+    <p class="eyebrow">🍽️ 남해 10개 읍·면 지역민 추천업체</p>
+    <h1>뭐먹을래! 남해 맛집 지도</h1>
+    <p class="lead">남해 10개 읍·면 지역민 추천 맛집 38곳 · 내 위치 가까운순, 메뉴, 영업시간, 전화, 길찾기 한번에!</p>
+    <ul class="facts" aria-label="주요 기능">
+      <li>📍 내 위치 가까운순</li>
+      <li>🍽️ 맛집 38곳</li>
+      <li>⏰ 영업시간</li>
+      <li>📞 전화 · 길찾기</li>
+    </ul>
+    <a class="cta" href="https://pickle.com/m/vsKjCu6aCagv4CHHglA-dQ">
+      <span>맛집 지도 바로 열기</span><span class="arrow" aria-hidden="true">▶</span>
+    </a>
+    <p class="hint">위 배너나 버튼을 누르면 <b>뭐먹을래! 남해 맛집 지도</b>가 바로 열립니다.</p>
+  </section>
+</main>
+<footer>뭐먹을래! 남해 맛집 지도 · 남해군 10개 읍·면</footer>
+</body>
+</html>
