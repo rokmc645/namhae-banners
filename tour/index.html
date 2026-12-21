@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어디갈래? 남해 관광 지도</title>
+<meta name="description" content="남해 10개 읍·면 관광지 · 남해 12경 · 내 위치 가까운순 · 계절 꽃 명소 · 지도 · 길찾기 한번에!">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/tour/">
+<meta name="theme-color" content="#0B6EA8">
+
+<!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="어디갈래? 남해 관광 지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="어디갈래? 남해 관광 지도">
+<meta property="og:description" content="남해 10개 읍·면 관광지 · 남해 12경 · 내 위치 가까운순 · 계절 꽃 명소 · 지도 · 길찾기 한번에!">
+<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/where-to-go-banner.png?v=20261221">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남해에서 어디갈래? 남해 관광 지도 배너">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/tour/?v=20261221">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="어디갈래? 남해 관광 지도">
+<meta name="twitter:description" content="남해 10개 읍·면 관광지 · 남해 12경 · 내 위치 가까운순 · 계절 꽃 명소 · 지도 · 길찾기 한번에!">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/where-to-go-banner.png?v=20261221">
+<meta name="twitter:image:alt" content="남해에서 어디갈래? 남해 관광 지도 배너">
+
+<!-- 이미지 미리보기 보조 (네이버·밴드 등) -->
+<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/where-to-go-banner.png?v=20261221">
+
+<style>
+  :root {
+    --accent: #0B6EA8;
+    --accent-deep: #085587;
+    --cta-top: #0B6EA8;
+    --cta-bottom: #085587;
+    --cta-shadow: rgba(11, 110, 168, .38);
+    --ink: #0A1F30;
+    --sub: #3D5568;
+    --bg: #F1F8FD;
+    --bg-glow: #CFE8FA;
+    --card: #FFFFFF;
+    --line: #BFDDF2;
+    --shadow: 0 18px 44px rgba(11, 110, 168, .20), 0 2px 8px rgba(0, 34, 56, .08);
+    --chip-bg: #E3F2FC;
+    --chip-ink: #07507C;
+    --footer: #4C6478;
+    --share-bg: #FEE500;
+    --share-ink: #191600;
+    --share-line: #D9C200;
+    --toast-bg: #E7F7EE;
+    --toast-ink: #0B6B3A;
+    --toast-line: #B7E4C9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #4DB8F0;
+      --accent-deep: #0E87CC;
+      --cta-top: #0E87CC;
+      --cta-bottom: #0B6EA8;
+      --cta-shadow: rgba(6, 80, 130, .55);
+      --ink: #EAF6FF;
+      --sub: #B8D3E6;
+      --bg: #05131F;
+      --bg-glow: #0C2A42;
+      --card: #0C2133;
+      --line: #1F4865;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+      --chip-bg: #123049;
+      --chip-ink: #93D5FA;
+      --footer: #8CA9BF;
+      --share-bg: #FEE500;
+      --share-ink: #191600;
+      --share-line: #FFE94A;
+      --toast-bg: #0E2A1A;
+      --toast-ink: #8FE8B4;
+      --toast-line: #1F5A3A;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .banner-link {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--accent);
+    background: var(--accent);
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .banner-link:active { transform: scale(.985); }
+  .banner-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    user-select: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 6px 18px rgba(0, 34, 56, .06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    display: inline-block;
+    align-self: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 7.4vw, 36px);
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+  }
+  .lead {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sub);
+    word-break: keep-all;
+  }
+  .facts {
+    list-style: none;
+    margin: 4px 0 2px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .facts li {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    line-height: 1.2;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 16px 12px;
+    margin-top: 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bottom) 100%);
+    color: #FFFFFF;
+    font-size: clamp(17px, 4.9vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 22px var(--cta-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: transform .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:active { transform: scale(.98); filter: brightness(.96); }
+  .cta .arrow {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  @media (max-width: 340px) {
+    .cta { font-size: 16px; padding: 14px 8px; gap: 5px; }
+  }
+  .share-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--share-line);
+    background: var(--share-bg);
+    color: var(--share-ink);
+    font-family: inherit;
+    font-size: clamp(17px, 4.8vw, 20px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    box-shadow: 0 8px 18px rgba(160, 130, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .45);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .share-btn:active { transform: scale(.98); filter: brightness(.96); }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .copy-btn:active { transform: scale(.98); background: var(--chip-bg); }
+  .share-btn:focus-visible,
+  .copy-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .share-toast {
+    display: none;
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--toast-bg);
+    border: 1px solid var(--toast-line);
+    color: var(--toast-ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .share-toast.show {
+    display: block;
+    animation: toastIn .2s ease;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hint {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--footer);
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  footer {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--footer);
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (min-width: 700px) {
+    body { padding-top: 44px; }
+    .card { padding: 28px 30px 30px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="banner-link" href="https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ" aria-label="어디갈래? 남해 관광 지도 바로 열기">
+    <img src="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/where-to-go-banner.png?v=20261221"
+         width="1200" height="630"
+         alt="남해에서 어디갈래? 남해 관광 지도 — 남해 10개 읍·면 · 남해 12경"
+         decoding="async">
+  </a>
+
+  <section class="card">
+    <p class="eyebrow">🗺️ 남해 10개 읍·면 · 남해 12경</p>
+    <h1>어디갈래? 남해 관광 지도</h1>
+    <p class="lead">남해 10개 읍·면 관광지 · 남해 12경 · 내 위치 가까운순 · 계절 꽃 명소 · 지도 · 길찾기 한번에!</p>
+    <ul class="facts" aria-label="주요 기능">
+      <li>📍 내 위치 가까운순</li>
+      <li>★ 남해 12경</li>
+      <li>🌸 계절 꽃 명소</li>
+      <li>🧭 지도 · 길찾기</li>
+    </ul>
+    <a class="cta" href="https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ">
+      <span>남해 관광 지도 바로 보기</span><span class="arrow" aria-hidden="true">▶</span>
+    </a>
+    <div class="share-box">
+      <button type="button" class="share-btn" id="shareBtn">📤 카톡·친구에게 공유하기</button>
+      <button type="button" class="copy-btn" id="copyBtn">🔗 링크 복사</button>
+      <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
+    </div>
+    <p class="hint">위 배너나 버튼을 누르면 <b>어디갈래? 남해 관광 지도</b>가 바로 열립니다.</p>
+  </section>
+</main>
+<footer>어디갈래? 남해 관광 지도 · 남해군 10개 읍·면</footer>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/tour/?v=20261221';
+  var KAKAO_JS_KEY = '9541e238f06b038d4e6138cc32476bfa';
+  var KAKAO_SHARE_SETTINGS = {
+    objectType: 'feed',
+    content: {
+      title: '어디갈래? 남해 관광 지도',
+      description: '남해 10개 읍·면 관광지 · 남해 12경 · 가까운순 · 계절 꽃 명소 · 길찾기 한번에!',
+      imageUrl: 'https://raw.githubusercontent.com/rokmc645/namhae-banners/main/where-to-go-banner.png?v=20261221',
+      imageWidth: 1200,
+      imageHeight: 630,
+      link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+    },
+    buttons: [
+      { title: '관광 지도 열기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }
+    ],
+    installTalk: true
+  };
+  var COPIED_MSG = '✅ 공유 링크가 복사됐어요! 카톡·밴드에 붙여 넣으세요';
+  var FAILED_MSG = '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요';
+  var shareBtn = document.getElementById('shareBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var toast = document.getElementById('shareToast');
+  var toastTimer = null;
+
+  try {
+    if (window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init(KAKAO_JS_KEY);
+    }
+  } catch (e) {}
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyLink() {
+    var done = function () { showToast(COPIED_MSG); };
+    var fail = function () {
+      if (legacyCopy(SHARE_URL)) { done(); } else { showToast(FAILED_MSG); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function fallbackShare() {
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ url: SHARE_URL });
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyLink();
+          });
+        }
+      } catch (e) {
+        copyLink();
+      }
+    } else {
+      copyLink();
+    }
+  }
+
+  function shareViaKakao() {
+    try {
+      if (window.Kakao && window.Kakao.isInitialized() && window.Kakao.Share && window.Kakao.Share.sendDefault) {
+        window.Kakao.Share.sendDefault(KAKAO_SHARE_SETTINGS);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (shareViaKakao()) return;
+      fallbackShare();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () { copyLink(); });
+  }
+})();
+</script>
+</body>
+</html>
