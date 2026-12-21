@@ -1,0 +1,25 @@
+{
+  "name": "직거래 주문장",
+  "short_name": "직거래주문장",
+  "description": "남해 농산물 직거래 주문 관리 · 바탕화면 바로가기",
+  "lang": "ko",
+  "start_url": "./?v=20261221",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#9A4A12",
+  "background_color": "#9A4A12",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

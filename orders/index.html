@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>직거래 주문장</title>
+<meta name="description" content="남해 농산물 직거래 주문 관리 · 바탕화면 바로가기">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/orders/">
+<meta name="theme-color" content="#9a4a12">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="직거래 주문장">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- Open Graph (링크 미리보기 — 고객 정보 없음) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="직거래 주문장">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="직거래 주문장">
+<meta property="og:description" content="남해 농산물 직거래 주문 관리 · 바탕화면 바로가기">
+<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/orders/icon-512.png?v=20261221">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="직거래 주문장 아이콘">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/orders/?v=20261221">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="직거래 주문장">
+<meta name="twitter:description" content="남해 농산물 직거래 주문 관리 · 바탕화면 바로가기">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/orders/icon-512.png?v=20261221">
+<meta name="twitter:image:alt" content="직거래 주문장 아이콘">
+
+<!-- 이미지 미리보기 보조 (네이버·밴드 등) -->
+<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/orders/icon-512.png?v=20261221">
+
+<style>
+  :root {
+    --accent: #9a4a12;
+    --accent-deep: #6e340b;
+    --cta-top: #9a4a12;
+    --cta-bottom: #7a390d;
+    --cta-shadow: rgba(154, 74, 18, .38);
+    --ink: #2A1608;
+    --sub: #5E3D24;
+    --bg: #FBF4EC;
+    --bg-glow: #F2DEC6;
+    --card: #FFFFFF;
+    --line: #E5CFB4;
+    --shadow: 0 18px 44px rgba(154, 74, 18, .20), 0 2px 8px rgba(50, 22, 0, .08);
+    --chip-bg: #F7E7D3;
+    --chip-ink: #7A390D;
+    --footer: #6F5238;
+    --toast-bg: #F9EBDA;
+    --toast-ink: #6E340B;
+    --toast-line: #E5C9A8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #E39A5C;
+      --accent-deep: #9a4a12;
+      --cta-top: #9a4a12;
+      --cta-bottom: #7a390d;
+      --cta-shadow: rgba(120, 50, 5, .55);
+      --ink: #FBF1E6;
+      --sub: #E3CBB1;
+      --bg: #150D07;
+      --bg-glow: #2E1A0B;
+      --card: #1F150C;
+      --line: #4A3320;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+      --chip-bg: #2B1C0F;
+      --chip-ink: #F2C28E;
+      --footer: #B79A7E;
+      --toast-bg: #2A1A0C;
+      --toast-ink: #F2C28E;
+      --toast-line: #5A3B21;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .app-icon-link {
+    display: block;
+    width: 104px;
+    margin: 2px auto 0;
+    border-radius: 24px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease;
+  }
+  .app-icon-link:active { transform: scale(.97); }
+  .app-icon {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    box-shadow: 0 10px 22px rgba(154, 74, 18, .28);
+    user-select: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .app-icon { box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 6px 18px rgba(50, 22, 0, .06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: clamp(26px, 7.4vw, 36px);
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+  }
+  .lead {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sub);
+    word-break: keep-all;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 16px 12px;
+    margin-top: 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bottom) 100%);
+    color: #FFFFFF;
+    font-size: clamp(17px, 4.9vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 22px var(--cta-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: transform .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:active { transform: scale(.98); filter: brightness(.96); }
+  .cta .arrow {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  @media (max-width: 340px) {
+    .cta { font-size: 16px; padding: 14px 8px; gap: 5px; }
+  }
+  .share-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .copy-btn:active { transform: scale(.98); background: var(--chip-bg); }
+  .copy-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .share-toast {
+    display: none;
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--toast-bg);
+    border: 1px solid var(--toast-line);
+    color: var(--toast-ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .share-toast.show {
+    display: block;
+    animation: toastIn .2s ease;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hint {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--footer);
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  .hint b { font-weight: 800; }
+  footer {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--footer);
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (min-width: 700px) {
+    body { padding-top: 44px; }
+    .card { padding: 28px 30px 30px; }
+  }
+
+  /* 바탕화면 바로가기 추가 */
+  .install-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .install-btn:active { transform: scale(.98); filter: brightness(.96); }
+  .install-btn:focus-visible,
+  .install-tab:focus-visible,
+  .install-close:focus-visible { outline: 3px solid var(--accent-deep, var(--orange-deep)); outline-offset: 2px; }
+  body.install-open { overflow: hidden; }
+  .install-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .install-modal[hidden] { display: none; }
+  .install-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .52); }
+  .install-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 18px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: sheetIn .22s ease;
+  }
+  @keyframes sheetIn {
+    from { transform: translateY(24px); opacity: .6; }
+    to { transform: none; opacity: 1; }
+  }
+  .install-handle { width: 44px; height: 5px; border-radius: 999px; background: var(--line); margin: 2px auto; }
+  .install-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.02em; text-align: center; line-height: 1.35; }
+  .install-sub { margin: 0; font-size: 14px; font-weight: 600; color: var(--sub); text-align: center; line-height: 1.5; word-break: keep-all; }
+  .install-inapp {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-inapp[hidden] { display: none; }
+  .install-tabs { display: flex; gap: 8px; }
+  .install-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-tab[aria-selected="true"] {
+    border-color: var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+  }
+  .install-panel[hidden] { display: none; }
+  .install-steps {
+    margin: 0;
+    padding: 0 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .install-steps li::marker { font-weight: 900; color: var(--accent, var(--orange)); }
+  .install-steps b { font-weight: 900; }
+  .install-pc {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-pc[hidden] { display: none; }
+  .install-close {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-close:active { background: var(--chip-bg); }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <a class="app-icon-link" href="https://pickle.com/m/U_h7e9ngceYeTZS3YT6RxA" aria-label="직거래 주문장 바로 열기">
+      <img class="app-icon" src="icon-192.png" width="104" height="104"
+           alt="직거래 주문장 아이콘" decoding="async">
+    </a>
+    <h1>직거래 주문장</h1>
+    <p class="lead">남해 농산물 주문 관리 (보기 전용 링크)</p>
+    <a class="cta" href="https://pickle.com/m/U_h7e9ngceYeTZS3YT6RxA">
+      <span>직거래 주문장 열기</span> <span class="arrow" aria-hidden="true">▶</span>
+    </a>
+    <div class="share-box">
+      <button type="button" class="install-btn" id="installBtn">📲 바탕화면에 바로가기 추가</button>
+      <button type="button" class="copy-btn" id="copyBtn">🔗 링크 복사</button>
+      <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
+    </div>
+    <p class="hint">이 페이지는 <b>개인 주문 관리용 바로가기</b>입니다. 수정·추가는 피클 앱 안에서 하고, 단톡방·SNS에는 공유하지 마세요.</p>
+  </section>
+</main>
+<footer>직거래 주문장 · 남해 농산물 주문 관리</footer>
+
+<!-- 바탕화면 바로가기 추가 안내 시트 -->
+<div class="install-modal" id="installModal" hidden>
+  <div class="install-backdrop" id="installBackdrop"></div>
+  <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-handle" aria-hidden="true"></div>
+    <h2 class="install-title" id="installTitle">📲 바탕화면에 바로가기 추가</h2>
+    <p class="install-sub">홈 화면에 아이콘을 만들어 두면 앱처럼 바로 열 수 있어요.</p>
+    <p class="install-inapp" id="installInapp" hidden>카톡·밴드 안에서는 바로 추가할 수 없어요. 오른쪽 위 <b>⋯</b> → <b>'다른 브라우저로 열기'</b>로 Safari 또는 Chrome에서 다시 열어 주세요.</p>
+    <p class="install-pc" id="installPc" hidden>PC에서는 주소창 오른쪽 <b>☆(북마크)</b>를 누르거나, 브라우저 메뉴의 <b>'바로가기 만들기'</b>로 바탕화면에 추가하세요.</p>
+    <div class="install-tabs" role="tablist" aria-label="기기 선택">
+      <button type="button" class="install-tab" id="installTabIphone" role="tab" aria-selected="true" aria-controls="installPanelIphone">아이폰 (Safari)</button>
+      <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid">안드로이드 (Chrome)</button>
+    </div>
+    <div class="install-panel" id="installPanelIphone" role="tabpanel" aria-labelledby="installTabIphone">
+      <ol class="install-steps">
+        <li>하단 <b>공유(□↑)</b> 버튼 탭</li>
+        <li>아래로 내려 <b>'홈 화면에 추가'</b> 선택</li>
+        <li>오른쪽 위 <b>'추가'</b> 탭</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid" hidden>
+      <ol class="install-steps">
+        <li>우측 상단 <b>⋮</b> 메뉴 탭</li>
+        <li><b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b> 선택</li>
+        <li><b>'추가'</b> 또는 <b>'설치'</b> 탭</li>
+      </ol>
+    </div>
+    <button type="button" class="install-close" id="installClose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PAGE_URL = 'https://rokmc645.github.io/namhae-banners/orders/?v=20261221';
+  var COPIED_MSG = '✅ 링크가 복사됐어요!';
+  var FAILED_MSG = '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요';
+  var copyBtn = document.getElementById('copyBtn');
+  var toast = document.getElementById('shareToast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyLink() {
+    var done = function () { showToast(COPIED_MSG); };
+    var fail = function () {
+      if (legacyCopy(PAGE_URL)) { done(); } else { showToast(FAILED_MSG); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PAGE_URL).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () { copyLink(); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var installBtn = document.getElementById('installBtn');
+  var modal = document.getElementById('installModal');
+  var backdrop = document.getElementById('installBackdrop');
+  var closeBtn = document.getElementById('installClose');
+  var tabIphone = document.getElementById('installTabIphone');
+  var tabAndroid = document.getElementById('installTabAndroid');
+  var panelIphone = document.getElementById('installPanelIphone');
+  var panelAndroid = document.getElementById('installPanelAndroid');
+  var inappNote = document.getElementById('installInapp');
+  var pcNote = document.getElementById('installPc');
+  var deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    installToast('✅ 홈 화면에 추가됐어요!');
+  });
+
+  function installToast(msg) {
+    var t = document.getElementById('shareToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+
+  function selectTab(which) {
+    var ip = which === 'iphone';
+    if (tabIphone) tabIphone.setAttribute('aria-selected', ip ? 'true' : 'false');
+    if (tabAndroid) tabAndroid.setAttribute('aria-selected', ip ? 'false' : 'true');
+    if (panelIphone) panelIphone.hidden = !ip;
+    if (panelAndroid) panelAndroid.hidden = ip;
+  }
+
+  function detect() {
+    var ua = navigator.userAgent || '';
+    var isInApp = /KAKAOTALK|BAND|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isPC = !isAndroid && !isIOS;
+    if (inappNote) inappNote.hidden = !isInApp;
+    if (pcNote) pcNote.hidden = !isPC;
+    selectTab(isAndroid ? 'android' : 'iphone');
+  }
+
+  function openModal() {
+    if (!modal) return;
+    detect();
+    modal.hidden = false;
+    document.body.classList.add('install-open');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('install-open');
+    if (installBtn) installBtn.focus();
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        var dp = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          dp.prompt();
+          if (dp.userChoice && typeof dp.userChoice.then === 'function') {
+            dp.userChoice.then(function (res) {
+              if (res && res.outcome === 'accepted') installToast('✅ 홈 화면에 추가됐어요!');
+            }).catch(function () {});
+          }
+          return;
+        } catch (e) {}
+      }
+      openModal();
+    });
+  }
+  if (tabIphone) tabIphone.addEventListener('click', function () { selectTab('iphone'); });
+  if (tabAndroid) tabAndroid.addEventListener('click', function () { selectTab('android'); });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && modal && !modal.hidden) closeModal();
+  });
+})();
+</script>
+</body>
+</html>
