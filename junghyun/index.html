@@ -7,6 +7,13 @@
 <meta name="description" content="일별 기록, 개인별 합계, 도매시장·대형마트 시세까지 한번에 확인하세요!">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/junghyun/">
 <meta name="theme-color" content="#1a8044">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="중현농협 시금치">
+<meta name="mobile-web-app-capable" content="yes">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -305,6 +312,147 @@
     body { padding-top: 44px; }
     .card { padding: 28px 30px 30px; }
   }
+
+  /* 바탕화면 바로가기 추가 */
+  .install-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .install-btn:active { transform: scale(.98); filter: brightness(.96); }
+  .install-btn:focus-visible,
+  .install-tab:focus-visible,
+  .install-close:focus-visible { outline: 3px solid var(--accent-deep, var(--orange-deep)); outline-offset: 2px; }
+  body.install-open { overflow: hidden; }
+  .install-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .install-modal[hidden] { display: none; }
+  .install-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .52); }
+  .install-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 18px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: sheetIn .22s ease;
+  }
+  @keyframes sheetIn {
+    from { transform: translateY(24px); opacity: .6; }
+    to { transform: none; opacity: 1; }
+  }
+  .install-handle { width: 44px; height: 5px; border-radius: 999px; background: var(--line); margin: 2px auto; }
+  .install-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.02em; text-align: center; line-height: 1.35; }
+  .install-sub { margin: 0; font-size: 14px; font-weight: 600; color: var(--sub); text-align: center; line-height: 1.5; word-break: keep-all; }
+  .install-inapp {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-inapp[hidden] { display: none; }
+  .install-tabs { display: flex; gap: 8px; }
+  .install-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-tab[aria-selected="true"] {
+    border-color: var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+  }
+  .install-panel[hidden] { display: none; }
+  .install-steps {
+    margin: 0;
+    padding: 0 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .install-steps li::marker { font-weight: 900; color: var(--accent, var(--orange)); }
+  .install-steps b { font-weight: 900; }
+  .install-pc {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-pc[hidden] { display: none; }
+  .install-close {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-close:active { background: var(--chip-bg); }
 </style>
 </head>
 <body>
@@ -332,12 +480,43 @@
     <div class="share-box">
       <button type="button" class="share-btn" id="shareBtn">📤 카톡·친구에게 공유하기</button>
       <button type="button" class="copy-btn" id="copyBtn">🔗 링크 복사</button>
+      <button type="button" class="install-btn" id="installBtn">📲 바탕화면에 바로가기 추가</button>
       <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </div>
     <p class="hint">위 배너나 버튼을 누르면 <b>중현농협 시금치 경매현황</b>이 바로 열립니다.</p>
   </section>
 </main>
 <footer>중현농협 시금치 경매현황 · 새남해농협 중현 · 노구마을</footer>
+<!-- 바탕화면 바로가기 추가 안내 시트 -->
+<div class="install-modal" id="installModal" hidden>
+  <div class="install-backdrop" id="installBackdrop"></div>
+  <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-handle" aria-hidden="true"></div>
+    <h2 class="install-title" id="installTitle">📲 바탕화면에 바로가기 추가</h2>
+    <p class="install-sub">홈 화면에 아이콘을 만들어 두면 앱처럼 바로 열 수 있어요.</p>
+    <p class="install-inapp" id="installInapp" hidden>카톡·밴드 안에서는 바로 추가할 수 없어요. 오른쪽 위 <b>⋯</b> → <b>'다른 브라우저로 열기'</b>로 Safari 또는 Chrome에서 다시 열어 주세요.</p>
+    <p class="install-pc" id="installPc" hidden>PC에서는 주소창 오른쪽 <b>☆(북마크)</b>를 누르거나, 브라우저 메뉴의 <b>'바로가기 만들기'</b>로 바탕화면에 추가하세요.</p>
+    <div class="install-tabs" role="tablist" aria-label="기기 선택">
+      <button type="button" class="install-tab" id="installTabIphone" role="tab" aria-selected="true" aria-controls="installPanelIphone">아이폰 (Safari)</button>
+      <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid">안드로이드 (Chrome)</button>
+    </div>
+    <div class="install-panel" id="installPanelIphone" role="tabpanel" aria-labelledby="installTabIphone">
+      <ol class="install-steps">
+        <li>하단 <b>공유(□↑)</b> 버튼 탭</li>
+        <li>아래로 내려 <b>'홈 화면에 추가'</b> 선택</li>
+        <li>오른쪽 위 <b>'추가'</b> 탭</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid" hidden>
+      <ol class="install-steps">
+        <li>우측 상단 <b>⋮</b> 메뉴 탭</li>
+        <li><b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b> 선택</li>
+        <li><b>'추가'</b> 또는 <b>'설치'</b> 탭</li>
+      </ol>
+    </div>
+    <button type="button" class="install-close" id="installClose">닫기</button>
+  </div>
+</div>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -446,6 +625,99 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', function () { copyLink(); });
   }
+})();
+</script>
+<script>
+(function () {
+  var installBtn = document.getElementById('installBtn');
+  var modal = document.getElementById('installModal');
+  var backdrop = document.getElementById('installBackdrop');
+  var closeBtn = document.getElementById('installClose');
+  var tabIphone = document.getElementById('installTabIphone');
+  var tabAndroid = document.getElementById('installTabAndroid');
+  var panelIphone = document.getElementById('installPanelIphone');
+  var panelAndroid = document.getElementById('installPanelAndroid');
+  var inappNote = document.getElementById('installInapp');
+  var pcNote = document.getElementById('installPc');
+  var deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    installToast('✅ 홈 화면에 추가됐어요!');
+  });
+
+  function installToast(msg) {
+    var t = document.getElementById('shareToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+
+  function selectTab(which) {
+    var ip = which === 'iphone';
+    if (tabIphone) tabIphone.setAttribute('aria-selected', ip ? 'true' : 'false');
+    if (tabAndroid) tabAndroid.setAttribute('aria-selected', ip ? 'false' : 'true');
+    if (panelIphone) panelIphone.hidden = !ip;
+    if (panelAndroid) panelAndroid.hidden = ip;
+  }
+
+  function detect() {
+    var ua = navigator.userAgent || '';
+    var isInApp = /KAKAOTALK|BAND|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isPC = !isAndroid && !isIOS;
+    if (inappNote) inappNote.hidden = !isInApp;
+    if (pcNote) pcNote.hidden = !isPC;
+    selectTab(isAndroid ? 'android' : 'iphone');
+  }
+
+  function openModal() {
+    if (!modal) return;
+    detect();
+    modal.hidden = false;
+    document.body.classList.add('install-open');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('install-open');
+    if (installBtn) installBtn.focus();
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        var dp = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          dp.prompt();
+          if (dp.userChoice && typeof dp.userChoice.then === 'function') {
+            dp.userChoice.then(function (res) {
+              if (res && res.outcome === 'accepted') installToast('✅ 홈 화면에 추가됐어요!');
+            }).catch(function () {});
+          }
+          return;
+        } catch (e) {}
+      }
+      openModal();
+    });
+  }
+  if (tabIphone) tabIphone.addEventListener('click', function () { selectTab('iphone'); });
+  if (tabAndroid) tabAndroid.addEventListener('click', function () { selectTab('android'); });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && modal && !modal.hidden) closeModal();
+  });
 })();
 </script>
 </body>

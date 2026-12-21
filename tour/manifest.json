@@ -1,0 +1,25 @@
+{
+  "name": "어디갈래? 남해 관광",
+  "short_name": "어디갈래?",
+  "description": "남해 10개 읍·면 관광지 · 남해 12경 · 가까운순 · 계절 꽃 명소 · 길찾기 한번에!",
+  "lang": "ko",
+  "start_url": "./?v=20261221",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0B6EA8",
+  "background_color": "#0B6EA8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
