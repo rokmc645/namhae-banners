@@ -14,22 +14,22 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="중현농협 시금치 경매현황">
 <meta property="og:description" content="일별 기록, 개인별 합계, 도매시장·대형마트 시세까지 한번에 확인하세요!">
-<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png?v=20261221">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="새남해농협 중현·노구마을 시금치 경매현황 배너">
-<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/junghyun/?v=20261220">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/junghyun/?v=20261221">
 
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="중현농협 시금치 경매현황">
 <meta name="twitter:description" content="일별 기록, 개인별 합계, 도매시장·대형마트 시세까지 한번에 확인하세요!">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png?v=20261221">
 <meta name="twitter:image:alt" content="새남해농협 중현·노구마을 시금치 경매현황 배너">
 
 <!-- 이미지 미리보기 보조 (네이버·밴드 등) -->
-<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png">
+<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png?v=20261221">
 
 <style>
   :root {
@@ -310,7 +310,7 @@
 <body>
 <main>
   <a class="banner-link" href="https://pickle.com/m/mtWcQUXHZQasynoWIlic7Q" aria-label="중현농협 시금치 경매현황 바로 열기">
-    <img src="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png"
+    <img src="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png?v=20261221"
          width="1200" height="630"
          alt="새남해농협 중현·노구마을 시금치 경매현황 배너"
          decoding="async">
@@ -338,15 +338,38 @@
   </section>
 </main>
 <footer>중현농협 시금치 경매현황 · 새남해농협 중현 · 노구마을</footer>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
 <script>
 (function () {
-  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/junghyun/?v=20261220';
+  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/junghyun/?v=20261221';
+  var KAKAO_JS_KEY = '9541e238f06b038d4e6138cc32476bfa';
+  var KAKAO_SHARE_SETTINGS = {
+    objectType: 'feed',
+    content: {
+      title: '중현농협 시금치 경매현황',
+      description: '일별 기록 · 개인별 합계 · 도매시장 · 대형마트 시세 한번에 확인하세요!',
+      imageUrl: 'https://raw.githubusercontent.com/rokmc645/namhae-banners/main/junghyun-spinach-banner.png?v=20261221',
+      imageWidth: 1200,
+      imageHeight: 630,
+      link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+    },
+    buttons: [
+      { title: '경매현황 보기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }
+    ],
+    installTalk: true
+  };
   var COPIED_MSG = '✅ 공유 링크가 복사됐어요! 카톡·밴드에 붙여 넣으세요';
   var FAILED_MSG = '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요';
   var shareBtn = document.getElementById('shareBtn');
   var copyBtn = document.getElementById('copyBtn');
   var toast = document.getElementById('shareToast');
   var toastTimer = null;
+
+  try {
+    if (window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init(KAKAO_JS_KEY);
+    }
+  } catch (e) {}
 
   function showToast(msg) {
     if (!toast) return;
@@ -385,16 +408,38 @@
     }
   }
 
-  if (shareBtn) {
-    shareBtn.addEventListener('click', function () {
-      if (navigator.share) {
-        navigator.share({ url: SHARE_URL }).catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          copyLink();
-        });
-      } else {
+  function fallbackShare() {
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ url: SHARE_URL });
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyLink();
+          });
+        }
+      } catch (e) {
         copyLink();
       }
+    } else {
+      copyLink();
+    }
+  }
+
+  function shareViaKakao() {
+    try {
+      if (window.Kakao && window.Kakao.isInitialized() && window.Kakao.Share && window.Kakao.Share.sendDefault) {
+        window.Kakao.Share.sendDefault(KAKAO_SHARE_SETTINGS);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (shareViaKakao()) return;
+      fallbackShare();
     });
   }
 
