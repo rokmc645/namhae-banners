@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rokmc645.github.io/namhae-banners/sitemap.xml
