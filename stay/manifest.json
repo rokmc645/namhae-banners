@@ -1,0 +1,25 @@
+{
+  "name": "어디서 잘래? 남해 숙소",
+  "short_name": "어디서 잘래?",
+  "description": "남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 내 위치 가까운순 · 지도 한번에!",
+  "lang": "ko",
+  "start_url": "./?v=20261223",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0A6E7E",
+  "background_color": "#0A6E7E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

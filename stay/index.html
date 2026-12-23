@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어디서 잘래? 남해 숙소 지도</title>
+<meta name="description" content="남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 내 위치 가까운순 · 지도 한번에!">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/stay/">
+<meta name="theme-color" content="#0A6E7E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="어디서 잘래?">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="어디서 잘래? 남해 숙소 지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="어디서 잘래? 남해 숙소 지도">
+<meta property="og:description" content="남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 내 위치 가까운순 · 지도 한번에!">
+<meta property="og:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/stay-banner.png?v=20261223">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남해에서 어디서 잘래? 남해 숙소 지도 배너">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/stay/?v=20261223">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="어디서 잘래? 남해 숙소 지도">
+<meta name="twitter:description" content="남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 내 위치 가까운순 · 지도 한번에!">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/stay-banner.png?v=20261223">
+<meta name="twitter:image:alt" content="남해에서 어디서 잘래? 남해 숙소 지도 배너">
+
+<!-- 이미지 미리보기 보조 (네이버·밴드 등) -->
+<link rel="image_src" href="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/stay-banner.png?v=20261223">
+
+<style>
+  :root {
+    --accent: #0A6E7E;
+    --accent-deep: #054E5A;
+    --cta-top: #0A6E7E;
+    --cta-bottom: #054E5A;
+    --cta-shadow: rgba(10, 110, 126, .38);
+    --ink: #08242A;
+    --sub: #3B5A62;
+    --bg: #F1F8F9;
+    --bg-glow: #CDEBEF;
+    --card: #FFFFFF;
+    --line: #BFDDE3;
+    --shadow: 0 18px 44px rgba(10, 110, 126, .20), 0 2px 8px rgba(0, 34, 44, .08);
+    --chip-bg: #DFF1F5;
+    --chip-ink: #07505A;
+    --footer: #4C6468;
+    --share-bg: #FEE500;
+    --share-ink: #191600;
+    --share-line: #D9C200;
+    --toast-bg: #E7F7EE;
+    --toast-ink: #0B6B3A;
+    --toast-line: #B7E4C9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #5FD0DE;
+      --accent-deep: #3FB6C6;
+      --cta-top: #0E7C8A;
+      --cta-bottom: #0A6E7E;
+      --cta-shadow: rgba(4, 70, 80, .55);
+      --ink: #EAF8FA;
+      --sub: #B6D6DC;
+      --bg: #05161A;
+      --bg-glow: #0C3038;
+      --card: #0C242B;
+      --line: #1F4A54;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+      --chip-bg: #12333B;
+      --chip-ink: #93DFEA;
+      --footer: #8CACB4;
+      --share-bg: #FEE500;
+      --share-ink: #191600;
+      --share-line: #FFE94A;
+      --toast-bg: #0E2A1A;
+      --toast-ink: #8FE8B4;
+      --toast-line: #1F5A3A;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .banner-link {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--accent);
+    background: var(--accent);
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .banner-link:active { transform: scale(.985); }
+  .banner-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    user-select: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 6px 18px rgba(0, 34, 56, .06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    display: inline-block;
+    align-self: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 7.4vw, 36px);
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+  }
+  .lead {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sub);
+    word-break: keep-all;
+  }
+  .facts {
+    list-style: none;
+    margin: 4px 0 2px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .facts li {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    line-height: 1.2;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 16px 12px;
+    margin-top: 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bottom) 100%);
+    color: #FFFFFF;
+    font-size: clamp(17px, 4.9vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    word-break: keep-all;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 22px var(--cta-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: transform .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:active { transform: scale(.98); filter: brightness(.96); }
+  .cta .arrow {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  @media (max-width: 340px) {
+    .cta { font-size: 16px; padding: 14px 8px; gap: 5px; }
+  }
+  .share-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--share-line);
+    background: var(--share-bg);
+    color: var(--share-ink);
+    font-family: inherit;
+    font-size: clamp(17px, 4.8vw, 20px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    box-shadow: 0 8px 18px rgba(160, 130, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .45);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .share-btn:active { transform: scale(.98); filter: brightness(.96); }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .copy-btn:active { transform: scale(.98); background: var(--chip-bg); }
+  .share-btn:focus-visible,
+  .copy-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .share-toast {
+    display: none;
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--toast-bg);
+    border: 1px solid var(--toast-line);
+    color: var(--toast-ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .share-toast.show {
+    display: block;
+    animation: toastIn .2s ease;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hint {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--footer);
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  footer {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--footer);
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (min-width: 700px) {
+    body { padding-top: 44px; }
+    .card { padding: 28px 30px 30px; }
+  }
+
+  /* 바탕화면 바로가기 추가 */
+  .install-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .install-btn:active { transform: scale(.98); filter: brightness(.96); }
+  .install-btn:focus-visible,
+  .install-tab:focus-visible,
+  .install-close:focus-visible { outline: 3px solid var(--accent-deep, var(--orange-deep)); outline-offset: 2px; }
+  body.install-open { overflow: hidden; }
+  .install-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .install-modal[hidden] { display: none; }
+  .install-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .52); }
+  .install-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 18px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: sheetIn .22s ease;
+  }
+  @keyframes sheetIn {
+    from { transform: translateY(24px); opacity: .6; }
+    to { transform: none; opacity: 1; }
+  }
+  .install-handle { width: 44px; height: 5px; border-radius: 999px; background: var(--line); margin: 2px auto; }
+  .install-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.02em; text-align: center; line-height: 1.35; }
+  .install-sub { margin: 0; font-size: 14px; font-weight: 600; color: var(--sub); text-align: center; line-height: 1.5; word-break: keep-all; }
+  .install-inapp {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-inapp[hidden] { display: none; }
+  .install-tabs { display: flex; gap: 8px; }
+  .install-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-tab[aria-selected="true"] {
+    border-color: var(--accent, var(--orange));
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+  }
+  .install-panel[hidden] { display: none; }
+  .install-steps {
+    margin: 0;
+    padding: 0 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .install-steps li::marker { font-weight: 900; color: var(--accent, var(--orange)); }
+  .install-steps b { font-weight: 900; }
+  .install-pc {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .install-pc[hidden] { display: none; }
+  .install-close {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--accent, var(--orange));
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .install-close:active { background: var(--chip-bg); }
+</style>
+</head>
+<body>
+<main>
+  <a class="banner-link" href="https://pickle.com/m/VyMUf8MU86YV-wMKvKE5NQ" aria-label="어디서 잘래? 남해 숙소 지도 바로 열기">
+    <img src="https://raw.githubusercontent.com/rokmc645/namhae-banners/main/stay-banner.png?v=20261223"
+         width="1200" height="630"
+         alt="남해에서 어디서 잘래? 남해 숙소 지도 — 남해 10개 읍·면 · 가성비 숙소 33곳"
+         decoding="async">
+  </a>
+
+  <section class="card">
+    <p class="eyebrow">🛏️ 남해 10개 읍·면 · 가성비 숙소 33곳</p>
+    <h1>어디서 잘래? 남해 숙소 지도</h1>
+    <p class="lead">남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 내 위치 가까운순 · 지도 한번에!</p>
+    <ul class="facts" aria-label="주요 기능">
+      <li>📸 사진 2장 갤러리</li>
+      <li>↗ 예약하기</li>
+      <li>📍 내 위치 가까운순</li>
+      <li>🗺️ 지도 · 찜</li>
+    </ul>
+    <a class="cta" href="https://pickle.com/m/VyMUf8MU86YV-wMKvKE5NQ">
+      <span>남해 숙소 지도 바로 보기</span><span class="arrow" aria-hidden="true">▶</span>
+    </a>
+    <div class="share-box">
+      <button type="button" class="share-btn" id="shareBtn">📤 카톡·친구에게 공유하기</button>
+      <button type="button" class="copy-btn" id="copyBtn">🔗 링크 복사</button>
+      <button type="button" class="install-btn" id="installBtn">📲 바탕화면에 바로가기 추가</button>
+      <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
+    </div>
+    <p class="hint">위 배너나 버튼을 누르면 <b>어디서 잘래? 남해 숙소</b>가 바로 열립니다.</p>
+  </section>
+</main>
+<footer>어디서 잘래? 남해 숙소 · 남해군 10개 읍·면</footer>
+<!-- 바탕화면 바로가기 추가 안내 시트 -->
+<div class="install-modal" id="installModal" hidden>
+  <div class="install-backdrop" id="installBackdrop"></div>
+  <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-handle" aria-hidden="true"></div>
+    <h2 class="install-title" id="installTitle">📲 바탕화면에 바로가기 추가</h2>
+    <p class="install-sub">홈 화면에 아이콘을 만들어 두면 앱처럼 바로 열 수 있어요.</p>
+    <p class="install-inapp" id="installInapp" hidden>카톡·밴드 안에서는 바로 추가할 수 없어요. 오른쪽 위 <b>⋯</b> → <b>'다른 브라우저로 열기'</b>로 Safari 또는 Chrome에서 다시 열어 주세요.</p>
+    <p class="install-pc" id="installPc" hidden>PC에서는 주소창 오른쪽 <b>☆(북마크)</b>를 누르거나, 브라우저 메뉴의 <b>'바로가기 만들기'</b>로 바탕화면에 추가하세요.</p>
+    <div class="install-tabs" role="tablist" aria-label="기기 선택">
+      <button type="button" class="install-tab" id="installTabIphone" role="tab" aria-selected="true" aria-controls="installPanelIphone">아이폰 (Safari)</button>
+      <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid">안드로이드 (Chrome)</button>
+    </div>
+    <div class="install-panel" id="installPanelIphone" role="tabpanel" aria-labelledby="installTabIphone">
+      <ol class="install-steps">
+        <li>하단 <b>공유(□↑)</b> 버튼 탭</li>
+        <li>아래로 내려 <b>'홈 화면에 추가'</b> 선택</li>
+        <li>오른쪽 위 <b>'추가'</b> 탭</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid" hidden>
+      <ol class="install-steps">
+        <li>우측 상단 <b>⋮</b> 메뉴 탭</li>
+        <li><b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b> 선택</li>
+        <li><b>'추가'</b> 또는 <b>'설치'</b> 탭</li>
+      </ol>
+    </div>
+    <button type="button" class="install-close" id="installClose">닫기</button>
+  </div>
+</div>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/stay/?v=20261223';
+  var KAKAO_JS_KEY = '9541e238f06b038d4e6138cc32476bfa';
+  var KAKAO_SHARE_SETTINGS = {
+    objectType: 'feed',
+    content: {
+      title: '어디서 잘래? 남해 숙소 지도',
+      description: '남해 10개 읍·면 가성비 숙소 33곳 · 사진 2장 · 예약하기 · 가까운순',
+      imageUrl: 'https://raw.githubusercontent.com/rokmc645/namhae-banners/main/stay-banner.png?v=20261223',
+      imageWidth: 1200,
+      imageHeight: 630,
+      link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+    },
+    buttons: [
+      { title: '숙소 지도 열기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }
+    ],
+    installTalk: true
+  };
+  var COPIED_MSG = '✅ 공유 링크가 복사됐어요! 카톡·밴드에 붙여 넣으세요';
+  var FAILED_MSG = '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요';
+  var shareBtn = document.getElementById('shareBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var toast = document.getElementById('shareToast');
+  var toastTimer = null;
+
+  try {
+    if (window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init(KAKAO_JS_KEY);
+    }
+  } catch (e) {}
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyLink() {
+    var done = function () { showToast(COPIED_MSG); };
+    var fail = function () {
+      if (legacyCopy(SHARE_URL)) { done(); } else { showToast(FAILED_MSG); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function fallbackShare() {
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ url: SHARE_URL });
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyLink();
+          });
+        }
+      } catch (e) {
+        copyLink();
+      }
+    } else {
+      copyLink();
+    }
+  }
+
+  function shareViaKakao() {
+    try {
+      if (window.Kakao && window.Kakao.isInitialized() && window.Kakao.Share && window.Kakao.Share.sendDefault) {
+        window.Kakao.Share.sendDefault(KAKAO_SHARE_SETTINGS);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (shareViaKakao()) return;
+      fallbackShare();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () { copyLink(); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var installBtn = document.getElementById('installBtn');
+  var modal = document.getElementById('installModal');
+  var backdrop = document.getElementById('installBackdrop');
+  var closeBtn = document.getElementById('installClose');
+  var tabIphone = document.getElementById('installTabIphone');
+  var tabAndroid = document.getElementById('installTabAndroid');
+  var panelIphone = document.getElementById('installPanelIphone');
+  var panelAndroid = document.getElementById('installPanelAndroid');
+  var inappNote = document.getElementById('installInapp');
+  var pcNote = document.getElementById('installPc');
+  var deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    installToast('✅ 홈 화면에 추가됐어요!');
+  });
+
+  function installToast(msg) {
+    var t = document.getElementById('shareToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+
+  function selectTab(which) {
+    var ip = which === 'iphone';
+    if (tabIphone) tabIphone.setAttribute('aria-selected', ip ? 'true' : 'false');
+    if (tabAndroid) tabAndroid.setAttribute('aria-selected', ip ? 'false' : 'true');
+    if (panelIphone) panelIphone.hidden = !ip;
+    if (panelAndroid) panelAndroid.hidden = ip;
+  }
+
+  function detect() {
+    var ua = navigator.userAgent || '';
+    var isInApp = /KAKAOTALK|BAND|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isPC = !isAndroid && !isIOS;
+    if (inappNote) inappNote.hidden = !isInApp;
+    if (pcNote) pcNote.hidden = !isPC;
+    selectTab(isAndroid ? 'android' : 'iphone');
+  }
+
+  function openModal() {
+    if (!modal) return;
+    detect();
+    modal.hidden = false;
+    document.body.classList.add('install-open');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('install-open');
+    if (installBtn) installBtn.focus();
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        var dp = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          dp.prompt();
+          if (dp.userChoice && typeof dp.userChoice.then === 'function') {
+            dp.userChoice.then(function (res) {
+              if (res && res.outcome === 'accepted') installToast('✅ 홈 화면에 추가됐어요!');
+            }).catch(function () {});
+          }
+          return;
+        } catch (e) {}
+      }
+      openModal();
+    });
+  }
+  if (tabIphone) tabIphone.addEventListener('click', function () { selectTab('iphone'); });
+  if (tabAndroid) tabAndroid.addEventListener('click', function () { selectTab('android'); });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && modal && !modal.hidden) closeModal();
+  });
+})();
+</script>
+</body>
+</html>
