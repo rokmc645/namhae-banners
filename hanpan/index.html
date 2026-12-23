@@ -738,6 +738,100 @@
     color: var(--footer);
     word-break: keep-all;
   }
+  /* ── 여수 물때 (여수 기준 · 국립해양조사원 조석예보 · 8물때식) ── */
+  .wx-tide {
+    margin-top: 1px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--wx-chip-bd);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .wx-tide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 6px;
+    flex-wrap: wrap;
+  }
+  .wx-tide-title {
+    margin: 0;
+    min-width: 0;
+    font-size: clamp(13.5px, 4vw, 15.5px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    color: var(--wx-ink);
+    word-break: keep-all;
+  }
+  .wx-tide-title b { font-weight: 900; color: var(--accent); }
+  .wx-tide-lunar {
+    flex: none;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--wx-chip-ink);
+    background: var(--wx-chip-bg);
+    border: 1px solid var(--wx-chip-bd);
+    border-radius: 999px;
+    padding: 1px 7px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .wx-tide-rows { display: flex; flex-direction: column; gap: 3px; }
+  .wx-tide-row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: baseline;
+    column-gap: 6px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+  .wx-tide-k {
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    color: var(--wx-chip-ink);
+    white-space: nowrap;
+  }
+  .wx-tide-v {
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--wx-ink);
+    white-space: nowrap;
+  }
+  .wx-tide-v b { font-weight: 900; color: var(--wx-ink); }
+  .wx-tide-v small { font-size: 11px; font-weight: 700; color: var(--wx-sub); }
+  .wx-tide-msg {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--wx-ink);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .wx-tide-msg[hidden], .wx-tide-rows[hidden] { display: none; }
+  .wx-tide-foot {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--wx-sub);
+    word-break: keep-all;
+  }
+  .wx-tide-source { margin: 0; }
+  .wx-tide-link {
+    color: var(--accent);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
   @media (min-width: 700px) {
     .card.wx-card { padding: 12px 18px 10px 25px; }
   }
@@ -1930,6 +2024,29 @@
     </button>
     <div class="wx-hourly" id="wxHourly" hidden></div>
     <p class="wx-foot">남해 기준 · 해안·산지·능선에 따라 체감·바람 차이 있음 <span class="wx-nw">· Open-Meteo</span></p>
+    <div class="wx-tide" id="wxTide" aria-label="여수 물때 · 오늘 만조·간조">
+      <div class="wx-tide-head">
+        <h3 class="wx-tide-title">🌊 여수 물때<span id="wxTideName"></span></h3>
+        <span class="wx-tide-lunar" id="wxTideLunar" hidden></span>
+      </div>
+      <div class="wx-tide-rows" id="wxTideRows">
+        <div class="wx-tide-row hi">
+          <span class="wx-tide-k">▲ 만조</span>
+          <span class="wx-tide-v" id="wxTideHi1">–</span>
+          <span class="wx-tide-v" id="wxTideHi2"></span>
+        </div>
+        <div class="wx-tide-row lo">
+          <span class="wx-tide-k">▼ 간조</span>
+          <span class="wx-tide-v" id="wxTideLo1">–</span>
+          <span class="wx-tide-v" id="wxTideLo2"></span>
+        </div>
+      </div>
+      <p class="wx-tide-msg" id="wxTideMsg" hidden></p>
+      <p class="wx-tide-foot">
+        <span class="wx-tide-source">여수 기준 · 국립해양조사원 조석예보</span>
+        <a class="wx-tide-link" href="https://sea.kimgoon.kr/station/yeosu" target="_blank" rel="noopener noreferrer">여수 물때표 ↗</a>
+      </p>
+    </div>
   </section>
 
   <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
@@ -2807,6 +2924,66 @@
 
   setDate(null);
   load();
+})();
+</script>
+<script>
+/* ── 여수 물때 (여수 기준 · 국립해양조사원 조석예보 · 8물때식) ──
+   · 2026-12-24 ~ 12-30 7일치 내장 (출처: sea.kimgoon.kr/station/yeosu, 국립해양조사원 조석예보 발표분)
+   · 오늘(KST) 날짜가 내장 범위 밖이면 엉뚱한 날짜를 보여 주지 않고 안내·링크만 표시 */
+(function () {
+  var TIDE = {
+    '2026-12-24': { lunar: '11.16', mul: '8물', name: '턱사리', hi: [['09:21', 351], ['21:23', 281]], lo: [['02:37', 10], ['15:26', 57]] },
+    '2026-12-25': { lunar: '11.17', mul: '9물', name: '한사리 · 대조기', hi: [['10:08', 363], ['22:11', 287]], lo: [['03:26', -2], ['16:12', 49]] },
+    '2026-12-26': { lunar: '11.18', mul: '10물', name: '목사리 · 대조기', hi: [['10:54', 364], ['22:59', 286]], lo: [['04:14', -6], ['16:56', 48]] },
+    '2026-12-27': { lunar: '11.19', mul: '11물', name: '어깨사리 · 대조기', hi: [['11:38', 353], ['23:46', 278]], lo: [['05:00', 2], ['17:40', 52]] },
+    '2026-12-28': { lunar: '11.20', mul: '12물', name: '허리사리 · 대조기', hi: [['12:21', 333]], lo: [['05:47', 20], ['18:24', 62]] },
+    '2026-12-29': { lunar: '11.21', mul: '13물', name: '한꺽기', hi: [['00:36', 264], ['13:04', 304]], lo: [['06:33', 47], ['19:10', 75]] },
+    '2026-12-30': { lunar: '11.22', mul: '14물', name: '두꺽기', hi: [['01:28', 246], ['13:47', 272]], lo: [['07:23', 78], ['19:59', 88]] }
+  };
+  var TIDE_FIRST = '2026-12-24', TIDE_LAST = '2026-12-30';
+
+  var tideEl = document.getElementById('wxTide');
+  if (!tideEl) return;
+  var nameEl = document.getElementById('wxTideName'), lunarEl = document.getElementById('wxTideLunar'),
+      rowsEl = document.getElementById('wxTideRows'), msgEl = document.getElementById('wxTideMsg'),
+      hi1 = document.getElementById('wxTideHi1'), hi2 = document.getElementById('wxTideHi2'),
+      lo1 = document.getElementById('wxTideLo1'), lo2 = document.getElementById('wxTideLo2');
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function kstKey() {
+    /* 서기제 기기·해외 시간대에서도 항상 한국 날짜(KST = UTC+9) 기준 */
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + '-' + pad(k.getUTCMonth() + 1) + '-' + pad(k.getUTCDate());
+  }
+  function cell(t) {
+    /* "09:21" + 351 → 09:21 (351cm) — 음수 조위(예: -6cm)는 그대로 표시 */
+    return '<b>' + t[0] + '</b> <small>(' + t[1] + 'cm)</small>';
+  }
+  function show(key) {
+    var d = TIDE[key];
+    if (!d) {
+      nameEl.textContent = '';
+      lunarEl.hidden = true;
+      rowsEl.hidden = true;
+      msgEl.textContent = '오늘 물때 정보는 준비 중이에요. 아래 여수 물때표에서 확인해 주세요.';
+      msgEl.hidden = false;
+      return;
+    }
+    nameEl.textContent = ' · ' + d.mul + ' (' + d.name + ')';
+    lunarEl.textContent = '음 ' + d.lunar;
+    lunarEl.hidden = false;
+    rowsEl.hidden = false;
+    msgEl.hidden = true;
+    msgEl.textContent = '';
+    hi1.innerHTML = d.hi[0] ? cell(d.hi[0]) : '–';
+    hi2.innerHTML = d.hi[1] ? cell(d.hi[1]) : '';
+    lo1.innerHTML = d.lo[0] ? cell(d.lo[0]) : '–';
+    lo2.innerHTML = d.lo[1] ? cell(d.lo[1]) : '';
+  }
+
+  var today = kstKey();
+  /* 내장 범위 안이면 오늘, 범위 밖이면 안내만 — 다른 날짜 데이터를 대신 보여 주지 않음 */
+  show(today >= TIDE_FIRST && today <= TIDE_LAST ? today : '');
 })();
 </script>
 <script>
