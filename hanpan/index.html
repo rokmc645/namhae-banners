@@ -530,7 +530,7 @@
     word-break: keep-all;
   }
 
-  /* ── 오늘 날씨 (경남 남해군 서면 노구리 563-25 · 당일 예보만) ── */
+  /* ── 오늘 날씨 (남해 기준 · 당일 예보만) ── */
   .wx-card {
     position: relative;
     overflow: hidden;
@@ -927,6 +927,26 @@
     letter-spacing: -.01em;
     line-height: 1.4;
     color: var(--news-src);
+  }
+  .news-sunrise {
+    margin: 2px 0 0;
+    padding: 9px 12px 10px;
+    border: 1px solid var(--news-ann-bd);
+    border-radius: 14px;
+    background: var(--news-ann-bg);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.5;
+    color: var(--news-ann-ink);
+    word-break: keep-all;
+  }
+  .news-sunrise b { font-weight: 900; color: var(--ink); }
+  .news-sunrise a {
+    color: var(--ink);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* ── 남해 쇼츠·영상 (큐레이션 자리 — 영상 0개 대기 상태) ── */
@@ -1500,10 +1520,10 @@
     <p class="hero-sub"><span class="hs-stats">관광 58 · 맛집 53 · 숙소 33</span><span class="hs-transit">KTX·사천공항·버스</span></p>
   </header>
 
-  <!-- 🌤️ 오늘 날씨 — 경남 남해군 서면 노구리 563-25 기준 · 당일 예보만 · Open-Meteo 실시간 호출 -->
-  <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 서면 노구리">
+  <!-- 🌤️ 오늘 날씨 — 남해 기준 · 당일 예보만 · Open-Meteo 실시간 호출 -->
+  <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 남해">
     <div class="wx-head">
-      <h2 class="wx-title">🌤️ 오늘 날씨 · 서면 노구리</h2>
+      <h2 class="wx-title">🌤️ 오늘 날씨 · 남해</h2>
       <div class="wx-head-right">
         <span class="wx-date" id="wxDate">오늘</span>
         <button type="button" class="wx-refresh" id="wxRefresh" aria-label="오늘 날씨 새로고침" title="최신 날씨 다시 불러오기">↻</button>
@@ -1533,7 +1553,7 @@
       <span id="wxToggleLabel">시간대별 강수 보기</span><span class="wx-caret" aria-hidden="true">⌄</span>
     </button>
     <div class="wx-hourly" id="wxHourly" hidden></div>
-    <p class="wx-foot">서면 노구리 563-25 기준 · 능선 주변은 읍보다 체감·바람 차이 있음 <span class="wx-nw">· Open-Meteo</span></p>
+    <p class="wx-foot">남해 기준 · 해안·산지·능선에 따라 체감·바람 차이 있음 <span class="wx-nw">· Open-Meteo</span></p>
   </section>
 
   <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
@@ -1593,7 +1613,9 @@
       </div>
       <h3 class="news-title">제23회 상주 해넘이·해맞이 &amp; 물메기축제</h3>
       <p class="news-summary">12월 31일 오후 4시 상주은모래비치에서 식전공연·자정 불꽃놀이가 열리고, 1월 1일 아침에는 상주 해양레저스테이션·돌제 일원에서 해맞이(07:20~07:50 관람, 일출 예상 07:36)와 떡국 나눔이 이어집니다. 물메기탕·전·회 먹거리와 시금치·유자청·건멸치 특산물 부스도 운영됩니다.</p>
-      <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이</p>
+      <p class="news-sunrise"><b>그 외 해맞이 명소</b> · 2027년 1월 1일 일출 예상 07:36 (여명 07:08, 해발 0m 기준)<br>
+        <b>물미해안전망대·설리스카이워크</b>(1/1 오전 6시~오후 3시 특별 개장) · <b>금산 보리암</b>(산 위라 몇 분 더 빠름, 새벽 버스 <a href="tel:055-862-6500">055-862-6500</a> 확인) · <b>가천다랭이마을</b>(세부 식순 <a href="tel:055-860-8601">055-860-8601</a> 확인) · <b>미조항</b></p>
+      <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이 · 남해관광문화재단·한국천문연구원 기준</p>
     </article>
     <article class="news-item">
       <div class="news-meta">
@@ -2037,7 +2059,7 @@
 
 </script>
 <script>
-/* ── 오늘 날씨 (경남 남해군 서면 노구리 563-25 · 당일 예보만 · Open-Meteo 무료 API) ── */
+/* ── 오늘 날씨 (남해 기준 · 당일 예보만 · Open-Meteo 무료 API) ── */
 (function () {
   var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=34.870084&longitude=127.826715'
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'
@@ -2158,7 +2180,8 @@
       ? daily.precipitation_probability_max[0]
       : hrs.reduce(function (m, x) { return Math.max(m, x.pp); }, 0);
     var sum = (daily.precipitation_sum && num(daily.precipitation_sum[0])) ? daily.precipitation_sum[0] : 0;
-    var wet = hrs.filter(function (x) { return x.pr >= 0.1 || x.pp >= 30; });
+    /* 비 시작/종료 시각은 거짓예보를 막기 위해 안전 기준(확률 30% 이상 또는 0.5mm 이상)만 사용 */
+    var wet = hrs.filter(function (x) { return x.pp >= 30 || x.pr >= 0.5; });
     var mmTxt = sum >= 0.05 ? sum.toFixed(1) + 'mm' : '0mm';
 
     if (!wet.length) {
@@ -2167,9 +2190,16 @@
     } else {
       var first = wet[0], last = wet[wet.length - 1];
       var nowH = new Date().getHours();
-      var startTxt = (first.h <= nowH && nowH <= last.h) ? '지금 비' : first.h + '시 비 시작';
+      var startTxt, stopTxt = '';
+      if (nowH > last.h) {
+        startTxt = '비 예상 시간대 지남';
+      } else if (nowH >= first.h) {
+        startTxt = '지금 비 예상';
+      } else {
+        startTxt = first.h + '시 무렵 비 예상';
+      }
       var stopH = last.h + 1;
-      var stopTxt = stopH <= 23 ? ' · ' + stopH + '시 그침' : '';
+      if (nowH <= last.h && stopH <= 23) stopTxt = ' · ' + stopH + '시 무렵 그침';
       rainMain.textContent = '💧 강수 최대 ' + Math.round(maxProb) + '%';
       rainSub.textContent = startTxt + stopTxt + ' · ' + mmTxt;
     }
@@ -2199,7 +2229,9 @@
       warnChip.hidden = true;
     }
 
-    renderHourly(hrs, wet.length > 0);
+    /* 펼짐 리스트는 약한 시간대(0.1mm·30% 이상)도 그대로 솔직하게 보여 준다 */
+    var anyWet = hrs.some(function (x) { return x.pr >= 0.1 || x.pp >= 30; });
+    renderHourly(hrs, anyWet);
   }
 
   function fail() {
