@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T04:10:08+09:00">
+<meta name="wedding-built-at" content="2026-12-24T04:16:23+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -520,7 +520,7 @@
   }
   .added { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  /* ── 종료된 부고 안내 (발인 후 세부 내용 없이) ── */
+  /* ── 종료된 부고 안내 ── */
   .closed-card {
     display: flex;
     align-items: center;
@@ -621,19 +621,6 @@
     word-break: keep-all;
   }
 
-  .disclaimer {
-    margin: 2px 4px 0;
-    padding: 11px 12px;
-    border-radius: 14px;
-    background: var(--chip-bg);
-    border: 1px solid var(--line);
-    color: var(--chip-ink);
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.5;
-    text-align: center;
-    word-break: keep-all;
-  }
   .home-btn {
     display: flex;
     align-items: center;
@@ -720,13 +707,11 @@
     <ul class="report-list">
       <li><b>💍 결혼·피로연</b>종이신문 결혼·피로연 광고 사진, 모바일 청첩장 링크(URL)</li>
       <li><b>🎉 띠별 연합회·체육행사</b>행사명·일시·장소가 보이는 안내문·포스터 사진</li>
-      <li><b>🕯️ 조사(부고)</b>고인·빈소·발인·장지가 보이는 사진 (발인 후 세부 내용은 바로 내립니다)</li>
+      <li><b>🕯️ 조사(부고)</b>고인·빈소·발인·장지가 보이는 사진</li>
     </ul>
     <a class="report-btn" href="https://open.kakao.com/o/sxmpir2i" target="_blank" rel="noopener noreferrer">💬 남해 한판! 남해 제보방 열기 ↗</a>
-    <p class="privacy-note"><span aria-hidden="true">🔒</span><span>계좌번호·개인 연락처는 공개하지 않으며, 조사(부고)는 발인 후 세부 내용을 내리고 "고인의 명복을 빕니다. 발인이 마무리되어 부고 안내를 종료합니다." 안내로 정리합니다.</span></p>
+    <p class="privacy-note"><span aria-hidden="true">🔒</span><span>계좌번호·개인 연락처는 공개하지 않으며, 발인이 끝난 부고는 "발인이 마무리되어 부고 안내를 종료합니다."</span></p>
   </section>
-
-  <p class="disclaimer">일정·장소는 변경될 수 있으니 방문 전 청첩장이나 해당 단체에 확인하세요.<br>조사(부고) 소식은 발인 후 세부 내용을 내리고 종료 안내로 정리합니다.</p>
 
   <a class="home-btn" href="./">← 남해한판 첫 페이지로</a>
 
@@ -818,7 +803,7 @@
   /* 오늘 날짜 기준 상태
      - wedding: 예정 예식 / 피로연 임박 / 지난 예식
      - event: 행사 예정(D-n) / 지난 행사
-     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 안내) */
+     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드) */
   function statusOf(w, today) {
     if (w.kind === 'event') {
       var d = w.event_date || '';
@@ -832,7 +817,7 @@
       var df = f ? daysBetween(today, f) : null;
       if (df === null) return { key: 'obit', label: '조사(부고)', dday: '' };
       if (df < 0) return { key: 'closed', label: '부고 안내 종료', dday: '' };
-      /* 발인일에는 발인 시각(예: 07시 50분)이 지나면 바로 종료 안내로 전환 */
+      /* 발인일에는 발인 시각(예: 07시 50분)이 지나면 바로 종료 카드로 전환 */
       if (df === 0 && today === TODAY) {
         var fm = parseTimeMinutes(w.funeral_time);
         if (fm !== null && NOW_MIN >= fm) return { key: 'closed', label: '부고 안내 종료', dday: '' };
@@ -1044,7 +1029,7 @@
     return art;
   }
 
-  /* 조사(부고)는 발인 후 세부 내용을 내리고 종료 안내만 남긴다 */
+  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만 남긴다 */
   function buildClosedCard() {
     var art = el('article', 'closed-card');
     art.setAttribute('data-kind', 'obituary');
@@ -1093,7 +1078,7 @@
     return w.kind === state.filter;
   }
   function haystack(w, st) {
-    if (st.key === 'closed') return ''; /* 종료된 부고는 검색에도 세부 내용을 노출하지 않는다 */
+    if (st.key === 'closed') return ''; /* 종료된 부고는 검색에도 남기지 않는다 */
     return [w.kind, w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
       w.ceremony_venue, w.ceremony_address, w.ceremony_note, w.reception_venue,
       w.event_venue, w.event_address, w.host, w.description, w.note,
