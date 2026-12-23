@@ -134,6 +134,25 @@
     --pk-btn-bottom: #5B21B6;
     --pk-btn-ink: #FFFFFF;
     --pk-shadow: rgba(109, 40, 217, .26);
+    /* 남해 소식 카드 색: 청록 · 슬레이트 포인트 */
+    --news-bd: #0E7C7B;
+    --news-soft: #E4F6F4;
+    --news-shadow: rgba(14, 124, 123, .24);
+    --news-chip-bg: #0E7C7B;
+    --news-chip-ink: #FFFFFF;
+    --news-ann-bg: #E1ECF2;
+    --news-ann-ink: #1D3F52;
+    --news-ann-bd: #9CBBCB;
+    --news-show-bg: #D5F0EC;
+    --news-show-ink: #0B4F4A;
+    --news-show-bd: #7FC7BE;
+    --news-good-bg: #334E5E;
+    --news-good-ink: #FFFFFF;
+    --news-date-bg: #E6EFF4;
+    --news-date-ink: #234A5E;
+    --news-guide: #3A5B6A;
+    --news-text: #204658;
+    --news-src: #3A5D6B;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -190,6 +209,24 @@
       --pk-btn-bottom: #A78BFA;
       --pk-btn-ink: #1E1046;
       --pk-shadow: rgba(0, 0, 0, .45);
+      --news-bd: #2DD4BF;
+      --news-soft: #063230;
+      --news-shadow: rgba(0, 0, 0, .45);
+      --news-chip-bg: #2DD4BF;
+      --news-chip-ink: #04222F;
+      --news-ann-bg: #143240;
+      --news-ann-ink: #C9E3EF;
+      --news-ann-bd: #2F5970;
+      --news-show-bg: #0C3B39;
+      --news-show-ink: #A7F3E5;
+      --news-show-bd: #1E7A72;
+      --news-good-bg: #9EC7DA;
+      --news-good-ink: #06222F;
+      --news-date-bg: #123243;
+      --news-date-ink: #BFE4F2;
+      --news-guide: #A9C5D0;
+      --news-text: #D3E7EF;
+      --news-src: #9FBECA;
     }
   }
   * { box-sizing: border-box; }
@@ -536,6 +573,129 @@
   }
   .pickle-btn:active { transform: scale(.985); filter: brightness(.96); }
   .pickle-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+
+  /* ── 남해 소식 ── */
+  .news-card {
+    position: relative;
+    overflow: hidden;
+    gap: 10px;
+    padding: 18px 16px 18px 22px;
+    border: 2.5px solid var(--news-bd);
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--news-soft) 0%, var(--card) 46%);
+    box-shadow: 0 10px 24px var(--news-shadow), 0 2px 6px rgba(0, 34, 44, .08);
+  }
+  .news-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    background: var(--news-bd);
+    pointer-events: none;
+  }
+  .news-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .news-kicker {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    color: var(--news-chip-ink);
+    background: var(--news-chip-bg);
+    border-radius: 999px;
+    padding: 7px 13px;
+    box-shadow: 0 4px 10px var(--news-shadow);
+  }
+  .news-guide {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+    color: var(--news-guide);
+    word-break: keep-all;
+  }
+  .news-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0 2px;
+    border-top: 1px solid var(--line);
+  }
+  .news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .news-tag {
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: var(--news-chip-ink);
+    background: var(--news-chip-bg);
+  }
+  .news-tag-ann {
+    color: var(--news-ann-ink);
+    background: var(--news-ann-bg);
+    border: 1px solid var(--news-ann-bd);
+  }
+  .news-tag-show {
+    color: var(--news-show-ink);
+    background: var(--news-show-bg);
+    border: 1px solid var(--news-show-bd);
+  }
+  .news-tag-good {
+    color: var(--news-good-ink);
+    background: var(--news-good-bg);
+  }
+  .news-date {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: var(--news-date-ink);
+    background: var(--news-date-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  .news-title {
+    margin: 0;
+    font-size: clamp(17.5px, 4.9vw, 20px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .news-summary {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.55;
+    color: var(--news-text);
+    word-break: keep-all;
+  }
+  .news-src {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.4;
+    color: var(--news-src);
+  }
 
   /* ── 공유·제보 ── */
   .share-box {
@@ -953,6 +1113,58 @@
       <a class="t-badge t-bus" href="https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ">🚌 농어촌·시외버스</a>
     </div>
     <p class="transit-hint">배지를 누르면 <b>어디갈래?</b> 앱의 버스·KTX·사천공항 시간표로 바로 이어집니다.</p>
+  </section>
+
+  <section class="card news-card" aria-label="남해 소식">
+    <div class="news-head">
+      <p class="news-kicker">📰 남해 소식</p>
+      <p class="news-guide">최신 3~5개만 가볍게 정리</p>
+    </div>
+    <article class="news-item">
+      <div class="news-meta">
+        <span class="news-tag">축제</span>
+        <span class="news-date">예정 12.31~1.1</span>
+      </div>
+      <h3 class="news-title">제23회 상주 해넘이·해맞이 &amp; 물메기축제</h3>
+      <p class="news-summary">12월 31일 오후 4시 상주은모래비치에서 식전공연·자정 불꽃놀이가 열리고, 1월 1일 아침에는 상주 해양레저스테이션·돌제 일원에서 해맞이(07:20~07:50 관람, 일출 예상 07:36)와 떡국 나눔이 이어집니다. 물메기탕·전·회 먹거리와 시금치·유자청·건멸치 특산물 부스도 운영됩니다.</p>
+      <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이</p>
+    </article>
+    <article class="news-item">
+      <div class="news-meta">
+        <span class="news-tag news-tag-ann">안내</span>
+        <span class="news-date">12.25~1.1</span>
+      </div>
+      <h3 class="news-title">관광시설 크리스마스·새해 정상 운영 &amp; 독일마을 할인</h3>
+      <p class="news-summary">물미해안전망대·설리스카이워크·독일마을 기념품점이 12월 25일 정상 운영(09~18시)하고, 두 전망 시설은 1월 1일 일출 관람객을 위해 조기 개장(06~15시)합니다. 독일마을 기념품점은 12월 31일까지 최대 30%+ 할인과 금액별 사은품을 제공합니다.</p>
+      <p class="news-src">출처: 남해관광문화재단·뉴스핌</p>
+    </article>
+    <article class="news-item">
+      <div class="news-meta">
+        <span class="news-tag news-tag-show">전시</span>
+        <span class="news-date">~12.31</span>
+      </div>
+      <h3 class="news-title">바래길 작은미술관 「남해사람(人)」 개인전</h3>
+      <p class="news-summary">12월 2일부터 31일까지 바래길 작은미술관에서 하미경 서양화가의 제16회 개인전이 열립니다. 남해의 풍경과 그 안에서 살아가는 사람들의 이야기를 담은 유화 30여 점을 감상할 수 있습니다.</p>
+      <p class="news-src">출처: 남해시대 (전병권 기자)</p>
+    </article>
+    <article class="news-item">
+      <div class="news-meta">
+        <span class="news-tag news-tag-good">좋은소식</span>
+        <span class="news-date">2026.12.18</span>
+      </div>
+      <h3 class="news-title">남해 「다랭이바닷길」 대한민국 관광도로 최종 선정</h3>
+      <p class="news-summary">국토교통부 공모에서 남면 평산마을~상주은모래비치 총 37km 구간(가천다랭이마을·앵강공원·상주은모래비치 연결)이 국가 관광도로로 최종 선정됐습니다. 전국 홍보와 경관·도로 정비로 남해 대표 드라이브 코스로 기대를 모으고 있습니다.</p>
+      <p class="news-src">출처: 남해군·스마트비즈</p>
+    </article>
+    <article class="news-item">
+      <div class="news-meta">
+        <span class="news-tag">축제</span>
+        <span class="news-date">2026.12.18~19</span>
+      </div>
+      <h3 class="news-title">제3회 남해 보물초 시금치축제 성료</h3>
+      <p class="news-summary">이동면 일원(행정복지센터 주차장·동남해농협 농산물집하장)에서 열렸습니다. 5분 300g '묶음 명인전'과 8m 초대형 보물초 김밥 나누기, 보물초 토크쇼, 달빛 장터·야간 걷기 등이 진행됐습니다.</p>
+      <p class="news-src">출처: 남해시대 (전병권 기자)</p>
+    </article>
   </section>
 
   <section class="card pickle-card" aria-label="피클 앱 초대 링크">
