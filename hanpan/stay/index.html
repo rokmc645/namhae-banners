@@ -2585,5 +2585,24 @@
   render();
 })();
 </script>
+<!-- HP_COUNTER_START pv_stay -->
+<!-- 남해 한판 방문·클릭 집계(Abacus · 쿠키·개인정보 0 · 화면 표시 없음 · ?pv=0 또는 운영 도메인 밖이면 끔) -->
+<script data-hp-pv="pv_stay">
+(function(){
+  var l=location,d=document;
+  if(l.protocol!=='https:'&&l.protocol!=='http:')return;
+  if(l.hostname!=='rokmc645.github.io')return;
+  if(/(?:\?|&)pv=0(?:&|$)/.test(l.search))return;
+  var api='https://abacus.jasoncameron.dev/hit/namhaehanpan-rokmc645/';
+  function hit(k){try{fetch(api+k,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
+  var me=d.currentScript,pv=me&&me.getAttribute('data-hp-pv');
+  try{if(pv&&!sessionStorage.getItem('nhp:'+pv)){sessionStorage.setItem('nhp:'+pv,'1');hit(pv);}}catch(e){}
+  d.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-hp-clk]'):null;
+    if(t)hit(t.getAttribute('data-hp-clk'));
+  },true);
+})();
+</script>
+<!-- HP_COUNTER_END -->
 </body>
 </html>

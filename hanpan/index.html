@@ -2055,19 +2055,19 @@
   </button>
 
   <section class="apps" aria-label="남해 3개 앱 바로가기">
-    <a class="app-card app-tour" href="./tour/">
+    <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
       <span class="app-kicker">🗺️ 남해 관광</span>
       <span class="app-name">어디갈래? 남해 관광</span>
       <span class="app-desc">명소 58곳 · 1박2일·2박3일 추천코스 · KTX·사천공항·버스 시간표 · 랜덤순</span>
       <span class="app-cta">바로 열기 ›</span>
     </a>
-    <a class="app-card app-eat" href="./eat/">
+    <a data-hp-clk="clk_eat" class="app-card app-eat" href="./eat/">
       <span class="app-kicker">🍽️ 남해 맛집</span>
       <span class="app-name">뭐먹을래? 남해 맛집</span>
       <span class="app-desc">현지인 추천 맛집 53곳 · 랜덤순 · 전화번호&nbsp;복사 · 길찾기</span>
       <span class="app-cta">바로 열기 ›</span>
     </a>
-    <a class="app-card app-stay" href="./stay/">
+    <a data-hp-clk="clk_stay" class="app-card app-stay" href="./stay/">
       <span class="app-kicker">🛏️ 남해 숙소</span>
       <span class="app-name">어디서 잘래? 남해 숙소</span>
       <span class="app-desc">가성비 숙소 33곳 · 숙소 공식 홈페이지 · 전화 바로 예약 · 랜덤순</span>
@@ -2079,9 +2079,9 @@
     <h2>🚄 ✈️ 🚌 교통 시간표 바로가기</h2>
     <p class="transit-date" id="todayNote">오늘 기준 시간표</p>
     <div class="transit-badges">
-      <a class="t-badge t-ktx" href="./traffic.html#ktx">🚄 서울↔남해·KTX</a>
-      <a class="t-badge t-air" href="./traffic.html#airport">✈️ 사천공항</a>
-      <a class="t-badge t-bus" href="./traffic.html#bus">🚌 농어촌·시외버스</a>
+      <a data-hp-clk="clk_traffic" class="t-badge t-ktx" href="./traffic.html#ktx">🚄 서울↔남해·KTX</a>
+      <a data-hp-clk="clk_traffic" class="t-badge t-air" href="./traffic.html#airport">✈️ 사천공항</a>
+      <a data-hp-clk="clk_traffic" class="t-badge t-bus" href="./traffic.html#bus">🚌 농어촌·시외버스</a>
     </div>
     <p class="transit-hint">배지를 누르면 <b>KTX·사천공항·버스 시간표</b> 탭으로 바로 연결됩니다.</p>
   </section>
@@ -2094,7 +2094,7 @@
     </div>
     <div class="life-grid">
       <button type="button" class="life-btn lb-phone" id="lifePhoneBtn" aria-haspopup="dialog" aria-controls="phoneModal"><span class="lb-ic" aria-hidden="true">🚨</span><span>생활·응급 전화</span></button>
-      <a class="life-btn lb-wedding" href="./wedding.html"><span class="lb-ic" aria-hidden="true">💍</span><span>경조사·모임 소식</span></a>
+      <a data-hp-clk="clk_wedding" class="life-btn lb-wedding" href="./wedding.html"><span class="lb-ic" aria-hidden="true">💍</span><span>경조사·모임 소식</span></a>
       <button type="button" class="life-btn lb-market" id="lifeMarketBtn" aria-haspopup="dialog" aria-controls="marketModal"><span class="lb-ic" aria-hidden="true">🧺</span><span>장날·제철 특산물</span></button>
       <button type="button" class="life-btn lb-park" id="lifeParkBtn" aria-haspopup="dialog" aria-controls="parkModal"><span class="lb-ic" aria-hidden="true">🅿️</span><span>주차·화장실 팁</span></button>
     </div>
@@ -2183,7 +2183,7 @@
     <div class="share-box">
       <button type="button" class="share-btn" id="shareBtn">📤 카카오톡으로 공유하기</button>
       <button type="button" class="copy-btn" id="copyBtn">🔗 링크 복사</button>
-      <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">
+      <a data-hp-clk="clk_report" class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">
         <span class="report-main">💬 오류 · 추천 장소 · 소식 제보</span>
         <span class="report-room">남해 한판! 남해 제보방</span>
       </a>
@@ -3114,5 +3114,24 @@
   };
 })();
 </script>
+<!-- HP_COUNTER_START pv_hanpan -->
+<!-- 남해 한판 방문·클릭 집계(Abacus · 쿠키·개인정보 0 · 화면 표시 없음 · ?pv=0 또는 운영 도메인 밖이면 끔) -->
+<script data-hp-pv="pv_hanpan">
+(function(){
+  var l=location,d=document;
+  if(l.protocol!=='https:'&&l.protocol!=='http:')return;
+  if(l.hostname!=='rokmc645.github.io')return;
+  if(/(?:\?|&)pv=0(?:&|$)/.test(l.search))return;
+  var api='https://abacus.jasoncameron.dev/hit/namhaehanpan-rokmc645/';
+  function hit(k){try{fetch(api+k,{mode:'cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
+  var me=d.currentScript,pv=me&&me.getAttribute('data-hp-pv');
+  try{if(pv&&!sessionStorage.getItem('nhp:'+pv)){sessionStorage.setItem('nhp:'+pv,'1');hit(pv);}}catch(e){}
+  d.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-hp-clk]'):null;
+    if(t)hit(t.getAttribute('data-hp-clk'));
+  },true);
+})();
+</script>
+<!-- HP_COUNTER_END -->
 </body>
 </html>
