@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T04:24:52+09:00">
+<meta name="wedding-built-at" content="2026-12-24T04:28:42+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -732,6 +732,7 @@
   var CLOSING_MAIN = '고인의 명복을 빕니다.';
   var CLOSING_SUB = '발인이 마무리되어 부고 안내를 종료합니다.';
   var WEDDING_CLOSING_MAIN = '예식이 마무리되어 안내를 종료합니다.';
+  var EVENT_CLOSING_MAIN = '행사가 마무리되어 안내를 종료합니다.';
 
   var RAW = [];
   try {
@@ -806,14 +807,20 @@
 
   /* 오늘 날짜 기준 상태
      - wedding: 예정 예식 / 피로연 임박 / closed(본식 날짜·시각 KST 지나면 → 종료 카드. 피로연이 먼저 끝나도 본식 기준)
-     - event: 행사 예정(D-n) / 지난 행사
-     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드) */
+     - event: 행사 예정(D-n) / closed(행사 날짜·시각 KST 지나면 → 종료 카드)
+     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드)
+     ※ 등록·공개 기준: 피로연이 있으면 피로연 15일 전, 없으면 본식·행사 15일 전에 올린다(운영 기준). */
   function statusOf(w, today) {
     if (w.kind === 'event') {
       var d = w.event_date || '';
       var de = d ? daysBetween(today, d) : null;
       if (de === null) return { key: 'upcoming', label: '행사 예정', dday: '' };
-      if (de < 0) return { key: 'past', label: '지난 행사', dday: '' };
+      if (de < 0) return { key: 'closed', label: '행사 안내 종료', dday: '' };
+      /* 행사 당일에는 행사 시각(예: 10:00 · 10시 30분)이 지나면 바로 종료 카드로 전환 */
+      if (de === 0 && today === TODAY) {
+        var em = parseTimeMinutes(w.event_time);
+        if (em !== null && NOW_MIN >= em) return { key: 'closed', label: '행사 안내 종료', dday: '' };
+      }
       return { key: 'upcoming', label: '행사 예정', dday: de === 0 ? '오늘' : (de === 1 ? '내일' : 'D-' + de) };
     }
     if (w.kind === 'obituary') {
@@ -1034,16 +1041,18 @@
     return art;
   }
 
-  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만, 결혼·피로연은 본식이 끝나면 종료 안내 카드만 남긴다 */
+  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만, 결혼·피로연은 본식이, 연합회·체육행사는 행사가 끝나면 종료 안내 카드만 남긴다 */
   function buildClosedCard(w) {
-    var isWedding = !!(w && w.kind === 'wedding');
+    var kind = (w && w.kind === 'wedding') ? 'wedding' : ((w && w.kind === 'event') ? 'event' : 'obituary');
+    var emoji = kind === 'wedding' ? '💍' : (kind === 'event' ? '🎉' : '🕯️');
+    var main = kind === 'wedding' ? WEDDING_CLOSING_MAIN : (kind === 'event' ? EVENT_CLOSING_MAIN : CLOSING_MAIN);
     var art = el('article', 'closed-card');
-    art.setAttribute('data-kind', isWedding ? 'wedding' : 'obituary');
+    art.setAttribute('data-kind', kind);
     art.setAttribute('data-status', 'closed');
-    art.appendChild(el('span', 'closed-em', isWedding ? '💍' : '🕯️'));
+    art.appendChild(el('span', 'closed-em', emoji));
     var body = el('div', 'closed-body');
-    body.appendChild(el('p', 'closed-main', isWedding ? WEDDING_CLOSING_MAIN : CLOSING_MAIN));
-    if (!isWedding) body.appendChild(el('p', 'closed-sub', CLOSING_SUB));
+    body.appendChild(el('p', 'closed-main', main));
+    if (kind === 'obituary') body.appendChild(el('p', 'closed-sub', CLOSING_SUB));
     art.appendChild(body);
     return art;
   }
@@ -1167,7 +1176,8 @@
     hasReception: hasReception,
     count: RAW.length,
     closing: CLOSING_MAIN + ' ' + CLOSING_SUB,
-    weddingClosing: WEDDING_CLOSING_MAIN
+    weddingClosing: WEDDING_CLOSING_MAIN,
+    eventClosing: EVENT_CLOSING_MAIN
   };
 })();
 </script>
