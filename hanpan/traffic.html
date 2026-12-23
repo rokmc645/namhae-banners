@@ -286,27 +286,83 @@
   /* ── 한눈에 고르기 ── */
   .pick { background: linear-gradient(180deg, var(--chip-bg) 0%, var(--card) 60%); border: 1.5px solid var(--line-strong); }
   .pick-h { margin: 0; font-size: 17px; font-weight: 900; color: var(--accent-deep); line-height: 1.3; }
+  .pick-sub { margin: -2px 0 0; font-size: 14px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
   .pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .pick-list li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 8px;
-    padding: 8px 10px;
+  .pick-item {
     border-radius: 12px;
     background: var(--card);
     border: 1px solid var(--line);
-    font-size: 15.5px;
-    line-height: 1.4;
+    overflow: hidden;
     min-width: 0;
   }
-  .pick-list .who { font-weight: 800; color: var(--sub); word-break: keep-all; }
-  .pick-list .to { margin-left: auto; font-weight: 800; color: var(--sub); word-break: keep-all; }
-  .pick-list .to b { color: var(--accent-deep); }
+  .pick-toggle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: var(--ink);
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pick-toggle:active { background: var(--chip-bg); }
+  .pick-toggle:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .pick-t { font-size: 15.5px; font-weight: 800; line-height: 1.4; word-break: keep-all; min-width: 0; }
+  .pick-t b { font-weight: 900; color: var(--accent-deep); }
+  .pick-arrow {
+    flex: none;
+    font-size: 19px;
+    line-height: 1;
+    color: var(--accent-deep);
+    transition: transform .15s;
+  }
+  .pick-toggle[aria-expanded="true"] .pick-arrow { transform: rotate(180deg); }
+  .pick-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-top: 1px dashed var(--line);
+    background: var(--card);
+    min-width: 0;
+  }
+  .pick-why { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.5; word-break: keep-all; }
+  .pick-go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--accent);
+    background: var(--chip-bg);
+    color: var(--accent-deep);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pick-go:active { filter: brightness(.95); }
+  .pick-go:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+
+  .st.jump-flash {
+    box-shadow: 0 0 0 3px var(--accent), 0 6px 18px rgba(0, 34, 56, .07);
+    transition: box-shadow .25s;
+  }
 
   /* ── 기차역 카드 ── */
   .st-list { display: flex; flex-direction: column; gap: 12px; }
   .st {
+    scroll-margin-top: 12px;
     background: var(--card);
     border: 1.5px solid var(--line-strong);
     border-radius: 18px;
@@ -829,16 +885,53 @@
   <section class="panel" id="panel-ktx" role="tabpanel" aria-labelledby="tabKtx">
     <div class="card pick">
       <p class="pick-h">🎯 한눈에 고르기</p>
+      <p class="pick-sub">항목을 누르면 추천 이유와 시간표 이동 버튼이 펼쳐져요</p>
       <ul class="pick-list">
-        <li><span class="who">수도권 관광객 · KTX+렌터카</span><span class="to">→ <b>순천역</b></span></li>
-        <li><span class="who">수도권 관광객 · 뚜벅이 환승</span><span class="to">→ <b>진주역</b> 또는 <b>서울남부 직행버스</b></span></li>
-        <li><span class="who">남해군민 · 자차·일반</span><span class="to">→ <b>순천역</b></span></li>
-        <li><span class="who">남해군민 · 장기주차·최저가</span><span class="to">→ <b>구례구역</b></span></li>
+        <li class="pick-item">
+          <button type="button" class="pick-toggle" data-pick-toggle aria-expanded="false" aria-controls="pickBody-1">
+            <span class="pick-t">수도권 관광객 · KTX+렌터카 <b>→ 순천역</b></span>
+            <span class="pick-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pick-body" id="pickBody-1" hidden>
+            <p class="pick-why">KTX·KTX-산천 편수가 가장 많고 렌터카 인수·반납이 편해요. 순천역에서 남해읍까지 차로 약 62분(62.2km).</p>
+            <button type="button" class="pick-go" data-pick-go="st-suncheon">↓ 순천역 시간표 보기</button>
+          </div>
+        </li>
+        <li class="pick-item">
+          <button type="button" class="pick-toggle" data-pick-toggle aria-expanded="false" aria-controls="pickBody-2">
+            <span class="pick-t">수도권 관광객 · 뚜벅이 환승 <b>→ 진주역 · 서울남부 직행버스</b></span>
+            <span class="pick-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pick-body" id="pickBody-2" hidden>
+            <p class="pick-why">환승 동선이 가장 단순해요. 진주역→남해 시외버스 하루 17회(7,200원), 서울남부 직행은 약 4시간~4시간 30분(저녁엔 정속 약 4시간).</p>
+            <button type="button" class="pick-go" data-pick-go="st-jinju">↓ 진주역 · 직행버스 보기</button>
+          </div>
+        </li>
+        <li class="pick-item">
+          <button type="button" class="pick-toggle" data-pick-toggle aria-expanded="false" aria-controls="pickBody-3">
+            <span class="pick-t">남해군민 · 자차·일반 <b>→ 순천역</b></span>
+            <span class="pick-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pick-body" id="pickBody-3" hidden>
+            <p class="pick-why">빠르고 편수가 가장 많아요. 주차는 1일 최대 8,000원(철도 이용 30% 할인 시 5,600원).</p>
+            <button type="button" class="pick-go" data-pick-go="st-suncheon">↓ 순천역 시간표 보기</button>
+          </div>
+        </li>
+        <li class="pick-item">
+          <button type="button" class="pick-toggle" data-pick-toggle aria-expanded="false" aria-controls="pickBody-4">
+            <span class="pick-t">남해군민 · 장기주차·최저가 <b>→ 구례구역</b></span>
+            <span class="pick-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pick-body" id="pickBody-4" hidden>
+            <p class="pick-why">운임이 가장 저렴하고 역 주변 무료 주차(소규모)가 장점이에요. 남해읍에서 약 65분(75.7km).</p>
+            <button type="button" class="pick-go" data-pick-go="st-guryegu">↓ 구례구역 시간표 보기</button>
+          </div>
+        </li>
       </ul>
     </div>
 
     <div class="st-list">
-      <article class="st" aria-label="순천역">
+      <article class="st" id="st-suncheon" aria-label="순천역">
         <div class="st-head">
           <span class="rank" aria-hidden="true">1</span>
           <div class="st-titles">
@@ -859,7 +952,7 @@
         </dl>
       </article>
 
-      <article class="st" aria-label="구례구역">
+      <article class="st" id="st-guryegu" aria-label="구례구역">
         <div class="st-head">
           <span class="rank" aria-hidden="true">2</span>
           <div class="st-titles">
@@ -880,7 +973,7 @@
         </dl>
       </article>
 
-      <article class="st" aria-label="진주역">
+      <article class="st" id="st-jinju" aria-label="진주역">
         <div class="st-head">
           <span class="rank" aria-hidden="true">3</span>
           <div class="st-titles">
@@ -901,7 +994,7 @@
         </dl>
       </article>
 
-      <article class="st" aria-label="남해공용터미널 ↔ 서울남부터미널 직행버스">
+      <article class="st" id="st-bus-direct" aria-label="남해공용터미널 ↔ 서울남부터미널 직행버스">
         <div class="st-head">
           <span class="rank" aria-hidden="true">🚌</span>
           <div class="st-titles">
@@ -1151,6 +1244,27 @@
       var bar = document.querySelector('.tabs');
       if (bar) window.scrollTo(0, Math.max(0, Math.round(bar.getBoundingClientRect().top + (window.pageYOffset || 0) - 8)));
     }
+  });
+
+  /* ── 한눈에 고르기 아코디언 + 시간표 이동 ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pick-toggle]'), function (b) {
+    b.addEventListener('click', function () {
+      var body = byId(b.getAttribute('aria-controls'));
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (body) body.hidden = open;
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pick-go]'), function (b) {
+    b.addEventListener('click', function () {
+      var target = byId(b.getAttribute('data-pick-go'));
+      if (!target) return;
+      if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.classList.remove('jump-flash');
+      void target.offsetWidth;
+      target.classList.add('jump-flash');
+      window.setTimeout(function () { target.classList.remove('jump-flash'); }, 1800);
+    });
   });
 
   /* ── 열차 종류 아코디언 ── */
