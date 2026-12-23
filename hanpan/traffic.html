@@ -578,7 +578,7 @@
     -webkit-appearance: none;
     appearance: none;
   }
-  .bus-search input::placeholder { color: var(--muted); font-weight: 700; }
+  .bus-search input::placeholder { color: var(--muted); font-weight: 700; font-size: 15px; }
   .bus-clear {
     flex: none;
     width: 44px;
@@ -1028,7 +1028,7 @@
       </div>
       <div class="bus-search">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선·행선지 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
+        <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
         <button id="busSearchClear" class="bus-clear" type="button" aria-label="버스 검색어 지우기" hidden>✕</button>
       </div>
       <p class="bus-rule" id="busRule">남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)</p>
@@ -1412,7 +1412,7 @@ var INTER = [
     byId('busInter').hidden = rural;
     byId('busRule').textContent = rural ? BUS_RULE_RURAL : busRuleInter();
     byId('busInterFoot').textContent = busInterFootText();
-    byId('busSearchInput').placeholder = rural ? '마을·노선·행선지 검색 (예: 미조, 602)' : '행선지 검색 (예: 서울, 부산, 진주)';
+    byId('busSearchInput').placeholder = rural ? '마을·노선 검색 (예: 미조, 602)' : '행선지 검색 (예: 서울, 부산, 진주)';
     Array.prototype.forEach.call(document.querySelectorAll('#busSeg .seg-btn'), function (b) {
       var on = b.getAttribute('data-bus-mode') === state.busMode;
       b.classList.toggle('on', on);
