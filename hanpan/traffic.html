@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>남해한판 교통 시간표 — 서울↔남해·KTX · 사천공항 · 농어촌·시외버스</title>
+<meta name="description" content="남해한판 교통 시간표 — 서울↔남해 KTX(순천역·구례구역·진주역)와 서울남부 직행버스, 사천공항 김포·제주 항공편과 주차, 남해 농어촌버스 8개 노선·시외버스 시간표를 한 번에">
+<meta name="keywords" content="남해한판, 남해교통, 남해KTX, 순천역, 구례구역, 진주역, 서울남부남해버스, 사천공항, 사천공항시간표, 남해버스시간표, 남해농어촌버스, 남해시외버스, 남해여행">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/traffic.html">
+<meta name="theme-color" content="#0B6EA8">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="남해한판 교통">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="남해한판 교통">
+
+<!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="남해한판">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="남해한판 교통 시간표 — KTX·사천공항·농어촌·시외버스">
+<meta property="og:description" content="서울↔남해·KTX(순천·구례구·진주), 사천공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
+<meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남해한판 — 남해 여행 통합 안내 배너">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/traffic.html">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="남해한판 교통 시간표 — KTX·사천공항·농어촌·시외버스">
+<meta name="twitter:description" content="서울↔남해·KTX(순천·구례구·진주), 사천공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
+<meta name="twitter:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
+
+<style>
+  :root {
+    --accent: #0A5E9E;
+    --accent-deep: #063B68;
+    --ink: #062437;
+    --sub: #2E5468;
+    --muted: #4B6B7C;
+    --bg: #EAF6FB;
+    --bg-top: #D9F0FA;
+    --bg-glow: #A9E2F8;
+    --card: #FFFFFF;
+    --line: #B7DBEB;
+    --line-strong: #8FC6DD;
+    --chip-bg: #E0F2FE;
+    --chip-ink: #075985;
+    --footer: #47697C;
+    --shadow: 0 10px 26px rgba(10, 79, 138, .14), 0 2px 6px rgba(0, 34, 44, .08);
+    --seg-on-bg: #0A5E9E;
+    --seg-on-ink: #FFFFFF;
+    --pill-on-bg: #0A5E9E;
+    --pill-on-ink: #FFFFFF;
+    --k-ktx-bg: #E0F2FE; --k-ktx-ink: #075985; --k-ktx-bd: #7DD3FC;
+    --k-itx-bg: #FEF3C7; --k-itx-ink: #92400E; --k-itx-bd: #FCD34D;
+    --g-woo-bg: #FEF3C7; --g-woo-ink: #92400E;
+    --g-prem-bg: #EDE9FE; --g-prem-ink: #5B21B6;
+    --t-ktx-bg: #DCE9FF; --t-ktx-bd: #1D4ED8; --t-ktx-ink: #12307C; --t-ktx-on: #1D4ED8; --t-ktx-on2: #1E40AF;
+    --t-air-bg: #D6F1FF; --t-air-bd: #0284C7; --t-air-ink: #07547F; --t-air-on: #0369A1; --t-air-on2: #075985;
+    --t-bus-bg: #D7F8E1; --t-bus-bd: #15803D; --t-bus-ink: #14532D; --t-bus-on: #15803D; --t-bus-on2: #166534;
+    --tour-bg: #E3F6F1; --tour-bd: #0E8F7A; --tour-ink: #096B5C;
+    --eat-bg: #FFF0E4; --eat-bd: #FF5A1F; --eat-ink: #B83400;
+    --stay-bg: #E9F0FF; --stay-bd: #2563EB; --stay-ink: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #5FC8F0;
+      --accent-deep: #8FDBF7;
+      --ink: #EAF7FC;
+      --sub: #BBD8E4;
+      --muted: #9DB9C6;
+      --bg: #041826;
+      --bg-top: #062C44;
+      --bg-glow: #0B4A6A;
+      --card: #0A2636;
+      --line: #1E4C62;
+      --line-strong: #2C6783;
+      --chip-bg: #0F3550;
+      --chip-ink: #9BDCF4;
+      --footer: #93B4C2;
+      --shadow: 0 10px 26px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+      --seg-on-bg: #7DD3FC;
+      --seg-on-ink: #04222F;
+      --pill-on-bg: #7DD3FC;
+      --pill-on-ink: #04222F;
+      --k-ktx-bg: #0E2A3E; --k-ktx-ink: #9BCCF8; --k-ktx-bd: #255B80;
+      --k-itx-bg: #3B2A08; --k-itx-ink: #FDE68A; --k-itx-bd: #78591A;
+      --g-woo-bg: #3B2A08; --g-woo-ink: #FDE68A;
+      --g-prem-bg: #2A1F55; --g-prem-ink: #DDD6FE;
+      --t-ktx-bg: #13294F; --t-ktx-bd: #5B8DEF; --t-ktx-ink: #D6E4FF; --t-ktx-on: #1D4ED8; --t-ktx-on2: #1E3A8A;
+      --t-air-bg: #0B2F44; --t-air-bd: #38BDF8; --t-air-ink: #BAE6FD; --t-air-on: #0369A1; --t-air-on2: #075985;
+      --t-bus-bg: #0C3320; --t-bus-bd: #34D399; --t-bus-ink: #BBF7D0; --t-bus-on: #15803D; --t-bus-on2: #166534;
+      --tour-bg: #083630; --tour-bd: #1FB49B; --tour-ink: #A7F3E5;
+      --eat-bg: #3A2414; --eat-bd: #FF7A3D; --eat-ink: #FFD0B0;
+      --stay-bg: #102A52; --stay-bd: #5B8CF5; --stay-ink: #CFE0FF;
+    }
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -140px, var(--bg-glow) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 42%, var(--bg) 100%);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+  }
+  .wrap {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── 상단 히어로 ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 14px 14px 18px;
+    background:
+      radial-gradient(160px 100px at 100% -12%, rgba(255, 219, 112, .50) 0%, rgba(255, 219, 112, 0) 70%),
+      linear-gradient(158deg, #052C5E 0%, #0A5C8C 52%, #0D9488 100%);
+    border: 1px solid rgba(255, 255, 255, .24);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 14px 32px rgba(4, 40, 74, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+  }
+  .hero-bar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 8px;
+    margin-bottom: 6px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+    border: 1.5px solid rgba(255, 255, 255, .48);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back:active { background: rgba(255, 255, 255, .30); }
+  .back:focus-visible { outline: 3px solid #FFE066; outline-offset: 2px; }
+  .today {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    color: #FFE066;
+    text-shadow: 0 1px 3px rgba(0, 24, 44, .45);
+  }
+  .hero .eyebrow {
+    margin: 0;
+    font-size: clamp(14.5px, 4vw, 16px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: #A7F3D0;
+    letter-spacing: .01em;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(30px, 8.4vw, 34px);
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    color: #FFFFFF;
+    text-shadow: 0 3px 10px rgba(2, 22, 44, .55);
+    word-break: keep-all;
+  }
+  .hero .tagline {
+    margin: 2px 0 0;
+    font-size: clamp(14px, 3.9vw, 15.5px);
+    font-weight: 800;
+    line-height: 1.4;
+    color: #E8F4FA;
+    text-shadow: 0 1px 4px rgba(0, 24, 44, .40);
+    word-break: keep-all;
+  }
+
+  /* ── 탭 (3개) ── */
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 12px;
+    border-radius: 16px;
+    border: 2.5px solid var(--tb-bd);
+    background: var(--tb-bg);
+    color: var(--tb-ink);
+    font-family: inherit;
+    font-size: clamp(18px, 5.1vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0, 34, 56, .12);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .tab:active { transform: scale(.985); filter: brightness(.96); }
+  .tab.on {
+    border-color: var(--tb-on2);
+    background: linear-gradient(180deg, var(--tb-on) 0%, var(--tb-on2) 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(0, 30, 60, .26), inset 0 1px 0 rgba(255, 255, 255, .26);
+  }
+  .tab:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .t-ktx { --tb-bg: var(--t-ktx-bg); --tb-bd: var(--t-ktx-bd); --tb-ink: var(--t-ktx-ink); --tb-on: var(--t-ktx-on); --tb-on2: var(--t-ktx-on2); }
+  .t-air { --tb-bg: var(--t-air-bg); --tb-bd: var(--t-air-bd); --tb-ink: var(--t-air-ink); --tb-on: var(--t-air-on); --tb-on2: var(--t-air-on2); }
+  .t-bus { --tb-bg: var(--t-bus-bg); --tb-bd: var(--t-bus-bd); --tb-ink: var(--t-bus-ink); --tb-on: var(--t-bus-on); --tb-on2: var(--t-bus-on2); }
+
+  /* ── 패널·공통 카드 ── */
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 14px 16px;
+    box-shadow: 0 6px 18px rgba(0, 34, 56, .07);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: clamp(18px, 5vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .note {
+    margin: 2px 2px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .dim { font-size: 14px; font-weight: 700; color: var(--sub); }
+  b { font-weight: 900; }
+
+  /* ── 한눈에 고르기 ── */
+  .pick { background: linear-gradient(180deg, var(--chip-bg) 0%, var(--card) 60%); border: 1.5px solid var(--line-strong); }
+  .pick-h { margin: 0; font-size: 17px; font-weight: 900; color: var(--accent-deep); line-height: 1.3; }
+  .pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .pick-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 15.5px;
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .pick-list .who { font-weight: 800; color: var(--sub); word-break: keep-all; }
+  .pick-list .to { margin-left: auto; font-weight: 800; color: var(--sub); word-break: keep-all; }
+  .pick-list .to b { color: var(--accent-deep); }
+
+  /* ── 기차역 카드 ── */
+  .st-list { display: flex; flex-direction: column; gap: 12px; }
+  .st {
+    background: var(--card);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 14px 14px 10px;
+    box-shadow: 0 6px 18px rgba(0, 34, 56, .07);
+    min-width: 0;
+  }
+  .st-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .rank {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  @media (prefers-color-scheme: dark) { .rank { color: #04222F; } }
+  .st-titles { flex: 1; min-width: 0; }
+  .st-name {
+    margin: 0;
+    font-size: clamp(21px, 5.8vw, 24px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.22;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .st-badge { margin: 2px 0 0; font-size: 14.5px; font-weight: 900; color: var(--accent-deep); line-height: 1.35; word-break: keep-all; }
+  .rows { margin: 8px 0 0; padding: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px 0;
+    border-top: 1px dashed var(--line);
+    min-width: 0;
+  }
+  .row:first-child { border-top: 0; }
+  .row dt { font-size: 14px; font-weight: 800; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .row dd { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; min-width: 0; overflow-wrap: anywhere; }
+  .kinds { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 6px; min-width: 0; }
+  .kinds-l { font-size: 12.5px; font-weight: 900; color: var(--accent-deep); margin-right: 1px; white-space: nowrap; }
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.45;
+    padding: 1px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
+    letter-spacing: -.01em;
+  }
+  .kind.k-ktx { background: var(--k-ktx-bg); color: var(--k-ktx-ink); border: 1px solid var(--k-ktx-bd); }
+  .kind.k-itx { background: var(--k-itx-bg); color: var(--k-itx-ink); border: 1px solid var(--k-itx-bd); }
+  .kind-pre { font-weight: 800; font-size: 12px; }
+  .fare { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .fare-sep { margin: 0 3px; color: var(--muted); font-weight: 900; }
+  .grade {
+    font-size: 13.5px;
+    font-weight: 900;
+    border-radius: 7px;
+    padding: 1px 7px;
+    white-space: nowrap;
+    line-height: 1.45;
+  }
+  .grade.g-normal { background: var(--chip-bg); color: var(--chip-ink); border: 1px solid var(--line); }
+  .grade.g-woo { background: var(--g-woo-bg); color: var(--g-woo-ink); }
+  .grade.g-prem { background: var(--g-prem-bg); color: var(--g-prem-ink); }
+
+  /* ── 열차 종류 아코디언 ── */
+  .guide {
+    background: var(--card);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .guide-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1px;
+    width: 100%;
+    min-height: 52px;
+    padding: 11px 14px 9px;
+    border: 0;
+    background: var(--chip-bg);
+    text-align: left;
+    color: var(--accent-deep);
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .guide-h { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.3; color: var(--accent-deep); }
+  .guide-arrow { flex: none; font-size: 16px; line-height: 1; color: var(--accent-deep); transition: transform .15s; }
+  .guide-toggle[aria-expanded="true"] .guide-arrow { transform: rotate(180deg); }
+  .guide-hint { font-size: 13.5px; font-weight: 800; color: var(--accent-deep); line-height: 1.35; word-break: keep-all; }
+  .guide-toggle:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .type-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .type-item {
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .type-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+    width: 100%;
+    min-height: 50px;
+    padding: 9px 10px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .type-head:active { background: var(--chip-bg); }
+  .type-head:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .type-kinds { grid-column: 1; grid-row: 1; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; min-width: 0; }
+  .type-desc { grid-column: 1 / -1; grid-row: 2; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.4; word-break: keep-all; min-width: 0; }
+  .type-more { grid-column: 2; grid-row: 1; justify-self: end; display: inline-flex; align-items: center; gap: 2px; font-size: 13.5px; font-weight: 900; color: var(--accent-deep); line-height: 1.3; white-space: nowrap; }
+  .mc { display: none; }
+  .type-head[aria-expanded="true"] .mo { display: none; }
+  .type-head[aria-expanded="true"] .mc { display: inline; }
+  .caret { display: inline-block; font-size: 13px; line-height: 1; transition: transform .15s; }
+  .type-head[aria-expanded="true"] .caret { transform: rotate(180deg); }
+  .type-body { border-top: 1px dashed var(--line); padding: 9px 10px 11px; background: var(--card); }
+  .type-pts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .type-pts li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 13px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+    word-break: keep-all;
+    min-width: 0;
+  }
+  .type-pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .type-pts b { color: var(--accent-deep); }
+
+  /* ── 사천공항 ── */
+  .info {
+    background: linear-gradient(180deg, var(--chip-bg) 0%, var(--card) 60%);
+    border: 1.5px solid var(--line-strong);
+    gap: 8px;
+  }
+  .kv { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; min-width: 0; }
+  .kv .k { font-size: 15px; font-weight: 800; color: var(--chip-ink); line-height: 1.4; }
+  .kv .v { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.4; font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .hint { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--sub); line-height: 1.5; word-break: keep-all; }
+  .hint b { color: var(--ink); }
+  .fsec { gap: 8px; }
+  .sec-h {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+    font-size: clamp(18px, 5vw, 20px);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    line-height: 1.3;
+  }
+  .sec-tag {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border-radius: 999px;
+    padding: 3px 10px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .sec-sub { margin: -2px 0 0; font-size: 14px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
+  .flights { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .flight {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 10px;
+    min-height: 54px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    min-width: 0;
+  }
+  .f-time { font-size: 19px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; line-height: 1.2; }
+  .f-air { font-size: 15.5px; font-weight: 800; color: var(--sub); line-height: 1.3; word-break: keep-all; min-width: 0; }
+  .f-no { font-size: 14.5px; font-weight: 900; color: var(--chip-ink); background: var(--chip-bg); border-radius: 8px; padding: 2px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .f-acft { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
+  .f-acft-m { display: inline-block; font-size: 12.5px; font-weight: 900; letter-spacing: .01em; color: var(--chip-ink); background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 7px; padding: 0 7px; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .f-acft-s { font-size: 13px; font-weight: 800; color: var(--sub); line-height: 1.35; word-break: keep-all; }
+
+  /* ── 버스 탭 ── */
+  .bus-top { gap: 10px; }
+  .bus-seg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; min-width: 0; }
+  .seg-btn {
+    min-height: 52px;
+    padding: 0 8px;
+    border-radius: 14px;
+    border: 2px solid var(--line-strong);
+    background: var(--card);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seg-btn.on { background: var(--seg-on-bg); border-color: var(--seg-on-bg); color: var(--seg-on-ink); }
+  .seg-btn:active { transform: scale(.98); }
+  .seg-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .bus-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 10px 0 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    min-width: 0;
+  }
+  .bus-search .ic { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--sub); stroke-width: 2; stroke-linecap: round; }
+  .bus-search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .bus-search input::placeholder { color: var(--muted); font-weight: 700; }
+  .bus-clear {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bus-rule {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+    border: 1px solid var(--line);
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 5px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip b { font-weight: 900; }
+  .chip.active { background: var(--pill-on-bg); border-color: var(--pill-on-bg); color: var(--pill-on-ink); }
+  .chip:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 2px 2px; min-width: 0; }
+  .count {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .summary { font-size: 14.5px; font-weight: 800; color: var(--sub); line-height: 1.35; word-break: keep-all; min-width: 0; }
+  .reset-btn {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--accent-deep);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .bus-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; min-width: 0; }
+  .bus-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 5px 14px rgba(0, 34, 56, .07);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .bus-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px 10px 14px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bus-card-head:active { background: var(--bg); }
+  .bus-card-head:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .bus-card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .bus-card-nums { font-size: 13.5px; font-weight: 900; color: var(--accent-deep); letter-spacing: -.01em; line-height: 1.3; word-break: keep-all; }
+  .bus-card-name { font-size: clamp(19px, 5.4vw, 22px); font-weight: 900; line-height: 1.25; color: var(--ink); letter-spacing: -.02em; word-break: keep-all; }
+  .bus-card-sub { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .bus-card-meta { flex: none; display: flex; align-items: center; gap: 5px; font-size: 14.5px; font-weight: 900; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bus-caret { display: inline-block; font-size: 15px; color: var(--accent-deep); transition: transform .15s; }
+  .bus-card-head[aria-expanded="true"] .bus-caret { transform: rotate(180deg); }
+  .bus-card-body { border-top: 1px solid var(--line); padding: 2px 12px 8px; }
+  .bus-runs { list-style: none; margin: 0; padding: 0; }
+  .bus-run {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 2px;
+    border-top: 1px dashed var(--line);
+    min-height: 44px;
+  }
+  .bus-run:first-child { border-top: 0; }
+  .bus-time { font-size: 17.5px; font-weight: 900; color: var(--accent-deep); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; line-height: 1.2; }
+  .bus-via { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+  .bus-rno { flex: none; font-size: 13.5px; font-weight: 900; color: var(--chip-ink); background: var(--chip-bg); border-radius: 7px; padding: 1px 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bus-run.inter-run { grid-template-columns: auto auto minmax(0, 1fr); }
+  .bus-run.inter-run.has-via { grid-template-columns: auto auto auto minmax(0, 1fr); }
+  .bus-via-tag { font-size: 14px; font-weight: 900; color: var(--chip-ink); white-space: nowrap; line-height: 1.35; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .bus-fare { font-size: 16px; font-weight: 900; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .term { gap: 4px; border: 1.5px solid var(--line-strong); }
+  .term-name { margin: 0; font-size: clamp(20px, 5.6vw, 23px); font-weight: 900; line-height: 1.25; color: var(--ink); letter-spacing: -.02em; }
+  .term p { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+  .term b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bus-foot { margin: 12px 2px 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .empty {
+    margin-top: 8px;
+    padding: 18px 14px;
+    text-align: center;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  .empty h3 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  .empty p { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+
+  /* ── 하단 다른 페이지 링크 ── */
+  .more-links { display: flex; flex-direction: column; gap: 8px; }
+  .more-a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 12px 12px;
+    border-radius: 16px;
+    border: 2.5px solid var(--mb-bd);
+    background: var(--mb-bg);
+    color: var(--mb-ink);
+    font-size: clamp(17px, 4.8vw, 20px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0, 34, 56, .10);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .more-a:active { transform: scale(.985); filter: brightness(.96); }
+  .more-a:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .m-tour { --mb-bg: var(--tour-bg); --mb-bd: var(--tour-bd); --mb-ink: var(--tour-ink); }
+  .m-eat { --mb-bg: var(--eat-bg); --mb-bd: var(--eat-bd); --mb-ink: var(--eat-ink); }
+  .m-stay { --mb-bg: var(--stay-bg); --mb-bd: var(--stay-bd); --mb-ink: var(--stay-ink); }
+  .more-hint { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.5; text-align: center; word-break: keep-all; }
+  .more-hint a { color: var(--accent-deep); font-weight: 900; text-decoration: underline; text-underline-offset: 2px; padding: 6px 2px; display: inline-block; }
+  .disclaimer {
+    margin: 2px 4px 0;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    color: var(--chip-ink);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .home-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--accent-deep);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-btn:active { background: var(--chip-bg); }
+  .home-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  footer {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--footer);
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (max-width: 370px) {
+    .row dd { font-size: 15px; }
+    .bus-card-name { font-size: 19px; }
+    .bus-via { font-size: 15px; }
+  }
+  @media (min-width: 700px) {
+    body { padding-top: 36px; }
+    .hero { padding: 20px 24px 22px; }
+    .card { padding: 20px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-bar">
+      <a class="back" href="./">← 남해한판</a>
+      <span class="today" id="todayNote">오늘 기준 시간표</span>
+    </div>
+    <p class="eyebrow">🚄 ✈️ 🚌 남해 오가는 길</p>
+    <h1>교통 시간표</h1>
+    <p class="tagline">서울↔남해·KTX · 사천공항 · 농어촌·시외버스</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="교통 시간표 탭" aria-orientation="vertical">
+    <button type="button" class="tab t-ktx on" id="tabKtx" role="tab" data-tab="ktx" aria-selected="true" aria-controls="panel-ktx">🚄 서울↔남해·KTX</button>
+    <button type="button" class="tab t-air" id="tabAirport" role="tab" data-tab="airport" aria-selected="false" aria-controls="panel-airport" tabindex="-1">✈️ 사천공항</button>
+    <button type="button" class="tab t-bus" id="tabBus" role="tab" data-tab="bus" aria-selected="false" aria-controls="panel-bus" tabindex="-1">🚌 농어촌·시외버스</button>
+  </nav>
+
+  <!-- ══════════ 1. 서울↔남해·KTX ══════════ -->
+  <section class="panel" id="panel-ktx" role="tabpanel" aria-labelledby="tabKtx">
+    <div class="card pick">
+      <p class="pick-h">🎯 한눈에 고르기</p>
+      <ul class="pick-list">
+        <li><span class="who">수도권 관광객 · KTX+렌터카</span><span class="to">→ <b>순천역</b></span></li>
+        <li><span class="who">수도권 관광객 · 뚜벅이 환승</span><span class="to">→ <b>진주역</b> 또는 <b>서울남부 직행버스</b></span></li>
+        <li><span class="who">남해군민 · 자차·일반</span><span class="to">→ <b>순천역</b></span></li>
+        <li><span class="who">남해군민 · 장기주차·최저가</span><span class="to">→ <b>구례구역</b></span></li>
+      </ul>
+    </div>
+
+    <div class="st-list">
+      <article class="st" aria-label="순천역">
+        <div class="st-head">
+          <span class="rank" aria-hidden="true">1</span>
+          <div class="st-titles">
+            <h2 class="st-name">순천역</h2>
+            <p class="st-badge">종합 1위 · 시간·편수·가성비</p>
+          </div>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>62.2km · 62분</b></dd></div>
+          <div class="row"><dt>KTX</dt><dd>용산 <b>41,800~42,300원</b> · 서울 <b>42,100~42,600원</b> · 수서 <b>41,200원</b><br><span class="dim">2시간 29~51분</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
+          </dd></div>
+          <div class="row"><dt>ITX</dt><dd>용산 <b>37,800원</b><br><span class="dim">4시간 12~52분</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
+          </dd></div>
+          <div class="row"><dt>편수</dt><dd>용산행 KTX만 하루 20편+ <span class="dim">(막차 22:15)</span></dd></div>
+          <div class="row"><dt>주차</dt><dd>180면 · 1일 최대 <b>8,000원</b><br><span class="dim">철도 30% 할인 시 5,600원</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="st" aria-label="구례구역">
+        <div class="st-head">
+          <span class="rank" aria-hidden="true">2</span>
+          <div class="st-titles">
+            <h2 class="st-name">구례구역</h2>
+            <p class="st-badge">최저가 · 장기주차 1위</p>
+          </div>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>75.7km · 65분</b> <span class="dim">(순천 대비 +13.5km)</span></dd></div>
+          <div class="row"><dt>KTX</dt><dd>용산 <b>39,800원</b> · 서울 <b>40,100원</b> · 수서 <b>38,600원</b><br><span class="dim">2시간 17~36분</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
+          </dd></div>
+          <div class="row"><dt>ITX</dt><dd>용산 <b>35,000원</b><br><span class="dim">4시간 4~30분</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
+          </dd></div>
+          <div class="row"><dt>편수</dt><dd>용산·서울·수서행 KTX 약 7~8편 <span class="dim">(막차 20:59)</span></dd></div>
+          <div class="row"><dt>주차</dt><dd><b>무료</b> <span class="dim">(기차 이용객 대상)</span><br>단 소규모(16~46면 수준), 주말·성수기 만차 주의</dd></div>
+        </dl>
+      </article>
+
+      <article class="st" aria-label="진주역">
+        <div class="st-head">
+          <span class="rank" aria-hidden="true">3</span>
+          <div class="st-titles">
+            <h2 class="st-name">진주역</h2>
+            <p class="st-badge">뚜벅이 환승 1위 · 기차 가성비 최저</p>
+          </div>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>55.8km · 62분</b><br>남해↔진주 시외버스 수시 운행, 약 1시간~1시간 30분 · <b>7,200원</b></dd></div>
+          <div class="row"><dt>KTX</dt><dd>서울 <b>52,700~53,100원</b> · 수서 <b>51,200~51,500원</b><br><span class="dim">3시간 20~42분</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
+          </dd></div>
+          <div class="row"><dt>ITX-새마을</dt><dd>서울 <b>45,900원</b><br><span class="dim">5시간 28분 · 하루 1편</span>
+            <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span></span>
+          </dd></div>
+          <div class="row"><dt>편수</dt><dd>서울행 10~12편 + 수서행 4~5편</dd></div>
+          <div class="row"><dt>주차</dt><dd>110면 · 1일 최대 <b>8,000원</b><br><span class="dim">철도 30% 할인 시 5,600원</span></dd></div>
+        </dl>
+      </article>
+
+      <article class="st" aria-label="남해공용터미널 ↔ 서울남부터미널 직행버스">
+        <div class="st-head">
+          <span class="rank" aria-hidden="true">🚌</span>
+          <div class="st-titles">
+            <h2 class="st-name">남해공용터미널 ↔ 서울남부터미널 직행버스</h2>
+            <p class="st-badge">뚜벅이 환승 · 남해↔서울남부 직행버스</p>
+          </div>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>소요</dt><dd><b>약 4시간~4시간 30분</b> <span class="dim">(저녁엔 덜 밀려 정속 약 4시간)</span></dd></div>
+          <div class="row"><dt>운임</dt><dd><span class="fare"><span class="grade g-woo">우등</span><b>42,000원</b></span><span class="fare-sep">·</span><span class="fare"><span class="grade g-prem">프리미엄</span><b>54,600원</b></span></dd></div>
+          <div class="row"><dt>출발</dt><dd>06:00 / 07:00(프) / 08:00 / 10:00 / 13:00(프) / 16:00 / 18:00 <span class="dim">(하루 7회 내외 · 참고)</span></dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <section class="guide" aria-label="열차 종류 한눈에 보기">
+      <button type="button" class="guide-toggle" data-trainguide-toggle aria-expanded="true" aria-controls="trTypeWrap">
+        <span class="guide-head"><span class="guide-h">💡 열차 종류 한눈에 보기</span><span class="guide-arrow" aria-hidden="true">▾</span></span>
+        <span class="guide-hint">항목을 누르면 상세 설명 열림</span>
+      </button>
+      <ul class="type-list" id="trTypeWrap">
+        <li class="type-item">
+          <button type="button" class="type-head" data-train-type="ktx" aria-expanded="false" aria-controls="trTypeBody-ktx">
+            <span class="type-kinds"><span class="kind k-ktx">KTX</span></span>
+            <span class="type-more"><span class="mo">자세히</span><span class="mc">접기</span> <span class="caret" aria-hidden="true">▾</span></span>
+            <span class="type-desc">20량 대형 편성 · 편수 많음</span>
+          </button>
+          <div class="type-body" id="trTypeBody-ktx" hidden>
+            <ul class="type-pts">
+              <li><b>20량 대형 편성</b> · 편수 많음</li>
+              <li>역방향 좌석 일부 있음</li>
+              <li>콘센트는 주로 <b>창가·특정 열</b></li>
+              <li><b>순천·구례구·진주</b> 모두 운행</li>
+            </ul>
+          </div>
+        </li>
+        <li class="type-item">
+          <button type="button" class="type-head" data-train-type="sancheon" aria-expanded="false" aria-controls="trTypeBody-sancheon">
+            <span class="type-kinds"><span class="kind k-ktx">KTX-산천</span></span>
+            <span class="type-more"><span class="mo">자세히</span><span class="mc">접기</span> <span class="caret" aria-hidden="true">▾</span></span>
+            <span class="type-desc">10량 신형 · 수서행 대부분 · 좌석 콘센트/회전 편리</span>
+          </button>
+          <div class="type-body" id="trTypeBody-sancheon" hidden>
+            <ul class="type-pts">
+              <li><b>A·B-type 포함</b> · 10량 신형 편성 · <b>수서행 대부분</b></li>
+              <li>전 좌석 <b>전원 콘센트 · 회전 좌석</b> 편리</li>
+              <li>2층·중련 연결 시 <b>호차 확인</b> 필요</li>
+            </ul>
+          </div>
+        </li>
+        <li class="type-item">
+          <button type="button" class="type-head" data-train-type="itx" aria-expanded="false" aria-controls="trTypeBody-itx">
+            <span class="type-kinds"><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
+            <span class="type-more"><span class="mo">자세히</span><span class="mc">접기</span> <span class="caret" aria-hidden="true">▾</span></span>
+            <span class="type-desc">준고속 일반열차 · 정차역 많아 소요 4~5시간대, KTX보다 저렴</span>
+          </button>
+          <div class="type-body" id="trTypeBody-itx" hidden>
+            <ul class="type-pts">
+              <li><b>준고속 일반열차</b> · 정차역 많아 서울까지 약 <b>4시간~5시간 30분</b></li>
+              <li><b>KTX보다 저렴</b> · 좌석 간격 넉넉</li>
+              <li>진주역은 <b>ITX-새마을 하루 1편</b>(서울행)</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <p class="note"><span class="js-today">오늘</span> 기준 · 열차·버스 시간/운임은 변동 가능, 예매 전 코레일+·버스타고·티머니GO에서 확인</p>
+  </section>
+
+  <!-- ══════════ 2. 사천공항 ══════════ -->
+  <section class="panel" id="panel-airport" role="tabpanel" aria-labelledby="tabAirport" hidden>
+    <div class="card info" aria-label="사천공항 가는 길·주차">
+      <div class="kv"><span class="k">🚗 남해읍 ↔ 사천공항</span><span class="v">51.1km · 53분</span></div>
+      <div class="kv"><span class="k">🅿️ 여객주차장</span><span class="v">206면 · 24시간 · 1일 최대 6,000원</span></div>
+      <p class="hint">경차·저공해 1·2종·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <b>055-831-9374</b></p>
+    </div>
+
+    <section class="card fsec" aria-label="사천 → 김포 출발">
+      <h2 class="sec-h"><span aria-hidden="true">🛫</span> 사천 → 김포 <span class="sec-tag">출발 · 하루 6편</span></h2>
+      <p class="sec-sub">섬에어 ATR 72-600 4편 · 진에어 B737-800 2편</p>
+      <ul class="flights">
+        <li class="flight"><span class="f-time">09:30</span><span class="f-air">섬에어</span><span class="f-no">XU2592</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">11:05</span><span class="f-air">진에어</span><span class="f-no">LJ6284</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">12:55</span><span class="f-air">섬에어</span><span class="f-no">XU2594</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">16:20</span><span class="f-air">섬에어</span><span class="f-no">XU2596</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">17:55</span><span class="f-air">진에어</span><span class="f-no">LJ6286</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">19:45</span><span class="f-air">섬에어</span><span class="f-no">XU2598</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+      </ul>
+    </section>
+
+    <section class="card fsec" aria-label="김포 → 사천 도착">
+      <h2 class="sec-h"><span aria-hidden="true">🛬</span> 김포 → 사천 <span class="sec-tag">도착 · 하루 6편</span></h2>
+      <p class="sec-sub">섬에어 ATR 72-600 4편 · 진에어 B737-800 2편</p>
+      <ul class="flights">
+        <li class="flight"><span class="f-time">09:05</span><span class="f-air">섬에어</span><span class="f-no">XU2591</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">10:25</span><span class="f-air">진에어</span><span class="f-no">LJ6283</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">12:30</span><span class="f-air">섬에어</span><span class="f-no">XU2593</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">15:55</span><span class="f-air">섬에어</span><span class="f-no">XU2595</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+        <li class="flight"><span class="f-time">17:15</span><span class="f-air">진에어</span><span class="f-no">LJ6285</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">19:20</span><span class="f-air">섬에어</span><span class="f-no">XU2597</span><span class="f-acft"><span class="f-acft-m">ATR 72-600</span><span class="f-acft-s">72석 · 터보프롭</span></span></li>
+      </ul>
+    </section>
+
+    <section class="card fsec" aria-label="사천 ↔ 제주 대한항공">
+      <h2 class="sec-h"><span aria-hidden="true">🏝️</span> 사천 ↔ 제주 <span class="sec-tag">대한항공 · 주 5회 월·수·금·토·일</span></h2>
+      <p class="sec-sub">대한항공 B737-900 · 제트기 (일자별 변동 가능)</p>
+      <ul class="flights">
+        <li class="flight"><span class="f-time">13:30</span><span class="f-air">제주→사천 도착</span><span class="f-no">KE1586</span><span class="f-acft"><span class="f-acft-m">B737-900</span><span class="f-acft-s">제트기 · 일자별 변동 가능</span></span></li>
+        <li class="flight"><span class="f-time">14:25</span><span class="f-air">사천→제주 출발</span><span class="f-no">KE1585</span><span class="f-acft"><span class="f-acft-m">B737-900</span><span class="f-acft-s">제트기 · 일자별 변동 가능</span></span></li>
+      </ul>
+    </section>
+
+    <p class="note">※ 항공기 기종은 항공사 운항 사정에 따라 변경될 수 있습니다.</p>
+    <p class="note"><span class="js-today">오늘</span> 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항(1661-2626) 확인</p>
+  </section>
+
+  <!-- ══════════ 3. 농어촌·시외버스 ══════════ -->
+  <section class="panel" id="panel-bus" role="tabpanel" aria-labelledby="tabBus" hidden>
+    <div class="card bus-top">
+      <div class="bus-seg" id="busSeg" role="tablist" aria-label="버스 종류 선택">
+        <button type="button" class="seg-btn on" data-bus-mode="rural" role="tab" aria-selected="true">🚌 농어촌 버스</button>
+        <button type="button" class="seg-btn" data-bus-mode="inter" role="tab" aria-selected="false">🚏 시외버스</button>
+      </div>
+      <div class="bus-search">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선·행선지 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
+        <button id="busSearchClear" class="bus-clear" type="button" aria-label="버스 검색어 지우기" hidden>✕</button>
+      </div>
+      <p class="bus-rule" id="busRule">남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)</p>
+    </div>
+
+    <div id="busRural">
+      <div class="chips" id="busChips" role="group" aria-label="농어촌 버스 노선"></div>
+      <div class="bar">
+        <span class="count" id="busRuralCount">8개 노선 · 78회</span>
+        <span class="summary" id="busRuralSummary">남해군 농어촌 버스 전체</span>
+        <button type="button" class="reset-btn" id="busRuralReset" hidden>초기화</button>
+      </div>
+      <div id="busRuralList" class="bus-list"></div>
+      <div class="empty" id="busRuralEmpty" hidden>
+        <h3>조건에 맞는 농어촌 버스가 없어요</h3>
+        <p>검색어나 노선 칩을 바꿔 보세요.</p>
+      </div>
+      <p class="bus-foot">남해군 농어촌 버스 시간표(2024.04.01 시행) 기준 · 성인 1,000원 단일요금 참고 · 운행 사정에 따라 변동될 수 있어요.</p>
+    </div>
+
+    <div id="busInter" hidden>
+      <section class="card term" aria-label="남해공용터미널 안내">
+        <h3 class="term-name">🚌 남해공용터미널</h3>
+        <p>남해읍 남해대로 2835 (북변리 316-3)</p>
+        <p>터미널 문의 <b>055-863-5050</b> · <b>055-863-5056</b></p>
+      </section>
+      <div class="bar">
+        <span class="count" id="busInterCount">7개 노선 · 78회</span>
+        <span class="summary" id="busInterSummary">남해공용터미널 출발 전체</span>
+        <button type="button" class="reset-btn" id="busInterReset" hidden>초기화</button>
+      </div>
+      <div id="busInterList" class="bus-list"></div>
+      <div class="empty" id="busInterEmpty" hidden>
+        <h3>조건에 맞는 시외버스가 없어요</h3>
+        <p>행선지 이름을 바꿔 검색해 보세요. 예: 서울, 부산, 진주</p>
+      </div>
+      <p class="bus-foot" id="busInterFoot">오늘 기준 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 하단: 다른 페이지 링크 · 안내 ══════════ -->
+  <section class="card" aria-label="남해한판 다른 페이지">
+    <h2>🧭 남해 여행 더 보기</h2>
+    <div class="more-links">
+      <a class="more-a m-tour" href="https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ">🗺️ 어디갈래? 남해 관광</a>
+      <a class="more-a m-eat" href="https://pickle.com/m/vsKjCu6aCagv4CHHglA-dQ">🍽️ 뭐먹을래? 남해 맛집</a>
+      <a class="more-a m-stay" href="https://pickle.com/m/VyMUf8MU86YV-wMKvKE5NQ">🛏️ 어디서 잘래? 남해 숙소</a>
+    </div>
+    <p class="more-hint">시간표·안내가 바뀌었거나 잘못된 곳이 보이면 <a href="https://open.kakao.com/o/sxmpir2i" target="_blank" rel="noopener noreferrer">남해 한판! 남해 제보방</a>으로 알려 주세요.</p>
+  </section>
+
+  <p class="disclaimer">운행 시간표는 변동될 수 있으니 출발 전 코레일·공항·터미널에서 확인하세요.</p>
+
+  <a class="home-btn" href="./">← 남해한판 첫 페이지로</a>
+
+  <footer>남해한판 · 남해 관광·맛집·숙소·교통 한 번에</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function todayKo(now) {
+    var d = now || new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  (function setToday() {
+    var d = new Date();
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var note = byId('todayNote');
+    if (note) note.textContent = '오늘 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ') 기준';
+    var ko = todayKo(d);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-today'), function (el) { el.textContent = ko; });
+  })();
+
+  /* ── 탭 (해시 #ktx · #airport · #bus) ── */
+  var TABS = ['ktx', 'airport', 'bus'];
+  function setTab(tab, updateHash) {
+    if (TABS.indexOf(tab) < 0) tab = 'ktx';
+    TABS.forEach(function (k) {
+      var btn = document.querySelector('.tab[data-tab="' + k + '"]');
+      var on = (k === tab);
+      if (btn) {
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.setAttribute('tabindex', on ? '0' : '-1');
+      }
+      var p = byId('panel-' + k);
+      if (p) p.hidden = !on;
+    });
+    if (updateHash) {
+      try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    }
+  }
+  function tabFromHash() {
+    var h = String(location.hash || '').replace('#', '').toLowerCase();
+    return TABS.indexOf(h) >= 0 ? h : '';
+  }
+  setTab(tabFromHash() || 'ktx', false);
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (btn) {
+    btn.addEventListener('click', function () {
+      setTab(btn.getAttribute('data-tab'), true);
+      var bar = document.querySelector('.tabs');
+      if (bar) {
+        var y = bar.getBoundingClientRect().top + (window.pageYOffset || 0) - 8;
+        if ((window.pageYOffset || 0) > y) window.scrollTo(0, Math.max(0, Math.round(y)));
+      }
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = tabFromHash();
+    if (h) {
+      setTab(h, false);
+      var bar = document.querySelector('.tabs');
+      if (bar) window.scrollTo(0, Math.max(0, Math.round(bar.getBoundingClientRect().top + (window.pageYOffset || 0) - 8)));
+    }
+  });
+
+  /* ── 열차 종류 아코디언 ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-trainguide-toggle]'), function (b) {
+    b.addEventListener('click', function () {
+      var wrap = byId('trTypeWrap');
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (wrap) wrap.hidden = open;
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-train-type]'), function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-train-type');
+      var body = byId('trTypeBody-' + id);
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (body) body.hidden = open;
+    });
+  });
+
+  /* ── 버스 시간표 (농어촌 8개 노선 78회 · 시외버스 7개 노선 78회) ── */
+  var BUS_RULE_RURAL = '남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)';
+  function busRuleInter() { return '남해공용터미널 출발 시외버스 (오늘(' + todayKo() + ') 기준 · 성인 1명 편도 요금)'; }
+  function busInterFootText() { return '오늘(' + todayKo() + ') 기준 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인'; }
+
+var RURAL = [
+    { id: 'sangju', short: '상주·미조', name: '상주·미조선', nums: '500~504', runs: [
+      ['06:30', '두모 → 대량 → 상주 → 미조', '503'],
+      ['07:25', '상주 → 미조', '501'],
+      ['08:30', '상주 → 미조', '501'],
+      ['09:50', '두모 → 대량 → 송남 → 설리 → 미조', '502'],
+      ['10:50', '상주 → 미조', '501'],
+      ['11:50', '상주 → 송남 → 설리 → 미조', '504'],
+      ['13:10', '두모 → 대량 → 송남 → 설리 → 미조', '502'],
+      ['14:20', '상주 → 미조', '501'],
+      ['15:35', '상주 → 미조', '501'],
+      ['16:45', '상주 → 미조', '501'],
+      ['18:25', '두모 → 대량 → 상주 → 미조', '503'],
+      ['19:00', '상주 → 송남 → 설리 → 미조', '504'],
+      ['20:20', '상주 → 미조', '501']
+    ] },
+    { id: 'eunjeom', short: '은점·미조', name: '은점·미조선', nums: '600~603, 030', runs: [
+      ['06:35', '양화금 → 은점 → 미조', '602'],
+      ['08:00', '고잔 → 금송 → 은점 → 미조 → 설리', '603'],
+      ['09:30', '고잔 → 은점 → 미조', '601'],
+      ['10:30', '고잔 → 은점 → 미조', '601'],
+      ['12:40', '고잔 → 은점 → 미조', '601'],
+      ['14:40', '고잔 → 은점 → 미조', '601'],
+      ['15:40', '고잔 → 은점 → 미조', '601'],
+      ['17:50', '은점 → 미조', '601'],
+      ['18:50', '양화금 → 은점 → 미조', '602'],
+      ['20:10', '고잔 → 은점 → 미조', '601']
+    ] },
+    { id: 'galhwa', short: '갈화☆', name: '갈화선☆', nums: '201~202, 050', runs: [
+      ['05:10', '지족 → 율도 → 단항 → 어시장 → 대방동', '201'],
+      ['09:20', '대사 → 갈화 → 회룡', '202'],
+      ['12:00', '대사 → 갈화 → 회룡', '202'],
+      ['14:35', '대사 → 갈화 → 회룡', '202'],
+      ['17:00', '대사 → 갈화 → 정포 → 우물 → 도산 → 대곡 → 남해', '201'],
+      ['18:30', '대사 → 갈화 → 정포 → 중현 → 도산 → 대곡 → 남해', '050']
+    ] },
+    { id: 'nammyeon', short: '남면', name: '남면선', nums: '401~408, 060', runs: [
+      ['06:20', '상가 → 남면 → 홍현 → 무지개 → 가천', '408'],
+      ['06:45', '서상 → 장항 → 구미 → 덕월 → 상가', '060'],
+      ['07:00', '이동 → 두곡 → 당항 → 남면 → 항촌 → 가천', '402'],
+      ['07:55', '서상 → 장항 → 남면 → 항촌 → 가천', '405'],
+      ['08:05', '이동 → 남면 → 홍현 → 무지개 → 가천', '403'],
+      ['09:35', '이동 → 남면 → 항촌 → 가천', '401'],
+      ['10:40', '이동 → 두곡 → 당항 → 남면 → 항촌 → 가천', '402'],
+      ['10:55', '상가 → 남면 → 홍현 → 무지개 → 가천', '408'],
+      ['12:25', '이동 → 당항 → 남면 → 항촌 → 가천', '404'],
+      ['13:35', '서상 → 장항 → 남면 → 항촌 → 가천', '405'],
+      ['14:00', '상가 → 남면 → 홍현 → 무지개 → 가천', '408'],
+      ['14:55', '이동 → 남면 → 항촌 → 가천', '401'],
+      ['16:35', '이동 → 두곡 → 당항 → 남면 → 항촌 → 가천', '402'],
+      ['18:05', '서상 → 장항 → 홍현 → 무지개 → 가천', '406'],
+      ['18:35', '이동 → 당항 → 남면 → 항촌 → 가천', '404'],
+      ['19:05', '연죽 → 서상 → 구미 → 덕월 → 남면', '407'],
+      ['20:05', '상가 → 남면 → 홍현 → 무지개 → 가천', '408'],
+      ['20:15', '이동 → 두곡 → 당항 → 남면 → 항촌 → 가천', '402']
+    ] },
+    { id: 'seomyeon', short: '서면', name: '서면선', nums: '101~102', runs: [
+      ['06:40', '서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['08:10', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['08:30', '서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['09:30', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['10:45', '서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['11:30', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['12:35', '연죽 → 서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['13:40', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['14:30', '서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['16:10', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['17:40', '서상 → 정포 → 우물 → 도산 → 대곡', '101'],
+      ['18:25', '대곡 → 도산 → 우물 → 정포 → 서상', '102'],
+      ['20:00', '서상 → 정포 → 우물 → 도산 → 대곡', '101']
+    ] },
+    { id: 'changseon', short: '창선', name: '창선선', nums: '700·701, 801·805, 040', runs: [
+      ['05:10', '지족 → 율도 → 단항 → (어시장) → 대방동', ''],
+      ['06:20', '지족 → 율도 → 단항 → (어시장) → 대방동', ''],
+      ['06:40', '초양 → 난음 → 지족 → 수산 → 오용 → 연곡 → 가인', '701'],
+      ['07:30', '지족 → 가인 → 장포', '040'],
+      ['12:05', '지족 → 율도 → 단항 → (어시장) → 장포', ''],
+      ['18:10', '초양 → 난음 → 지족 → 수산 → 오용 → 가인 → 연곡', '701']
+    ] },
+    { id: 'noryang', short: '노량', name: '노량선', nums: '301~305', runs: [
+      ['06:10', '봉우 → 남양 → 용강', '304'],
+      ['06:40', '대사 → 덕신 → 노량 → 감암', '301'],
+      ['06:45', '남양 → 왕지 → 노량 → 감암', '301'],
+      ['08:40', '관당 → 남양 → 노량', '302'],
+      ['09:35', '봉우 → 남양 → 용강 → 덕신 → 월곡', '305'],
+      ['10:05', '대사 → 덕신 → 노량 → 감암', '301'],
+      ['13:30', '관당 → 남양 → 노량', '302'],
+      ['16:30', '관당 → 남양 → 노량', '302'],
+      ['20:00', '관당 → 남양 → 노량', '302']
+    ] },
+    { id: 'namchi', short: '남치', name: '남치선', nums: '203~204', runs: [
+      ['07:05', '오곡 → 선원 → 천동 → 중앙동 → 남치', '203'],
+      ['11:10', '대곡 → 도산 → 오곡 → 선원 → 천동 → 중앙동 → 남치', '204'],
+      ['19:05', '대곡 → 도산 → 오곡 → 선원 → 천동 → 중앙동 → 남치', '204']
+    ] }
+  ];
+
+  var RURAL_TOTAL = RURAL.reduce(function (a, r) { return a + r.runs.length; }, 0);
+
+var INTER = [
+    { id: 'seoul', name: '서울남부터미널', dur: '약 4시간~4시간 30분 (저녁엔 덜 밀려 정속 약 4시간)', note: '진교 경유', runs: [
+      ['06:00', '우등', 42000, '인삼랜드'], ['07:00', '프리미엄', 54600, '인삼랜드'], ['08:00', '우등', 42000, '대전복합'], ['10:00', '우등', 42000, '인삼랜드'],
+      ['13:00', '프리미엄', 54600, '인삼랜드'], ['16:00', '우등', 42000, '대전복합'], ['18:00', '우등', 42000, '인삼랜드']
+    ] },
+    { id: 'busan', name: '부산서부 (사상)', dur: '약 2시간 15분', note: '', runs: [
+      ['06:20', '일반', 15600], ['07:20', '우등', 20300], ['08:25', '일반', 15600], ['09:30', '일반', 15600],
+      ['10:40', '일반', 15600], ['12:50', '일반', 15600], ['14:05', '우등', 20300], ['15:10', '일반', 15600],
+      ['16:30', '일반', 15600], ['18:20', '일반', 15600], ['19:20', '일반', 15600]
+    ] },
+    { id: 'daejeon', name: '대전복합터미널', dur: '약 2시간 50분', note: '우등', runs: [
+      ['08:00', '우등', 27700], ['16:00', '우등', 27700]
+    ] },
+    { id: 'jinju', name: '진주시외버스터미널', dur: '약 1시간', note: '일반', runs: [
+      ['06:30', '일반', 7200], ['07:00', '일반', 7200], ['07:40', '일반', 7200], ['08:05', '일반', 7200], ['08:40', '일반', 7200],
+      ['09:20', '일반', 7200], ['10:00', '일반', 7200], ['11:15', '일반', 7200], ['12:10', '일반', 7200], ['12:45', '일반', 7200],
+      ['13:30', '일반', 7200], ['14:20', '일반', 7200], ['15:20', '일반', 7200], ['16:10', '일반', 7200], ['17:10', '일반', 7200],
+      ['18:15', '일반', 7200], ['20:00', '일반', 7200]
+    ] },
+    { id: 'masan', name: '마산시외버스터미널', dur: '약 1시간 45분', note: '일반', runs: [
+      ['06:40', '일반', 11100], ['09:35', '일반', 11100], ['12:55', '일반', 11100], ['16:25', '일반', 11100], ['19:00', '일반', 11100]
+    ] },
+    { id: 'changwon', name: '창원종합버스터미널', dur: '약 2시간', note: '일반', runs: [
+      ['06:40', '일반', 12200], ['09:35', '일반', 12200], ['12:55', '일반', 12200], ['16:25', '일반', 12200], ['19:00', '일반', 12200]
+    ] },
+    { id: 'jingyo', name: '진교터미널', dur: '', note: '하동 진교 방면 · 일반', runs: [
+      ['06:20', '일반', 3900], ['06:30', '일반', 3900], ['06:40', '일반', 3900], ['07:00', '일반', 3900], ['07:40', '일반', 3900], ['08:05', '일반', 3900], ['08:25', '일반', 3900], ['08:40', '일반', 3900],
+      ['09:20', '일반', 3900], ['09:30', '일반', 3900], ['09:35', '일반', 3900], ['10:00', '일반', 3900], ['10:40', '일반', 3900], ['11:15', '일반', 3900], ['12:10', '일반', 3900], ['12:45', '일반', 3900],
+      ['12:50', '일반', 3900], ['12:55', '일반', 3900], ['13:30', '일반', 3900], ['14:20', '일반', 3900], ['15:10', '일반', 3900], ['15:20', '일반', 3900], ['16:10', '일반', 3900], ['16:25', '일반', 3900],
+      ['16:30', '일반', 3900], ['17:10', '일반', 3900], ['18:15', '일반', 3900], ['18:20', '일반', 3900], ['19:00', '일반', 3900], ['19:20', '일반', 3900], ['20:00', '일반', 3900]
+    ] }
+  ];
+
+  var state = { busMode: 'rural', busQ: '', busRoute: 'all', busOpen: {} };
+
+  function fmtWon(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  function splitToks(q) { var s = String(q || '').trim().toLowerCase(); return s ? s.split(/\s+/) : []; }
+  function allIn(hay, toks) {
+    for (var i = 0; i < toks.length; i++) { if (toks[i] && hay.indexOf(toks[i]) === -1) return false; }
+    return true;
+  }
+  function ruralCardHTML(r, runs, forceOpen) {
+    var open = !!(forceOpen || state.busOpen[r.id]);
+    var cnt = runs.length === r.runs.length ? (r.runs.length + '회') : (runs.length + ' / ' + r.runs.length + '회');
+    var h = '<article class="bus-card" data-buscard="' + esc(r.id) + '">' +
+      '<button type="button" class="bus-card-head" data-bus-toggle="' + esc(r.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="busBody-' + esc(r.id) + '">' +
+        '<span class="bus-card-left"><span class="bus-card-nums">' + esc(r.nums) + '</span><span class="bus-card-name">' + esc(r.name) + '</span></span>' +
+        '<span class="bus-card-meta"><b>' + cnt + '</b><span class="bus-caret" aria-hidden="true">▾</span></span>' +
+      '</button>' +
+      '<div class="bus-card-body" id="busBody-' + esc(r.id) + '"' + (open ? '' : ' hidden') + '><ul class="bus-runs">' +
+      runs.map(function (x) {
+        return '<li class="bus-run"><span class="bus-time">' + esc(x[0]) + '</span><span class="bus-via">' + esc(x[1]) + '</span>' + (x[2] ? '<span class="bus-rno">' + esc(x[2]) + '</span>' : '') + '</li>';
+      }).join('') +
+      '</ul></div></article>';
+    return h;
+  }
+  function interCardHTML(r, runs, forceOpen) {
+    var open = !!(forceOpen || state.busOpen[r.id]);
+    var cnt = runs.length === r.runs.length ? (r.runs.length + '회') : (runs.length + ' / ' + r.runs.length + '회');
+    var sub = [];
+    if (r.dur) sub.push(r.dur);
+    if (r.note) sub.push(r.note);
+    var h = '<article class="bus-card" data-buscard="' + esc(r.id) + '">' +
+      '<button type="button" class="bus-card-head" data-bus-toggle="' + esc(r.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="busBody-' + esc(r.id) + '">' +
+        '<span class="bus-card-left"><span class="bus-card-name">' + esc(r.name) + '</span>' + (sub.length ? '<span class="bus-card-sub">' + esc(sub.join(' · ')) + '</span>' : '') + '</span>' +
+        '<span class="bus-card-meta"><b>' + cnt + '</b><span class="bus-caret" aria-hidden="true">▾</span></span>' +
+      '</button>' +
+      '<div class="bus-card-body" id="busBody-' + esc(r.id) + '"' + (open ? '' : ' hidden') + '><ul class="bus-runs">' +
+      runs.map(function (x) {
+        var gc = x[1] === '우등' ? 'g-woo' : (x[1] === '프리미엄' ? 'g-prem' : 'g-normal');
+        var via = x[3] ? '<span class="bus-via-tag">(' + esc(x[3]) + ')</span>' : '';
+        return '<li class="bus-run inter-run' + (x[3] ? ' has-via' : '') + '"><span class="bus-time">' + esc(x[0]) + '</span>' + via + '<span class="bus-grade grade ' + gc + '">' + esc(x[1]) + '</span><span class="bus-fare">' + esc(fmtWon(x[2])) + '</span></li>';
+      }).join('') +
+      '</ul></div></article>';
+    return h;
+  }
+  function renderRural() {
+    var toks = splitToks(state.busQ);
+    var data = [], totalRuns = 0;
+    RURAL.forEach(function (r) {
+      if (state.busRoute !== 'all' && r.id !== state.busRoute) return;
+      var runs = r.runs.filter(function (x) {
+        if (!toks.length) return true;
+        return allIn((x[0] + ' ' + x[1] + ' ' + (x[2] || '')).toLowerCase(), toks);
+      });
+      if (toks.length && !runs.length) {
+        if (allIn((r.name + ' ' + r.nums).toLowerCase(), toks)) runs = r.runs; else return;
+      }
+      totalRuns += runs.length;
+      data.push({ r: r, runs: runs });
+    });
+    var forceOpen = toks.length > 0;
+    byId('busRuralList').innerHTML = data.map(function (d) { return ruralCardHTML(d.r, d.runs, forceOpen); }).join('');
+    byId('busRuralEmpty').hidden = data.length > 0;
+    byId('busRuralCount').textContent = data.length + '개 노선 · ' + totalRuns + '회';
+    var sum = [];
+    if (state.busRoute !== 'all') {
+      RURAL.forEach(function (r) { if (r.id === state.busRoute) sum.push(r.name); });
+    }
+    if (toks.length) sum.push('“' + String(state.busQ).trim() + '”');
+    byId('busRuralSummary').textContent = sum.join(' · ') || '남해군 농어촌 버스 전체';
+    byId('busRuralReset').hidden = !(state.busRoute !== 'all' || toks.length);
+    var chips = '<button type="button" class="chip' + (state.busRoute === 'all' ? ' active' : '') + '" data-bus-route="all" aria-pressed="' + (state.busRoute === 'all') + '">전체 <b>' + RURAL_TOTAL + '</b></button>';
+    RURAL.forEach(function (r) {
+      var on = state.busRoute === r.id;
+      chips += '<button type="button" class="chip' + (on ? ' active' : '') + '" data-bus-route="' + esc(r.id) + '" aria-pressed="' + on + '">' + esc(r.short) + ' <b>' + r.runs.length + '</b></button>';
+    });
+    byId('busChips').innerHTML = chips;
+  }
+  function renderInter() {
+    var toks = splitToks(state.busQ);
+    var data = [], totalRuns = 0;
+    INTER.forEach(function (r) {
+      var runs = r.runs.filter(function (x) {
+        if (!toks.length) return true;
+        return allIn((r.name + ' ' + x[0] + ' ' + x[1] + ' ' + fmtWon(x[2]) + ' ' + (x[3] || '')).toLowerCase(), toks);
+      });
+      if (toks.length && !runs.length) {
+        if (allIn((r.name + ' ' + (r.dur || '') + ' ' + (r.note || '')).toLowerCase(), toks)) runs = r.runs; else return;
+      }
+      totalRuns += runs.length;
+      data.push({ r: r, runs: runs });
+    });
+    var forceOpen = toks.length > 0;
+    byId('busInterList').innerHTML = data.map(function (d) { return interCardHTML(d.r, d.runs, forceOpen); }).join('');
+    byId('busInterEmpty').hidden = data.length > 0;
+    byId('busInterCount').textContent = data.length + '개 노선 · ' + totalRuns + '회';
+    byId('busInterSummary').textContent = toks.length ? '“' + String(state.busQ).trim() + '”' : '남해공용터미널 출발 전체';
+    byId('busInterReset').hidden = !toks.length;
+  }
+  function renderBus() {
+    var rural = state.busMode !== 'inter';
+    byId('busRural').hidden = !rural;
+    byId('busInter').hidden = rural;
+    byId('busRule').textContent = rural ? BUS_RULE_RURAL : busRuleInter();
+    byId('busInterFoot').textContent = busInterFootText();
+    byId('busSearchInput').placeholder = rural ? '마을·노선·행선지 검색 (예: 미조, 602)' : '행선지 검색 (예: 서울, 부산, 진주)';
+    Array.prototype.forEach.call(document.querySelectorAll('#busSeg .seg-btn'), function (b) {
+      var on = b.getAttribute('data-bus-mode') === state.busMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    byId('busSearchClear').hidden = state.busQ === '';
+    if (rural) renderRural(); else renderInter();
+  }
+
+  var searchInput = byId('busSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      state.busQ = searchInput.value || '';
+      renderBus();
+    });
+    searchInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { try { ev.preventDefault(); searchInput.blur(); } catch (e) {} }
+    });
+  }
+  var clearBtn = byId('busSearchClear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      state.busQ = '';
+      if (searchInput) { searchInput.value = ''; try { searchInput.focus(); } catch (e) {} }
+      renderBus();
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#busSeg .seg-btn'), function (b) {
+    b.addEventListener('click', function () {
+      state.busMode = b.getAttribute('data-bus-mode') === 'inter' ? 'inter' : 'rural';
+      renderBus();
+    });
+  });
+  var chipsBox = byId('busChips');
+  if (chipsBox) {
+    chipsBox.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && t !== chipsBox && !(t.getAttribute && t.getAttribute('data-bus-route'))) t = t.parentNode;
+      if (!t || t === chipsBox) return;
+      state.busRoute = t.getAttribute('data-bus-route') || 'all';
+      renderRural();
+    });
+  }
+  function onBusToggle(ev) {
+    var t = ev.target;
+    while (t && t !== ev.currentTarget && !(t.getAttribute && t.getAttribute('data-bus-toggle'))) t = t.parentNode;
+    if (!t || t === ev.currentTarget) return;
+    var id = t.getAttribute('data-bus-toggle');
+    var body = byId('busBody-' + id);
+    var cur = t.getAttribute('aria-expanded') === 'true';
+    state.busOpen[id] = !cur;
+    t.setAttribute('aria-expanded', cur ? 'false' : 'true');
+    if (body) body.hidden = cur;
+  }
+  byId('busRuralList').addEventListener('click', onBusToggle);
+  byId('busInterList').addEventListener('click', onBusToggle);
+  var rReset = byId('busRuralReset');
+  if (rReset) {
+    rReset.addEventListener('click', function () {
+      state.busRoute = 'all';
+      state.busQ = '';
+      if (searchInput) searchInput.value = '';
+      renderBus();
+    });
+  }
+  var iReset = byId('busInterReset');
+  if (iReset) {
+    iReset.addEventListener('click', function () {
+      state.busQ = '';
+      if (searchInput) searchInput.value = '';
+      renderBus();
+    });
+  }
+
+  renderBus();
+})();
+</script>
+</body>
+</html>
