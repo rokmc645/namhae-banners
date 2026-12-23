@@ -31,7 +31,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="남해한판 — 남해 여행 통합 안내 배너">
-<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/?v=20261223">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/?v=20261224">
 
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
@@ -124,16 +124,6 @@
     --stay-soft: #E9F0FF;
     --stay-bd: #2563EB;
     --stay-shadow: rgba(37, 99, 235, .26);
-    /* 피클(Pickle) 초대 카드 색: 퍼플 포인트 */
-    --pk-bd: #7C3AED;
-    --pk-soft: #F1EAFF;
-    --pk-chip-bg: #EDE4FF;
-    --pk-chip-ink: #4C1D95;
-    --pk-desc: #3B2E66;
-    --pk-btn-top: #7C3AED;
-    --pk-btn-bottom: #5B21B6;
-    --pk-btn-ink: #FFFFFF;
-    --pk-shadow: rgba(109, 40, 217, .26);
     /* 남해 소식 카드 색: 청록 · 슬레이트 포인트 */
     --news-bd: #0E7C7B;
     --news-soft: #E4F6F4;
@@ -203,15 +193,6 @@
       --stay-soft: #102A52;
       --stay-bd: #5B8CF5;
       --stay-shadow: rgba(0, 0, 0, .45);
-      --pk-bd: #A78BFA;
-      --pk-soft: #1C1740;
-      --pk-chip-bg: #2A1F55;
-      --pk-chip-ink: #DDD6FE;
-      --pk-desc: #D9D2F5;
-      --pk-btn-top: #C4B5FD;
-      --pk-btn-bottom: #A78BFA;
-      --pk-btn-ink: #1E1046;
-      --pk-shadow: rgba(0, 0, 0, .45);
       --news-bd: #2DD4BF;
       --news-soft: #063230;
       --news-shadow: rgba(0, 0, 0, .45);
@@ -540,77 +521,6 @@
     word-break: keep-all;
   }
   .transit-hint b { font-weight: 900; color: var(--accent); }
-
-  /* ── 피클(Pickle) 앱 초대 ── */
-  .pickle-card {
-    position: relative;
-    overflow: hidden;
-    gap: 10px;
-    padding: 18px 16px 16px 22px;
-    border: 2.5px solid var(--pk-bd);
-    border-radius: 22px;
-    background: linear-gradient(180deg, var(--pk-soft) 0%, var(--card) 66%);
-    box-shadow: 0 10px 24px var(--pk-shadow), 0 2px 6px rgba(0, 34, 44, .08);
-  }
-  .pickle-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 9px;
-    background: var(--pk-bd);
-    pointer-events: none;
-  }
-  .pickle-kicker {
-    align-self: flex-start;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: -.01em;
-    color: var(--pk-chip-ink);
-    background: var(--pk-chip-bg);
-    border: 1px solid var(--pk-bd);
-    border-radius: 999px;
-    padding: 6px 12px;
-    line-height: 1.2;
-  }
-  .pickle-card h2 { color: var(--ink); text-wrap: balance; }
-  .pickle-desc {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: -.01em;
-    color: var(--pk-desc);
-    word-break: keep-all;
-  }
-  .pickle-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 56px;
-    margin-top: 2px;
-    padding: 13px 14px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, var(--pk-btn-top) 0%, var(--pk-btn-bottom) 100%);
-    color: var(--pk-btn-ink);
-    font-size: clamp(18px, 5.1vw, 21px);
-    font-weight: 900;
-    letter-spacing: -.02em;
-    line-height: 1.2;
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 8px 18px var(--pk-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    transition: transform .15s ease, filter .15s ease;
-  }
-  .pickle-btn:active { transform: scale(.985); filter: brightness(.96); }
-  .pickle-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
 
   /* ── 남해 소식 ── */
   .news-card {
@@ -1224,13 +1134,6 @@
     </article>
   </section>
 
-  <section class="card pickle-card" aria-label="피클 앱 초대 링크">
-    <p class="pickle-kicker">💜 피클 초대</p>
-    <h2>🎁 피클(Pickle) 앱으로 더 편하게 쓰기</h2>
-    <p class="pickle-desc">이 링크로 가입하면 서로 전체 초기화 티켓을 받고, 일정·장부·예약·일상 업무까지 나만의 AI 비서가 도와줘요.</p>
-    <a class="pickle-btn" href="https://pickle.com/i/GWLVGSQ2FJML" target="_blank" rel="noopener noreferrer">피클 앱 받기 →</a>
-  </section>
-
   <section class="card" aria-label="공유 및 제보">
     <h2>📤 친구에게 남해한판 공유하기</h2>
     <div class="share-box">
@@ -1303,9 +1206,9 @@
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
 <script>
 (function () {
-  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/hanpan/?v=20261223';
+  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/hanpan/?v=20261224';
   var KAKAO_JS_KEY = '9541e238f06b038d4e6138cc32476bfa';
-  var SHARE_IMAGE = 'https://rokmc645.github.io/namhae-banners/hanpan/banner.png?v=20261223';
+  var SHARE_IMAGE = 'https://rokmc645.github.io/namhae-banners/hanpan/banner.png?v=20261224';
   var KAKAO_SHARE_SETTINGS = {
     objectType: 'feed',
     content: {
