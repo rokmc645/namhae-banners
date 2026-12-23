@@ -1099,9 +1099,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     min-height: 44px;
     padding: 0 11px;
-    margin: 2px 0;
+    margin: 0;
     border-radius: 12px;
     border: 1.5px solid var(--line-strong);
     background: var(--chip-bg);
@@ -1114,7 +1115,30 @@
     touch-action: manipulation;
   }
   .mk-tel:active, .pk-tel a:active { background: var(--chip-bg); filter: brightness(.95); }
-  .pk-tel { line-height: 1.45; }
+  /* 전화 영역: '라벨 + [번호 버튼]' 1쌍이 한 줄에 묶이고 절대 갈라지지 않게 */
+  .pk-tel, .mk-tel-rows {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+  }
+  .tel-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .tel-row-label {
+    flex: none;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--sub);
+    line-height: 1.45;
+    white-space: nowrap;
+  }
   .season-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1150,7 +1174,7 @@
     .season-now-tag { background: #0A5E9E; color: #FFFFFF; }
   }
   .pk-text { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
-  .pk-tel { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+  .pk-tel .tel-row-label, .mk-tel-rows .tel-row-label { font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.45; }
 
   /* ── 남해 소식 ── */
   .news-card {
@@ -2046,7 +2070,7 @@
         <span class="report-main">💬 오류 · 추천 장소 · 소식 제보</span>
         <span class="report-room">남해 한판! 남해 제보방</span>
       </a>
-      <p class="report-hint">카카오톡 오픈채팅 <b>남해 한판! 남해 제보방</b>으로 바로 열립니다.<br>사진(상호·메뉴판·신문·띠별 연합회 행사) · 모바일 청첩장 링크(URL) 모두 제보 가능</p>
+      <p class="report-hint">카카오톡 오픈채팅으로 바로 연결됩니다.<br>사진(상호·메뉴판·신문·띠별 연합회·체육행사) · 모바일 청첩장 링크(URL) 모두 제보 가능</p>
       <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </div>
   </section>
@@ -2166,7 +2190,8 @@
       <div class="mk-item" data-days="2,7">
         <div class="mk-top"><span class="mk-name">남해전통시장</span><span class="mk-badge" data-mk-badge>계산 중</span></div>
         <p class="mk-rule">2·7일장 · 매월 2·7·12·17·22·27일</p>
-        <p class="mk-meta">남해읍 화전로 110 · 주차 가능 · <a class="mk-tel" href="tel:0558643592">055-864-3592</a></p>
+        <p class="mk-meta">남해읍 화전로 110 · 주차 가능</p>
+        <p class="mk-tel-rows"><span class="tel-row"><span class="tel-row-label">문의</span><a class="mk-tel" href="tel:0558643592">055-864-3592</a></span></p>
       </div>
       <div class="mk-item" data-days="4,9">
         <div class="mk-top"><span class="mk-name">남면공설시장</span><span class="mk-badge" data-mk-badge>계산 중</span></div>
@@ -2205,22 +2230,31 @@
       <div class="pk-item">
         <h3 class="pk-name">금산 보리암</h3>
         <p class="pk-text">주차 <b>5,000원</b>(승용차) · 제2주차장 만차 시 제1주차장 → 셔틀(왕복 3,400원) · 입장료 성인 1,000원(현금)</p>
-        <p class="pk-tel">새벽 셔틀 <a href="tel:0558628442">055-862-8442</a> · 입산 통제 <a href="tel:0558633525">055-863-3525</a></p>
+        <div class="pk-tel">
+          <span class="tel-row"><span class="tel-row-label">새벽 셔틀</span><a href="tel:0558628442">055-862-8442</a></span>
+          <span class="tel-row"><span class="tel-row-label">입산 통제</span><a href="tel:0558633525">055-863-3525</a></span>
+        </div>
       </div>
       <div class="pk-item">
         <h3 class="pk-name">가천 다랭이마을</h3>
         <p class="pk-text">제1·제2주차장(무료, 주말 만차 잦음) · 마을 안 화장실 적으니 <b>주차장 옆 공용화장실 먼저 이용</b></p>
-        <p class="pk-tel">문의 <a href="tel:0558623427">055-862-3427</a></p>
+        <div class="pk-tel">
+          <span class="tel-row"><span class="tel-row-label">문의</span><a href="tel:0558623427">055-862-3427</a></span>
+        </div>
       </div>
       <div class="pk-item">
         <h3 class="pk-name">독일마을</h3>
         <p class="pk-text">상단 광장 공영주차장(무료, 위→아래로 걸으면 편함) · 파독전시관 1,000원(화 휴관)</p>
-        <p class="pk-tel">문의 <a href="tel:0558678897">055-867-8897</a></p>
+        <div class="pk-tel">
+          <span class="tel-row"><span class="tel-row-label">문의</span><a href="tel:0558678897">055-867-8897</a></span>
+        </div>
       </div>
       <div class="pk-item">
         <h3 class="pk-name">상주은모래비치</h3>
         <p class="pk-text">공영주차장(상시 개방·무료) · 겨울철 바람 강해 <b>외투 필수</b></p>
-        <p class="pk-tel">문의 <a href="tel:0558603073">055-860-3073</a></p>
+        <div class="pk-tel">
+          <span class="tel-row"><span class="tel-row-label">문의</span><a href="tel:0558603073">055-860-3073</a></span>
+        </div>
       </div>
     </div>
     <p class="sheet-note">출처: 남해군·한국관광공사·보리암 안내 기준 · 요금·운영 변동 가능</p>

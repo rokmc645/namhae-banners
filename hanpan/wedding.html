@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T04:16:23+09:00">
+<meta name="wedding-built-at" content="2026-12-24T04:24:52+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -438,7 +438,10 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .w-sub { margin: -6px 0 0; font-size: 14.5px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
+  .w-sub { margin: -6px 0 0; font-size: 19.5px; font-weight: 900; letter-spacing: -.01em; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  @media (max-width: 370px) {
+    .w-sub { font-size: 19px; }
+  }
   .w-rows { margin: 0; padding: 0; display: flex; flex-direction: column; }
   .w-row {
     display: grid;
@@ -691,7 +694,7 @@
   <div class="empty" id="emptyAll" hidden>
     <span class="em" aria-hidden="true">💌</span>
     <h3>아직 등록된 경조사·모임 소식이 없습니다</h3>
-    <p>종이신문 사진 · 모바일 청첩장 링크(URL) · 띠별 연합회·체육행사 · 조사(부고)를 <b>남해 한판! 남해 제보방</b>으로 보내 주시면 확인 후 올려 드립니다.</p>
+    <p>제보가 들어오는 대로 이곳에 올려 드립니다.</p>
   </div>
 
   <div class="empty" id="emptyFilter" hidden>
@@ -703,7 +706,7 @@
 
   <section class="card report" aria-label="제보 안내">
     <h2>📣 남해 한판! 남해 제보방</h2>
-    <p>종이신문 사진 · 모바일 청첩장 링크(URL) · 띠별 연합회·체육행사 · 조사(부고)를 <b>남해 한판! 남해 제보방</b>으로 보내 주시면 확인 후 올려 드립니다.</p>
+    <p>종이신문 사진 · 모바일 청첩장 링크(URL) · 띠별 연합회·체육행사 · 조사(부고)를 제보방으로 보내 주시면 확인 후 올려 드립니다.</p>
     <ul class="report-list">
       <li><b>💍 결혼·피로연</b>종이신문 결혼·피로연 광고 사진, 모바일 청첩장 링크(URL)</li>
       <li><b>🎉 띠별 연합회·체육행사</b>행사명·일시·장소가 보이는 안내문·포스터 사진</li>
@@ -728,6 +731,7 @@
   var KIND_ICON = { wedding: '💍', event: '🎉', obituary: '🕯️' };
   var CLOSING_MAIN = '고인의 명복을 빕니다.';
   var CLOSING_SUB = '발인이 마무리되어 부고 안내를 종료합니다.';
+  var WEDDING_CLOSING_MAIN = '예식이 마무리되어 안내를 종료합니다.';
 
   var RAW = [];
   try {
@@ -801,7 +805,7 @@
   }
 
   /* 오늘 날짜 기준 상태
-     - wedding: 예정 예식 / 피로연 임박 / 지난 예식
+     - wedding: 예정 예식 / 피로연 임박 / closed(본식 날짜·시각 KST 지나면 → 종료 카드. 피로연이 먼저 끝나도 본식 기준)
      - event: 행사 예정(D-n) / 지난 행사
      - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드) */
   function statusOf(w, today) {
@@ -827,12 +831,13 @@
     /* wedding */
     var c = w.ceremony_date || '';
     var r = w.reception_date || '';
-    var end = (r && r > c) ? r : c;
-    if (!end) return { key: 'past', label: '지난 예식', dday: '' };
-    if (end < today) {
-      var n = daysBetween(end, today);
-      var pastDd = (n === null) ? '' : (n === 0 ? '오늘' : (n === 1 ? '어제' : n + '일 전'));
-      return { key: 'past', label: '지난 예식', dday: pastDd };
+    /* 종료 기준은 결혼식(본식) 날짜·시각(KST). 피로연이 먼저 끝나더라도 본식 기준 */
+    var baseDate = c || r;
+    if (!baseDate) return { key: 'closed', label: '예식 안내 종료', dday: '' };
+    if (baseDate < today) return { key: 'closed', label: '예식 안내 종료', dday: '' };
+    if (c && c === today && today === TODAY) {
+      var cm = parseTimeMinutes(w.ceremony_time);
+      if (cm !== null && NOW_MIN >= cm) return { key: 'closed', label: '예식 안내 종료', dday: '' };
     }
     if (r && r >= today) {
       var dR = daysBetween(today, r);
@@ -939,7 +944,7 @@
   }
 
   function buildCard(w, st, today) {
-    if (st.key === 'closed') return buildClosedCard();
+    if (st.key === 'closed') return buildClosedCard(w);
     var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding');
     var art = el('article', 'w-card ' + kindCls + ' st-' + st.key);
     art.setAttribute('data-id', w.id || '');
@@ -964,7 +969,7 @@
       var dName = String(w.deceased_name || '').trim();
       var dNote = String(w.deceased_note || '').trim();
       art.appendChild(el('h2', 'w-head', '故 ' + dName + ' 님' + (dNote ? ' (' + dNote + ')' : '')));
-      if (w.relation) art.appendChild(el('p', 'w-sub', w.relation));
+      if (w.relation) art.appendChild(el('p', 'w-sub obit-rel', w.relation));
       var rowO = rowsOf(art);
       if (w.family) rowO('유족').appendChild(el('span', null, w.family));
       if (w.death_date) rowO('별세').appendChild(el('span', 'big', fmtDateKo(w.death_date)));
@@ -1029,15 +1034,16 @@
     return art;
   }
 
-  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만 남긴다 */
-  function buildClosedCard() {
+  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만, 결혼·피로연은 본식이 끝나면 종료 안내 카드만 남긴다 */
+  function buildClosedCard(w) {
+    var isWedding = !!(w && w.kind === 'wedding');
     var art = el('article', 'closed-card');
-    art.setAttribute('data-kind', 'obituary');
+    art.setAttribute('data-kind', isWedding ? 'wedding' : 'obituary');
     art.setAttribute('data-status', 'closed');
-    art.appendChild(el('span', 'closed-em', '🕯️'));
+    art.appendChild(el('span', 'closed-em', isWedding ? '💍' : '🕯️'));
     var body = el('div', 'closed-body');
-    body.appendChild(el('p', 'closed-main', CLOSING_MAIN));
-    body.appendChild(el('p', 'closed-sub', CLOSING_SUB));
+    body.appendChild(el('p', 'closed-main', isWedding ? WEDDING_CLOSING_MAIN : CLOSING_MAIN));
+    if (!isWedding) body.appendChild(el('p', 'closed-sub', CLOSING_SUB));
     art.appendChild(body);
     return art;
   }
@@ -1078,7 +1084,7 @@
     return w.kind === state.filter;
   }
   function haystack(w, st) {
-    if (st.key === 'closed') return ''; /* 종료된 부고는 검색에도 남기지 않는다 */
+    if (st.key === 'closed') return ''; /* 종료된 부고·예식 안내는 검색에도 남기지 않는다 */
     return [w.kind, w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
       w.ceremony_venue, w.ceremony_address, w.ceremony_note, w.reception_venue,
       w.event_venue, w.event_address, w.host, w.description, w.note,
@@ -1160,7 +1166,8 @@
     headlineOf: headlineOf,
     hasReception: hasReception,
     count: RAW.length,
-    closing: CLOSING_MAIN + ' ' + CLOSING_SUB
+    closing: CLOSING_MAIN + ' ' + CLOSING_SUB,
+    weddingClosing: WEDDING_CLOSING_MAIN
   };
 })();
 </script>
