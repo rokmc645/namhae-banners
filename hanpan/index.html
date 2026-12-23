@@ -1504,8 +1504,8 @@
     gap: 4px;
     vertical-align: middle;
     margin: 1px 0 0 5px;
-    min-height: 30px;
-    padding: 4px 11px;
+    min-height: 44px;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1.5px solid var(--shorts-btn-bd);
     background: var(--shorts-btn-bg);
@@ -1607,6 +1607,9 @@
   }
   .short-card-wide .short-thumb {
     aspect-ratio: 16 / 9;
+  }
+  .short-card-wide .short-title {
+    -webkit-line-clamp: 3;
   }
   /* 영상이 1개 이상 있을 때 카드 아래에 남기는 얇은 안내 줄 */
   .shorts-empty-slim {
@@ -2086,7 +2089,7 @@
     <p class="transit-hint">배지를 누르면 <b>KTX·사천공항·버스 시간표</b> 탭으로 바로 연결됩니다.</p>
   </section>
 
-  <!-- 🧭 남해 생활 · 편의 — 생활전화 · 경조사·모임 · 장날·제철 · 주차·화장실 -->
+  <!-- 🧭 남해 생활 · 편의 — 생활전화 · 경조사·모임·체육 · 장날·제철 · 주차·화장실 -->
   <section class="card life-card" aria-label="남해 생활 · 편의">
     <div class="life-head">
       <h2 class="life-title">🧭 남해 생활 · 편의</h2>
@@ -2094,7 +2097,7 @@
     </div>
     <div class="life-grid">
       <button type="button" class="life-btn lb-phone" id="lifePhoneBtn" aria-haspopup="dialog" aria-controls="phoneModal"><span class="lb-ic" aria-hidden="true">🚨</span><span>생활·응급 전화</span></button>
-      <a data-hp-clk="clk_wedding" class="life-btn lb-wedding" href="./wedding.html"><span class="lb-ic" aria-hidden="true">💍</span><span>경조사·모임 소식</span></a>
+      <a data-hp-clk="clk_wedding" class="life-btn lb-wedding" href="./wedding.html" title="경조사·모임·체육 소식"><span class="lb-ic" aria-hidden="true">💍</span><span>경조사·모임·체육 소식</span></a>
       <button type="button" class="life-btn lb-market" id="lifeMarketBtn" aria-haspopup="dialog" aria-controls="marketModal"><span class="lb-ic" aria-hidden="true">🧺</span><span>장날·제철 특산물</span></button>
       <button type="button" class="life-btn lb-park" id="lifeParkBtn" aria-haspopup="dialog" aria-controls="parkModal"><span class="lb-ic" aria-hidden="true">🅿️</span><span>주차·화장실 팁</span></button>
     </div>
@@ -2171,11 +2174,16 @@
       <h2 class="shorts-title">🎬 남해 쇼츠·영상</h2>
       <span class="shorts-badge">유튜브·릴스 큐레이션</span>
     </div>
-    <div class="shorts-empty">
-      <p class="shorts-main">남해의 재밌고 유익한 쇼츠·릴스를 모으고 있어요</p>
-      <p class="shorts-sub">원작자 출처와 함께 외부 링크로만 연결합니다. 추천할 영상이 있으면 아래 제보방에 링크를 보내 주세요! <a class="shorts-report" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">영상 링크 제보하기 <span aria-hidden="true">↗</span></a></p>
+    <div class="shorts-row" aria-label="남해 쇼츠·영상 목록">
+      <!-- FIRST-VIDEO: 정식 게시 1호 — KBS 교양 아침마당 (2026.11.16) -->
+      <a class="short-card short-card-wide" href="https://youtu.be/FS5SxsFrIvg" target="_blank" rel="noopener noreferrer">
+        <span class="short-thumb"><img src="https://i.ytimg.com/vi/FS5SxsFrIvg/hqdefault.jpg" alt="" loading="lazy"><span class="short-play" aria-hidden="true">▶</span></span>
+        <span class="short-info"><span class="short-title">"남해 한달 살기 하러 갔다가 남편을 만나게 되었죠" 시골 청년 사진사와 영국 유학파 아내</span><span class="short-src">KBS 교양 · 아침마당 (2026.11.16)</span></span>
+      </a>
     </div>
-    <div class="shorts-row" aria-label="남해 쇼츠·영상 목록"></div>
+    <div class="shorts-empty shorts-empty-slim">
+      <p class="shorts-sub">원작자 출처와 함께 외부 링크로만 연결합니다. 추천할 영상이 있으면 제보방으로 링크를 보내 주세요! <a class="shorts-report" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">영상 링크 제보하기 <span aria-hidden="true">↗</span></a></p>
+    </div>
   </section>
 
   <section class="card" aria-label="공유 및 제보">
