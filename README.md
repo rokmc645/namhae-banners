@@ -3,7 +3,7 @@
 [![남해한판](https://raw.githubusercontent.com/rokmc645/namhae-banners/main/hanpan/banner.png)](https://rokmc645.github.io/namhae-banners/hanpan/)
 
 🌊 **남해한판 (남해 관광·맛집·숙소·교통 한 번에)**
-- 🗺️ [어디갈래? 남해 관광](https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ) — 명소 57곳 · 1박2일·2박3일 추천코스 · KTX·사천공항·버스 시간표
+- 🗺️ [어디갈래? 남해 관광](https://pickle.com/m/aw-dwJBEXXAZyrObKCCifQ) — 명소 58곳 · 1박2일·2박3일 추천코스 · KTX·사천공항·버스 시간표
 - 🍽️ [뭐먹을래? 남해 맛집](https://pickle.com/m/vsKjCu6aCagv4CHHglA-dQ) — 현지인 추천 맛집 53곳
 - 🛏️ [어디서 잘래? 남해 숙소](https://pickle.com/m/VyMUf8MU86YV-wMKvKE5NQ) — 가성비 숙소 33곳
 
