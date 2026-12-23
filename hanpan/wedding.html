@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T04:08:15+09:00">
+<meta name="wedding-built-at" content="2026-12-24T04:10:08+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -759,6 +759,28 @@
     var x = d || new Date();
     return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate());
   }
+  /* 한국시간(KST) 기준 오늘 날짜·현재 분 */
+  function nowKST() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+  }
+  function todayKST() {
+    var n = nowKST();
+    return n.y + '-' + pad2(n.m) + '-' + pad2(n.d);
+  }
+  function nowMinutesKST() {
+    var n = nowKST();
+    return n.hh * 60 + n.mm;
+  }
+  /* '07시 50분' · '07:50' 같은 발인 시각을 분으로 */
+  function parseTimeMinutes(s) {
+    if (typeof s !== 'string') return null;
+    var m = /(\d{1,2})\s*(?:시|:)\s*(\d{1,2})/.exec(s);
+    if (!m) return null;
+    var hh = +m[1], mm = +m[2];
+    if (hh > 23 || mm > 59) return null;
+    return hh * 60 + mm;
+  }
   function parseISO(s) {
     if (typeof s !== 'string') return null;
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
@@ -810,6 +832,11 @@
       var df = f ? daysBetween(today, f) : null;
       if (df === null) return { key: 'obit', label: '조사(부고)', dday: '' };
       if (df < 0) return { key: 'closed', label: '부고 안내 종료', dday: '' };
+      /* 발인일에는 발인 시각(예: 07시 50분)이 지나면 바로 종료 안내로 전환 */
+      if (df === 0 && today === TODAY) {
+        var fm = parseTimeMinutes(w.funeral_time);
+        if (fm !== null && NOW_MIN >= fm) return { key: 'closed', label: '부고 안내 종료', dday: '' };
+      }
       return { key: 'obit', label: '조사(부고)', dday: df === 0 ? '오늘 발인' : '발인 D-' + df };
     }
     /* wedding */
@@ -866,7 +893,8 @@
   }
 
   var state = { filter: 'all', q: '' };
-  var TODAY = todayISO();
+  var TODAY = todayKST();
+  var NOW_MIN = nowMinutesKST();
   var listEl = document.getElementById('list');
   var chipsEl = document.getElementById('chips');
   var qEl = document.getElementById('q');
@@ -1137,6 +1165,8 @@
   /* 로컬 검증용(화면 동작에는 영향 없음) */
   window.__weddingCore = {
     todayISO: todayISO,
+    todayKST: todayKST,
+    parseTimeMinutes: parseTimeMinutes,
     daysBetween: daysBetween,
     fmtDateLong: fmtDateLong,
     fmtDateKo: fmtDateKo,
