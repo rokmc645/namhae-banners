@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T06:14:26+09:00">
+<meta name="wedding-built-at" content="2026-12-24T07:44:15+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -716,7 +716,7 @@
   <footer>남해 한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"obit-20261223-parkbuneop","kind":"obituary","region":"서면","deceased_name":"박분업","deceased_note":"103세","relation":"김낙균 님 빙모(장모님)상","death_date":"2026-12-23","funeral_hall":"남해추모누리장례식장 2호실","funeral_address":"경남 남해군 서면 연죽로 46-77","funeral_tel":"055-862-0442","funeral_date":"2026-12-25","funeral_time":"07시 50분","burial_place":"남해 서면우물 장수이씨 가족묘원","obituary_url":"https://xn--hq1by74a.kr/bbs/aedo.php?wr_id=168386","source":"모바일 부고장","added_at":"2026-12-24"}]</script>
+<script id="weddingData" type="application/json">[{"id":"obit-20261223-parkbuneop","kind":"obituary","region":"서면","deceased_name":"박분업","deceased_note":"103세","relation":"김낙균 님 빙모(장모님)상","death_date":"2026-12-23","funeral_hall":"남해추모누리장례식장 2호실","funeral_address":"경남 남해군 서면 연죽로 46-77","funeral_tel":"055-862-0442","funeral_date":"2026-12-25","funeral_time":"07시 50분","burial_place":"남해 서면우물 장수이씨 가족묘원","obituary_url":"https://xn--hq1by74a.kr/bbs/aedo.php?wr_id=168386","source":"모바일 부고장","added_at":"2026-12-24"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"}]</script>
 <script>
 (function () {
   'use strict';
@@ -795,6 +795,37 @@
     if (!p) return iso || '';
     return p.y + '.' + pad2(p.m) + '.' + pad2(p.d);
   }
+  /* 기간 행사 표기용: 2027년 1월 7일(목) · 1월 23일(토) · 2028년 1월 2일(일) */
+  function fmtDateKoCompact(iso) {
+    var p = parseISO(iso);
+    if (!p) return iso || '';
+    var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+    return p.y + '년 ' + p.m + '월 ' + p.d + '일(' + WEEK[wd] + ')';
+  }
+  function fmtDateKoMonthDay(iso) {
+    var p = parseISO(iso);
+    if (!p) return iso || '';
+    var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+    return p.m + '월 ' + p.d + '일(' + WEEK[wd] + ')';
+  }
+  /* 행사 기간: 2027년 1월 7일(목) ~ 1월 23일(토) (해를 넘기면 끝 날짜에도 연도 표기) */
+  function fmtDateRangeKo(startISO, endISO) {
+    var a = parseISO(startISO), b = parseISO(endISO);
+    if (!a || !b) return (startISO || '') + ' ~ ' + (endISO || '');
+    return fmtDateKoCompact(startISO) + ' ~ ' + (a.y === b.y ? fmtDateKoMonthDay(endISO) : fmtDateKoCompact(endISO));
+  }
+  /* 기간 행사의 종료 날짜: event_end_at(종료 판정 시각)이 있으면 그 날짜, 없으면 event_date */
+  function eventEndDate(w) {
+    if (typeof w.event_end_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(w.event_end_at)) return w.event_end_at.slice(0, 10);
+    return w.event_date || '';
+  }
+  /* '2027-01-23T23:59:59+09:00' → UTC 밀리초(없거나 형식이 다르면 null) */
+  function parseKstIsoMs(s) {
+    if (typeof s !== 'string') return null;
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+09:00$/.test(s)) return null;
+    var t = Date.parse(s);
+    return isNaN(t) ? null : t;
+  }
 
   function hasReception(w) {
     return !!(w.reception_date || w.reception_time || w.reception_venue);
@@ -802,12 +833,27 @@
 
   /* 오늘 날짜 기준 상태
      - wedding: 예정 예식 / 피로연 임박 / closed(본식 날짜·시각 KST 지나면 → 종료 카드. 피로연이 먼저 끝나도 본식 기준)
-     - event: 행사 예정(D-n) / closed(행사 날짜·시각 KST 지나면 → 종료 카드)
+     - event: 행사 예정(D-n) / 행사 진행 중(기간 행사) / closed(행사 날짜·시각 또는 event_end_at KST 지나면 → 종료 카드)
      - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드)
      ※ 등록·공개 기준: 피로연이 있으면 피로연 15일 전, 없으면 본식·행사 15일 전에 올린다(운영 기준). */
   function statusOf(w, today) {
     if (w.kind === 'event') {
       var d = w.event_date || '';
+      var endAt = parseKstIsoMs(w.event_end_at);
+      if (endAt !== null) {
+        /* 기간 행사: 종료 판정 시각(event_end_at, KST) 전까지는 진행 중, 그 시각이 지나면 종료 카드 */
+        var endDate = w.event_end_at.slice(0, 10);
+        if (today === TODAY) {
+          if (Date.now() > endAt) return { key: 'closed', label: '행사 안내 종료', dday: '' };
+        } else if (today > endDate) {
+          return { key: 'closed', label: '행사 안내 종료', dday: '' };
+        }
+        var ds = d ? daysBetween(today, d) : null;
+        if (ds === null) return { key: 'upcoming', label: '행사 예정', dday: '' };
+        if (ds > 0) return { key: 'upcoming', label: '행사 예정', dday: ds === 1 ? '내일' : 'D-' + ds };
+        if (ds === 0) return { key: 'upcoming', label: '행사 예정', dday: '오늘' };
+        return { key: 'upcoming', label: '행사 진행 중', dday: '' };
+      }
       var de = d ? daysBetween(today, d) : null;
       if (de === null) return { key: 'upcoming', label: '행사 예정', dday: '' };
       if (de < 0) return { key: 'closed', label: '행사 안내 종료', dday: '' };
@@ -959,8 +1005,18 @@
       art.appendChild(el('h2', 'w-head', w.title || ''));
       var rowE = rowsOf(art);
       var dWhen = rowE('일시');
-      var when = w.event_date ? fmtDateLong(w.event_date) + (w.event_time ? ' ' + w.event_time : '') : (w.event_time || '');
+      var evEnd = eventEndDate(w);
+      var when = '';
+      if (w.event_date) {
+        when = (evEnd && evEnd !== w.event_date)
+          ? fmtDateRangeKo(w.event_date, evEnd) + (w.event_time ? ' ' + w.event_time : '')
+          : fmtDateLong(w.event_date) + (w.event_time ? ' ' + w.event_time : '');
+      } else if (w.event_time) when = w.event_time;
       if (when) dWhen.appendChild(el('span', 'big', when));
+      if (w.event_date && evEnd && evEnd !== w.event_date) {
+        var evSpan = daysBetween(w.event_date, evEnd);
+        if (evSpan !== null && evSpan > 0) dWhen.appendChild(el('span', 'addr', (evSpan + 1) + '일간'));
+      }
       var dWhere = rowE('장소');
       if (w.event_venue) dWhere.appendChild(el('span', 'venue', w.event_venue));
       if (w.event_address) dWhere.appendChild(el('span', 'addr', w.event_address));
@@ -1165,6 +1221,9 @@
     daysBetween: daysBetween,
     fmtDateLong: fmtDateLong,
     fmtDateKo: fmtDateKo,
+    fmtDateRangeKo: fmtDateRangeKo,
+    eventEndDate: eventEndDate,
+    parseKstIsoMs: parseKstIsoMs,
     statusOf: statusOf,
     sortItems: sortItems,
     headlineOf: headlineOf,
