@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T03:58:36+09:00">
+<meta name="wedding-built-at" content="2026-12-24T04:04:53+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -733,7 +733,7 @@
   <footer>남해한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[]</script>
+<script id="weddingData" type="application/json">[{"id":"obit-20261223-parkbuneop","kind":"obituary","region":"서면","deceased_name":"박분업","deceased_note":"103세","relation":"김낙균 님 빙모(장모님)상","death_date":"2026-12-23","funeral_hall":"남해추모누리장례식장 2호실","funeral_address":"경남 남해군 서면 연죽로 46-77","funeral_tel":"055-862-0442","funeral_date":"2026-12-25","funeral_time":"07시 50분","burial_place":"남해 서면우물 장수이씨 가족묘원","obituary_url":"https://xn--hq1by74a.kr/bbs/aedo.php?wr_id=168386","source":"모바일 부고장","added_at":"2026-12-24"}]</script>
 <script>
 (function () {
   'use strict';
@@ -776,6 +776,12 @@
     if (!p) return iso || '';
     var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
     return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + '(' + WEEK[wd] + ')';
+  }
+  function fmtDateKo(iso) {
+    var p = parseISO(iso);
+    if (!p) return iso || '';
+    var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+    return p.y + '년 ' + p.m + '월 ' + p.d + '일 (' + WEEK[wd] + ')';
   }
   function fmtDateDot(iso) {
     var p = parseISO(iso);
@@ -942,16 +948,38 @@
       if (w.description) rowE('안내').appendChild(el('span', null, w.description));
       if (w.note) addNote(rowE('비고'), w.note);
     } else if (w.kind === 'obituary') {
-      art.appendChild(el('h2', 'w-head', '故 ' + String(w.deceased_name || '').trim() + ' 님'));
-      if (w.deceased_note) art.appendChild(el('p', 'w-sub', w.deceased_note));
+      var dName = String(w.deceased_name || '').trim();
+      var dNote = String(w.deceased_note || '').trim();
+      art.appendChild(el('h2', 'w-head', '故 ' + dName + ' 님' + (dNote ? ' (' + dNote + ')' : '')));
+      if (w.relation) art.appendChild(el('p', 'w-sub', w.relation));
       var rowO = rowsOf(art);
       if (w.family) rowO('유족').appendChild(el('span', null, w.family));
-      if (w.funeral_hall) rowO('빈소').appendChild(el('span', 'venue', w.funeral_hall));
+      if (w.death_date) rowO('별세').appendChild(el('span', 'big', fmtDateKo(w.death_date)));
+      if (w.funeral_hall) {
+        var dHall = rowO('빈소');
+        dHall.appendChild(el('span', 'venue', w.funeral_hall));
+        if (w.funeral_address) dHall.appendChild(el('span', 'addr', w.funeral_address));
+      }
       var dF = rowO('발인');
-      var fLine = w.funeral_date ? fmtDateLong(w.funeral_date) + (w.funeral_time ? ' ' + w.funeral_time : '') : (w.funeral_time || '');
+      var fLine = w.funeral_date ? fmtDateKo(w.funeral_date) + (w.funeral_time ? ' ' + w.funeral_time : '') : (w.funeral_time || '');
       if (fLine) dF.appendChild(el('span', 'big', fLine));
       if (w.burial_place) rowO('장지').appendChild(el('span', null, w.burial_place));
       if (w.note) rowO('안내').appendChild(el('span', null, w.note));
+      var tel = String(w.funeral_tel || '').trim();
+      if (/^0[2-6][0-9]?-\d{3,4}-\d{4}$/.test(tel)) {
+        var ta = el('a', 'inv-btn tel-btn', '📞 장례식장 전화 ' + tel);
+        ta.href = 'tel:' + tel;
+        ta.setAttribute('aria-label', '장례식장 전화 ' + tel + ' 걸기');
+        art.appendChild(ta);
+      }
+      var obUrl = String(w.obituary_url || '').trim();
+      if (/^https:\/\//i.test(obUrl)) {
+        var oa = el('a', 'inv-btn', '모바일 부고장 원문 보기 ↗');
+        oa.href = obUrl;
+        oa.target = '_blank';
+        oa.rel = 'noopener noreferrer';
+        art.appendChild(oa);
+      }
     } else {
       art.appendChild(el('h2', 'w-head', headlineOf(w)));
       var rowW = rowsOf(art);
@@ -1041,8 +1069,8 @@
     return [w.kind, w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
       w.ceremony_venue, w.ceremony_address, w.ceremony_note, w.reception_venue,
       w.event_venue, w.event_address, w.host, w.description, w.note,
-      w.deceased_name, w.deceased_note, w.family, w.funeral_hall, w.burial_place,
-      w.source].filter(Boolean).join(' ').toLowerCase();
+      w.deceased_name, w.deceased_note, w.family, w.relation, w.death_date, w.funeral_hall,
+      w.funeral_address, w.burial_place, w.source].filter(Boolean).join(' ').toLowerCase();
   }
   function matchesQuery(w, st) {
     var q = state.q.trim().toLowerCase();
@@ -1111,6 +1139,7 @@
     todayISO: todayISO,
     daysBetween: daysBetween,
     fmtDateLong: fmtDateLong,
+    fmtDateKo: fmtDateKo,
     statusOf: statusOf,
     sortItems: sortItems,
     headlineOf: headlineOf,
