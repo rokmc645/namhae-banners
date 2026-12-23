@@ -161,6 +161,25 @@
     --shorts-btn-ink: #2B3C99;
     --shorts-btn-bd: #4759C4;
     --shorts-thumb-bg: #DCE2FF;
+    /* 오늘 날씨 카드 색: 하늘 블루 · 에메랄드 포인트 */
+    --wx-bd: #0A84C8;
+    --wx-bd2: #0FB5A8;
+    --wx-soft: #E8F6FE;
+    --wx-shadow: rgba(10, 94, 158, .16);
+    --wx-ink: #072B44;
+    --wx-sub: #2A5670;
+    --wx-chip-bg: #E3F4FD;
+    --wx-chip-bd: #9FD3ED;
+    --wx-chip-ink: #084B73;
+    --wx-warn-bg: #B42318;
+    --wx-warn-bd: #B42318;
+    --wx-warn-ink: #FFFFFF;
+    --wx-strong-bg: #FFE8DC;
+    --wx-strong-bd: #D63E00;
+    --wx-strong-ink: #8A2A00;
+    --wx-wet-bg: #CDEBFF;
+    --wx-wet-bd: #3F9BD8;
+    --wx-wet-ink: #063A5C;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -243,6 +262,24 @@
       --shorts-btn-ink: #DDE5FF;
       --shorts-btn-bd: #6F82E6;
       --shorts-thumb-bg: #1A2A60;
+      --wx-bd: #38BDF8;
+      --wx-bd2: #2DD4BF;
+      --wx-soft: #082B3F;
+      --wx-shadow: rgba(0, 0, 0, .45);
+      --wx-ink: #EAF7FC;
+      --wx-sub: #B6D6E4;
+      --wx-chip-bg: #0E3248;
+      --wx-chip-bd: #245E7C;
+      --wx-chip-ink: #BCE6F8;
+      --wx-warn-bg: #FBBF24;
+      --wx-warn-bd: #FBBF24;
+      --wx-warn-ink: #3B1D00;
+      --wx-strong-bg: #4A2308;
+      --wx-strong-bd: #FF8A4C;
+      --wx-strong-ink: #FFD7C2;
+      --wx-wet-bg: #123E5A;
+      --wx-wet-bd: #4FB3E8;
+      --wx-wet-ink: #D3F0FF;
     }
   }
   * { box-sizing: border-box; }
@@ -491,6 +528,218 @@
     letter-spacing: -.02em;
     line-height: 1.3;
     word-break: keep-all;
+  }
+
+  /* ── 오늘 날씨 (경남 남해군 서면 노구리 563-25 · 당일 예보만) ── */
+  .wx-card {
+    position: relative;
+    overflow: hidden;
+    gap: 4px;
+    padding: 9px 12px 8px 21px;
+    border-radius: 20px;
+    border: 1px solid var(--wx-bd);
+    background: linear-gradient(180deg, var(--wx-soft) 0%, var(--card) 72%);
+    box-shadow: 0 6px 16px var(--wx-shadow);
+  }
+  .wx-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(180deg, var(--wx-bd) 0%, var(--wx-bd2) 100%);
+    pointer-events: none;
+  }
+  .wx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .wx-card .wx-title {
+    margin: 0;
+    min-width: 0;
+    font-size: clamp(15px, 4.4vw, 17px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wx-head-right { display: flex; align-items: center; gap: 4px; flex: none; }
+  .wx-date {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--wx-chip-ink);
+    background: var(--wx-chip-bg);
+    border: 1px solid var(--wx-chip-bd);
+    border-radius: 999px;
+    padding: 1px 7px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .wx-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--wx-bd);
+    background: var(--card);
+    color: var(--wx-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    flex: none;
+  }
+  .wx-refresh:active { transform: scale(.93); }
+  .wx-refresh:focus-visible,
+  .wx-toggle:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .wx-refresh.spin { animation: wxSpin .8s linear infinite; }
+  @keyframes wxSpin { to { transform: rotate(360deg); } }
+  .wx-main { display: flex; align-items: center; gap: 5px; min-height: 29px; }
+  .wx-icon { font-size: 22px; line-height: 1; flex: none; }
+  .wx-temp {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    color: var(--wx-ink);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+  .wx-cond {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    color: var(--wx-ink);
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+  .wx-figs {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    flex: none;
+  }
+  .wx-range { font-size: 13px; font-weight: 800; color: var(--wx-sub); white-space: nowrap; line-height: 1.2; }
+  .wx-range b { font-weight: 900; color: var(--wx-ink); }
+  .wx-feel { font-size: 12px; font-weight: 800; color: var(--wx-sub); white-space: nowrap; line-height: 1.2; }
+  .wx-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .wx-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    padding: 3px 8px 4px;
+    border-radius: 11px;
+    border: 1px solid var(--wx-chip-bd);
+    background: var(--wx-chip-bg);
+    color: var(--wx-chip-ink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  .wx-chip b { font-weight: 900; color: var(--wx-ink); }
+  .wx-chip-sub { font-size: 11px; font-weight: 700; color: var(--wx-chip-ink); line-height: 1.25; }
+  .wx-warn {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-color: var(--wx-warn-bd);
+    background: var(--wx-warn-bg);
+    color: var(--wx-warn-ink);
+    font-size: 12.5px;
+    font-weight: 900;
+    text-align: center;
+  }
+  .wx-warn[hidden] { display: none; }
+  .wx-chip.wx-strong {
+    border-color: var(--wx-strong-bd);
+    background: var(--wx-strong-bg);
+    color: var(--wx-strong-ink);
+  }
+  .wx-chip.wx-strong b,
+  .wx-chip.wx-strong .wx-chip-sub { color: var(--wx-strong-ink); }
+  .wx-toggle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 1px 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wx-caret { display: inline-block; font-size: 12px; transition: transform .15s ease; }
+  .wx-toggle[aria-expanded="true"] .wx-caret { transform: rotate(180deg); }
+  .wx-hourly {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 1px 1px 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .wx-hourly[hidden] { display: none; }
+  .wx-hour {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 58px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--wx-chip-bd);
+    background: var(--wx-chip-bg);
+    color: var(--wx-chip-ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .wx-hour b { font-size: 12.5px; font-weight: 900; color: var(--wx-ink); }
+  .wx-hour.wet {
+    border-color: var(--wx-wet-bd);
+    background: var(--wx-wet-bg);
+    color: var(--wx-wet-ink);
+  }
+  .wx-hour.wet b { color: var(--wx-wet-ink); }
+  .wx-foot .wx-nw { white-space: nowrap; }
+  .wx-foot {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--footer);
+    word-break: keep-all;
+  }
+  @media (min-width: 700px) {
+    .card.wx-card { padding: 12px 18px 10px 25px; }
   }
 
   /* ── 교통 바로가기 ── */
@@ -1041,20 +1290,6 @@
     text-shadow: 0 1px 2px rgba(92, 24, 0, .55);
   }
   .install-cta[hidden] { display: none; }
-  .install-done {
-    margin: 0;
-    padding: 15px 14px;
-    border-radius: 18px;
-    border: 2px solid var(--toast-line);
-    background: var(--toast-bg);
-    color: var(--toast-ink);
-    text-align: center;
-    font-size: clamp(16px, 4.4vw, 19px);
-    font-weight: 900;
-    letter-spacing: -.02em;
-    line-height: 1.3;
-  }
-  .install-done[hidden] { display: none; }
   .install-cta:focus-visible,
   .install-native-btn:focus-visible,
   .install-open-btn:focus-visible,
@@ -1265,11 +1500,46 @@
     <p class="hero-sub"><span class="hs-stats">관광 58 · 맛집 53 · 숙소 33</span><span class="hs-transit">KTX·사천공항·버스</span></p>
   </header>
 
+  <!-- 🌤️ 오늘 날씨 — 경남 남해군 서면 노구리 563-25 기준 · 당일 예보만 · Open-Meteo 실시간 호출 -->
+  <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 서면 노구리">
+    <div class="wx-head">
+      <h2 class="wx-title">🌤️ 오늘 날씨 · 서면 노구리</h2>
+      <div class="wx-head-right">
+        <span class="wx-date" id="wxDate">오늘</span>
+        <button type="button" class="wx-refresh" id="wxRefresh" aria-label="오늘 날씨 새로고침" title="최신 날씨 다시 불러오기">↻</button>
+      </div>
+    </div>
+    <div class="wx-main">
+      <span class="wx-icon" id="wxIcon" aria-hidden="true">🌤️</span>
+      <span class="wx-temp" id="wxTemp">--°</span>
+      <span class="wx-cond" id="wxCond">불러오는 중…</span>
+      <span class="wx-figs">
+        <span class="wx-range" id="wxRange">최저 --° / 최고 --°</span>
+        <span class="wx-feel" id="wxFeel">체감 --°</span>
+      </span>
+    </div>
+    <div class="wx-chips" id="wxChips">
+      <div class="wx-chip wx-rain" id="wxRainChip">
+        <b id="wxRainMain">💧 강수 확인 중</b>
+        <span class="wx-chip-sub" id="wxRainSub">–</span>
+      </div>
+      <div class="wx-chip wx-wind" id="wxWindChip">
+        <b id="wxWindMain">🌬 바람 확인 중</b>
+        <span class="wx-chip-sub" id="wxWindSub">–</span>
+      </div>
+      <div class="wx-chip wx-warn" id="wxWarnChip" hidden></div>
+    </div>
+    <button type="button" class="wx-toggle" id="wxToggle" aria-expanded="false" aria-controls="wxHourly">
+      <span id="wxToggleLabel">시간대별 강수 보기</span><span class="wx-caret" aria-hidden="true">⌄</span>
+    </button>
+    <div class="wx-hourly" id="wxHourly" hidden></div>
+    <p class="wx-foot">서면 노구리 563-25 기준 · 능선 주변은 읍보다 체감·바람 차이 있음 <span class="wx-nw">· Open-Meteo</span></p>
+  </section>
+
   <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
     <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
     <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
   </button>
-  <p class="install-done" id="installDone" hidden>✅ 홈 화면 앱으로 열려 있어요</p>
 
   <section class="apps" aria-label="남해 3개 앱 바로가기">
     <a class="app-card app-tour" href="./tour/">
@@ -1573,7 +1843,6 @@
 <script>
 (function () {
   var installCta = document.getElementById('installCta');
-  var installDone = document.getElementById('installDone');
   var modal = document.getElementById('installModal');
   var backdrop = document.getElementById('installBackdrop');
   var closeBtn = document.getElementById('installClose');
@@ -1605,7 +1874,6 @@
 
   function markInstalled() {
     if (installCta) installCta.hidden = true;
-    if (installDone) installDone.hidden = false;
     if (nativeBtn) nativeBtn.hidden = true;
     if (nativeTip) nativeTip.hidden = true;
     deferredPrompt = null;
@@ -1767,6 +2035,226 @@
   }
 })();
 
+</script>
+<script>
+/* ── 오늘 날씨 (경남 남해군 서면 노구리 563-25 · 당일 예보만 · Open-Meteo 무료 API) ── */
+(function () {
+  var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=34.870084&longitude=127.826715'
+    + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'
+    + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m'
+    + '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max'
+    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=1';
+  var DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function el(id) { return document.getElementById(id); }
+  var dateEl = el('wxDate'), refreshBtn = el('wxRefresh'), iconEl = el('wxIcon'), tempEl = el('wxTemp'),
+      condEl = el('wxCond'), rangeEl = el('wxRange'), feelEl = el('wxFeel'),
+      rainMain = el('wxRainMain'), rainSub = el('wxRainSub'),
+      windChip = el('wxWindChip'), windMain = el('wxWindMain'), windSub = el('wxWindSub'),
+      warnChip = el('wxWarnChip'), toggleBtn = el('wxToggle'), toggleLabel = el('wxToggleLabel'),
+      hourlyEl = el('wxHourly');
+  if (!dateEl || !refreshBtn || !tempEl) return;
+
+  var loading = false;
+  var hasData = false;
+
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+  function r0(v) { return num(v) ? Math.round(v) : null; }
+  function f1(v) { return num(v) ? Number(v).toFixed(1) : '–'; }
+  function deg(v) { return r0(v) == null ? '--' : r0(v) + '°'; }
+
+  function wmo(code, isDay) {
+    if (code === 0) return { t: '맑음', i: isDay === 0 ? '🌙' : '☀️' };
+    if (code === 1) return { t: '대체로 맑음', i: isDay === 0 ? '🌙' : '🌤️' };
+    if (code === 2) return { t: '구름 많음', i: '⛅' };
+    if (code === 3) return { t: '흐림', i: '☁️' };
+    if (code === 45 || code === 48) return { t: '안개', i: '🌫️' };
+    if (code >= 51 && code <= 57) return { t: '이슬비', i: '🌦️' };
+    if (code >= 61 && code <= 67) return { t: '비', i: '🌧️' };
+    if (code >= 71 && code <= 77) return { t: '눈', i: '🌨️' };
+    if (code >= 80 && code <= 82) return { t: '소나기', i: '🌦️' };
+    if (code === 85 || code === 86) return { t: '소낙눈', i: '🌨️' };
+    if (code >= 95) return { t: '뇌우', i: '⛈️' };
+    return { t: '날씨', i: '🌤️' };
+  }
+  function dirKo(d) {
+    if (!num(d)) return '';
+    return DIRS[Math.round((((d % 360) + 360) % 360) / 45) % 8];
+  }
+
+  function setDate(txt) {
+    if (!txt) {
+      var now = new Date();
+      dateEl.textContent = (now.getMonth() + 1) + '.' + now.getDate() + ' (' + DAYS[now.getDay()] + ')';
+      return;
+    }
+    var p = String(txt).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) { dateEl.textContent = '오늘'; return; }
+    dateEl.textContent = m + '.' + d + ' (' + DAYS[new Date(y, m - 1, d).getDay()] + ')';
+  }
+
+  function renderHourly(hrs, hasWet) {
+    if (!hourlyEl) return;
+    var pick = [];
+    var i, x;
+    if (hasWet) {
+      for (i = 0; i < hrs.length; i++) {
+        x = hrs[i];
+        if (x.pr >= 0.1 || x.pp >= 30) pick.push(x);
+      }
+      if (!pick.length) hasWet = false;
+    }
+    if (!hasWet) {
+      for (i = 0; i < hrs.length; i += 3) pick.push(hrs[i]);
+    }
+    hourlyEl.innerHTML = '';
+    for (i = 0; i < pick.length; i++) {
+      x = pick[i];
+      var cell = document.createElement('span');
+      cell.className = 'wx-hour' + ((x.pr >= 0.1 || x.pp >= 30) ? ' wet' : '');
+      var hh = document.createElement('b');
+      hh.textContent = (x.h < 10 ? '0' : '') + x.h + '시';
+      var pp = document.createElement('span');
+      pp.textContent = '💧 ' + Math.round(x.pp) + '%';
+      cell.appendChild(hh);
+      cell.appendChild(pp);
+      if (x.pr >= 0.05) {
+        var mm = document.createElement('span');
+        mm.textContent = x.pr.toFixed(1) + 'mm';
+        cell.appendChild(mm);
+      }
+      hourlyEl.appendChild(cell);
+    }
+  }
+
+  function render(d) {
+    var cur = d.current || {};
+    var daily = d.daily || {};
+    var hi = daily.temperature_2m_max ? daily.temperature_2m_max[0] : null;
+    var lo = daily.temperature_2m_min ? daily.temperature_2m_min[0] : null;
+    var w = wmo(cur.weather_code, cur.is_day);
+
+    iconEl.textContent = w.i;
+    tempEl.textContent = deg(cur.temperature_2m);
+    condEl.textContent = w.t;
+    rangeEl.innerHTML = '최저 <b>' + deg(lo) + '</b> / 최고 <b>' + deg(hi) + '</b>';
+    feelEl.textContent = '체감 ' + deg(cur.apparent_temperature);
+    setDate(daily.time && daily.time[0]);
+
+    /* 시간대별 강수 (오늘 24시간) */
+    var hourly = d.hourly || {};
+    var times = hourly.time || [];
+    var probs = hourly.precipitation_probability || [];
+    var precs = hourly.precipitation || [];
+    var hrs = [];
+    for (var i = 0; i < times.length && i < 24; i++) {
+      var h = parseInt(String(times[i]).slice(11, 13), 10);
+      if (isNaN(h)) h = i;
+      hrs.push({ h: h, pp: num(probs[i]) ? probs[i] : 0, pr: num(precs[i]) ? precs[i] : 0 });
+    }
+    var maxProb = (daily.precipitation_probability_max && num(daily.precipitation_probability_max[0]))
+      ? daily.precipitation_probability_max[0]
+      : hrs.reduce(function (m, x) { return Math.max(m, x.pp); }, 0);
+    var sum = (daily.precipitation_sum && num(daily.precipitation_sum[0])) ? daily.precipitation_sum[0] : 0;
+    var wet = hrs.filter(function (x) { return x.pr >= 0.1 || x.pp >= 30; });
+    var mmTxt = sum >= 0.05 ? sum.toFixed(1) + 'mm' : '0mm';
+
+    if (!wet.length) {
+      rainMain.textContent = '💧 강수 없음';
+      rainSub.textContent = '최대 ' + Math.round(maxProb) + '% · ' + mmTxt;
+    } else {
+      var first = wet[0], last = wet[wet.length - 1];
+      var nowH = new Date().getHours();
+      var startTxt = (first.h <= nowH && nowH <= last.h) ? '지금 비' : first.h + '시 비 시작';
+      var stopH = last.h + 1;
+      var stopTxt = stopH <= 23 ? ' · ' + stopH + '시 그침' : '';
+      rainMain.textContent = '💧 강수 최대 ' + Math.round(maxProb) + '%';
+      rainSub.textContent = startTxt + stopTxt + ' · ' + mmTxt;
+    }
+
+    /* 바람 */
+    var dir = dirKo(cur.wind_direction_10m);
+    var ws = num(cur.wind_speed_10m) ? cur.wind_speed_10m
+      : (daily.wind_speed_10m_max ? daily.wind_speed_10m_max[0] : null);
+    var gustMax = (daily.wind_gusts_10m_max && num(daily.wind_gusts_10m_max[0]))
+      ? daily.wind_gusts_10m_max[0]
+      : (num(cur.wind_gusts_10m) ? cur.wind_gusts_10m : null);
+    windMain.textContent = '🌬 ' + (dir ? dir + ' ' : '') + f1(ws) + ' m/s';
+    windSub.textContent = '돌풍 최대 ' + f1(gustMax) + ' m/s';
+    if (num(gustMax) && gustMax >= 10) windChip.classList.add('wx-strong');
+    else windChip.classList.remove('wx-strong');
+
+    /* 주의 배지 (해당할 때만) */
+    var warns = [];
+    if (num(lo) && lo <= -4) warns.push('한파 주의');
+    else if (num(lo) && lo <= 0) warns.push('서리·빙결 주의');
+    if (num(gustMax) && gustMax >= 10) warns.push('강풍 주의');
+    if (warns.length) {
+      warnChip.textContent = '⚠️ ' + warns.join(' · ');
+      warnChip.hidden = false;
+    } else {
+      warnChip.textContent = '';
+      warnChip.hidden = true;
+    }
+
+    renderHourly(hrs, wet.length > 0);
+  }
+
+  function fail() {
+    condEl.textContent = '지금은 날씨를 불러오지 못했어요';
+    rainMain.textContent = '💧 강수 –';
+    rainSub.textContent = '↻ 새로고침을 눌러 다시 불러오기';
+    windMain.textContent = '🌬 바람 –';
+    windSub.textContent = '–';
+    warnChip.hidden = true;
+  }
+
+  function load() {
+    if (loading) return;
+    loading = true;
+    refreshBtn.classList.add('spin');
+    refreshBtn.disabled = true;
+    if (!hasData) condEl.textContent = '불러오는 중…';
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, 10000);
+    fetch(WX_URL, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
+      .then(function (d) {
+        clearTimeout(timer);
+        hasData = true;
+        render(d);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (!hasData) fail();
+      })
+      .then(function () {
+        loading = false;
+        refreshBtn.classList.remove('spin');
+        refreshBtn.disabled = false;
+      });
+  }
+
+  if (toggleBtn && hourlyEl) {
+    toggleBtn.addEventListener('click', function () {
+      var open = hourlyEl.hidden;
+      hourlyEl.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (toggleLabel) toggleLabel.textContent = open ? '시간대별 강수 접기' : '시간대별 강수 보기';
+    });
+  }
+  refreshBtn.addEventListener('click', function () { load(); });
+
+  setDate(null);
+  load();
+})();
 </script>
 </body>
 </html>
