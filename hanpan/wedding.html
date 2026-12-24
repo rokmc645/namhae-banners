@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-24T14:32:48+09:00">
+<meta name="wedding-built-at" content="2026-12-25T08:03:51+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -734,7 +734,7 @@
   <footer>남해 한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"obit-20261223-parkbuneop","kind":"obituary","region":"서면","deceased_name":"박분업","deceased_note":"103세","relation":"김낙균 님 빙모(장모님)상","death_date":"2026-12-23","funeral_hall":"남해추모누리장례식장 2호실","funeral_address":"경남 남해군 서면 연죽로 46-77","funeral_tel":"055-862-0442","funeral_date":"2026-12-25","funeral_time":"07시 50분","burial_place":"남해 서면우물 장수이씨 가족묘원","obituary_url":"https://xn--hq1by74a.kr/bbs/aedo.php?wr_id=168386","source":"모바일 부고장","added_at":"2026-12-24"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"}]</script>
+<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"}]</script>
 <script>
 (function () {
   'use strict';
@@ -855,6 +855,10 @@
      - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드)
      ※ 등록·공개 기준: 피로연이 있으면 피로연 15일 전, 없으면 본식·행사 15일 전에 올린다(운영 기준). */
   function statusOf(w, today) {
+    /* 발인 후 개인정보를 모두 지우고 redacted: true만 남긴 종료 기록은 날짜와 무관하게 종료 카드 */
+    if (w.redacted === true) {
+      return { key: 'closed', label: w.kind === 'obituary' ? '부고 안내 종료' : '안내 종료', dday: '' };
+    }
     if (w.kind === 'event') {
       var d = w.event_date || '';
       var endAt = parseKstIsoMs(w.event_end_at);
