@@ -428,6 +428,11 @@
   .kind-pre { font-weight: 800; font-size: 12px; }
   .fare { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .fare-sep { margin: 0 3px; color: var(--muted); font-weight: 900; }
+  /* ── 출발역·요금 2열 정렬 (역별 한 줄) ── */
+  .flines { display: inline-grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 1px; align-items: baseline; justify-items: start; vertical-align: top; }
+  .fline { display: contents; }
+  .flines .fst { font-weight: 800; white-space: nowrap; }
+  .flines b { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .grade {
     font-size: 13.5px;
     font-weight: 900;
@@ -959,10 +964,10 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>62.2km · 62분</b></dd></div>
-          <div class="row"><dt>KTX</dt><dd>용산 <b>41,800~42,300원</b> · 서울 <b>42,100~42,600원</b> · 수서 <b>41,200원</b><br><span class="dim">2시간 29~51분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>41,800~42,300원</b></span><span class="fline"><span class="fst">서울</span><b>42,100~42,600원</b></span><span class="fline"><span class="fst">수서</span><b>41,200원</b></span></span><br><span class="dim">2시간 29~51분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX</dt><dd>용산 <b>37,800원</b><br><span class="dim">4시간 12~52분</span>
+          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>37,800원</b></span></span><br><span class="dim">4시간 12~52분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
           </dd></div>
           <div class="row"><dt>편수</dt><dd>용산행 KTX만 하루 20편+ <span class="dim">(막차 22:15)</span></dd></div>
@@ -980,10 +985,10 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>75.7km · 65분</b> <span class="dim">(순천 대비 +13.5km)</span></dd></div>
-          <div class="row"><dt>KTX</dt><dd>용산 <b>39,800원</b> · 서울 <b>40,100원</b> · 수서 <b>38,600원</b><br><span class="dim">2시간 17~36분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>39,800원</b></span><span class="fline"><span class="fst">서울</span><b>40,100원</b></span><span class="fline"><span class="fst">수서</span><b>38,600원</b></span></span><br><span class="dim">2시간 17~36분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX</dt><dd>용산 <b>35,000원</b><br><span class="dim">4시간 4~30분</span>
+          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>35,000원</b></span></span><br><span class="dim">4시간 4~30분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
           </dd></div>
           <div class="row"><dt>편수</dt><dd>용산·서울·수서행 KTX 약 7~8편 <span class="dim">(막차 20:59)</span></dd></div>
@@ -1001,10 +1006,10 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>55.8km · 62분</b><br>남해↔진주 시외버스 수시 운행, 약 1시간~1시간 30분 · <b>7,200원</b></dd></div>
-          <div class="row"><dt>KTX</dt><dd>서울 <b>52,700~53,100원</b> · 수서 <b>51,200~51,500원</b><br><span class="dim">3시간 20~42분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>52,700~53,100원</b></span><span class="fline"><span class="fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="dim">3시간 20~42분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX-새마을</dt><dd>서울 <b>45,900원</b><br><span class="dim">5시간 28분 · 하루 1편</span>
+          <div class="row"><dt>ITX-새마을</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>45,900원</b></span></span><br><span class="dim">5시간 28분 · 하루 1편</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span></span>
           </dd></div>
           <div class="row"><dt>편수</dt><dd>서울행 10~12편 + 수서행 4~5편</dd></div>
@@ -1022,7 +1027,7 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>소요</dt><dd><b>약 4시간~4시간 30분</b> <span class="dim">(저녁엔 덜 밀려 정속 약 4시간)</span></dd></div>
-          <div class="row"><dt>운임</dt><dd><span class="fare"><span class="grade g-woo">우등</span><b>42,000원</b></span><span class="fare-sep">·</span><span class="fare"><span class="grade g-prem">프리미엄</span><b>54,600원</b></span></dd></div>
+          <div class="row"><dt>운임</dt><dd><span class="flines"><span class="fline"><span class="grade g-woo">우등</span><b>42,000원</b></span><span class="fline"><span class="grade g-prem">프리미엄</span><b>54,600원</b></span></span></dd></div>
           <div class="row"><dt>출발</dt><dd>06:00 / 07:00(프) / 08:00 / 10:00 / 13:00(프) / 16:00 / 18:00 <span class="dim">(하루 7회 내외 · 참고)</span></dd></div>
         </dl>
       </article>

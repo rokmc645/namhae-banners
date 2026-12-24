@@ -547,6 +547,10 @@
   .tr-kind-pre{font-weight:800; font-size:12px}
   .tr-fare{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
   .tr-fare-sep{margin:0 3px; color:var(--muted); font-weight:900}
+  .tr-flines{display:inline-grid; grid-template-columns:auto auto; column-gap:12px; row-gap:1px; align-items:baseline; justify-items:start; vertical-align:top}
+  .tr-fline{display:contents}
+  .tr-flines .tr-fst{font-weight:800; white-space:nowrap}
+  .tr-flines b{font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap}
   .tr-train-guide{margin-top:16px}
   .tr-type-hint{margin:-4px 0 8px; font-size:13.5px; font-weight:800; color:var(--ink-2); line-height:1.4; word-break:keep-all}
   .tr-type-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
@@ -1773,28 +1777,28 @@
     var stations = [
       { no: '1', name: '순천역', anchor: 'suncheon', badge: '종합 1위 · 시간·편수·가성비', rows: [
         ['남해읍 ↔ 역', '<b>62.2km · 62분</b>'],
-        ['KTX', '용산 <b>41,800~42,300원</b> · 서울 <b>42,100~42,600원</b> · 수서 <b>41,200원</b><br><span class="tr-dim">2시간 29~51분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX', '용산 <b>37,800원</b><br><span class="tr-dim">4시간 12~52분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>41,800~42,300원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>42,100~42,600원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>41,200원</b></span></span><br><span class="tr-dim">2시간 29~51분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>37,800원</b></span></span><br><span class="tr-dim">4시간 12~52분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
         ['편수', '용산행 KTX만 하루 20편+ <span class="tr-dim">(막차 22:15)</span>'],
         ['주차', '180면 · 1일 최대 <b>8,000원</b><br><span class="tr-dim">철도 30% 할인 시 5,600원</span>']
       ] },
       { no: '2', name: '구례구역', anchor: 'guryegu', badge: '최저가 · 장기주차 1위', rows: [
         ['남해읍 ↔ 역', '<b>75.7km · 65분</b> <span class="tr-dim">(순천 대비 +13.5km)</span>'],
-        ['KTX', '용산 <b>39,800원</b> · 서울 <b>40,100원</b> · 수서 <b>38,600원</b><br><span class="tr-dim">2시간 17~36분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX', '용산 <b>35,000원</b><br><span class="tr-dim">4시간 4~30분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>39,800원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>40,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>38,600원</b></span></span><br><span class="tr-dim">2시간 17~36분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>35,000원</b></span></span><br><span class="tr-dim">4시간 4~30분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
         ['편수', '용산·서울·수서행 KTX 약 7~8편 <span class="tr-dim">(막차 20:59)</span>'],
         ['주차', '<b>무료</b> <span class="tr-dim">(기차 이용객 대상)</span><br>단 소규모(16~46면 수준), 주말·성수기 만차 주의']
       ] },
       { no: '3', name: '진주역', anchor: 'jinju', badge: '뚜벅이 환승 1위 · 기차 가성비 최저', rows: [
         ['남해읍 ↔ 역', '<b>55.8km · 62분</b><br>남해↔진주 시외버스 수시 운행, 약 1시간~1시간 30분 · <b>7,200원</b>'],
-        ['KTX', '서울 <b>52,700~53,100원</b> · 수서 <b>51,200~51,500원</b><br><span class="tr-dim">3시간 20~42분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX-새마을', '서울 <b>45,900원</b><br><span class="tr-dim">5시간 28분 · 하루 1편</span>' + travelKinds([['k-itx', 'ITX-새마을']])],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>52,700~53,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="tr-dim">3시간 20~42분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX-새마을', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>45,900원</b></span></span><br><span class="tr-dim">5시간 28분 · 하루 1편</span>' + travelKinds([['k-itx', 'ITX-새마을']])],
         ['편수', '서울행 10~12편 + 수서행 4~5편'],
         ['주차', '110면 · 1일 최대 <b>8,000원</b><br><span class="tr-dim">철도 30% 할인 시 5,600원</span>']
       ] },
       { no: '🚌', name: '남해공용터미널 ↔ 서울남부터미널 직행버스', anchor: 'bus', badge: '뚜벅이 환승 · 직행버스', rows: [
         ['소요', '<b>약 4시간~4시간 30분</b> <span class="tr-dim">(저녁엔 덜 밀려 정속 약 4시간)</span>'],
-        ['운임', '<span class="tr-fare"><span class="bus-grade g-woo">우등</span><b>42,000원</b></span><span class="tr-fare-sep">·</span><span class="tr-fare"><span class="bus-grade g-prem">프리미엄</span><b>54,600원</b></span>'],
+        ['운임', '<span class="tr-flines"><span class="tr-fline"><span class="bus-grade g-woo">우등</span><b>42,000원</b></span><span class="tr-fline"><span class="bus-grade g-prem">프리미엄</span><b>54,600원</b></span></span>'],
         ['출발', '06:00 / 07:00(프) / 08:00 / 10:00 / 13:00(프) / 16:00 / 18:00 <span class="tr-dim">(하루 7회 내외 · 참고)</span>']
       ] }
     ];
