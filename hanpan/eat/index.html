@@ -41,7 +41,7 @@
     --cat-hansik:#D4511E; --cat-hansik-bg:#FFE6D8; --cat-hansik-ink:#A8380D;
     --cat-jungsik:#C22525; --cat-jungsik-bg:#FFE1E1; --cat-jungsik-ink:#9E1B1B;
     --cat-hoetjip:#1C6FB8; --cat-hoetjip-bg:#DDEDFF; --cat-hoetjip-ink:#155A96;
-    --cat-cafe:#7C4A22; --cat-cafe-bg:#F1E4D6; --cat-cafe-ink:#643A19;
+    --cat-cafe:#7C4A22; --cat-cafe-bg:#F1E4D6; --cat-cafe-ink:#643A19; --cat-cafe-on:#FFFFFF;
     --cat-dwaeji:#8E3B7A; --cat-dwaeji-bg:#F5E1F0; --cat-dwaeji-ink:#6E285E;
     --cat-ilsik:#0E7C86; --cat-ilsik-bg:#D9F3F4; --cat-ilsik-ink:#0A5C63;
     --cat-yangsik:#5E7D1F; --cat-yangsik-bg:#EDF5D8; --cat-yangsik-ink:#46611A;
@@ -65,7 +65,7 @@
       --cat-hansik:#FF8A52; --cat-hansik-bg:#3A2316; --cat-hansik-ink:#FFB48C;
       --cat-jungsik:#FF7B7B; --cat-jungsik-bg:#3A1A1A; --cat-jungsik-ink:#FFA6A6;
       --cat-hoetjip:#62B0F2; --cat-hoetjip-bg:#13293C; --cat-hoetjip-ink:#9BCCF8;
-      --cat-cafe:#D9A97A; --cat-cafe-bg:#2F2216; --cat-cafe-ink:#EBC49D;
+      --cat-cafe:#D9A97A; --cat-cafe-bg:#2F2216; --cat-cafe-ink:#EBC49D; --cat-cafe-on:#2A1505;
       --cat-dwaeji:#D98BC8; --cat-dwaeji-bg:#331A2E; --cat-dwaeji-ink:#EDB6E1;
       --cat-ilsik:#5CD3D8; --cat-ilsik-bg:#103033; --cat-ilsik-ink:#A9E8EB;
       --cat-yangsik:#A9D35B; --cat-yangsik-bg:#22300F; --cat-yangsik-ink:#C9E78F;
@@ -632,6 +632,17 @@
   /* ── 토스트 ── */
   .toast{position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); z-index:80; background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:15px; font-weight:800; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; width:max-content; max-width:90vw; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,.25)}
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* ── 식당 / 카페·베이커리 세그먼트 탭 (전체 62 · 🍽️ 식당 55 · ☕ 카페·베이커리 7) ── */
+  .seg-wrap{margin-top:12px}
+  body[data-tab="fav"] .seg-wrap, body[data-tab="bus"] .seg-wrap{display:none}
+  .dining-seg{display:grid; grid-template-columns:0.72fr 0.95fr 1.6fr; gap:7px; min-width:0}
+  .dining-seg-btn{min-width:0; min-height:52px; padding:0 8px; border-radius:14px; border:2px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:clamp(14px, 4.2vw, 16.5px); font-weight:900; letter-spacing:-.02em; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; line-height:1.15; -webkit-tap-highlight-color:transparent; box-shadow:var(--shadow); transition:background .12s, color .12s, border-color .12s; cursor:pointer}
+  .dining-seg-btn:active{transform:scale(.98)}
+  .dining-seg-btn.on{background:var(--brand); border-color:var(--brand); color:var(--on-brand)}
+  .dining-seg-btn[data-seg="cafe"].on{background:var(--cat-cafe); border-color:var(--cat-cafe); color:var(--cat-cafe-on)}
+  .dining-seg-btn .seg-n{font-weight:900; font-variant-numeric:tabular-nums; margin-left:4px}
+  .dining-seg-btn:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
 </style>
 </head>
 <body data-tab="list">
@@ -785,7 +796,7 @@
   </header>
   <div class="top-extra">
     <div class="update-pill"><span class="live" aria-hidden="true"></span>실제 추천 62곳 · 10개 읍·면</div>
-    <p class="guide">남해 현지인 추천 맛집 62곳. 메뉴와 지역으로 찾아보고, 지도에서 한눈에 보고, 마음에 드는 곳은 찜해 두세요. 방문 전 영업시간·휴무를 한 번 더 확인해 주세요.</p>
+    <p class="guide">남해 현지인 추천 맛집 62곳(식당 55 · 카페·베이커리 7). 위 탭에서 식당과 카페·베이커리를 골라 보고, 메뉴와 지역으로 찾아보세요. 지도에서 한눈에 보고, 마음에 드는 곳은 찜해 두세요. 방문 전 영업시간·휴무를 한 번 더 확인해 주세요.</p>
   </div>
 
   <section class="busb-wrap" id="busBannerWrap" aria-label="농어촌·시외버스 시간표 바로가기">
@@ -808,10 +819,18 @@
     </button>
   </section>
 
+  <section class="seg-wrap" id="segWrap" aria-label="식당 · 카페·베이커리 보기">
+    <div class="dining-seg" id="diningSeg" role="tablist" aria-label="식당 · 카페·베이커리 구분">
+      <button type="button" class="dining-seg-btn on" data-seg="all" role="tab" aria-selected="true">전체 <b class="seg-n" id="segAllN">62</b></button>
+      <button type="button" class="dining-seg-btn" data-seg="rest" role="tab" aria-selected="false" tabindex="-1">🍽️ 식당 <b class="seg-n" id="segRestN">55</b></button>
+      <button type="button" class="dining-seg-btn" data-seg="cafe" role="tab" aria-selected="false" tabindex="-1">☕ 카페·베이커리 <b class="seg-n" id="segCafeN">7</b></button>
+    </div>
+  </section>
+
   <section class="filters" id="filters" aria-label="검색과 필터">
     <div class="search">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="음식점·메뉴·지역 검색 (예: 멸치쌈밥)" aria-label="음식점·메뉴 검색" autocomplete="off">
+      <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="맛집·카페·메뉴·지역 검색 (예: 멸치쌈밥, 빵)" aria-label="맛집·카페·메뉴 검색" autocomplete="off">
       <button id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="loc-row">
@@ -826,7 +845,7 @@
   </section>
 
   <main>
-    <section class="panel" id="panel-list" aria-label="맛집 목록">
+    <section class="panel" id="panel-list" aria-label="맛집·카페·베이커리 목록">
       <div class="result-bar">
         <span class="count-badge" id="listCount">62곳</span>
         <span class="filter-summary" id="listSummary">남해 맛집 전체</span>
@@ -846,7 +865,7 @@
       </footer>
     </section>
 
-    <section class="panel" id="panel-map" aria-label="맛집 지도" hidden>
+    <section class="panel" id="panel-map" aria-label="맛집·카페·베이커리 지도" hidden>
       <div class="map-card">
         <div class="map-head">
           <span class="count-badge" id="mapCount">62곳 표시</span>
@@ -856,13 +875,13 @@
             <span class="c-hoetjip"><i></i>횟집</span>
             <span class="c-ilsik"><i></i>일식</span>
             <span class="c-yangsik"><i></i>양식</span>
-            <span class="c-cafe"><i></i>카페</span>
+            <span class="c-cafe"><i></i>카페·베이커리</span>
             <span class="c-dwaeji"><i></i>돼지고기류</span>
             <span id="myLocLegend" hidden><i class="c-loc"></i>내 위치</span>
           </div>
         </div>
         <div class="map-box">
-          <svg id="mapSvg" viewBox="0 0 760 810" role="group" aria-label="남해군 맛집 지도">
+          <svg id="mapSvg" viewBox="0 0 760 810" role="group" aria-label="남해군 맛집·카페·베이커리 지도">
             <path id="islandCs" class="island"/>
             <path id="islandMain" class="island"/>
             <g id="regionBorders"></g>
@@ -1071,6 +1090,7 @@
   var CATS = ['전체', '한식', '중식', '횟집', '일식', '양식', '돼지고기류', '카페'];
   var REGIONS = ['전체', '남해읍', '서면', '이동면', '삼동면', '상주면', '미조면', '남면', '고현면', '설천면', '창선면'];
   var CAT_CLASS = { '한식': 'c-hansik', '중식': 'c-jungsik', '횟집': 'c-hoetjip', '카페': 'c-cafe', '돼지고기류': 'c-dwaeji', '일식': 'c-ilsik', '양식': 'c-yangsik' };
+  var CAT_LABEL = { '카페': '카페·베이커리' };
 
   var ICON = {
     heart: '<svg class="ic heart-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-8.6C1.3 8.6 3.2 5 6.7 5c2 0 3.7 1.1 4.6 2.7h1.4C13.6 6.1 15.3 5 17.3 5c3.5 0 5.4 3.6 4 6.9-1.8 4-9.3 8.6-9.3 8.6z"/></svg>',
@@ -1144,7 +1164,7 @@
     return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
   }
 
-  var state = { tab: 'list', q: '', cat: '전체', region: '전체', pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true } };
+  var state = { tab: 'list', seg: 'all', q: '', cat: '전체', region: '전체', pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true } };
 
   /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
   var LOC_KEY = 'eat_my_loc_v1';
@@ -1199,11 +1219,13 @@
 
   /* ── 필터 ── */
   function match(r) {
+    if (state.seg === 'rest' && r.category === '카페') return false;
+    if (state.seg === 'cafe' && r.category !== '카페') return false;
     if (state.cat !== '전체' && r.category !== state.cat) return false;
     if (state.region !== '전체' && r.region !== state.region) return false;
     var q = state.q.trim().toLowerCase();
     if (q) {
-      var hay = [r.name, r.category, r.region, r.subRegion || '', r.address || '', (r.tags || []).join(' '), (r.menus || []).map(function (m) { return m.name; }).join(' ')].join(' ').toLowerCase();
+      var hay = [r.name, r.category, r.region, r.subRegion || '', r.address || '', r.description || '', (r.features || []).join(' '), (r.tags || []).join(' '), (r.menus || []).map(function (m) { return m.name; }).join(' '), (r.category === '카페' ? '커피' : '')].join(' ').toLowerCase();
       var toks = q.split(/\s+/);
       for (var i = 0; i < toks.length; i++) {
         if (toks[i] && hay.indexOf(toks[i]) === -1) return false;
@@ -1214,7 +1236,9 @@
   function hasFilter() { return state.cat !== '전체' || state.region !== '전체' || state.q.trim() !== ''; }
   function summaryText() {
     var parts = [];
-    if (state.cat !== '전체') parts.push(state.cat);
+    if (state.seg === 'rest') parts.push('식당');
+    if (state.seg === 'cafe') parts.push('카페·베이커리');
+    if (state.cat !== '전체') parts.push(CAT_LABEL[state.cat] || state.cat);
     if (state.region !== '전체') parts.push(state.region);
     if (state.q.trim()) parts.push('“' + state.q.trim() + '”');
     return parts.join(' · ');
@@ -1226,13 +1250,56 @@
   }
 
   /* ── 칩 ── */
+  function chipCats() {
+    if (state.seg === 'rest') return CATS.filter(function (c) { return c !== '카페'; });
+    return CATS;
+  }
+  function chipRegions() {
+    if (state.seg !== 'cafe') return REGIONS;
+    return REGIONS.filter(function (c) {
+      if (c === '전체') return true;
+      return RESTAURANTS.some(function (r) { return r.category === '카페' && r.region === c; });
+    });
+  }
   function buildChips() {
-    byId('catChips').innerHTML = CATS.map(function (c) {
-      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
+    byId('catChips').innerHTML = chipCats().map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(CAT_LABEL[c] || c) + '</button>';
     }).join('');
-    byId('regionChips').innerHTML = REGIONS.map(function (c) {
+    byId('regionChips').innerHTML = chipRegions().map(function (c) {
       return '<button type="button" class="chip" data-region="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
     }).join('');
+  }
+  function segCounts() {
+    var cafe = 0;
+    RESTAURANTS.forEach(function (r) { if (r.category === '카페') cafe++; });
+    return { all: RESTAURANTS.length, rest: RESTAURANTS.length - cafe, cafe: cafe };
+  }
+  function updateSegUI() {
+    var c = segCounts();
+    byId('segAllN').textContent = c.all;
+    byId('segRestN').textContent = c.rest;
+    byId('segCafeN').textContent = c.cafe;
+    Array.prototype.forEach.call(document.querySelectorAll('#diningSeg .dining-seg-btn'), function (b) {
+      var on = b.getAttribute('data-seg') === state.seg;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    byId('catChips').hidden = state.seg === 'cafe';
+  }
+  function setSeg(seg) {
+    if (seg !== 'all' && seg !== 'rest' && seg !== 'cafe') return;
+    if (state.seg === seg) return;
+    state.seg = seg;
+    if (seg !== 'all') state.cat = '전체';
+    if (seg === 'cafe') {
+      var ok = false;
+      chipRegions().forEach(function (c) { if (c === state.region) ok = true; });
+      if (!ok) state.region = '전체';
+    }
+    buildChips();
+    render();
+    window.scrollTo(0, 0);
   }
   function updateChips() {
     Array.prototype.forEach.call(document.querySelectorAll('#catChips .chip'), function (b) {
@@ -1296,7 +1363,16 @@
         '<button type="button" class="open-hint-btn" data-open="' + esc(r.id) + '">메뉴·전화 보기 ›</button></div>' +
     '</article>';
   }
+  function emptyTexts() {
+    var cafe = state.seg === 'cafe';
+    var t = cafe ? '조건에 맞는 카페·베이커리가 없어요' : '조건에 맞는 맛집이 없어요';
+    var bt = cafe ? '카페·베이커리 전체 보기' : '전체 맛집 보기';
+    var m = document.querySelector('#listEmpty h3'); if (m) m.textContent = t;
+    var mb = document.querySelector('#listEmpty .btn'); if (mb) mb.textContent = bt;
+    byId('mapEmpty').textContent = t;
+  }
   function renderList() {
+    emptyTexts();
     var arr = sortByDist(BASE_ORDER.filter(match));
     byId('listCards').innerHTML = arr.map(cardHTML).join('');
     byId('listEmpty').hidden = arr.length > 0;
@@ -2222,6 +2298,7 @@
     byId('panel-map').hidden = state.tab !== 'map';
     byId('panel-fav').hidden = state.tab !== 'fav';
     byId('panel-bus').hidden = state.tab !== 'bus';
+    updateSegUI();
     updateChips();
     updateFilterUI();
     renderList();
@@ -2497,7 +2574,12 @@
     if (e.target === byId('travelOverlay')) { closeTravel(); return; }
     if ((t = e.target.closest('#sheetClose, .sheet-x'))) { closeSheet(); return; }
     if ((t = e.target.closest('.tab-btn'))) { switchTab(t.getAttribute('data-tab')); return; }
+    if ((t = e.target.closest('#diningSeg .dining-seg-btn'))) {
+      setSeg(t.getAttribute('data-seg'));
+      return;
+    }
     if ((t = e.target.closest('#catChips .chip'))) {
+      if (t.getAttribute('data-cat') === '카페') { setSeg('cafe'); return; }
       state.cat = t.getAttribute('data-cat');
       updateChips(); renderList(); renderMapPins(); updateFilterUI();
       return;
