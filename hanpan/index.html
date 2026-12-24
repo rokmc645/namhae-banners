@@ -938,7 +938,7 @@
   }
   .life-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     min-width: 0;
   }
@@ -951,14 +951,14 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 64px;
-    padding: 8px 6px 10px;
+    min-height: 76px;
+    padding: 9px 4px 11px;
     border-radius: 15px;
     border: 1.5px solid rgba(255, 255, 255, .32);
     background: linear-gradient(160deg, #12305A 0%, #1B4472 100%);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: clamp(13.5px, 3.75vw, 15.5px);
+    font-size: clamp(13.5px, 3.75vw, 15px);
     font-weight: 800;
     letter-spacing: -.02em;
     line-height: 1.2;
@@ -983,6 +983,19 @@
     pointer-events: none;
   }
   .life-btn .lb-ic { font-size: 19px; line-height: 1.1; }
+  /* 맨 위 줄: 💍 경조사·모임·체육 소식 — 전폭 가로형 */
+  .life-btn.lb-wedding {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 58px;
+    padding: 10px 14px;
+    font-size: clamp(16px, 4.45vw, 17px);
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .life-btn.lb-wedding .lb-ic { font-size: 22px; }
   .life-btn:active { transform: scale(.98); filter: brightness(1.1); }
   .life-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   /* 4색 밑줄 → 파랑·하늘 1계열로 통일 */
@@ -2195,8 +2208,8 @@
       <span class="life-sub">4가지 바로가기</span>
     </div>
     <div class="life-grid">
-      <button type="button" class="life-btn lb-phone" id="lifePhoneBtn" aria-haspopup="dialog" aria-controls="phoneModal"><span class="lb-ic" aria-hidden="true">🚨</span><span>생활·응급 전화</span></button>
       <a data-hp-clk="clk_wedding" class="life-btn lb-wedding" href="./wedding.html" title="경조사·모임·체육 소식"><span class="lb-ic" aria-hidden="true">💍</span><span>경조사·모임·체육 소식</span></a>
+      <button type="button" class="life-btn lb-phone" id="lifePhoneBtn" aria-haspopup="dialog" aria-controls="phoneModal"><span class="lb-ic" aria-hidden="true">🚨</span><span>생활·응급 전화</span></button>
       <button type="button" class="life-btn lb-market" id="lifeMarketBtn" aria-haspopup="dialog" aria-controls="marketModal"><span class="lb-ic" aria-hidden="true">🧺</span><span>장날·제철 특산물</span></button>
       <button type="button" class="life-btn lb-park" id="lifeParkBtn" aria-haspopup="dialog" aria-controls="parkModal"><span class="lb-ic" aria-hidden="true">🅿️</span><span>주차·화장실 팁</span></button>
     </div>
