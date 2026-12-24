@@ -97,7 +97,7 @@
     --shadow: 0 18px 44px rgba(10, 79, 138, .26), 0 2px 8px rgba(0, 34, 44, .10);
     --chip-bg: #E0F2FE;
     --chip-ink: #075985;
-    --footer: #47697C;
+    --footer: #355768;
     --share-bg: #FEE500;
     --share-ink: #191600;
     --share-line: #D9C200;
@@ -107,8 +107,8 @@
     --yellow: #FFD600;
     /* 3개 메인 카드 색: 관광=에메랄드 틸 · 맛집=탠저린 · 숙소=로열 블루 */
     --tour: #0E8F7A;
-    --tour-cta: #0C8572;
-    --tour-cta-deep: #096B5C;
+    --tour-cta: #0A7565;
+    --tour-cta-deep: #086458;
     --tour-soft: #E3F6F1;
     --tour-bd: #0E8F7A;
     --tour-shadow: rgba(14, 143, 122, .26);
@@ -201,7 +201,7 @@
       --shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
       --chip-bg: #0F3550;
       --chip-ink: #9BDCF4;
-      --footer: #93B4C2;
+      --footer: #A9C5D0;
       --share-bg: #FEE500;
       --share-ink: #191600;
       --share-line: #FFE94A;
@@ -304,7 +304,7 @@
     max-width: 620px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   /* ── 상단 히어로 (남해 밤바다·에메랄드 + 해돋이 광원 + 파도 실루엣) ── */
@@ -313,7 +313,7 @@
     overflow: hidden;
     isolation: isolate;
     border-radius: 24px;
-    padding: 26px 16px 30px;
+    padding: 20px 18px 22px;
     text-align: center;
     background:
       radial-gradient(160px 100px at 100% -12%, rgba(255, 219, 112, .52) 0%, rgba(255, 219, 112, 0) 70%),
@@ -324,7 +324,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     box-shadow: 0 18px 40px rgba(4, 40, 74, .34), 0 3px 10px rgba(0, 26, 44, .20), inset 0 1px 0 rgba(255, 255, 255, .30);
   }
   .hero::before {
@@ -355,7 +355,7 @@
   .hero .hero-sub { position: relative; z-index: 1; }
   .hero .eyebrow {
     margin: 0;
-    font-size: clamp(25px, 6.8vw, 27px);
+    font-size: 19px;
     font-weight: 800;
     letter-spacing: -.02em;
     line-height: 1.15;
@@ -366,7 +366,7 @@
   }
   .hero h1 {
     margin: 0;
-    font-size: clamp(34px, 9.7vw, 38px);
+    font-size: 34px;
     line-height: 1.1;
     font-weight: 900;
     letter-spacing: -.03em;
@@ -375,23 +375,23 @@
     word-break: keep-all;
   }
   .hero .tagline {
-    margin: 3px 0 0;
-    font-size: clamp(16px, 4.2vw, 17px);
+    margin: 0;
+    font-size: 15.5px;
     font-weight: 800;
     letter-spacing: -.01em;
-    line-height: 1.4;
+    line-height: 1.35;
     color: #E8F4FA;
     text-shadow: 0 1px 4px rgba(0, 24, 44, .40);
     word-break: keep-all;
   }
   .hero .hero-sub {
-    margin: 8px 0 0;
+    margin: 5px 0 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    padding: 10px 18px 11px;
-    border-radius: 16px;
+    gap: 1px;
+    padding: 7px 14px 8px;
+    border-radius: 14px;
     background: rgba(3, 26, 54, .62);
     border: 1px solid rgba(255, 255, 255, .22);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 16px rgba(0, 20, 40, .30);
@@ -402,8 +402,8 @@
     line-height: 1.35;
     word-break: keep-all;
   }
-  .hero .hs-stats { font-size: 15.5px; color: #FFE066; }
-  .hero .hs-transit { font-size: 14.5px; font-weight: 800; color: #A7F3D0; letter-spacing: .005em; }
+  .hero .hs-stats { font-size: 15px; color: #FFF0A0; }
+  .hero .hs-transit { font-size: 14.5px; font-weight: 800; color: #C7FAE2; letter-spacing: .005em; }
   @media (prefers-color-scheme: dark) {
     .hero {
       border-color: rgba(255, 255, 255, .22);
@@ -428,16 +428,16 @@
   .apps {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 2px;
+    gap: 12px;
+    margin-top: 0;
   }
   .app-card {
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    padding: 18px 16px 16px 22px;
+    gap: 6px;
+    padding: 15px 15px 13px 17px;
     border-radius: 22px;
     background: linear-gradient(180deg, var(--app-soft) 0%, var(--card) 56%);
     border: 3px solid var(--app-bd);
@@ -464,11 +464,11 @@
   .app-kicker {
     align-self: flex-start;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     color: #FFFFFF;
     background: var(--app-cta);
-    padding: 8px 14px;
+    padding: 7px 13px;
     border-radius: 999px;
     line-height: 1.2;
     box-shadow: 0 4px 10px var(--app-shadow);
@@ -493,9 +493,9 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 58px;
-    margin-top: 5px;
-    padding: 12px 10px;
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 11px 10px;
     border-radius: 16px;
     background: linear-gradient(180deg, var(--app-cta) 0%, var(--app-cta-deep) 100%);
     color: #FFFFFF;
@@ -513,9 +513,9 @@
   /* ── 공통 카드 ── */
   .card {
     background: var(--card);
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: 22px;
-    padding: 20px 16px 20px;
+    padding: 18px 16px 18px 18px;
     box-shadow: 0 6px 18px rgba(0, 34, 56, .06);
     display: flex;
     flex-direction: column;
@@ -523,7 +523,7 @@
   }
   .card h2 {
     margin: 0;
-    font-size: clamp(18px, 5vw, 21px);
+    font-size: 20.5px;
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.3;
@@ -534,10 +534,10 @@
   .wx-card {
     position: relative;
     overflow: hidden;
-    gap: 5px;
-    padding: 11px 12px 10px 21px;
-    border-radius: 20px;
-    border: 1px solid var(--wx-bd);
+    gap: 3px;
+    padding: 18px 16px 18px 18px;
+    border-radius: 22px;
+    border: 2px solid var(--wx-bd);
     background: linear-gradient(180deg, var(--wx-soft) 0%, var(--card) 72%);
     box-shadow: 0 6px 16px var(--wx-shadow);
   }
@@ -555,28 +555,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
   }
   .wx-card .wx-title {
     margin: 0;
     min-width: 0;
-    font-size: clamp(17px, 4.8vw, 19px);
+    font-size: 20.5px;
     font-weight: 900;
-    letter-spacing: -.02em;
+    letter-spacing: -.03em;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .wx-head-right { display: flex; align-items: center; gap: 5px; flex: none; }
+  .wx-head-right { display: flex; align-items: center; gap: 3px; flex: none; }
   .wx-date {
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 800;
     color: var(--wx-chip-ink);
     background: var(--wx-chip-bg);
     border: 1px solid var(--wx-chip-bd);
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 2px 7px;
     line-height: 1.3;
     white-space: nowrap;
   }
@@ -584,15 +584,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
+    margin: -10px -8px -10px 0;
     padding: 0;
     border-radius: 50%;
     border: 1.5px solid var(--wx-bd);
     background: var(--card);
     color: var(--wx-ink);
     font-family: inherit;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 900;
     line-height: 1;
     cursor: pointer;
@@ -618,7 +619,7 @@
   }
   .wx-cond {
     font-size: clamp(18px, 5vw, 19.5px);
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     color: var(--wx-ink);
     line-height: 1.2;
@@ -635,13 +636,13 @@
   .wx-range { font-size: 15.5px; font-weight: 900; color: var(--wx-sub); white-space: nowrap; line-height: 1.2; }
   .wx-range b { font-weight: 900; color: var(--wx-ink); }
   .wx-feel { font-size: 14.5px; font-weight: 900; color: var(--wx-sub); white-space: nowrap; line-height: 1.25; }
-  .wx-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .wx-chips { display: grid; grid-template-columns: 1.2fr .8fr; gap: 5px; }
   .wx-chip {
     display: flex;
     flex-direction: column;
     gap: 1px;
     min-width: 0;
-    padding: 5px 7px 5px;
+    padding: 4px 7px 5px;
     border-radius: 12px;
     border: 1px solid var(--wx-chip-bd);
     background: var(--wx-chip-bg);
@@ -652,7 +653,7 @@
     line-height: 1.28;
     word-break: keep-all;
   }
-  .wx-chip b { font-weight: 900; color: var(--wx-ink); }
+  .wx-chip b { font-weight: 800; color: var(--wx-ink); }
   .wx-chip-sub { font-size: 13px; font-weight: 800; color: var(--wx-chip-ink); line-height: 1.3; }
   .wx-warn {
     grid-column: 1 / -1;
@@ -681,14 +682,15 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    margin: 0;
-    padding: 3px 0;
+    min-height: 44px;
+    margin: -6px 0 -6px -8px;
+    padding: 8px;
     border: 0;
     background: transparent;
     color: var(--accent);
     font-family: inherit;
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.25;
     cursor: pointer;
@@ -740,12 +742,12 @@
   }
   /* ── 여수 물때 (여수 기준 · 국립해양조사원 조석예보 · 8물때식) ── */
   .wx-tide {
-    margin-top: 2px;
-    padding-top: 8px;
+    margin-top: 0;
+    padding-top: 6px;
     border-top: 1px dashed var(--wx-chip-bd);
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
   }
   .wx-tide-head {
     display: flex;
@@ -768,7 +770,7 @@
   .wx-tide-lunar {
     flex: none;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 800;
     color: var(--wx-chip-ink);
     background: var(--wx-chip-bg);
     border: 1px solid var(--wx-chip-bd);
@@ -788,7 +790,7 @@
   }
   .wx-tide-k {
     font-size: 15px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     color: var(--wx-chip-ink);
     white-space: nowrap;
@@ -817,7 +819,7 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 3px 8px;
+    gap: 0 8px;
     font-size: 12.5px;
     font-weight: 800;
     line-height: 1.35;
@@ -826,12 +828,19 @@
   }
   .wx-tide-source { margin: 0; }
   .wx-tide-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -12px -6px -12px auto;
+    padding: 0 6px;
     color: var(--accent);
-    font-weight: 900;
+    font-weight: 800;
     text-decoration: underline;
     text-underline-offset: 2px;
     white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
   }
+  .wx-tide-link:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   @media (min-width: 700px) {
     .card.wx-card { padding: 13px 18px 12px 25px; }
   }
@@ -878,11 +887,11 @@
   .t-badge:active { transform: scale(.98); filter: brightness(.95); }
   .t-ktx { --tb-bg: #DCE9FF; --tb-bd: #1D4ED8; --tb-ink: #12307C; --tb-shadow: rgba(29, 78, 216, .22); }
   .t-air { --tb-bg: #D6F1FF; --tb-bd: #0284C7; --tb-ink: #07547F; --tb-shadow: rgba(2, 132, 199, .22); }
-  .t-bus { --tb-bg: #D7F8E1; --tb-bd: #15803D; --tb-ink: #14532D; --tb-shadow: rgba(21, 128, 61, .22); }
+  .t-bus { --tb-bg: #D4F3ED; --tb-bd: #0E8F7A; --tb-ink: #0A4A42; --tb-shadow: rgba(14, 143, 122, .22); }
   @media (prefers-color-scheme: dark) {
     .t-ktx { --tb-bg: #13294F; --tb-bd: #5B8DEF; --tb-ink: #D6E4FF; --tb-shadow: rgba(0, 0, 0, .45); }
     .t-air { --tb-bg: #0B2F44; --tb-bd: #38BDF8; --tb-ink: #BAE6FD; --tb-shadow: rgba(0, 0, 0, .45); }
-    .t-bus { --tb-bg: #0C3320; --tb-bd: #34D399; --tb-ink: #BBF7D0; --tb-shadow: rgba(0, 0, 0, .45); }
+    .t-bus { --tb-bg: #0B3330; --tb-bd: #2DD4BF; --tb-ink: #B8F5EC; --tb-shadow: rgba(0, 0, 0, .45); }
   }
   .transit-hint {
     margin: 0;
@@ -897,7 +906,7 @@
   /* ── 남해 생활 · 편의 (4종 슬림 버튼 + 시트) ── */
   .life-card {
     gap: 10px;
-    padding: 16px 14px 16px;
+    padding: 18px 16px 18px 18px;
   }
   .life-head {
     display: flex;
@@ -909,7 +918,7 @@
   .life-card .life-title {
     margin: 0;
     min-width: 0;
-    font-size: clamp(17px, 4.8vw, 20px);
+    font-size: 20.5px;
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.25;
@@ -934,7 +943,7 @@
     min-width: 0;
   }
   .life-btn {
-    --lb-accent: #60A5FA;
+    --lb-accent: linear-gradient(90deg, #38BDF8 0%, #60A5FA 100%);
     position: relative;
     overflow: hidden;
     display: flex;
@@ -950,7 +959,7 @@
     color: #FFFFFF;
     font-family: inherit;
     font-size: clamp(13.5px, 3.75vw, 15.5px);
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.02em;
     line-height: 1.2;
     text-align: center;
@@ -976,10 +985,8 @@
   .life-btn .lb-ic { font-size: 19px; line-height: 1.1; }
   .life-btn:active { transform: scale(.98); filter: brightness(1.1); }
   .life-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-  .lb-phone { --lb-accent: #FF8A7A; }
-  .lb-wedding { --lb-accent: #FFD166; }
-  .lb-market { --lb-accent: #4ADE80; }
-  .lb-park { --lb-accent: #7DD3FC; }
+  /* 4색 밑줄 → 파랑·하늘 1계열로 통일 */
+  .lb-phone, .lb-wedding, .lb-market, .lb-park { --lb-accent: linear-gradient(90deg, #38BDF8 0%, #60A5FA 100%); }
   @media (prefers-color-scheme: dark) {
     .life-btn {
       border-color: rgba(160, 210, 240, .36);
@@ -1259,7 +1266,7 @@
     border-radius: 999px;
     background: var(--accent-deep);
     color: #FFFFFF;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 900;
     line-height: 1.4;
     vertical-align: 1px;
@@ -1274,9 +1281,9 @@
   .news-card {
     position: relative;
     overflow: hidden;
-    gap: 10px;
-    padding: 18px 16px 18px 22px;
-    border: 2.5px solid var(--news-bd);
+    gap: 8px;
+    padding: 18px 16px 18px 18px;
+    border: 2px solid var(--news-bd);
     border-radius: 22px;
     background: linear-gradient(180deg, var(--news-soft) 0%, var(--card) 46%);
     box-shadow: 0 10px 24px var(--news-shadow), 0 2px 6px rgba(0, 34, 44, .08);
@@ -1287,7 +1294,7 @@
     left: 0;
     top: 0;
     bottom: 0;
-    width: 9px;
+    width: 8px;
     background: var(--news-bd);
     pointer-events: none;
   }
@@ -1299,15 +1306,16 @@
   }
   .news-kicker {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 20.5px;
     font-weight: 900;
-    letter-spacing: -.01em;
-    line-height: 1.2;
-    color: var(--news-chip-ink);
-    background: var(--news-chip-bg);
-    border-radius: 999px;
-    padding: 7px 13px;
-    box-shadow: 0 4px 10px var(--news-shadow);
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    color: var(--ink);
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    word-break: keep-all;
   }
   .news-guide {
     margin: 0;
@@ -1321,10 +1329,40 @@
   .news-item {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 12px 0 2px;
+    gap: 4px;
+    padding: 7px 0 2px;
     border-top: 1px solid var(--line);
   }
+  /* 접힌 소식 더 보기 (4~6번째) */
+  .news-more { display: flex; flex-direction: column; gap: 10px; }
+  .news-more[hidden] { display: none; }
+  .news-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 2px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--news-bd);
+    background: var(--news-show-bg);
+    color: var(--news-show-ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .news-more-btn:active { transform: scale(.985); filter: brightness(.97); }
+  .news-more-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .news-more-caret { display: inline-block; font-size: 14px; transition: transform .15s ease; }
+  .news-more-btn[aria-expanded="true"] .news-more-caret { transform: rotate(180deg); }
   .news-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1333,10 +1371,10 @@
   }
   .news-tag {
     font-size: 13.5px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.2;
-    padding: 5px 11px;
+    padding: 4px 10px;
     border-radius: 999px;
     color: var(--news-chip-ink);
     background: var(--news-chip-bg);
@@ -1366,7 +1404,7 @@
     font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.2;
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
     color: var(--news-date-ink);
     background: var(--news-date-bg);
@@ -1377,16 +1415,16 @@
     font-size: clamp(17.5px, 4.9vw, 20px);
     font-weight: 900;
     letter-spacing: -.02em;
-    line-height: 1.35;
+    line-height: 1.3;
     color: var(--ink);
     word-break: keep-all;
   }
   .news-summary {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 14.5px;
     font-weight: 700;
     letter-spacing: -.01em;
-    line-height: 1.55;
+    line-height: 1.45;
     color: var(--news-text);
     word-break: keep-all;
   }
@@ -1395,12 +1433,12 @@
     font-size: 13.5px;
     font-weight: 700;
     letter-spacing: -.01em;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--news-src);
   }
   .news-sunrise {
     margin: 2px 0 0;
-    padding: 9px 12px 10px;
+    padding: 0 12px;
     border: 1px solid var(--news-ann-bd);
     border-radius: 14px;
     background: var(--news-ann-bg);
@@ -1411,21 +1449,52 @@
     color: var(--news-ann-ink);
     word-break: keep-all;
   }
-  .news-sunrise b { font-weight: 900; color: var(--ink); }
+  .news-sunrise summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 0;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .news-sunrise summary::-webkit-details-marker { display: none; }
+  .news-sunrise summary:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; border-radius: 8px; }
+  .news-sunrise .ns-caret {
+    flex: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--news-ann-ink);
+    transition: transform .15s ease;
+  }
+  .news-sunrise[open] .ns-caret { transform: rotate(180deg); }
+  .news-sunrise-body { margin: 0; padding: 0 0 10px; }
+  .news-sunrise b { font-weight: 800; color: var(--ink); }
   .news-sunrise a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    margin: -12px 0;
+    vertical-align: middle;
     color: var(--ink);
-    font-weight: 900;
+    font-weight: 800;
     text-decoration: underline;
     text-underline-offset: 2px;
+    -webkit-tap-highlight-color: transparent;
   }
+  .news-sunrise a:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; border-radius: 8px; }
 
   /* ── 남해 쇼츠·영상 (큐레이션 자리 — 영상 0개 대기 상태) ── */
   .shorts-card {
     position: relative;
     overflow: hidden;
     gap: 10px;
-    padding: 16px 16px 16px 22px;
-    border: 2.5px solid var(--shorts-bd);
+    padding: 18px 16px 18px 18px;
+    border: 2px solid var(--shorts-bd);
     border-radius: 22px;
     background: linear-gradient(180deg, var(--shorts-soft) 0%, var(--card) 46%);
     box-shadow: 0 10px 24px var(--shorts-shadow), 0 2px 6px rgba(0, 34, 44, .08);
@@ -1436,7 +1505,7 @@
     left: 0;
     top: 0;
     bottom: 0;
-    width: 9px;
+    width: 8px;
     background: var(--shorts-bd);
     pointer-events: none;
   }
@@ -1449,7 +1518,7 @@
   }
   .shorts-title {
     margin: 0;
-    font-size: clamp(18px, 5vw, 21px);
+    font-size: 20.5px;
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.3;
@@ -1511,7 +1580,7 @@
     background: var(--shorts-btn-bg);
     color: var(--shorts-btn-ink);
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.2;
     text-decoration: none;
@@ -1581,7 +1650,7 @@
     padding: 8px 9px 10px;
   }
   .short-title {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.35;
@@ -1593,7 +1662,7 @@
     overflow: hidden;
   }
   .short-src {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.3;
     color: var(--shorts-src);
@@ -1603,7 +1672,9 @@
   }
   /* 16:9 가로 영상(일반 유튜브 영상)용 넓은 카드 — 9:16 쇼츠·릴스 카드(.short-card)는 그대로 둡니다. */
   .short-card-wide {
-    flex: 0 0 252px;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
   }
   .short-card-wide .short-thumb {
     aspect-ratio: 16 / 9;
@@ -1758,37 +1829,39 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 1px;
     width: 100%;
-    min-height: 70px;
-    padding: 13px 14px;
+    min-height: 56px;
+    padding: 7px 14px;
     border-radius: 20px;
-    border: 0;
-    background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-mid) 16%, var(--cta-bottom) 100%);
-    color: #FFFFFF;
+    border: 2px solid var(--accent);
+    background: var(--card);
+    color: var(--ink);
     font-family: inherit;
-    box-shadow: 0 12px 26px var(--cta-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
+    box-shadow: 0 6px 16px rgba(10, 94, 158, .14), inset 0 1px 0 rgba(255, 255, 255, .45);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     transition: transform .15s ease, filter .15s ease;
   }
-  .install-cta:active { transform: scale(.985); filter: brightness(.96); }
+  .install-cta:active { transform: scale(.985); filter: brightness(.97); }
   .install-cta-main {
-    font-size: clamp(20px, 5.6vw, 24px);
+    font-size: 18px;
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.2;
-    color: #FFFFFF;
-    text-shadow: 0 2px 3px rgba(92, 24, 0, .55);
+    color: var(--accent-deep);
+    text-align: center;
+    word-break: keep-all;
   }
   .install-cta-sub {
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 700;
     letter-spacing: -.01em;
-    line-height: 1.3;
-    color: #FFF4E8;
-    text-shadow: 0 1px 2px rgba(92, 24, 0, .55);
+    line-height: 1.25;
+    color: var(--sub);
+    text-align: center;
+    word-break: keep-all;
   }
   .install-cta[hidden] { display: none; }
   .install-cta:focus-visible,
@@ -2052,7 +2125,7 @@
       <span id="wxToggleLabel">시간대별 강수 보기</span><span class="wx-caret" aria-hidden="true">⌄</span>
     </button>
     <div class="wx-hourly" id="wxHourly" hidden></div>
-    <p class="wx-foot">남해 기준 · 해안·산지·능선에 따라 체감·바람 차이 있음 <span class="wx-nw">· Open-Meteo</span></p>
+    <p class="wx-foot">해안·산지에 따라 체감·바람 차이 <span class="wx-nw">· Open-Meteo</span></p>
     <div class="wx-tide" id="wxTide" aria-label="여수 물때 · 오늘 만조·간조">
       <div class="wx-tide-head">
         <h3 class="wx-tide-title">🌊 여수 물때<span id="wxTideName"></span></h3>
@@ -2105,7 +2178,7 @@
   </section>
 
   <section class="card" aria-label="교통 시간표 바로가기">
-    <h2>🚄 ✈️ 🚌 교통 시간표 바로가기</h2>
+    <h2>🚌 교통 시간표 바로가기</h2>
     <p class="transit-date" id="todayNote">오늘 기준 시간표</p>
     <div class="transit-badges">
       <a data-hp-clk="clk_traffic" class="t-badge t-ktx" href="./traffic.html#ktx">🚄 서울↔KTX↔남해</a>
@@ -2131,7 +2204,7 @@
 
   <section class="card news-card" aria-label="남해 소식">
     <div class="news-head">
-      <p class="news-kicker">📰 남해 소식</p>
+      <h2 class="news-kicker">📰 남해 소식</h2>
     </div>
     <article class="news-item">
       <div class="news-meta">
@@ -2149,8 +2222,11 @@
       </div>
       <h3 class="news-title">제23회 상주 해넘이·해맞이 &amp; 물메기축제</h3>
       <p class="news-summary">12월 31일 오후 4시 상주은모래비치에서 식전공연·자정 불꽃놀이가 열리고, 1월 1일 아침에는 상주 해양레저스테이션·돌제 일원에서 해맞이(07:20~07:50 관람, 일출 예상 07:36)와 떡국 나눔이 이어집니다. 물메기탕·전·회 먹거리와 시금치·유자청·건멸치 특산물 부스도 운영됩니다.</p>
-      <p class="news-sunrise"><b>그 외 해맞이 명소</b> · 2027년 1월 1일 일출 예상 07:36 (여명 07:08, 해발 0m 기준)<br>
+      <details class="news-sunrise">
+        <summary><span><b>그 외 해맞이 명소</b> · 1월 1일 일출 07:36</span><span class="ns-caret" aria-hidden="true">⌄</span></summary>
+        <p class="news-sunrise-body">2027년 1월 1일 · 여명 07:08, 해발 0m 기준<br>
         <b>물미해안전망대·설리스카이워크</b>(1/1 오전 6시~오후 3시 특별 개장) · <b>금산 보리암</b>(산 위라 몇 분 더 빠름, 새벽 버스 <a href="tel:055-862-6500">055-862-6500</a> 확인) · <b>가천다랭이마을</b>(세부 식순 <a href="tel:055-860-8601">055-860-8601</a> 확인) · <b>미조항</b></p>
+      </details>
       <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이 · 남해관광문화재단·한국천문연구원 기준</p>
     </article>
     <article class="news-item">
@@ -2162,33 +2238,38 @@
       <p class="news-summary">물미해안전망대·설리스카이워크·독일마을 기념품점이 12월 25일 정상 운영(09~18시)하고, 두 전망 시설은 1월 1일 일출 관람객을 위해 조기 개장(06~15시)합니다. 독일마을 기념품점은 12월 31일까지 최대 30%+ 할인과 금액별 사은품을 제공합니다.</p>
       <p class="news-src">출처: 남해관광문화재단·뉴스핌</p>
     </article>
-    <article class="news-item">
-      <div class="news-meta">
-        <span class="news-tag news-tag-show">전시</span>
-        <span class="news-date">~12.31</span>
-      </div>
-      <h3 class="news-title">바래길 작은미술관 「남해사람(人)」 개인전</h3>
-      <p class="news-summary">12월 2일부터 31일까지 바래길 작은미술관에서 하미경 서양화가의 제16회 개인전이 열립니다. 남해의 풍경과 그 안에서 살아가는 사람들의 이야기를 담은 유화 30여 점을 감상할 수 있습니다.</p>
-      <p class="news-src">출처: 남해군 보도자료</p>
-    </article>
-    <article class="news-item">
-      <div class="news-meta">
-        <span class="news-tag news-tag-warn">주의</span>
-        <span class="news-date">2026.12.20</span>
-      </div>
-      <h3 class="news-title">남해읍 화전로 일원 '떴다방' 형태 판매장 주의</h3>
-      <p class="news-summary">사은품·경품을 내세운 방문판매장이 12월 19일부터 운영되면서 남해군·보건소·경찰이 합동 점검과 마을방송, 24일까지 예방 캠페인을 진행 중입니다. 허위·과장 광고나 고가 구매 유도 피해가 우려될 경우 군청 경제과나 읍·면 행정복지센터 전담 신고 창구로 알리세요.</p>
-      <p class="news-src">출처: 경남일보 (김윤관 기자)</p>
-    </article>
-    <article class="news-item">
-      <div class="news-meta">
-        <span class="news-tag">축제</span>
-        <span class="news-date">2026.12.18~19</span>
-      </div>
-      <h3 class="news-title">제3회 남해 보물초 시금치축제 성료</h3>
-      <p class="news-summary">이동면 일원(행정복지센터 주차장·동남해농협 농산물집하장)에서 열렸습니다. 5분 300g '묶음 명인전'과 8m 초대형 보물초 김밥 나누기, 보물초 토크쇼, 달빛 장터·야간 걷기 등이 진행됐습니다.</p>
-      <p class="news-src">출처: 남해군 보도자료</p>
-    </article>
+    <div class="news-more" id="newsMore" hidden>
+      <article class="news-item">
+        <div class="news-meta">
+          <span class="news-tag news-tag-show">전시</span>
+          <span class="news-date">~12.31</span>
+        </div>
+        <h3 class="news-title">바래길 작은미술관 「남해사람(人)」 개인전</h3>
+        <p class="news-summary">12월 2일부터 31일까지 바래길 작은미술관에서 하미경 서양화가의 제16회 개인전이 열립니다. 남해의 풍경과 그 안에서 살아가는 사람들의 이야기를 담은 유화 30여 점을 감상할 수 있습니다.</p>
+        <p class="news-src">출처: 남해군 보도자료</p>
+      </article>
+      <article class="news-item">
+        <div class="news-meta">
+          <span class="news-tag news-tag-warn">주의</span>
+          <span class="news-date">2026.12.20</span>
+        </div>
+        <h3 class="news-title">남해읍 화전로 일원 '떴다방' 형태 판매장 주의</h3>
+        <p class="news-summary">사은품·경품을 내세운 방문판매장이 12월 19일부터 운영되면서 남해군·보건소·경찰이 합동 점검과 마을방송, 24일까지 예방 캠페인을 진행 중입니다. 허위·과장 광고나 고가 구매 유도 피해가 우려될 경우 군청 경제과나 읍·면 행정복지센터 전담 신고 창구로 알리세요.</p>
+        <p class="news-src">출처: 경남일보 (김윤관 기자)</p>
+      </article>
+      <article class="news-item">
+        <div class="news-meta">
+          <span class="news-tag">축제</span>
+          <span class="news-date">2026.12.18~19</span>
+        </div>
+        <h3 class="news-title">제3회 남해 보물초 시금치축제 성료</h3>
+        <p class="news-summary">이동면 일원(행정복지센터 주차장·동남해농협 농산물집하장)에서 열렸습니다. 5분 300g '묶음 명인전'과 8m 초대형 보물초 김밥 나누기, 보물초 토크쇼, 달빛 장터·야간 걷기 등이 진행됐습니다.</p>
+        <p class="news-src">출처: 남해군 보도자료</p>
+      </article>
+    </div>
+    <button type="button" class="news-more-btn" id="newsMoreBtn" aria-expanded="false" aria-controls="newsMore">
+      <span id="newsMoreLabel">📰 소식 3건 더 보기</span><span class="news-more-caret" aria-hidden="true">⌄</span>
+    </button>
   </section>
 
   <!-- 🎬 남해 쇼츠·영상 — 영상 카드가 쌓이는 자리.
@@ -3146,6 +3227,21 @@
     badgeOf: badgeOf,
     seasonOf: seasonOf
   };
+})();
+</script>
+<script>
+/* ── 남해 소식: 상위 3건 기본 표시, 나머지 3건 접기/펼치기 ── */
+(function () {
+  var btn = document.getElementById('newsMoreBtn');
+  var box = document.getElementById('newsMore');
+  var label = document.getElementById('newsMoreLabel');
+  if (!btn || !box || !label) return;
+  btn.addEventListener('click', function () {
+    var open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    label.textContent = open ? '📰 소식 접기' : '📰 소식 3건 더 보기';
+  });
 })();
 </script>
 <!-- HP_COUNTER_START pv_hanpan -->
