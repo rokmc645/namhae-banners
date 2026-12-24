@@ -655,6 +655,37 @@
   }
   .wx-chip b { font-weight: 800; color: var(--wx-ink); }
   .wx-chip-sub { font-size: 13px; font-weight: 800; color: var(--wx-chip-ink); line-height: 1.3; }
+  /* 12시간 강수량: 지난 12시간 · 앞으로 12시간 (KST 기준) */
+  .wx-rain12 {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 3px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--wx-chip-bd);
+  }
+  .wx-r12-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    line-height: 1.25;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .wx-r12-k {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--wx-chip-ink);
+  }
+  .wx-chip .wx-r12-v {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    color: var(--wx-ink);
+  }
+  .wx-chip.wx-wind { justify-content: center; }
   .wx-warn {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -2127,6 +2158,10 @@
       <div class="wx-chip wx-rain" id="wxRainChip">
         <b id="wxRainMain">💧 강수 확인 중</b>
         <span class="wx-chip-sub" id="wxRainSub">–</span>
+        <span class="wx-rain12" id="wxRain12">
+          <span class="wx-r12-row"><span class="wx-r12-k">지난 12시간</span><b class="wx-r12-v" id="wxRainPast">–</b></span>
+          <span class="wx-r12-row"><span class="wx-r12-k">앞으로 12시간</span><b class="wx-r12-v" id="wxRainNext">–</b></span>
+        </span>
       </div>
       <div class="wx-chip wx-wind" id="wxWindChip">
         <b id="wxWindMain">🌬 바람 확인 중</b>
@@ -2831,14 +2866,28 @@
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'
     + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m'
     + '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max'
-    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=1';
+    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_hours=24&forecast_hours=24';
   var DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  /* 한국시간(KST, UTC+9)은 서머타임이 없어 고정 오프셋으로 계산 — 브라우저 타임존과 무관 */
+  var KST_OFF = 9 * 3600 * 1000, HOUR_MS = 3600 * 1000, DAY_MS = 24 * HOUR_MS;
+  function kstWallMs() { return Date.now() + KST_OFF; }
+  /* Open-Meteo hourly.time ('2026-12-25T06:00', timezone=Asia/Seoul) → KST 벽시계 밀리초 */
+  function parseKstTime(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return NaN;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], 0);
+  }
+  function kstDayStr(wall) {
+    var d = new Date(wall);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
 
   function el(id) { return document.getElementById(id); }
   var dateEl = el('wxDate'), refreshBtn = el('wxRefresh'), iconEl = el('wxIcon'), tempEl = el('wxTemp'),
       condEl = el('wxCond'), rangeEl = el('wxRange'), feelEl = el('wxFeel'),
       rainMain = el('wxRainMain'), rainSub = el('wxRainSub'),
+      rainPastEl = el('wxRainPast'), rainNextEl = el('wxRainNext'),
       windChip = el('wxWindChip'), windMain = el('wxWindMain'), windSub = el('wxWindSub'),
       warnChip = el('wxWarnChip'), toggleBtn = el('wxToggle'), toggleLabel = el('wxToggleLabel'),
       hourlyEl = el('wxHourly');
@@ -2920,8 +2969,12 @@
   function render(d) {
     var cur = d.current || {};
     var daily = d.daily || {};
-    var hi = daily.temperature_2m_max ? daily.temperature_2m_max[0] : null;
-    var lo = daily.temperature_2m_min ? daily.temperature_2m_min[0] : null;
+    var nowWall = kstWallMs();
+    var todayStr = kstDayStr(nowWall);
+    var dayIdx = (daily.time && daily.time.indexOf) ? daily.time.indexOf(todayStr) : -1;
+    if (dayIdx < 0) dayIdx = 0;
+    var hi = daily.temperature_2m_max ? daily.temperature_2m_max[dayIdx] : null;
+    var lo = daily.temperature_2m_min ? daily.temperature_2m_min[dayIdx] : null;
     var w = wmo(cur.weather_code, cur.is_day);
 
     iconEl.textContent = w.i;
@@ -2929,33 +2982,46 @@
     condEl.textContent = w.t;
     rangeEl.innerHTML = '최저 <b>' + deg(lo) + '</b> / 최고 <b>' + deg(hi) + '</b>';
     feelEl.textContent = '체감 ' + deg(cur.apparent_temperature);
-    setDate(daily.time && daily.time[0]);
+    setDate(daily.time && daily.time[dayIdx]);
 
-    /* 시간대별 강수 (오늘 24시간) */
+    /* 시간대별 강수 (오늘 24시간 · KST) + 지난/앞으로 12시간 강수량 */
     var hourly = d.hourly || {};
     var times = hourly.time || [];
     var probs = hourly.precipitation_probability || [];
     var precs = hourly.precipitation || [];
     var hrs = [];
-    for (var i = 0; i < times.length && i < 24; i++) {
-      var h = parseInt(String(times[i]).slice(11, 13), 10);
-      if (isNaN(h)) h = i;
-      hrs.push({ h: h, pp: num(probs[i]) ? probs[i] : 0, pr: num(precs[i]) ? precs[i] : 0 });
+    var dayStart = nowWall - (nowWall % DAY_MS);
+    var pastSum = 0, pastN = 0, nextSum = 0, nextN = 0;
+    for (var i = 0; i < times.length; i++) {
+      var t = parseKstTime(times[i]);
+      if (isNaN(t)) continue;
+      var pp = num(probs[i]) ? probs[i] : 0;
+      var hasPr = num(precs[i]);
+      var pr = hasPr ? precs[i] : 0;
+      /* Open-Meteo hourly precipitation은 '직전 1시간(그 시각까지)' 합계 →
+         (지금−12h, 지금] 이 지난 12시간, (지금, 지금+12h] 가 앞으로 12시간 */
+      if (t > nowWall - 12 * HOUR_MS && t <= nowWall) { if (hasPr) { pastSum += pr; pastN++; } }
+      else if (t > nowWall && t <= nowWall + 12 * HOUR_MS) { if (hasPr) { nextSum += pr; nextN++; } }
+      if (t >= dayStart && t < dayStart + DAY_MS && hrs.length < 24) {
+        var h = parseInt(String(times[i]).slice(11, 13), 10);
+        if (isNaN(h)) h = hrs.length;
+        hrs.push({ h: h, pp: pp, pr: pr });
+      }
     }
-    var maxProb = (daily.precipitation_probability_max && num(daily.precipitation_probability_max[0]))
-      ? daily.precipitation_probability_max[0]
+    if (rainPastEl) rainPastEl.textContent = pastN ? pastSum.toFixed(1) + 'mm' : '–';
+    if (rainNextEl) rainNextEl.textContent = nextN ? nextSum.toFixed(1) + 'mm' : '–';
+    var maxProb = (daily.precipitation_probability_max && num(daily.precipitation_probability_max[dayIdx]))
+      ? daily.precipitation_probability_max[dayIdx]
       : hrs.reduce(function (m, x) { return Math.max(m, x.pp); }, 0);
-    var sum = (daily.precipitation_sum && num(daily.precipitation_sum[0])) ? daily.precipitation_sum[0] : 0;
     /* 비 시작/종료 시각은 거짓예보를 막기 위해 안전 기준(확률 30% 이상 또는 0.5mm 이상)만 사용 */
     var wet = hrs.filter(function (x) { return x.pp >= 30 || x.pr >= 0.5; });
-    var mmTxt = sum >= 0.05 ? sum.toFixed(1) + 'mm' : '0mm';
 
     if (!wet.length) {
       rainMain.textContent = '💧 강수 없음';
-      rainSub.textContent = '최대 ' + Math.round(maxProb) + '% · ' + mmTxt;
+      rainSub.textContent = '최대 ' + Math.round(maxProb) + '%';
     } else {
       var first = wet[0], last = wet[wet.length - 1];
-      var nowH = new Date().getHours();
+      var nowH = new Date(nowWall).getUTCHours();
       var startTxt, stopTxt = '';
       if (nowH > last.h) {
         startTxt = '비 예상 시간대 지남';
@@ -2967,15 +3033,15 @@
       var stopH = last.h + 1;
       if (nowH <= last.h && stopH <= 23) stopTxt = ' · ' + stopH + '시 무렵 그침';
       rainMain.textContent = '💧 강수 최대 ' + Math.round(maxProb) + '%';
-      rainSub.textContent = startTxt + stopTxt + ' · ' + mmTxt;
+      rainSub.textContent = startTxt + stopTxt;
     }
 
     /* 바람 */
     var dir = dirKo(cur.wind_direction_10m);
     var ws = num(cur.wind_speed_10m) ? cur.wind_speed_10m
-      : (daily.wind_speed_10m_max ? daily.wind_speed_10m_max[0] : null);
-    var gustMax = (daily.wind_gusts_10m_max && num(daily.wind_gusts_10m_max[0]))
-      ? daily.wind_gusts_10m_max[0]
+      : (daily.wind_speed_10m_max ? daily.wind_speed_10m_max[dayIdx] : null);
+    var gustMax = (daily.wind_gusts_10m_max && num(daily.wind_gusts_10m_max[dayIdx]))
+      ? daily.wind_gusts_10m_max[dayIdx]
       : (num(cur.wind_gusts_10m) ? cur.wind_gusts_10m : null);
     windMain.textContent = '🌬 ' + (dir ? dir + ' ' : '') + f1(ws) + ' m/s';
     windSub.textContent = '돌풍 최대 ' + f1(gustMax) + ' m/s';
@@ -3004,6 +3070,8 @@
     condEl.textContent = '지금은 날씨를 불러오지 못했어요';
     rainMain.textContent = '💧 강수 –';
     rainSub.textContent = '↻ 새로고침을 눌러 다시 불러오기';
+    if (rainPastEl) rainPastEl.textContent = '–';
+    if (rainNextEl) rainNextEl.textContent = '–';
     windMain.textContent = '🌬 바람 –';
     windSub.textContent = '–';
     warnChip.hidden = true;
