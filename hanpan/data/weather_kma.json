@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T05:17:18+09:00",
+ "updatedAt": "2026-12-26T06:17:18+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -34,27 +34,27 @@
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2026-12-26 05:12",
+  "time": "2026-12-26 06:12",
   "temp": -2.8,
-  "feelsLike": -7.7,
-  "windSpeed": 3.9,
+  "feelsLike": -8.0,
+  "windSpeed": 4.3,
   "windDir": "북서",
-  "gust": 6.3,
-  "humidity": 48,
+  "gust": 7.3,
+  "humidity": 49,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
   "rainDay": null,
   "precip": "X"
  },
  "now": {
-  "obsTime": "2026-12-26 05:12",
+  "obsTime": "2026-12-26 06:12",
   "fcstTime": "2026-12-26T07:00",
   "temp": -2.8,
-  "feelsLike": -7.7,
-  "windSpeed": 3.9,
+  "feelsLike": -8.0,
+  "windSpeed": 4.3,
   "windDir": "북서",
-  "gust": 6.3,
-  "humidity": 48,
+  "gust": 7.3,
+  "humidity": 49,
   "sky": 1,
   "skyText": "맑음",
   "pty": 0,
@@ -65,7 +65,7 @@
  },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2026-12-26 05:12",
+  "obsTime": "2026-12-26 06:12",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
