@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "남해 겨울 노지시금치 — 보물섬팜 · 대표 정미화",
+  "short_name": "보물섬팜",
+  "description": "남해 겨울 노지시금치 3·5·8·10kg · 택배비 포함 — 보물섬팜 (대표 정미화)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?v=20261226",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0E4D2B",
+  "background_color": "#0E4D2B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
