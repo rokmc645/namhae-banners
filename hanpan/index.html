@@ -1532,6 +1532,16 @@
     padding: 7px 0 2px;
     border-top: 1px solid var(--line);
   }
+  /* 맨 위 행사 1줄 — 경조사·모임·체육 소식으로 이동 */
+  a.news-item.news-link {
+    text-decoration: none;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  a.news-item.news-link:active { filter: brightness(.96); }
+  a.news-item.news-link:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; border-radius: 10px; }
+  a.news-item.news-link .news-src { color: var(--accent-deep); }
   /* 접힌 소식 더 보기 (4~6번째) */
   .news-more { display: flex; flex-direction: column; gap: 10px; }
   .news-more[hidden] { display: none; }
@@ -2410,6 +2420,15 @@
     <div class="news-head">
       <h2 class="news-kicker">📰 남해 소식</h2>
     </div>
+    <a data-hp-clk="clk_wedding" class="news-item news-link" href="./wedding.html">
+      <div class="news-meta">
+        <span class="news-tag news-tag-good">행사</span>
+        <span class="news-date">12.26(토)</span>
+      </div>
+      <h3 class="news-title">제36회 남해모린내 주말장터</h3>
+      <p class="news-summary">12/26(토) 10~17시 · 다천교차로 창고 안</p>
+      <p class="news-src">오뎅·손두부·계란빵·농산물·나눔코너 · 자세히 보기 →</p>
+    </a>
     <article class="news-item">
       <div class="news-meta">
         <span class="news-tag news-tag-good">좋은소식</span>
