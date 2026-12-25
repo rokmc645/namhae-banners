@@ -2,7 +2,7 @@
  * 남해 한판 — 읽기 도우미 (zoom-helper.js)
  *  1) 🔍 크게 버튼: 페이지 글자 1.28배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
  *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
- *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(56vh)에 맞게 글자 크기를 자동 조절
+ *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(60vh)에 맞게 글자 크기를 자동 조절 (기본 26px·최소 17px)
  * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html
  */
 (function () {
@@ -19,26 +19,28 @@
   var MAX_CHARS = 900;         // 돋보기로 읽을 '영역 전체' 텍스트 최대 길이
   var SHORT_MAX = 14;          // 이 이하 길이의 짧은 줄은 ' · ' 로 이어 붙여 세로 낭비를 줄임
   var MERGED_MAX = 26;         // 이어 붙인 줄의 최대 길이
-  var FONT_MAX = 22;           // 돋보기 글자 최대 크기(px)
-  var FONT_MIN = 14;           // 창에 맞추는 최소 크기(px)
-  var FONT_LH = 1.48;
+  var FONT_MAX = 26;           // 돋보기 글자 최대 크기(px) — 2026-12-25 회장님 '돋보기 선택 시 폰트 좀 더 크게'
+  var FONT_MIN = 17;           // 창에 맞추는 최소 크기(px) — 항상 큼직하고 선명하게
+  var FONT_LH = 1.44;
 
   var largeOn = false;
 
   /* ───────────────────────── 스타일 ───────────────────────── */
   var CSS = [
-    '#nh-zoom-btn{position:fixed;z-index:45;right:12px;bottom:max(14px,env(safe-area-inset-bottom));min-width:44px;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid #FFFFFF;background:#0A4D7A;color:#FFFFFF;font:800 16px/1 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}',
+    '#nh-zoom-btn{position:fixed;z-index:45;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-width:44px;height:42px;padding:0 13px;border-radius:999px;border:2px solid #FFFFFF;background:#0A4D7A;color:#FFFFFF;font:800 15px/1 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.32);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}',
     '#nh-zoom-btn[aria-pressed="true"]{background:#FFE14D;color:#1B1B1B;border-color:#5E5200}',
     '#nh-zoom-btn:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}',
-    'html.nh-has-tabbar #nh-zoom-btn{bottom:calc(74px + env(safe-area-inset-bottom))}',
+    'html.nh-has-tabbar #nh-zoom-btn{bottom:calc(70px + env(safe-area-inset-bottom))}',
+    'body{padding-bottom:84px}',
+    'html.nh-has-tabbar body{padding-bottom:calc(138px + env(safe-area-inset-bottom))}',
+    'html.nh-has-tabbar .app{padding-bottom:0}',
     'html.nh-large .tabbar .tab-btn{min-width:0}',
     'html.nh-large .tabbar .tab-btn>span:not(.tab-badge){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px !important}',
     'html.nh-large body :where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,td,th,span,a,button,strong,em,b,small,figcaption,label,summary){overflow-wrap:anywhere}',
-    '#nh-zpad{display:block;width:1px;height:56px;flex:none;pointer-events:none}',
-    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(94vw,440px);max-height:56vh;box-sizing:border-box;margin:0;padding:8px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
+    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(94vw,440px);max-height:60vh;box-sizing:border-box;margin:0;padding:8px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
     '#nh-lens.on{display:block}',
     '#nh-lens-hint{display:block;margin:0 0 4px;padding:0 0 4px;border-bottom:1.5px solid currentColor;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:11.5px;line-height:1.2;font-weight:700;letter-spacing:-.01em;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:22px;line-height:1.48;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;color:inherit}',
+    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:26px;line-height:1.44;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;color:inherit}',
     'html.nh-lensing,html.nh-lensing *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}'
   ].join('\n');
 
@@ -56,12 +58,6 @@
   btn.setAttribute('aria-label', '글자 크게 보기');
   btn.textContent = '🔍 크게';
   doc.body.appendChild(btn);
-
-  var pad = doc.createElement('div');
-  pad.id = 'nh-zpad';
-  pad.setAttribute('data-nh-ui', '1');
-  pad.setAttribute('aria-hidden', 'true');
-  doc.body.appendChild(pad);
 
   if (doc.querySelector('.tabbar')) root.classList.add('nh-has-tabbar');
 
@@ -387,7 +383,7 @@
     return text;
   }
 
-  /* 창(56vh)에 딱 맞게 글자 크기 자동 조절 → 그래도 넘치면 줄 단위로 잘라 ' …' 표시 */
+  /* 창(60vh)에 딱 맞게 글자 크기 자동 조절 → 그래도 넘치면 줄 단위로 잘라 ' …' 표시 */
   function fitLens(text) {
     lensTextEl.textContent = text;
     var sizes = [];

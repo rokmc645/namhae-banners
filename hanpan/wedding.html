@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-25T16:35:18+09:00">
+<meta name="wedding-built-at" content="2026-12-25T17:20:55+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -594,6 +594,18 @@
   .inv-btn:active { transform: scale(.985); filter: brightness(.96); }
   .inv-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
 
+  .w-priv-note {
+    margin: 2px 0 0;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: var(--note-bg);
+    border: 1px dashed var(--note-bd);
+    color: var(--note-ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
   .w-foot {
     display: flex;
     flex-wrap: wrap;
@@ -821,7 +833,7 @@
     <h2>📣 남해 한판! 남해 제보방</h2>
     <p>남해 한판 오류·추천 장소·소식·경조사 제보방입니다.<br>· 사진제보 : 상호·메뉴판·가격·영업시간 등<br>· 링크(URL): 모바일 청첩장·부고장<br>· 행사: 띠별 연합회·각종 체육행사</p>
     <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 남해 한판! 남해 제보방 열기 ↗</a>
-    <p class="privacy-note"><span aria-hidden="true">🔒</span><span>결혼식 계좌번호·연락처는 신문 광고 원문 그대로 안내하며, 부고의 계좌번호·개인 연락처는 공개하지 않습니다. 결혼식·발인이 마무리되면 해당 시각에 맞춰 안내를 종료합니다.</span></p>
+    <p class="privacy-note"><span aria-hidden="true">🔒</span><span>결혼식 계좌번호·연락처는 신문 광고 원문 그대로 본식 시각부터 2시간까지 안내하고, 그 뒤에는 화면에서 자동으로 가립니다. 부고의 계좌번호·개인 연락처는 공개하지 않으며, 발인 시각이 지나면 안내를 종료합니다.</span></p>
   </section>
 
   <a class="home-btn" href="./">← 남해 한판 첫 페이지로</a>
@@ -890,6 +902,12 @@
     var a = parseISO(fromISO), b = parseISO(toISO);
     if (!a || !b) return null;
     return dayNum(b) - dayNum(a);
+  }
+  /* UTC 밀리초 → '2026.12.25(금) 19:00' (KST) */
+  function fmtKstDateTime(ms) {
+    var d = new Date(ms + 9 * 3600 * 1000);
+    var wd = d.getUTCDay();
+    return d.getUTCFullYear() + '.' + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()) + '(' + WEEK[wd] + ') ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
   }
   function fmtDateLong(iso) {
     var p = parseISO(iso);
@@ -1321,6 +1339,11 @@
           al.appendChild(ai);
         });
         acD.appendChild(al);
+      }
+      /* 공개 기간 안내 — 결혼식 계좌·연락처는 본식 시각 +2시간(event_at)까지 공개 후 화면에서 자동 가림 */
+      var evMs = parseKstIsoMs(w.event_at);
+      if (evMs !== null && (cts.length || accs.length)) {
+        art.appendChild(el('p', 'w-priv-note', '🔒 공개 기간 안내 — 계좌·연락처는 본식 시각 +2시간인 ' + fmtKstDateTime(evMs) + '까지 공개하고, 그 뒤에는 화면에서 자동으로 가려집니다.'));
       }
       var url = String(w.invitation_url || '').trim();
       if (/^https:\/\//i.test(url)) {
