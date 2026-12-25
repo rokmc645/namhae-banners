@@ -1,7 +1,8 @@
 /*!
  * 남해 한판 — 읽기 도우미 (zoom-helper.js)
- *  1) 🔍 크게 버튼: 페이지 글자 1.2배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
- *  2) 한 손가락 260ms 꾹 누르기: 손가락 위 넓은 돋보기 창 (#nh-lens) — 선명한 DOM 글자로 표시
+ *  1) 🔍 크게 버튼: 페이지 글자 1.28배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
+ *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
+ *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(56vh)에 맞게 글자 크기를 자동 조절
  * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html
  */
 (function () {
@@ -12,11 +13,15 @@
   var doc = document;
   var root = doc.documentElement;
   var KEY = 'nh_font_large';   // localStorage 키
-  var SCALE = 1.2;             // '크게' 배율 (글자 크기 × 1.2 — 레이아웃 폭을 넘치지 않는 선)
+  var SCALE = 1.28;            // '크게' 배율 (글자 크기 × 1.28 — 390·360px 가로 넘침 0 확인)
   var HOLD_MS = 260;           // 꾹 누름 판정 시간
   var MOVE_TOL = 10;           // 이 이상 움직이면 스크롤로 보고 꾹 누름 취소
-  var MAX_BLOCK = 240;         // 돋보기로 읽을 텍스트 블록 최대 길이
-  var WINDOW_LEN = 90;         // 긴 글은 손가락 부근 이 길이만 잘라서 표시
+  var MAX_CHARS = 900;         // 돋보기로 읽을 '영역 전체' 텍스트 최대 길이
+  var SHORT_MAX = 14;          // 이 이하 길이의 짧은 줄은 ' · ' 로 이어 붙여 세로 낭비를 줄임
+  var MERGED_MAX = 26;         // 이어 붙인 줄의 최대 길이
+  var FONT_MAX = 22;           // 돋보기 글자 최대 크기(px)
+  var FONT_MIN = 14;           // 창에 맞추는 최소 크기(px)
+  var FONT_LH = 1.48;
 
   var largeOn = false;
 
@@ -26,10 +31,14 @@
     '#nh-zoom-btn[aria-pressed="true"]{background:#FFE14D;color:#1B1B1B;border-color:#5E5200}',
     '#nh-zoom-btn:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}',
     'html.nh-has-tabbar #nh-zoom-btn{bottom:calc(74px + env(safe-area-inset-bottom))}',
+    'html.nh-large .tabbar .tab-btn{min-width:0}',
+    'html.nh-large .tabbar .tab-btn>span:not(.tab-badge){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px !important}',
+    'html.nh-large body :where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,td,th,span,a,button,strong,em,b,small,figcaption,label,summary){overflow-wrap:anywhere}',
     '#nh-zpad{display:block;width:1px;height:56px;flex:none;pointer-events:none}',
-    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(92vw,420px);max-height:180px;box-sizing:border-box;margin:0;padding:10px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
+    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(94vw,440px);max-height:56vh;box-sizing:border-box;margin:0;padding:8px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
     '#nh-lens.on{display:block}',
-    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:22px;line-height:1.42;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;color:inherit}',
+    '#nh-lens-hint{display:block;margin:0 0 4px;padding:0 0 4px;border-bottom:1.5px solid currentColor;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:11.5px;line-height:1.2;font-weight:700;letter-spacing:-.01em;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:22px;line-height:1.48;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;color:inherit}',
     'html.nh-lensing,html.nh-lensing *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}'
   ].join('\n');
 
@@ -62,7 +71,7 @@
     btn.textContent = largeOn ? '🔍 원래 크기' : '🔍 크게';
   }
 
-  /* ── 글자 확대: 글자가 직접 들어 있는 요소마다 계산된 font-size × 1.2 ── */
+  /* ── 글자 확대: 글자가 직접 들어 있는 요소마다 계산된 font-size × SCALE ── */
   var SKIP_TAGS = {
     SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1, META: 1, LINK: 1, TITLE: 1,
     BR: 1, HR: 1, IMG: 1, SVG: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, IFRAME: 1, OBJECT: 1,
@@ -183,7 +192,7 @@
   try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
   if (saved) setLarge(true);
 
-  /* ───────────────────────── 한 손가락 꾹 · 넓은 돋보기 ───────────────────────── */
+  /* ───────────────────────── 한 손가락 꾹 · 영역 전체 확대 돋보기 ───────────────────────── */
   var lens = null;
   var lensTextEl = null;
   var st = { id: null, x: 0, y: 0, lx: 0, ly: 0, timer: 0, active: false, lastKey: '' };
@@ -196,27 +205,38 @@
     lens.id = 'nh-lens';
     lens.setAttribute('data-nh-ui', '1');
     lens.setAttribute('aria-hidden', 'true');
+    lens.setAttribute('role', 'status');
+    var hint = doc.createElement('span');
+    hint.id = 'nh-lens-hint';
+    hint.textContent = '터치한 영역 전체 확대 · 손 떼면 닫힘';
+    lens.appendChild(hint);
     lensTextEl = doc.createElement('p');
     lensTextEl.id = 'nh-lens-text';
     lens.appendChild(lensTextEl);
     doc.body.appendChild(lens);
   }
 
-  function normText(s) {
-    return String(s || '').replace(/\u00a0/g, ' ')
-      .split(/\n+/)
-      .map(function (l) { return l.replace(/[ \t]+/g, ' ').trim(); })
-      .filter(Boolean)
-      .join('\n');
+  var SYMBOL_ONLY = /^[\s\u00b7\u2022\u2026\u2190-\u21ff\u25b2-\u25ff\u23cf\u2318\u2303\u2304\u2039\u203a\-\u2013\u2014|]+$/;
+
+  /* 글자(숫자·영문·한글) 없이 이모지·기호만 있는 줄인지 */
+  function isEmojiish(s) { return !/[0-9A-Za-z\uac00-\ud7a3]/.test(s); }
+
+  /* 돋보기로 보여 줄 '영역 전체' 컨테이너 후보 */
+  var CARD_SEL = [
+    'article', '.w-card', '.closed-card', '.app-card', '.place-card', '.rcard', '.bus-card',
+    '.st', '.card:not(.filters)', '.news-item', '.wx-card', '.wx-box', '.life-card', '.tr-card',
+    '.tr-row', '.tide-row', '.wx-tide-row', '.pick-item', '.type-item', '.short-card',
+    '.pk-item', '.season-item', '.tel-row', '.row', '.kv'
+  ].join(',');
+  var CONTROL_SEL = 'button, a, summary, li, tr, dt, dd, h1, h2, h3, h4, h5, h6, label, figcaption, blockquote, caption, legend, td, th';
+
+  function matches(el, sels) {
+    try { return !!(el.matches && el.matches(sels)); } catch (e) { return false; }
   }
+  function isCardish(el) { return matches(el, CARD_SEL); }
+  function isControlish(el) { return matches(el, CONTROL_SEL); }
 
   function cleanText(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
-
-  var SEMANTIC = {
-    H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, BUTTON: 1, A: 1, DT: 1, DD: 1,
-    TD: 1, TH: 1, LI: 1, LABEL: 1, SUMMARY: 1, FIGCAPTION: 1, BLOCKQUOTE: 1,
-    CAPTION: 1, LEGEND: 1
-  };
 
   function isBlockish(el) {
     var d = '';
@@ -224,25 +244,46 @@
     return d !== 'inline' && d !== 'contents';
   }
 
-  /* 손가락 아래 요소에서 가장 가까운 '읽기 좋은 텍스트 블록'을 찾는다 */
+  /* 손가락 아래 요소에서 가장 가까운 '의미 있는 카드/탭/항목 전체 컨테이너'를 찾는다 */
   function pickBlock(startEl) {
+    if (!startEl || startEl.nodeType !== 1 || isOurs(startEl)) return null;
     var cur = startEl;
-    var fallback = null;
-    var guard = 0;
-    while (cur && cur.nodeType === 1 && cur !== doc.body && cur !== root && guard++ < 14) {
+    var depth = 0;
+    var card = null, control = null, block = null;
+    var controlDepth = -1;
+    while (cur && cur.nodeType === 1 && cur !== doc.body && cur !== root && depth < 16) {
       if (isOurs(cur)) break;
       var txt = cleanText(cur.innerText || cur.textContent);
       var len = txt.length;
-      if (len > MAX_BLOCK) break;
       if (len > 0) {
-        var tag = cur.tagName;
-        if (SEMANTIC[tag] && len >= 2) return cur;
-        if (isBlockish(cur) && len >= 4) return cur;
-        if (!fallback) fallback = cur;
+        if (len <= MAX_CHARS) {
+          if (!card && isCardish(cur)) { card = cur; break; }        // 가장 가까운 카드/항목 — 바로 채택
+          if (!control && isControlish(cur)) { control = cur; controlDepth = depth; }
+          if (!block && len >= 2 && isBlockish(cur)) block = cur;
+        } else if (!control && isControlish(cur)) {
+          control = cur; controlDepth = depth;   // 너무 긴 컨트롤은 control 로만 기록하고 위로 계속
+        }
       }
       cur = cur.parentElement;
+      depth++;
     }
-    return fallback || (isOurs(startEl) ? null : startEl);
+    if (card) return card;
+    if (control) {
+      // 작은 버튼(이름·복사·토글 등)이 카드 안에 있으면 카드 전체를 보여 준다
+      var anc = control.parentElement, up = 0;
+      while (anc && anc !== doc.body && anc !== root && up < 5) {
+        if (isOurs(anc)) break;
+        if (isCardish(anc)) {
+          var clen = cleanText(anc.innerText || anc.textContent).length;
+          var tlen = cleanText(control.innerText || control.textContent).length;
+          if (clen > 0 && clen <= MAX_CHARS && tlen <= 40) return anc;
+          break;
+        }
+        anc = anc.parentElement; up++;
+      }
+      return control;
+    }
+    return block || startEl;
   }
 
   function caretAt(x, y) {
@@ -271,40 +312,111 @@
     return { node: node, offset: offset, el: el };
   }
 
-  function lensTextFor(block, node, offset) {
-    var text = normText(block.innerText || block.textContent);
-    if (!text) return '';
-    if (text.length <= 95) return text;
-    var total = (block.textContent || '').length || 1;
-    var pre = '';
-    if (node && node.nodeType === 3) {
-      try {
-        var rg = doc.createRange();
-        rg.selectNodeContents(block);
-        rg.setEnd(node, offset);
-        pre = rg.toString();
-      } catch (e) { pre = ''; }
+  /* 짧은 줄 무더기를 ' · ' 로 이어 붙여 표·목록을 세로로 낭비하지 않게 */
+  function compactLines(lines) {
+    var out = [];
+    var cur = '';
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (ln === '') { if (cur) { out.push(cur); cur = ''; } out.push(''); continue; }
+      if (ln.length > SHORT_MAX) {
+        if (cur) {
+          // 짧은 꼬리표(일시·영업·입·퇴실 …)는 다음 긴 줄 앞에 붙여 준다
+          if (cur.length <= 8 && !isEmojiish(cur)) out.push(cur + ' ' + ln);
+          else { out.push(cur); out.push(ln); }
+          cur = '';
+        } else out.push(ln);
+        continue;
+      }
+      if (!cur) { cur = ln; continue; }
+      if (ln.length <= 1 && cur.length > 6) { out.push(cur); cur = ln; continue; }   // 토·일 같은 한 글자 머리표는 새 줄로
+      if (isEmojiish(ln)) {
+        // 이모지가 새 항목의 머리표면 앞 줄과 붙이지 않고 새로 시작
+        if (cur.length <= 4) cur = cur + ' ' + ln;
+        else { out.push(cur); cur = ln; }
+        continue;
+      }
+      var sep = isEmojiish(cur) ? ' ' : ' · ';
+      if ((cur.length + sep.length + ln.length) <= MERGED_MAX) cur = cur + sep + ln;
+      else { out.push(cur); cur = ln; }
     }
-    var frac = Math.min(1, Math.max(0, pre.length / total));
-    var idx = Math.round(frac * text.length);
-    var start = Math.max(0, idx - 28);
-    var end = Math.min(text.length, start + WINDOW_LEN);
-    if (start > 0) {
-      var sp = text.indexOf(' ', start);
-      if (sp !== -1 && sp < start + 10) start = sp + 1;
+    if (cur) out.push(cur);
+    // 빈 줄 정리 (양끝·연속)
+    while (out.length && out[0] === '') out.shift();
+    while (out.length && out[out.length - 1] === '') out.pop();
+    var res = [];
+    for (var j = 0; j < out.length; j++) {
+      if (out[j] === '' && res.length && res[res.length - 1] === '') continue;
+      res.push(out[j]);
     }
-    if (end < text.length) {
-      var sp2 = text.lastIndexOf(' ', end);
-      if (sp2 > start + 30) end = sp2;
+    return res;
+  }
+
+  /* 카드 전체 글자를 줄바꿈·항목 살려 뽑는다 (최대 MAX_CHARS) */
+  function lensTextFor(block) {
+    if (!block) return '';
+    var raw = block.innerText || block.textContent || '';
+    var chunks = String(raw).replace(/\u00a0/g, ' ').split(/\n/);
+    var clean = [];
+    for (var i = 0; i < chunks.length; i++) {
+      var t = chunks[i].replace(/[ \t]+/g, ' ').trim();
+      if (t && SYMBOL_ONLY.test(t)) t = '';
+      clean.push(t);
     }
-    return (start > 0 ? '… ' : '') + text.slice(start, end).trim() + (end < text.length ? ' …' : '');
+    var lines = [];
+    for (var j = 0; j < clean.length; j++) {
+      var ln = clean[j];
+      if (!ln) {
+        if (!lines.length || lines[lines.length - 1] === '') continue;
+        // 양쪽 줄이 모두 짧은 줄이면(표·목록 안의 빈 줄) 문단 나눔으로 보지 않는다
+        var nx = null;
+        for (var k = j + 1; k < clean.length; k++) { if (clean[k]) { nx = clean[k]; break; } }
+        if (nx !== null && lines[lines.length - 1].length <= SHORT_MAX && nx.length <= SHORT_MAX) continue;
+        lines.push('');
+        continue;
+      }
+      lines.push(ln);
+    }
+    var out = compactLines(lines);
+    var text = out.join('\n').replace(/\n{2,}/g, '\n').trim();
+    if (text.length > MAX_CHARS) {
+      var cut = text.lastIndexOf('\n', MAX_CHARS);
+      if (cut < MAX_CHARS * 0.6) cut = MAX_CHARS;
+      text = text.slice(0, cut).trim() + ' …';
+    }
+    return text;
+  }
+
+  /* 창(56vh)에 딱 맞게 글자 크기 자동 조절 → 그래도 넘치면 줄 단위로 잘라 ' …' 표시 */
+  function fitLens(text) {
+    lensTextEl.textContent = text;
+    var sizes = [];
+    for (var s = FONT_MAX; s >= FONT_MIN; s--) sizes.push(s);
+    var fits = function () { return lens.scrollHeight <= lens.clientHeight + 1; };
+    var i;
+    for (i = 0; i < sizes.length; i++) {
+      lensTextEl.style.fontSize = sizes[i] + 'px';
+      if (fits()) return;
+    }
+    // 최소 크기에서도 넘치면 줄 단위로 줄여 가며 자른다
+    var lines = text.split('\n');
+    if (lines.length > 3) {
+      var lo = 1, hi = lines.length - 1, best = 1;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        lensTextEl.textContent = lines.slice(0, mid).join('\n') + ' …';
+        if (fits()) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+      }
+      lensTextEl.textContent = lines.slice(0, best).join('\n') + ' …';
+    }
   }
 
   function placeLens(x, y) {
     var vw = window.innerWidth || root.clientWidth || 390;
     var vh = window.innerHeight || root.clientHeight || 844;
-    var w = Math.min(vw * 0.92, 420);
-    var h = lens.getBoundingClientRect().height || 120;
+    var rect = lens.getBoundingClientRect();
+    var w = rect.width || Math.min(vw * 0.94, 440);
+    var h = rect.height || 140;
     var left = Math.max(8, Math.min(vw - w - 8, x - w / 2));
     var top;
     if (y - h - 26 >= 8) top = y - h - 26;            // 손가락 위쪽
@@ -323,9 +435,16 @@
       return;
     }
     var block = pickBlock(startEl);
-    var txt = block ? lensTextFor(block, c.node, c.offset) : '';
+    var txt = block ? lensTextFor(block) : '';
     if (!txt) { lens.classList.remove('on'); return; }
-    if (lensTextEl.textContent !== txt) lensTextEl.textContent = txt;
+    var key = txt;
+    if (st.lastKey !== key) {
+      st.lastKey = key;
+      lens.classList.add('on');                 // 측정 전에 보이게
+      fitLens(txt);
+    } else if (!lens.classList.contains('on')) {
+      lens.classList.add('on');
+    }
     lens.classList.add('on');
     placeLens(x, y);
   }
