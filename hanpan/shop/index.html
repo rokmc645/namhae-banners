@@ -120,27 +120,23 @@
 
   .app{max-width:720px; margin:0 auto; padding:12px 14px 0}
 
-  /* ── 히어로 ── */
+  /* ── 히어로 (딥그린 그라데이션 · 배경 사진 없음) ── */
   .hero{
     position:relative; display:flex; align-items:flex-end;
-    min-height:340px; border-radius:24px; overflow:hidden;
-    box-shadow:var(--shadow); background:#0E4D2B;
+    border-radius:24px; overflow:hidden;
+    box-shadow:0 10px 26px rgba(7,43,23,.28);
+    background:radial-gradient(115% 80% at 100% 0%, rgba(122,214,163,.24) 0%, rgba(122,214,163,0) 58%), linear-gradient(155deg, #17633C 0%, #0E4D2B 48%, #072B17 100%);
   }
-  .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
-  .hero-shade{
-    position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(6,32,19,.06) 0%, rgba(6,32,19,.42) 42%, rgba(5,28,16,.94) 100%);
-  }
-  .hero-body{position:relative; padding:16px 16px 18px; color:#FFFFFF; width:100%}
+  .hero-body{position:relative; z-index:1; padding:20px 16px 18px; color:#FFFFFF; width:100%}
   .hero-brand{
     display:inline-block; margin:0 0 8px; padding:3px 11px; border-radius:999px;
     background:#FFE14D; color:#243616; font-size:13.5px; font-weight:900; letter-spacing:-.01em;
   }
   .hero h1{
     margin:0 0 8px; font-size:clamp(32px, 9.6vw, 44px); line-height:1.08; font-weight:900;
-    letter-spacing:-.035em; color:#FFFFFF; text-shadow:0 2px 10px rgba(0,0,0,.35); word-break:keep-all;
+    letter-spacing:-.035em; color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.22); word-break:keep-all;
   }
-  .hero-sub{margin:0; font-size:15.5px; font-weight:700; line-height:1.45; color:rgba(255,255,255,.94); text-shadow:0 1px 6px rgba(0,0,0,.4); word-break:keep-all}
+  .hero-sub{margin:0; font-size:15.5px; font-weight:700; line-height:1.45; color:rgba(255,255,255,.96); text-shadow:0 1px 4px rgba(0,0,0,.25); word-break:keep-all}
   .hero-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
   .hero-chips span{
     display:inline-flex; align-items:center; min-height:28px; padding:3px 10px; border-radius:999px;
@@ -234,15 +230,50 @@
   }
 
   /* ── 공통 ── */
-  .sec-title{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin:22px 2px 10px; font-size:21px; font-weight:900; letter-spacing:-.025em; line-height:1.25; color:var(--ink)}
+  .sec-title{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin:20px 2px 10px; font-size:21px; font-weight:900; letter-spacing:-.025em; line-height:1.25; color:var(--ink)}
   .sec-title small{font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
   .card{background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow)}
 
-  .shots{display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity}
-  .shot{flex:0 0 66%; max-width:270px; margin:0; scroll-snap-align:start}
-  .shot img{display:block; width:100%; aspect-ratio:4 / 3; object-fit:cover; border-radius:16px; border:1px solid var(--line); background:var(--bg-2)}
-  .shot figcaption{margin-top:5px; font-size:13.5px; font-weight:800; color:var(--ink-2); text-align:center; letter-spacing:-.01em}
-  .shots-note{margin:0 2px 0; font-size:12.5px; font-weight:600; color:var(--muted); text-align:right}
+  /* ── 사진 4장 2×2 갤러리 ── */
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0}
+  .gallery-item{margin:0; min-width:0}
+  .gallery-btn{display:flex; flex-direction:column; width:100%; text-align:left; cursor:pointer; touch-action:manipulation; border-radius:18px}
+  .gallery-thumb{
+    position:relative; display:block; width:100%; aspect-ratio:4 / 3; border-radius:16px; overflow:hidden;
+    border:1px solid var(--line); background:var(--bg-2); box-shadow:0 3px 10px rgba(30,40,20,.12);
+  }
+  .gallery-thumb img{display:block; width:100%; height:100%; aspect-ratio:4 / 3; object-fit:cover; transition:transform .25s ease}
+  .gallery-btn:active .gallery-thumb img{transform:scale(1.04)}
+  .gallery-zoom{
+    position:absolute; right:6px; bottom:6px; display:inline-flex; align-items:center; gap:2px;
+    min-height:24px; padding:3px 8px; border-radius:999px;
+    background:rgba(6,28,15,.82); border:1px solid rgba(255,255,255,.45); color:#FFFFFF;
+    font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.1; white-space:nowrap;
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  }
+  .gallery-cap{display:block; margin-top:6px; padding:0 2px; font-size:14px; font-weight:800; letter-spacing:-.015em; line-height:1.3; color:var(--ink); word-break:keep-all}
+
+  /* ── 사진 크게 보기 (라이트박스) ── */
+  body.lightbox-open{overflow:hidden}
+  .lightbox{position:fixed; inset:0; z-index:1500; display:flex; flex-direction:column; background:rgba(4,10,6,.96); color:#FFFFFF; touch-action:none}
+  .lightbox-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none; padding:calc(8px + env(safe-area-inset-top)) 10px 6px 14px}
+  .lightbox-count{font-size:15px; font-weight:800; letter-spacing:.02em; color:rgba(255,255,255,.9); font-variant-numeric:tabular-nums}
+  .lightbox-close{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; min-width:96px; padding:10px 16px;
+    border-radius:14px; border:2px solid rgba(255,255,255,.55); background:rgba(255,255,255,.14); color:#FFFFFF;
+    font-family:inherit; font-size:17px; font-weight:900; letter-spacing:-.01em; line-height:1.2; cursor:pointer; touch-action:manipulation;
+  }
+  .lightbox-close:active{background:rgba(255,255,255,.28)}
+  .lightbox-stage{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:4px 10px; overflow:hidden}
+  .lightbox-img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,.55); background:#08140C}
+  .lightbox-cap{flex:none; margin:0; padding:10px 16px 0; min-height:34px; text-align:center; font-size:17px; font-weight:900; letter-spacing:-.02em; line-height:1.35; color:#FFFFFF; word-break:keep-all}
+  .lightbox-nav{display:flex; gap:10px; flex:none; padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  .lightbox-nav button{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px; min-height:56px; padding:12px 10px; border-radius:16px;
+    border:2px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#FFFFFF;
+    font-family:inherit; font-size:clamp(16px, 4.8vw, 19px); font-weight:900; letter-spacing:-.02em; line-height:1.2; cursor:pointer; touch-action:manipulation;
+  }
+  .lightbox-nav button:active{background:rgba(255,255,255,.26)}
 
   /* ── 가격 카드 ── */
   .price-field{margin:0; padding:0; border:0; min-width:0}
@@ -318,14 +349,6 @@
   }
   .addr-find-btn:active{transform:scale(.985); filter:brightness(.95)}
   .addr-detail-label{display:block; margin-top:3px; font-size:15.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
-  .addr-manual-btn{
-    align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:4px;
-    min-height:44px; padding:8px 12px; margin-top:2px; border-radius:10px;
-    border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-2);
-    font-family:inherit; font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3;
-    text-decoration:underline; text-underline-offset:2px; cursor:pointer; touch-action:manipulation;
-  }
-  .addr-manual-btn.is-warn{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); font-weight:900}
   .addr-hint{
     margin:2px 0 0; padding:10px 12px; border-radius:12px; background:var(--accent-soft);
     border:1.5px solid var(--accent); color:var(--accent-ink);
@@ -401,8 +424,7 @@
 
   @media (min-width:700px){
     .app{padding-top:20px}
-    .hero{min-height:400px}
-    .hero-body{padding:26px 26px 26px}
+    .hero-body{padding:30px 26px 28px}
   }
 </style>
 
@@ -435,8 +457,6 @@
 
   <!-- 히어로 -->
   <section class="hero" aria-labelledby="heroTitle">
-    <img class="hero-img" src="photos/field-hero.webp" width="1280" height="720" alt="남해 바다를 마주한 노지 시금치 밭 전경" fetchpriority="high">
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-body">
       <p class="hero-brand">파란바람 · 이장님표 남해 농산물</p>
       <h1 id="heroTitle">남해 겨울<br>노지시금치</h1>
@@ -464,26 +484,42 @@
   <section id="panelSpinach" aria-label="남해 겨울 노지시금치 주문">
 
     <h2 class="sec-title">📷 실제 재배 · 수확 사진 <small>남해 노지 밭</small></h2>
-    <div class="shots" aria-label="남해 시금치 재배와 수확 사진">
-      <figure class="shot">
-        <img src="photos/field.webp" width="1000" height="750" alt="남해 노지 밭에서 자라는 시금치" loading="lazy">
-        <figcaption>남해 노지 시금치 밭</figcaption>
+    <div class="gallery" id="spinachGallery" aria-label="남해 시금치 사진 4장 — 누르면 크게 보기">
+      <figure class="gallery-item">
+        <button type="button" class="gallery-btn" aria-label="시금치 이랑 사진 크게 보기">
+          <span class="gallery-thumb">
+            <img src="photos/farm-rows.webp" width="1600" height="1277" alt="붉은 흙 이랑을 따라 푸르게 자란 남해 노지 시금치 밭">
+            <span class="gallery-zoom" aria-hidden="true">🔍 크게</span>
+          </span>
+          <span class="gallery-cap">시금치 이랑</span>
+        </button>
       </figure>
-      <figure class="shot">
-        <img src="photos/frost.webp" width="1000" height="750" alt="서리 맞은 남해 시금치 잎" loading="lazy">
-        <figcaption>서리 맞은 시금치</figcaption>
+      <figure class="gallery-item">
+        <button type="button" class="gallery-btn" aria-label="바다 보이는 밭 사진 크게 보기">
+          <span class="gallery-thumb">
+            <img src="photos/farm-sea.webp" width="1280" height="720" alt="바다가 보이는 남해 언덕의 시금치 밭">
+            <span class="gallery-zoom" aria-hidden="true">🔍 크게</span>
+          </span>
+          <span class="gallery-cap">바다 보이는 밭</span>
+        </button>
       </figure>
-      <figure class="shot">
-        <img src="photos/bunch.webp" width="1000" height="750" alt="한 손에 든 수확한 남해 시금치 한 단" loading="lazy">
-        <figcaption>수확한 남해 시금치</figcaption>
+      <figure class="gallery-item">
+        <button type="button" class="gallery-btn" aria-label="수확·손질 현장 사진 크게 보기">
+          <span class="gallery-thumb">
+            <img src="photos/farm-harvest.webp" width="1600" height="1200" alt="겨울 밭에서 시금치를 수확하고 손질하는 현장">
+            <span class="gallery-zoom" aria-hidden="true">🔍 크게</span>
+          </span>
+          <span class="gallery-cap">수확·손질 현장</span>
+        </button>
       </figure>
-      <figure class="shot">
-        <img src="photos/samul.webp" width="1000" height="750" alt="무쳐 낸 시금치 나물" loading="lazy">
-        <figcaption>시금치 나물</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="photos/frost-close.webp" width="1000" height="750" alt="서리 내린 시금치 잎 클로즈업" loading="lazy">
-        <figcaption>겨울 노지 시금치</figcaption>
+      <figure class="gallery-item">
+        <button type="button" class="gallery-btn" aria-label="시금치 나물 사진 크게 보기">
+          <span class="gallery-thumb">
+            <img src="photos/spinach-dish.webp" width="1600" height="1200" alt="고소하게 무쳐 낸 시금치 나물">
+            <span class="gallery-zoom" aria-hidden="true">🔍 크게</span>
+          </span>
+          <span class="gallery-cap">시금치 나물</span>
+        </button>
       </figure>
     </div>
 
@@ -579,8 +615,7 @@
         <input id="oAddrBase" name="oAddrBase" type="text" autocomplete="address-line1" placeholder="기본 주소 (도로명·지번)" readonly aria-label="기본 주소">
         <label class="addr-detail-label" for="oAddrDetail">상세 주소 <small>동·호수, 건물명 입력</small></label>
         <input id="oAddrDetail" name="oAddrDetail" type="text" autocomplete="address-line2" placeholder="동·호수, 건물명 입력">
-        <button type="button" class="addr-manual-btn" id="addrManualBtn">✏️ 직접 입력으로 전환</button>
-        <p class="addr-hint" id="addrHint" hidden>주소 찾기를 불러오지 못했어요. <b>✏️ 직접 입력으로 전환</b>을 눌러 주소를 적어 주세요.</p>
+        <p class="addr-hint" id="addrHint" hidden>주소 찾기를 불러오지 못했어요. 잠시 후 <b>🔍 주소 찾기</b>를 다시 눌러 주세요.</p>
       </div>
       <label class="field" for="oMemo">배송 메모<small>선택</small>
         <input id="oMemo" name="oMemo" type="text" placeholder="예) 문 앞에 놓아 주세요">
@@ -697,6 +732,22 @@
     </div>
     <p class="install-toast" id="installToast" role="status" aria-live="polite"></p>
     <button type="button" class="install-close" id="installClose">닫기</button>
+  </div>
+</div>
+
+<!-- 📷 사진 크게 보기 라이트박스 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시금치 사진 크게 보기" hidden>
+  <div class="lightbox-top">
+    <span class="lightbox-count" id="lightboxCount" aria-live="polite">1 / 4</span>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="사진 크게 보기 닫기">✕ 닫기</button>
+  </div>
+  <div class="lightbox-stage" id="lightboxStage">
+    <img class="lightbox-img" id="lightboxImg" src="photos/farm-rows.webp" alt="">
+  </div>
+  <p class="lightbox-cap" id="lightboxCap"></p>
+  <div class="lightbox-nav">
+    <button type="button" id="lightboxPrev" aria-label="이전 사진">◀ 이전</button>
+    <button type="button" id="lightboxNext" aria-label="다음 사진">▶ 다음</button>
   </div>
 </div>
 
@@ -825,15 +876,14 @@
     if (el) el.addEventListener('input', syncSpinach);
   });
 
-  /* ── 🔍 주소 찾기 (Daum 주소 검색 · 모바일 임베드 레이어 · 직접 입력 폴백) ── */
+  /* ── 🔍 주소 찾기 (Daum 주소 검색 · 모바일 임베드 레이어) ── */
   var oAddrBase = $('oAddrBase'), oAddrDetail = $('oAddrDetail');
-  var addrSearchBtn = $('addrSearchBtn'), addrManualBtn = $('addrManualBtn'), addrHint = $('addrHint');
+  var addrSearchBtn = $('addrSearchBtn'), addrHint = $('addrHint');
   var postcodeLayer = $('postcodeLayer'), postcodeEmbed = $('postcodeEmbed'), postcodeClose = $('postcodeClose');
   var postcodeScript = document.getElementById('daumPostcodeScript');
 
   function setAddrFallback(show) {
     if (addrHint) addrHint.hidden = !show;
-    if (addrManualBtn) addrManualBtn.classList.toggle('is-warn', !!show);
   }
 
   function markDaumFailed() {
@@ -860,7 +910,7 @@
   function openPostcodeLayer() {
     if (!(window.daum && window.daum.Postcode)) {
       setAddrFallback(true);
-      toast('주소 찾기를 불러오지 못했어요. ✏️ 직접 입력으로 전환을 눌러 주세요');
+      toast('주소 찾기를 불러오지 못했어요. 잠시 후 다시 눌러 주세요');
       return;
     }
     if (!postcodeLayer || !postcodeEmbed) return;
@@ -884,21 +934,12 @@
     } catch (e) {
       closePostcodeLayer();
       setAddrFallback(true);
-      toast('주소 찾기를 열지 못했어요. ✏️ 직접 입력으로 전환을 눌러 주세요');
+      toast('주소 찾기를 열지 못했어요. 잠시 후 다시 눌러 주세요');
     }
-  }
-
-  function switchToManualAddr() {
-    if (oAddrBase) oAddrBase.readOnly = false;
-    if (addrManualBtn) addrManualBtn.hidden = true;
-    if (addrHint) addrHint.hidden = true;
-    if (oAddrBase) oAddrBase.focus();
-    toast('✏️ 주소를 직접 입력할 수 있어요');
   }
 
   if (oAddrBase) oAddrBase.addEventListener('click', function () { if (oAddrBase.readOnly) openPostcodeLayer(); });
   if (addrSearchBtn) addrSearchBtn.addEventListener('click', openPostcodeLayer);
-  if (addrManualBtn) addrManualBtn.addEventListener('click', switchToManualAddr);
   if (postcodeClose) postcodeClose.addEventListener('click', closePostcodeLayer);
   if (postcodeLayer) postcodeLayer.addEventListener('click', function (e) { if (e.target === postcodeLayer) closePostcodeLayer(); });
   document.addEventListener('keydown', function (e) {
@@ -911,8 +952,8 @@
     if (!raw('oPhone')) { e.preventDefault(); $('oPhone').focus(); toast('연락처를 먼저 적어 주세요'); return; }
     if (!raw('oAddrBase')) {
       e.preventDefault();
-      if (oAddrBase && oAddrBase.readOnly) { toast('🔍 주소 찾기를 눌러 주소를 먼저 찾아 주세요'); if (addrSearchBtn) addrSearchBtn.focus(); }
-      else { toast('주소를 먼저 적어 주세요'); if (oAddrBase) oAddrBase.focus(); }
+      toast('🔍 주소 찾기를 눌러 주소를 먼저 찾아 주세요');
+      if (addrSearchBtn) addrSearchBtn.focus();
       return;
     }
     if (typeof window.gtag === 'function') window.gtag('event', 'sms_order_click', { kg: state.kg, qty: state.qty });
@@ -1175,6 +1216,104 @@
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
+  }
+})();
+</script>
+
+<script>
+/* ── 📷 사진 4장 2×2 갤러리 · 전체 화면 라이트박스 ── */
+(function () {
+  var gallery = document.getElementById('spinachGallery');
+  var box = document.getElementById('lightbox');
+  if (!gallery || !box) return;
+
+  var items = Array.prototype.slice.call(gallery.querySelectorAll('.gallery-btn'));
+  var photos = items.map(function (btn) {
+    var fig = btn.closest('.gallery-item');
+    var img = btn.querySelector('img');
+    var cap = fig ? fig.querySelector('.gallery-cap') : null;
+    return {
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? (img.getAttribute('alt') || '') : '',
+      cap: cap ? cap.textContent.trim() : ''
+    };
+  });
+  if (!photos.length) return;
+
+  var imgEl = document.getElementById('lightboxImg');
+  var capEl = document.getElementById('lightboxCap');
+  var countEl = document.getElementById('lightboxCount');
+  var closeBtn = document.getElementById('lightboxClose');
+  var prevBtn = document.getElementById('lightboxPrev');
+  var nextBtn = document.getElementById('lightboxNext');
+  var stage = document.getElementById('lightboxStage');
+  var cur = 0, lastFocus = null, touch = null;
+
+  function render() {
+    var p = photos[cur];
+    if (!p) return;
+    if (imgEl) { imgEl.src = p.src; imgEl.alt = p.alt; }
+    if (capEl) capEl.textContent = p.cap;
+    if (countEl) countEl.textContent = (cur + 1) + ' / ' + photos.length;
+  }
+  function show(i) {
+    cur = (i % photos.length + photos.length) % photos.length;
+    render();
+  }
+  function openLightbox(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeLightbox() {
+    if (box.hidden) return;
+    box.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  items.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { openLightbox(i); });
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (prevBtn) prevBtn.addEventListener('click', function () { show(cur - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { show(cur + 1); });
+
+  /* 어두운 배경(또는 여백) 터치 → 닫기 · 사진·버튼 터치는 그대로 */
+  box.addEventListener('click', function (e) {
+    if (e.target === imgEl) return;
+    if (e.target.closest && e.target.closest('button')) return;
+    closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape' || e.key === 'Esc') closeLightbox();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  /* 좌우 터치 스와이프 */
+  if (stage) {
+    stage.addEventListener('touchstart', function (e) {
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      touch = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!touch) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      var start = touch;
+      touch = null;
+      if (!t) return;
+      var dx = t.clientX - start.x, dy = t.clientY - start.y;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) show(cur + 1); else show(cur - 1);
+      }
+    }, { passive: true });
+    stage.addEventListener('touchcancel', function () { touch = null; }, { passive: true });
   }
 })();
 </script>
