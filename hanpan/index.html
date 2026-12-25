@@ -180,6 +180,14 @@
     --wx-wet-bg: #CDEBFF;
     --wx-wet-bd: #3F9BD8;
     --wx-wet-ink: #063A5C;
+    --wx-wk-pp: #0B66A8;
+    --wx-wk-sat: #0A5FA8;
+    --wx-wk-sun: #B3261E;
+    --wx-wk-div: #BFE0F2;
+    --wx-wk-today-bg: #FFFFFF;
+    --wx-wk-today-bd: #3F9BD8;
+    --wx-wk-today-ink: #084B73;
+    --wx-wk-today-pill: #D6EEFC;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -280,6 +288,14 @@
       --wx-wet-bg: #123E5A;
       --wx-wet-bd: #4FB3E8;
       --wx-wet-ink: #D3F0FF;
+      --wx-wk-pp: #9BDDF8;
+      --wx-wk-sat: #7DD3FC;
+      --wx-wk-sun: #FFB4A8;
+      --wx-wk-div: #1E4E66;
+      --wx-wk-today-bg: #123E5A;
+      --wx-wk-today-bd: #4FB3E8;
+      --wx-wk-today-ink: #D3F0FF;
+      --wx-wk-today-pill: #0B2C40;
     }
   }
   * { box-sizing: border-box; }
@@ -770,6 +786,94 @@
     line-height: 1.35;
     color: var(--footer);
     word-break: keep-all;
+  }
+  /* ── 7일간 주간 예보 (가로 7칸 · 오늘 날씨 아래) ── */
+  .wx-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    margin: 3px 0 4px;
+    padding: 3px 0;
+    border-radius: 16px;
+    border: 1px solid var(--wx-chip-bd);
+    background: var(--wx-chip-bg);
+    overflow: hidden;
+  }
+  .wx-week[hidden] { display: none; }
+  .wx-wk-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 2px 0 3px;
+    border-left: 1px solid var(--wx-wk-div);
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .wx-wk-cell:first-child { border-left: 0; }
+  .wx-wk-cell.today {
+    border-left-color: transparent;
+    background: var(--wx-wk-today-bg);
+    box-shadow: inset 0 0 0 1.5px var(--wx-wk-today-bd);
+  }
+  .wx-wk-cell.today + .wx-wk-cell { border-left-color: transparent; }
+  .wx-wk-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1;
+    color: var(--wx-chip-ink);
+    white-space: nowrap;
+  }
+  .wx-wk-day.sat { color: var(--wx-wk-sat); }
+  .wx-wk-day.sun { color: var(--wx-wk-sun); }
+  .wx-wk-cell.today .wx-wk-day {
+    background: var(--wx-wk-today-pill);
+    color: var(--wx-wk-today-ink);
+  }
+  .wx-wk-ico {
+    display: block;
+    height: 24px;
+    margin: 1px 0 0;
+    font-size: 23px;
+    line-height: 24px;
+  }
+  .wx-wk-pp {
+    display: block;
+    height: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 15px;
+    color: transparent;
+    white-space: nowrap;
+  }
+  .wx-wk-pp.on { color: var(--wx-wk-pp); }
+  .wx-wk-hi {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.16;
+    color: var(--wx-ink);
+    white-space: nowrap;
+  }
+  .wx-wk-lo {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.16;
+    color: var(--wx-sub);
+    white-space: nowrap;
   }
   /* ── 여수 물때 (여수 기준 · 국립해양조사원 조석예보 · 8물때식) ── */
   .wx-tide {
@@ -2223,6 +2327,7 @@
         <span class="wx-feel" id="wxFeel">체감 --°</span>
       </span>
     </div>
+    <div class="wx-week" id="wxWeek" role="list" aria-label="남해 7일간 주간 예보"></div>
     <div class="wx-chips" id="wxChips">
       <div class="wx-chip wx-rain" id="wxRainChip">
         <b id="wxRainMain">💧 강수 확인 중</b>
@@ -2965,8 +3070,8 @@
   var WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=34.870084&longitude=127.826715'
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'
     + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m'
-    + '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max'
-    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_hours=24&forecast_hours=24';
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max'
+    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_hours=24&forecast_hours=24&forecast_days=7';
   var DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   /* 한국시간(KST, UTC+9)은 서머타임이 없어 고정 오프셋으로 계산 — 브라우저 타임존과 무관 */
@@ -2990,7 +3095,7 @@
       rainPastEl = el('wxRainPast'), rainNextEl = el('wxRainNext'),
       windChip = el('wxWindChip'), windMain = el('wxWindMain'), windSub = el('wxWindSub'),
       warnChip = el('wxWarnChip'), toggleBtn = el('wxToggle'), toggleLabel = el('wxToggleLabel'),
-      hourlyEl = el('wxHourly');
+      hourlyEl = el('wxHourly'), weekEl = el('wxWeek');
   if (!dateEl || !refreshBtn || !tempEl) return;
 
   var loading = false;
@@ -3066,6 +3171,69 @@
     }
   }
 
+  /* 7일간 주간 예보: 오늘(KST)부터 7칸 · daily.time/weather_code/최고·최저/강수확률 */
+  function renderWeek(daily, todayStr) {
+    if (!weekEl) return;
+    var times = (daily && daily.time) || [];
+    var maxs = (daily && daily.temperature_2m_max) || [];
+    var mins = (daily && daily.temperature_2m_min) || [];
+    var codes = (daily && daily.weather_code) || [];
+    var pps = (daily && daily.precipitation_probability_max) || [];
+    var start = (todayStr && times.indexOf) ? times.indexOf(todayStr) : -1;
+    if (start < 0) start = 0;
+    var wall = kstWallMs();
+    var wallDay0 = wall - (wall % DAY_MS);
+    weekEl.innerHTML = '';
+    for (var k = 0; k < 7; k++) {
+      var idx = start + k;
+      var t = times[idx] ? String(times[idx]) : null;
+      var dayMs = t ? parseKstTime(t + 'T00:00') : (wallDay0 + k * DAY_MS);
+      var dow = isNaN(dayMs) ? (new Date(wallDay0 + k * DAY_MS)).getUTCDay() : (new Date(dayMs)).getUTCDay();
+      var label = k === 0 ? '오늘' : DAYS[dow];
+      var code = num(codes[idx]) ? codes[idx] : null;
+      var w = code == null ? null : wmo(code);
+      var hi = r0(maxs[idx]), lo = r0(mins[idx]);
+      var pp = num(pps[idx]) ? Math.round(pps[idx]) : null;
+      var showPp = pp != null && pp >= 20;
+
+      var cell = document.createElement('div');
+      cell.className = 'wx-wk-cell' + (k === 0 ? ' today' : '');
+      cell.setAttribute('role', 'listitem');
+      cell.setAttribute('data-date', t || '');
+
+      var dayEl = document.createElement('span');
+      dayEl.className = 'wx-wk-day' + (k !== 0 && dow === 6 ? ' sat' : '') + (k !== 0 && dow === 0 ? ' sun' : '');
+      dayEl.textContent = label;
+
+      var icoEl = document.createElement('span');
+      icoEl.className = 'wx-wk-ico';
+      icoEl.setAttribute('aria-hidden', 'true');
+      icoEl.textContent = w ? w.i : '\u00A0';
+
+      var ppEl = document.createElement('span');
+      ppEl.className = 'wx-wk-pp' + (showPp ? ' on' : '');
+      ppEl.textContent = showPp ? pp + '%' : '\u00A0';
+
+      var hiEl = document.createElement('span');
+      hiEl.className = 'wx-wk-hi';
+      hiEl.textContent = hi == null ? '–°' : hi + '°';
+
+      var loEl = document.createElement('span');
+      loEl.className = 'wx-wk-lo';
+      loEl.textContent = lo == null ? '–°' : lo + '°';
+
+      cell.appendChild(dayEl);
+      cell.appendChild(icoEl);
+      cell.appendChild(ppEl);
+      cell.appendChild(hiEl);
+      cell.appendChild(loEl);
+      cell.setAttribute('aria-label', (k === 0 ? '오늘' : label + '요일') + (w ? ' ' + w.t : '') +
+        (hi == null ? '' : ' 최고 ' + hi + '도') + (lo == null ? '' : ' 최저 ' + lo + '도') +
+        (showPp ? ' 강수확률 ' + pp + '%' : ''));
+      weekEl.appendChild(cell);
+    }
+  }
+
   function render(d) {
     var cur = d.current || {};
     var daily = d.daily || {};
@@ -3083,6 +3251,7 @@
     rangeEl.innerHTML = '최저 <b>' + deg(lo) + '</b> / 최고 <b>' + deg(hi) + '</b>';
     feelEl.textContent = '체감 ' + deg(cur.apparent_temperature);
     setDate(daily.time && daily.time[dayIdx]);
+    renderWeek(daily, todayStr);
 
     /* 시간대별 강수 · 지난/앞으로 12시간 강수량 · 앞으로 12시간 비 올 확률 (모두 KST '지금' 기준)
        · Open-Meteo hourly precipitation·precipitation_probability는 '직전 1시간(그 시각까지)' 값
@@ -3181,6 +3350,7 @@
     windMain.textContent = '🌬 바람 –';
     windSub.textContent = '–';
     warnChip.hidden = true;
+    renderWeek(null, null);
   }
 
   function load() {
@@ -3225,6 +3395,7 @@
   refreshBtn.addEventListener('click', function () { load(); });
 
   setDate(null);
+  renderWeek(null, null);
   load();
 })();
 </script>
