@@ -256,12 +256,10 @@
 
   /* ── 가격 카드 ── */
   .price-field{margin:0; padding:0; border:0; min-width:0}
-  .price-field legend{padding:0; margin:0 2px 10px; font-size:21px; font-weight:900; letter-spacing:-.025em; color:var(--ink)}
-  .price-field legend small{margin-left:6px; font-size:13.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
   .price-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .price-grid .price-card:last-child{grid-column:1 / -1}
   .price-card{
-    position:relative; display:block; padding:12px 12px 11px; min-height:104px;
+    position:relative; display:block; padding:12px 12px 11px; min-height:88px;
     border:2px solid var(--line-strong); border-radius:18px; background:var(--card);
     cursor:pointer; touch-action:manipulation; transition:border-color .12s ease, background .12s ease;
   }
@@ -271,7 +269,6 @@
   .pc-body{display:flex; flex-direction:column; gap:1px}
   .pc-kg{font-size:25px; font-weight:900; line-height:1.1; color:var(--ink); letter-spacing:-.02em}
   .pc-price{font-size:23px; font-weight:900; line-height:1.2; color:var(--accent-ink); letter-spacing:-.025em}
-  .pc-unit{font-size:12.5px; font-weight:700; line-height:1.35; color:var(--muted); margin-top:2px}
   .pc-check{
     position:absolute; top:9px; right:9px; width:24px; height:24px; border-radius:999px;
     display:none; align-items:center; justify-content:center;
@@ -383,10 +380,10 @@
   .notice b{font-weight:900; color:var(--ink)}
   .notice a{color:var(--brand); font-weight:900; text-decoration:underline; text-underline-offset:2px}
 
-  /* ── 푸터 (브랜드 · 사업장 주소·연락처 2줄) ── */
-  .foot{margin:22px 0 0; padding:18px 14px 20px; border-top:1px solid var(--line); text-align:center}
-  .foot-brand{margin:0; font-size:16px; font-weight:900; letter-spacing:-.02em; color:var(--ink)}
-  .foot-addr{margin:6px 0 0; font-size:13.5px; font-weight:700; letter-spacing:.005em; line-height:1.5; color:var(--muted); word-break:keep-all}
+  /* ── 푸터 (회사소개 · 사업자 정보) ── */
+  .foot{margin:22px 0 0; padding:18px 0 22px; border-top:1px solid var(--line); text-align:center}
+  .foot-title{margin:0 0 7px; font-size:13.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-2)}
+  .foot-info p{margin:0; font-size:13px; font-weight:600; letter-spacing:.005em; line-height:1.68; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
 
   /* ── 토스트 ── */
   .toast{
@@ -484,15 +481,13 @@
       </figure>
     </div>
 
-    <fieldset class="price-field">
-      <legend>중량 선택 <small>가격은 택배비 포함</small></legend>
+    <fieldset class="price-field" aria-label="중량 선택">
       <div class="price-grid">
         <label class="price-card">
           <input type="radio" name="size" value="2" data-kg="2" data-price="21000">
           <span class="pc-body">
             <span class="pc-kg">2kg</span>
             <span class="pc-price">21,000원</span>
-            <span class="pc-unit">1kg당 10,500원<br>택배비 포함</span>
           </span>
           <span class="pc-check" aria-hidden="true">✓</span>
         </label>
@@ -501,7 +496,6 @@
           <span class="pc-body">
             <span class="pc-kg">3kg</span>
             <span class="pc-price">29,000원</span>
-            <span class="pc-unit">1kg당 9,667원<br>택배비 포함</span>
           </span>
           <span class="pc-check" aria-hidden="true">✓</span>
         </label>
@@ -510,7 +504,6 @@
           <span class="pc-body">
             <span class="pc-kg">5kg</span>
             <span class="pc-price">45,000원</span>
-            <span class="pc-unit">1kg당 9,000원<br>택배비 포함</span>
           </span>
           <span class="pc-check" aria-hidden="true">✓</span>
         </label>
@@ -519,7 +512,6 @@
           <span class="pc-body">
             <span class="pc-kg">8kg</span>
             <span class="pc-price">69,000원</span>
-            <span class="pc-unit">1kg당 8,625원<br>택배비 포함</span>
           </span>
           <span class="pc-check" aria-hidden="true">✓</span>
         </label>
@@ -528,7 +520,6 @@
           <span class="pc-body">
             <span class="pc-kg">10kg</span>
             <span class="pc-price">85,000원</span>
-            <span class="pc-unit">1kg당 8,500원<br>택배비 포함</span>
           </span>
           <span class="pc-check" aria-hidden="true">✓</span>
         </label>
@@ -546,7 +537,7 @@
 
     <div class="total-bar" aria-live="polite">
       <div class="tb-left">
-        <span class="tb-label">총 주문금액 (택배비 포함)</span>
+        <span class="tb-label">총 주문금액</span>
         <span class="tb-desc" id="totalDesc">5kg × 1상자</span>
       </div>
       <strong class="tb-price" id="totalPrice">45,000원</strong>
@@ -619,7 +610,6 @@
     <section class="notice" aria-label="주문 안내">
       <h2 class="sec-title">📌 주문 안내</h2>
       <ul>
-        <li>가격은 <b>택배비 포함</b>입니다. (2kg 21,000원 · 3kg 29,000원 · 5kg 45,000원 · 8kg 69,000원 · 10kg 85,000원)</li>
         <li><b>입금 계좌</b>와 <b>출하 시작일</b>은 문자 주문 후 안내드립니다.</li>
         <li>카드 결제는 <a href="https://abstore.kr" target="_blank" rel="noopener">파란바람 쇼핑몰</a>에서 하실 수 있습니다.</li>
         <li>문자 주문 번호 <b>010-2362-9633</b></li>
@@ -633,9 +623,15 @@
     <span class="kakao-cta-sub">카카오톡 친구에게 주문 페이지를 보내요</span>
   </button>
 
-  <footer class="foot">
-    <p class="foot-brand">파란바람 · 이장님표 남해 농산물</p>
-    <p class="foot-addr">경남 남해군 서면 남서대로 2524-10 · 010-2362-9633</p>
+  <footer class="foot" aria-label="사업자 정보">
+    <h2 class="foot-title">회사소개</h2>
+    <div class="foot-info">
+      <p>파란바람 | 대표 : 김태훈</p>
+      <p>사업자등록번호 : 101-02-27854</p>
+      <p>통신판매업신고 : 제2009-경남남해-0007호</p>
+      <p>주소 : 경남 남해군 서면 남서대로 2524-10 단독</p>
+      <p>정보책임자 : 김태훈 | E-mail : eos1969@hanmail.net</p>
+    </div>
   </footer>
 </main>
 
