@@ -221,6 +221,22 @@
   .install-toast{margin:0; min-height:20px; font-size:14.5px; font-weight:800; color:var(--brand-ink); text-align:center; line-height:1.4; opacity:0; transition:opacity .2s}
   .install-toast.show{opacity:1}
 
+  /* ── 💬 카톡으로 지인에게 추천하기 (카카오 노란색 · 진한 글씨) ── */
+  .kakao-cta{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    width:100%; min-height:62px; margin:10px 0 0; padding:8px 14px 10px;
+    border-radius:20px; border:2px solid #D9BE00;
+    background:#FEE500; color:#191919;
+    box-shadow:0 6px 16px rgba(160,130,0,.28), inset 0 1px 0 rgba(255,255,255,.5);
+    cursor:pointer; touch-action:manipulation; transition:transform .15s ease, filter .15s ease;
+  }
+  .kakao-cta:active{transform:scale(.985); filter:brightness(.96)}
+  .kakao-cta-main{font-size:clamp(18px, 5vw, 20px); font-weight:900; letter-spacing:-.02em; line-height:1.2; color:#191919; text-align:center; word-break:keep-all}
+  .kakao-cta-sub{font-size:clamp(12.5px, 3.5vw, 13.5px); font-weight:800; letter-spacing:-.01em; line-height:1.25; color:#3A3200; text-align:center; word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .kakao-cta{border-color:#FFE94A; background:#FEE500; color:#191919; box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.5)}
+  }
+
   /* ── 탭 ── */
   .tabs-wrap{position:sticky; top:52px; z-index:35; margin:12px -14px 0; padding:8px 14px 9px; background:var(--bg)}
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px}
@@ -425,6 +441,12 @@
   <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
     <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
     <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
+  </button>
+
+  <!-- 💬 카톡으로 지인에게 추천하기 -->
+  <button type="button" class="kakao-cta" id="kakaoShareBtn" aria-label="카카오톡으로 지인에게 이 주문 페이지 추천하기">
+    <span class="kakao-cta-main">💬 카톡으로 지인에게 추천하기</span>
+    <span class="kakao-cta-sub">카카오톡 친구에게 주문 페이지를 보내요</span>
   </button>
 
   <!-- 상품 탭 -->
@@ -718,6 +740,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/zoom-helper.js"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
 <script>
 /* ── 주문 계산 · 문자 주문 · 복사 · 탭 ── */
 (function () {
@@ -904,6 +927,68 @@
     } else {
       copyText(url, '✅ 주소가 복사됐어요. 카카오톡·문자에 붙여넣어 보내 주세요', '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요');
     }
+  });
+
+  /* ── 💬 카톡으로 지인에게 추천하기 (카카오 JS SDK · 미로드/오류 시 공유·링크 복사 폴백) ── */
+  var kakaoShareBtn = $('kakaoShareBtn');
+  var SHARE_URL = 'https://rokmc645.github.io/namhae-banners/hanpan/shop/';
+  var KAKAO_JS_KEY = '9541e238f06b038d4e6138cc32476bfa';
+  var KAKAO_SHARE_SETTINGS = {
+    objectType: 'feed',
+    content: {
+      title: '남해 겨울 노지시금치 · 미니단호박',
+      description: '3kg 29,000원 · 5kg 45,000원 · 8kg 69,000원 · 10kg 85,000원 (택배비 포함)',
+      imageUrl: 'https://rokmc645.github.io/namhae-banners/hanpan/shop/og.jpg',
+      imageWidth: 1200,
+      imageHeight: 630,
+      link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL }
+    },
+    buttons: [
+      { title: '주문 페이지 보기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }
+    ],
+    installTalk: true
+  };
+
+  try {
+    if (window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init(KAKAO_JS_KEY);
+    }
+  } catch (e) {}
+
+  function shareViaKakao() {
+    try {
+      if (window.Kakao && window.Kakao.isInitialized() && window.Kakao.Share && window.Kakao.Share.sendDefault) {
+        window.Kakao.Share.sendDefault(KAKAO_SHARE_SETTINGS);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function fallbackShare() {
+    var okMsg = '✅ 주소가 복사됐어요. 카카오톡·문자에 붙여넣어 보내 주세요';
+    var failMsg = '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요';
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: KAKAO_SHARE_SETTINGS.content.title, text: KAKAO_SHARE_SETTINGS.content.description, url: SHARE_URL });
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyText(SHARE_URL, okMsg, failMsg);
+          });
+        }
+      } catch (e) {
+        copyText(SHARE_URL, okMsg, failMsg);
+      }
+    } else {
+      copyText(SHARE_URL, okMsg, failMsg);
+    }
+  }
+
+  if (kakaoShareBtn) kakaoShareBtn.addEventListener('click', function () {
+    if (typeof window.gtag === 'function') window.gtag('event', 'kakao_share_click', {});
+    if (shareViaKakao()) return;
+    fallbackShare();
   });
 
   if (typeof window.gtag === 'function') {
