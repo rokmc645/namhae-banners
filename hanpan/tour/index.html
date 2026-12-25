@@ -350,13 +350,14 @@
   .tel-btn b{margin-left:auto; font-weight:800; letter-spacing:.01em; font-size:18px; user-select:text; -webkit-user-select:text}
   .tel-btn:active{transform:scale(.98)}
   .tel-fallback{align-self:stretch; margin:0; padding:8px 12px; border-radius:10px; background:var(--brand-soft); color:var(--ink); font-size:18px; font-weight:900; letter-spacing:.01em; user-select:text; -webkit-user-select:text; line-height:1.4}
-  .tel-number{font-weight:900; letter-spacing:.01em}
+  .tel-number{display:inline-block; padding:11px 2px; margin:-11px 0; font-weight:900; letter-spacing:.01em; color:var(--brand); text-decoration:underline; text-underline-offset:2px; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent}
+  .tel-number:active{opacity:.65}
   .maplinks{display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:8px}
   .map-btn{min-height:46px; font-size:15px; padding:0 6px}
   #pinPreview .pv-actions .tel-btn{flex:1; width:auto; min-height:48px; padding:0 16px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15.5px; justify-content:center; gap:6px}
   #pinPreview .pv-actions .tel-btn b{display:none}
   #pinPreview .pv-actions .tel-btn span{font-size:0}
-  #pinPreview .pv-actions .tel-btn span::after{content:"📞 번호 복사"; font-size:15px; font-weight:800}
+  #pinPreview .pv-actions .tel-btn span::after{content:"📞 바로 전화"; font-size:15px; font-weight:800}
   .sect{margin-top:20px}
   .sect-title{font-size:17px; font-weight:800; margin:0 0 8px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
   .sect-sub{font-size:13.5px; font-weight:600; color:var(--muted)}
@@ -926,56 +927,56 @@
 <a class="btn map-btn" data-link-id="mangunsan-peak" data-kind="kakao" href="https://place.map.kakao.com/241389957">카카오맵</a>
 </div>
 <div class="static-link-tier" data-tier="tel">
-<button type="button" class="btn primary tel-btn" data-link-id="boriam" data-kind="tel" data-tel="055-862-6500" aria-label="055-862-6500 번호 복사"><span>📞 번호 복사</span><b>055-862-6500</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="chungnyeolsa" data-kind="tel" data-tel="055-862-2840" aria-label="055-862-2840 번호 복사"><span>📞 번호 복사</span><b>055-862-2840</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sangju-eunmorae" data-kind="tel" data-tel="055-863-3573" aria-label="055-863-3573 번호 복사"><span>📞 번호 복사</span><b>055-863-3573</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="jukbangnyeom" data-kind="tel" data-tel="055-867-2662" aria-label="055-867-2662 (지족어촌관광단지·죽방렴홍보관) 번호 복사"><span>📞 번호 복사</span><b>055-867-2662</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="gwaneumpo" data-kind="tel" data-tel="055-860-8631" aria-label="055-860-8631 번호 복사"><span>📞 번호 복사</span><b>055-860-8631</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="darangyi" data-kind="tel" data-tel="055-863-3427" aria-label="055-863-3427 번호 복사"><span>📞 번호 복사</span><b>055-863-3427</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="nodo" data-kind="tel" data-tel="010-2808-1954" aria-label="010-2808-1954 (노도 선착장) 번호 복사"><span>📞 번호 복사</span><b>010-2808-1954</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="songjeong" data-kind="tel" data-tel="055-867-3414" aria-label="055-867-3414 번호 복사"><span>📞 번호 복사</span><b>055-867-3414</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="mangunsan" data-kind="tel" data-tel="055-863-5011" aria-label="055-863-5011 번호 복사"><span>📞 번호 복사</span><b>055-863-5011</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="mulgeon" data-kind="tel" data-tel="1588-3415" aria-label="1588-3415 (남해군 관광안내) 번호 복사"><span>📞 번호 복사</span><b>1588-3415</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="hogusan" data-kind="tel" data-tel="055-862-4425" aria-label="055-862-4425 번호 복사"><span>📞 번호 복사</span><b>055-862-4425</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="german-village" data-kind="tel" data-tel="055-867-8897" aria-label="055-867-8897 (마을) · 055-860-3540 (파독전시관) 번호 복사"><span>📞 번호 복사</span><b>055-867-8897</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="horticulture" data-kind="tel" data-tel="055-867-4702" aria-label="055-867-4702 번호 복사"><span>📞 번호 복사</span><b>055-867-4702</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="bomulseom" data-kind="tel" data-tel="055-867-7202" aria-label="055-867-7202 번호 복사"><span>📞 번호 복사</span><b>055-867-7202</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="pyeonbaek-forest" data-kind="tel" data-tel="055-867-7881" aria-label="055-867-7881 번호 복사"><span>📞 번호 복사</span><b>055-867-7881</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sangsang-sheep" data-kind="tel" data-tel="055-862-5300" aria-label="055-862-5300 번호 복사"><span>📞 번호 복사</span><b>055-862-5300</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="yangmori" data-kind="tel" data-tel="055-862-8933" aria-label="055-862-8933 번호 복사"><span>📞 번호 복사</span><b>055-862-8933</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="namhaegak" data-kind="tel" data-tel="055-862-9507" aria-label="055-862-9507 (카페 진정성 남해바다편) 번호 복사"><span>📞 번호 복사</span><b>055-862-9507</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="munhang" data-kind="tel" data-tel="055-863-4787" aria-label="055-863-4787 · 010-2224-4787 번호 복사"><span>📞 번호 복사</span><b>055-863-4787</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seomi-garden" data-kind="tel" data-tel="010-2255-3577" aria-label="010-2255-3577 번호 복사"><span>📞 번호 복사</span><b>010-2255-3577</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seolheulsan" data-kind="tel" data-tel="055-860-8601" aria-label="055-860-8601 번호 복사"><span>📞 번호 복사</span><b>055-860-8601</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="dugok-wolpo" data-kind="tel" data-tel="055-860-3371" aria-label="055-860-3371 번호 복사"><span>📞 번호 복사</span><b>055-860-3371</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sachon-beach" data-kind="tel" data-tel="055-862-1893" aria-label="055-862-1893 번호 복사"><span>📞 번호 복사</span><b>055-862-1893</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="aenggang-dasup" data-kind="tel" data-tel="055-863-0964" aria-label="055-863-0964 (앵강다숲마을) 번호 복사"><span>📞 번호 복사</span><b>055-863-0964</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="tal-museum" data-kind="tel" data-tel="055-860-3790" aria-label="055-860-3790 번호 복사"><span>📞 번호 복사</span><b>055-860-3790</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="baraegil" data-kind="tel" data-tel="055-863-8778" aria-label="055-863-8778 번호 복사"><span>📞 번호 복사</span><b>055-863-8778</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="jangpyeong-reservoir" data-kind="tel" data-tel="055-860-3936" aria-label="055-860-3936 번호 복사"><span>📞 번호 복사</span><b>055-860-3936</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sports-park" data-kind="tel" data-tel="055-860-8661" aria-label="055-860-8661 번호 복사"><span>📞 번호 복사</span><b>055-860-8661</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seosang-port" data-kind="tel" data-tel="055-860-8601" aria-label="055-860-8601 번호 복사"><span>📞 번호 복사</span><b>055-860-8601</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="exile-museum" data-kind="tel" data-tel="055-860-8888" aria-label="055-860-8888 번호 복사"><span>📞 번호 복사</span><b>055-860-8888</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="namhae-market" data-kind="tel" data-tel="055-864-3592" aria-label="055-864-3592 번호 복사"><span>📞 번호 복사</span><b>055-864-3592</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="namhae-hyanggyo" data-kind="tel" data-tel="055-864-3069" aria-label="055-864-3069 번호 복사"><span>📞 번호 복사</span><b>055-864-3069</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="leesunsin-park" data-kind="tel" data-tel="055-863-4025" aria-label="055-863-4025 번호 복사"><span>📞 번호 복사</span><b>055-863-4025</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="dumo-village" data-kind="tel" data-tel="010-8500-5863" aria-label="010-8500-5863 · 055-862-5865 (체험관) 번호 복사"><span>📞 번호 복사</span><b>010-8500-5863</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seolli-skywalk" data-kind="tel" data-tel="055-867-4252" aria-label="055-867-4252 번호 복사"><span>📞 번호 복사</span><b>055-867-4252</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="mijo-port" data-kind="tel" data-tel="010-3552-4413" aria-label="조도호 선장 010-3552-4413 번호 복사"><span>📞 번호 복사</span><b>010-3552-4413</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="space-mijo" data-kind="tel" data-tel="055-867-8072" aria-label="055-867-8072 번호 복사"><span>📞 번호 복사</span><b>055-867-8072</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="jodo-hodo" data-kind="tel" data-tel="010-3552-4413" aria-label="010-3552-4413 (조도호 선장) 번호 복사"><span>📞 번호 복사</span><b>010-3552-4413</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="topialand" data-kind="tel" data-tel="010-5373-5806" aria-label="010-5373-5806 번호 복사"><span>📞 번호 복사</span><b>010-5373-5806</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="jeokryang-haebichi" data-kind="tel" data-tel="055-867-0848" aria-label="055-867-0848 번호 복사"><span>📞 번호 복사</span><b>055-867-0848</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="baram-museum" data-kind="tel" data-tel="055-867-8055" aria-label="055-867-8055 · 010-7542-3034 번호 복사"><span>📞 번호 복사</span><b>055-867-8055</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="baraegil-art" data-kind="tel" data-tel="055-862-5557" aria-label="055-862-5557 번호 복사"><span>📞 번호 복사</span><b>055-862-5557</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="eternal-journey" data-kind="tel" data-tel="055-860-0688" aria-label="055-860-0688 · 055-860-0689 번호 복사"><span>📞 번호 복사</span><b>055-860-0688</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="yangmartre" data-kind="tel" data-tel="010-8577-2244" aria-label="010-8577-2244 · 055-867-4488 번호 복사"><span>📞 번호 복사</span><b>010-8577-2244</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="naebi-park" data-kind="tel" data-tel="055-860-3282" aria-label="055-860-3282 번호 복사"><span>📞 번호 복사</span><b>055-860-3282</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seolli-beach" data-kind="tel" data-tel="055-867-7355" aria-label="055-867-7355 · 055-860-3073 번호 복사"><span>📞 번호 복사</span><b>055-867-7355</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="gumi-dong" data-kind="tel" data-tel="055-860-8601" aria-label="055-860-8601 (남해군 관광안내) 번호 복사"><span>📞 번호 복사</span><b>055-860-8601</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="imjin-seong" data-kind="tel" data-tel="055-860-8631" aria-label="055-860-8631 번호 복사"><span>📞 번호 복사</span><b>055-860-8631</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="mangunam" data-kind="tel" data-tel="055-863-3095" aria-label="055-863-3095 번호 복사"><span>📞 번호 복사</span><b>055-863-3095</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="mangunsan-peak" data-kind="tel" data-tel="055-860-8601" aria-label="055-860-8601 (남해군 관광안내) 번호 복사"><span>📞 번호 복사</span><b>055-860-8601</b></button>
+<a class="btn primary tel-btn" data-link-id="boriam" data-kind="tel" href="tel:0558626500" aria-label="055-862-6500 바로 전화"><span>📞 바로 전화</span><b>055-862-6500</b></a>
+<a class="btn primary tel-btn" data-link-id="chungnyeolsa" data-kind="tel" href="tel:0558622840" aria-label="055-862-2840 바로 전화"><span>📞 바로 전화</span><b>055-862-2840</b></a>
+<a class="btn primary tel-btn" data-link-id="sangju-eunmorae" data-kind="tel" href="tel:0558633573" aria-label="055-863-3573 바로 전화"><span>📞 바로 전화</span><b>055-863-3573</b></a>
+<a class="btn primary tel-btn" data-link-id="jukbangnyeom" data-kind="tel" href="tel:0558672662" aria-label="055-867-2662 (지족어촌관광단지·죽방렴홍보관) 바로 전화"><span>📞 바로 전화</span><b>055-867-2662</b></a>
+<a class="btn primary tel-btn" data-link-id="gwaneumpo" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화"><span>📞 바로 전화</span><b>055-860-8631</b></a>
+<a class="btn primary tel-btn" data-link-id="darangyi" data-kind="tel" href="tel:0558633427" aria-label="055-863-3427 바로 전화"><span>📞 바로 전화</span><b>055-863-3427</b></a>
+<a class="btn primary tel-btn" data-link-id="nodo" data-kind="tel" href="tel:01028081954" aria-label="010-2808-1954 (노도 선착장) 바로 전화"><span>📞 바로 전화</span><b>010-2808-1954</b></a>
+<a class="btn primary tel-btn" data-link-id="songjeong" data-kind="tel" href="tel:0558673414" aria-label="055-867-3414 바로 전화"><span>📞 바로 전화</span><b>055-867-3414</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunsan" data-kind="tel" href="tel:0558635011" aria-label="055-863-5011 바로 전화"><span>📞 바로 전화</span><b>055-863-5011</b></a>
+<a class="btn primary tel-btn" data-link-id="mulgeon" data-kind="tel" href="tel:15883415" aria-label="1588-3415 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>1588-3415</b></a>
+<a class="btn primary tel-btn" data-link-id="hogusan" data-kind="tel" href="tel:0558624425" aria-label="055-862-4425 바로 전화"><span>📞 바로 전화</span><b>055-862-4425</b></a>
+<a class="btn primary tel-btn" data-link-id="german-village" data-kind="tel" href="tel:0558678897" aria-label="055-867-8897 (마을) · 055-860-3540 (파독전시관) 바로 전화"><span>📞 바로 전화</span><b>055-867-8897</b></a>
+<a class="btn primary tel-btn" data-link-id="horticulture" data-kind="tel" href="tel:0558674702" aria-label="055-867-4702 바로 전화"><span>📞 바로 전화</span><b>055-867-4702</b></a>
+<a class="btn primary tel-btn" data-link-id="bomulseom" data-kind="tel" href="tel:0558677202" aria-label="055-867-7202 바로 전화"><span>📞 바로 전화</span><b>055-867-7202</b></a>
+<a class="btn primary tel-btn" data-link-id="pyeonbaek-forest" data-kind="tel" href="tel:0558677881" aria-label="055-867-7881 바로 전화"><span>📞 바로 전화</span><b>055-867-7881</b></a>
+<a class="btn primary tel-btn" data-link-id="sangsang-sheep" data-kind="tel" href="tel:0558625300" aria-label="055-862-5300 바로 전화"><span>📞 바로 전화</span><b>055-862-5300</b></a>
+<a class="btn primary tel-btn" data-link-id="yangmori" data-kind="tel" href="tel:0558628933" aria-label="055-862-8933 바로 전화"><span>📞 바로 전화</span><b>055-862-8933</b></a>
+<a class="btn primary tel-btn" data-link-id="namhaegak" data-kind="tel" href="tel:0558629507" aria-label="055-862-9507 (카페 진정성 남해바다편) 바로 전화"><span>📞 바로 전화</span><b>055-862-9507</b></a>
+<a class="btn primary tel-btn" data-link-id="munhang" data-kind="tel" href="tel:0558634787" aria-label="055-863-4787 · 010-2224-4787 바로 전화"><span>📞 바로 전화</span><b>055-863-4787</b></a>
+<a class="btn primary tel-btn" data-link-id="seomi-garden" data-kind="tel" href="tel:01022553577" aria-label="010-2255-3577 바로 전화"><span>📞 바로 전화</span><b>010-2255-3577</b></a>
+<a class="btn primary tel-btn" data-link-id="seolheulsan" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="dugok-wolpo" data-kind="tel" href="tel:0558603371" aria-label="055-860-3371 바로 전화"><span>📞 바로 전화</span><b>055-860-3371</b></a>
+<a class="btn primary tel-btn" data-link-id="sachon-beach" data-kind="tel" href="tel:0558621893" aria-label="055-862-1893 바로 전화"><span>📞 바로 전화</span><b>055-862-1893</b></a>
+<a class="btn primary tel-btn" data-link-id="aenggang-dasup" data-kind="tel" href="tel:0558630964" aria-label="055-863-0964 (앵강다숲마을) 바로 전화"><span>📞 바로 전화</span><b>055-863-0964</b></a>
+<a class="btn primary tel-btn" data-link-id="tal-museum" data-kind="tel" href="tel:0558603790" aria-label="055-860-3790 바로 전화"><span>📞 바로 전화</span><b>055-860-3790</b></a>
+<a class="btn primary tel-btn" data-link-id="baraegil" data-kind="tel" href="tel:0558638778" aria-label="055-863-8778 바로 전화"><span>📞 바로 전화</span><b>055-863-8778</b></a>
+<a class="btn primary tel-btn" data-link-id="jangpyeong-reservoir" data-kind="tel" href="tel:0558603936" aria-label="055-860-3936 바로 전화"><span>📞 바로 전화</span><b>055-860-3936</b></a>
+<a class="btn primary tel-btn" data-link-id="sports-park" data-kind="tel" href="tel:0558608661" aria-label="055-860-8661 바로 전화"><span>📞 바로 전화</span><b>055-860-8661</b></a>
+<a class="btn primary tel-btn" data-link-id="seosang-port" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="exile-museum" data-kind="tel" href="tel:0558608888" aria-label="055-860-8888 바로 전화"><span>📞 바로 전화</span><b>055-860-8888</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-market" data-kind="tel" href="tel:0558643592" aria-label="055-864-3592 바로 전화"><span>📞 바로 전화</span><b>055-864-3592</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-hyanggyo" data-kind="tel" href="tel:0558643069" aria-label="055-864-3069 바로 전화"><span>📞 바로 전화</span><b>055-864-3069</b></a>
+<a class="btn primary tel-btn" data-link-id="leesunsin-park" data-kind="tel" href="tel:0558634025" aria-label="055-863-4025 바로 전화"><span>📞 바로 전화</span><b>055-863-4025</b></a>
+<a class="btn primary tel-btn" data-link-id="dumo-village" data-kind="tel" href="tel:01085005863" aria-label="010-8500-5863 · 055-862-5865 (체험관) 바로 전화"><span>📞 바로 전화</span><b>010-8500-5863</b></a>
+<a class="btn primary tel-btn" data-link-id="seolli-skywalk" data-kind="tel" href="tel:0558674252" aria-label="055-867-4252 바로 전화"><span>📞 바로 전화</span><b>055-867-4252</b></a>
+<a class="btn primary tel-btn" data-link-id="mijo-port" data-kind="tel" href="tel:01035524413" aria-label="조도호 선장 010-3552-4413 바로 전화"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
+<a class="btn primary tel-btn" data-link-id="space-mijo" data-kind="tel" href="tel:0558678072" aria-label="055-867-8072 바로 전화"><span>📞 바로 전화</span><b>055-867-8072</b></a>
+<a class="btn primary tel-btn" data-link-id="jodo-hodo" data-kind="tel" href="tel:01035524413" aria-label="010-3552-4413 (조도호 선장) 바로 전화"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
+<a class="btn primary tel-btn" data-link-id="topialand" data-kind="tel" href="tel:01053735806" aria-label="010-5373-5806 바로 전화"><span>📞 바로 전화</span><b>010-5373-5806</b></a>
+<a class="btn primary tel-btn" data-link-id="jeokryang-haebichi" data-kind="tel" href="tel:0558670848" aria-label="055-867-0848 바로 전화"><span>📞 바로 전화</span><b>055-867-0848</b></a>
+<a class="btn primary tel-btn" data-link-id="baram-museum" data-kind="tel" href="tel:0558678055" aria-label="055-867-8055 · 010-7542-3034 바로 전화"><span>📞 바로 전화</span><b>055-867-8055</b></a>
+<a class="btn primary tel-btn" data-link-id="baraegil-art" data-kind="tel" href="tel:0558625557" aria-label="055-862-5557 바로 전화"><span>📞 바로 전화</span><b>055-862-5557</b></a>
+<a class="btn primary tel-btn" data-link-id="eternal-journey" data-kind="tel" href="tel:0558600688" aria-label="055-860-0688 · 055-860-0689 바로 전화"><span>📞 바로 전화</span><b>055-860-0688</b></a>
+<a class="btn primary tel-btn" data-link-id="yangmartre" data-kind="tel" href="tel:01085772244" aria-label="010-8577-2244 · 055-867-4488 바로 전화"><span>📞 바로 전화</span><b>010-8577-2244</b></a>
+<a class="btn primary tel-btn" data-link-id="naebi-park" data-kind="tel" href="tel:0558603282" aria-label="055-860-3282 바로 전화"><span>📞 바로 전화</span><b>055-860-3282</b></a>
+<a class="btn primary tel-btn" data-link-id="seolli-beach" data-kind="tel" href="tel:0558677355" aria-label="055-867-7355 · 055-860-3073 바로 전화"><span>📞 바로 전화</span><b>055-867-7355</b></a>
+<a class="btn primary tel-btn" data-link-id="gumi-dong" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="imjin-seong" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화"><span>📞 바로 전화</span><b>055-860-8631</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunam" data-kind="tel" href="tel:0558633095" aria-label="055-863-3095 바로 전화"><span>📞 바로 전화</span><b>055-863-3095</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunsan-peak" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
 </div>
 <div class="static-link-tier" data-tier="naver">
 <a class="btn map-btn" data-link-id="boriam" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%A6%AC%EC%95%94">네이버지도</a>
@@ -1640,6 +1641,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 전화번호 → tel: 링크용 숫자만 (하이픈 제거) */
+  function telDigits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
   function nameText(p) { return p ? p.name + (p.season ? ' (' + p.season + ')' : '') : ''; }
   function nameHTML(p) { return esc(p.name) + (p.season ? ' <span class="season-tag">(' + esc(p.season) + ')</span>' : ''); }
   function catClass(c) { return CAT_CLASS[c] || 'c-sea'; }
@@ -2249,7 +2252,7 @@
     h += '<div class="info-row"><dt>주소</dt><dd>' + esc(p.address) + (p.jibun && p.jibun !== p.address ? '<span class="sub">지번 ' + esc(p.jibun) + '</span>' : '') + '</dd></div>';
     var dist = distTo(p);
     if (dist != null) h += '<div class="info-row dist-row"><dt>거리</dt><dd>' + esc(fmtDist(dist)) + '<span class="sub">현재 위치에서 직선거리</span></dd></div>';
-    if (p.phone) h += '<div class="info-row"><dt>전화</dt><dd><b class="tel-number">' + esc(p.phone) + '</b></dd></div>';
+    if (p.phone) h += '<div class="info-row"><dt>전화</dt><dd><a class="tel-number" href="tel:' + telDigits(p.phone) + '">' + esc(p.phone) + '</a></dd></div>';
     if (p.hours) h += '<div class="info-row"><dt>운영시간</dt><dd>' + esc(p.hours) + '</dd></div>';
     if (p.closed) h += '<div class="info-row"><dt>휴무일</dt><dd>' + esc(p.closed) + '</dd></div>';
     if (p.fee) h += '<div class="info-row"><dt>입장료</dt><dd>' + esc(p.fee) + '</dd></div>';
@@ -2738,7 +2741,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1700);
   }
 
-  /* ── 전화번호 복사 (tel: 링크 대신 버튼 — 고유 링크 상한 절약) ── */
+  /* ── 전화번호 바로 걸기 (tel: 링크 · 예전 복사 버튼 자리) ── */
   function telFallbackShow(btn, phone) {
     var box = btn && btn.parentNode ? btn.parentNode : null;
     if (!box) return;

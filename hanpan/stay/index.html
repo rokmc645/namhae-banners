@@ -375,6 +375,8 @@
   .tel-btn:active{transform:scale(.98)}
   .tel-fallback{align-self:stretch; margin:0; padding:8px 12px; border-radius:10px; background:var(--brand-soft); color:var(--ink); font-size:18px; font-weight:900; letter-spacing:.01em; user-select:text; -webkit-user-select:text; line-height:1.4}
   .tel-extra-text{align-self:flex-start; margin:0; font-size:15.5px; font-weight:800; color:var(--ink-2); padding:2px 2px; line-height:1.4}
+  .tel-extra-link, .tel-inline{display:inline-block; padding:11px 2px; margin:-11px 0; color:var(--brand); font-weight:900; text-decoration:underline; text-underline-offset:2px; font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent}
+  .tel-extra-link:active, .tel-inline:active{opacity:.65}
   .tel-missing{margin:0; padding:10px 12px; border-radius:12px; background:var(--warn-bg); color:var(--warn-ink); font-size:15px; font-weight:800; line-height:1.45; word-break:keep-all}
   .tel-direct-note{margin:0; padding:10px 12px; border-radius:12px; background:var(--brand-soft); color:var(--ink); border:1.5px solid var(--brand); font-size:15.5px; font-weight:700; line-height:1.45; word-break:keep-all}
   .tel-direct-note b{font-weight:900}
@@ -384,7 +386,7 @@
   #pinPreview .pv-actions .tel-btn{flex:1; width:auto; min-height:48px; padding:0 16px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15.5px; justify-content:center; gap:6px}
   #pinPreview .pv-actions .tel-btn b{display:none}
   #pinPreview .pv-actions .tel-btn span{font-size:0}
-  #pinPreview .pv-actions .tel-btn span::after{content:"📞 번호 복사"; font-size:15px; font-weight:800}
+  #pinPreview .pv-actions .tel-btn span::after{content:"📞 바로 전화"; font-size:15px; font-weight:800}
   .sect{margin-top:20px}
   .sect-title{font-size:17px; font-weight:800; margin:0 0 8px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:6px}
   .sect-sub{font-size:13.5px; font-weight:600; color:var(--muted)}
@@ -733,35 +735,35 @@
 <a class="btn home-copy-btn" data-link-id="gounjae" data-kind="home" href="https://rokmc645.github.io/namhae-banners/guj/" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 새 창으로 열기"><span>🌐 홈페이지 열기 (새 창)</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
 </div>
 <div class="static-link-tier" data-tier="tel">
-<button type="button" class="btn primary tel-btn" data-link-id="gounjae" data-kind="tel" data-tel="010-8580-4282" aria-label="010-8580-4282 번호 복사"><span>📞 번호 복사</span><b>010-8580-4282</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="bikyeong" data-kind="tel" data-tel="055-862-3382" aria-label="055-862-3382 번호 복사"><span>📞 번호 복사</span><b>055-862-3382</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="binz" data-kind="tel" data-tel="010-2104-3366" aria-label="010-2104-3366 번호 복사"><span>📞 번호 복사</span><b>010-2104-3366</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="blossom" data-kind="tel" data-tel="010-4847-2325" aria-label="010-4847-2325 번호 복사"><span>📞 번호 복사</span><b>010-4847-2325</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="schwerin" data-kind="tel" data-tel="010-7979-3981" aria-label="010-7979-3981 번호 복사"><span>📞 번호 복사</span><b>010-7979-3981</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="heidelberg" data-kind="tel" data-tel="010-7544-0469" aria-label="010-7544-0469 번호 복사"><span>📞 번호 복사</span><b>010-7544-0469</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="soulmate" data-kind="tel" data-tel="010-3217-7148" aria-label="010-3217-7148 번호 복사"><span>📞 번호 복사</span><b>010-3217-7148</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="eoneunal" data-kind="tel" data-tel="010-2955-7517" aria-label="010-2955-7517 번호 복사"><span>📞 번호 복사</span><b>010-2955-7517</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="acro" data-kind="tel" data-tel="055-862-0138" aria-label="055-862-0138 번호 복사"><span>📞 번호 복사</span><b>055-862-0138</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="oneuldo" data-kind="tel" data-tel="010-3178-3483" aria-label="010-3178-3483 번호 복사"><span>📞 번호 복사</span><b>010-3178-3483</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="keunsol" data-kind="tel" data-tel="010-2719-3255" aria-label="010-2719-3255 번호 복사"><span>📞 번호 복사</span><b>010-2719-3255</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="orangefield" data-kind="tel" data-tel="010-9959-7293" aria-label="010-9959-7293 번호 복사"><span>📞 번호 복사</span><b>010-9959-7293</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sangjubeach" data-kind="tel" data-tel="055-863-6001" aria-label="055-863-6001 번호 복사"><span>📞 번호 복사</span><b>055-863-6001</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="pygmalion" data-kind="tel" data-tel="010-3152-3386" aria-label="010-3152-3386 번호 복사"><span>📞 번호 복사</span><b>010-3152-3386</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="dujip" data-kind="tel" data-tel="010-6788-5891" aria-label="010-6788-5891 번호 복사"><span>📞 번호 복사</span><b>010-6788-5891</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="seolri" data-kind="tel" data-tel="055-867-8816" aria-label="055-867-8816 번호 복사"><span>📞 번호 복사</span><b>055-867-8816</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="ryuanlee" data-kind="tel" data-tel="070-4657-6335" aria-label="070-4657-6335 번호 복사"><span>📞 번호 복사</span><b>070-4657-6335</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="bomnyeoum" data-kind="tel" data-tel="070-4376-6422" aria-label="070-4376-6422 번호 복사"><span>📞 번호 복사</span><b>070-4376-6422</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="dalbitmaru" data-kind="tel" data-tel="055-863-5412" aria-label="055-863-5412 번호 복사"><span>📞 번호 복사</span><b>055-863-5412</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="santafe" data-kind="tel" data-tel="010-4317-1109" aria-label="010-4317-1109 번호 복사"><span>📞 번호 복사</span><b>010-4317-1109</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="manoa" data-kind="tel" data-tel="010-4559-4344" aria-label="010-4559-4344 번호 복사"><span>📞 번호 복사</span><b>010-4559-4344</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="haru" data-kind="tel" data-tel="010-8203-4445" aria-label="010-8203-4445 번호 복사"><span>📞 번호 복사</span><b>010-8203-4445</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="camp" data-kind="tel" data-tel="055-863-1004" aria-label="055-863-1004 번호 복사"><span>📞 번호 복사</span><b>055-863-1004</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="gounmisso" data-kind="tel" data-tel="055-864-3677" aria-label="055-864-3677 번호 복사"><span>📞 번호 복사</span><b>055-864-3677</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="haebyeon" data-kind="tel" data-tel="010-9995-5698" aria-label="010-9995-5698 번호 복사"><span>📞 번호 복사</span><b>010-9995-5698</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="gwanum" data-kind="tel" data-tel="010-2360-9975" aria-label="010-2360-9975 번호 복사"><span>📞 번호 복사</span><b>010-2360-9975</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="sandeulhae" data-kind="tel" data-tel="010-9575-7885" aria-label="010-9575-7885 번호 복사"><span>📞 번호 복사</span><b>010-9575-7885</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="jeokjeong" data-kind="tel" data-tel="010-4725-5078" aria-label="010-4725-5078 번호 복사"><span>📞 번호 복사</span><b>010-4725-5078</b></button>
-<button type="button" class="btn primary tel-btn" data-link-id="galmaegi" data-kind="tel" data-tel="055-862-5355" aria-label="055-862-5355 번호 복사"><span>📞 번호 복사</span><b>055-862-5355</b></button>
+<a class="btn primary tel-btn" data-link-id="gounjae" data-kind="tel" href="tel:01085804282" aria-label="010-8580-4282 바로 전화"><span>📞 바로 전화</span><b>010-8580-4282</b></a>
+<a class="btn primary tel-btn" data-link-id="bikyeong" data-kind="tel" href="tel:0558623382" aria-label="055-862-3382 바로 전화"><span>📞 바로 전화</span><b>055-862-3382</b></a>
+<a class="btn primary tel-btn" data-link-id="binz" data-kind="tel" href="tel:01021043366" aria-label="010-2104-3366 바로 전화"><span>📞 바로 전화</span><b>010-2104-3366</b></a>
+<a class="btn primary tel-btn" data-link-id="blossom" data-kind="tel" href="tel:01048472325" aria-label="010-4847-2325 바로 전화"><span>📞 바로 전화</span><b>010-4847-2325</b></a>
+<a class="btn primary tel-btn" data-link-id="schwerin" data-kind="tel" href="tel:01079793981" aria-label="010-7979-3981 바로 전화"><span>📞 바로 전화</span><b>010-7979-3981</b></a>
+<a class="btn primary tel-btn" data-link-id="heidelberg" data-kind="tel" href="tel:01075440469" aria-label="010-7544-0469 바로 전화"><span>📞 바로 전화</span><b>010-7544-0469</b></a>
+<a class="btn primary tel-btn" data-link-id="soulmate" data-kind="tel" href="tel:01032177148" aria-label="010-3217-7148 바로 전화"><span>📞 바로 전화</span><b>010-3217-7148</b></a>
+<a class="btn primary tel-btn" data-link-id="eoneunal" data-kind="tel" href="tel:01029557517" aria-label="010-2955-7517 바로 전화"><span>📞 바로 전화</span><b>010-2955-7517</b></a>
+<a class="btn primary tel-btn" data-link-id="acro" data-kind="tel" href="tel:0558620138" aria-label="055-862-0138 바로 전화"><span>📞 바로 전화</span><b>055-862-0138</b></a>
+<a class="btn primary tel-btn" data-link-id="oneuldo" data-kind="tel" href="tel:01031783483" aria-label="010-3178-3483 바로 전화"><span>📞 바로 전화</span><b>010-3178-3483</b></a>
+<a class="btn primary tel-btn" data-link-id="keunsol" data-kind="tel" href="tel:01027193255" aria-label="010-2719-3255 바로 전화"><span>📞 바로 전화</span><b>010-2719-3255</b></a>
+<a class="btn primary tel-btn" data-link-id="orangefield" data-kind="tel" href="tel:01099597293" aria-label="010-9959-7293 바로 전화"><span>📞 바로 전화</span><b>010-9959-7293</b></a>
+<a class="btn primary tel-btn" data-link-id="sangjubeach" data-kind="tel" href="tel:0558636001" aria-label="055-863-6001 바로 전화"><span>📞 바로 전화</span><b>055-863-6001</b></a>
+<a class="btn primary tel-btn" data-link-id="pygmalion" data-kind="tel" href="tel:01031523386" aria-label="010-3152-3386 바로 전화"><span>📞 바로 전화</span><b>010-3152-3386</b></a>
+<a class="btn primary tel-btn" data-link-id="dujip" data-kind="tel" href="tel:01067885891" aria-label="010-6788-5891 바로 전화"><span>📞 바로 전화</span><b>010-6788-5891</b></a>
+<a class="btn primary tel-btn" data-link-id="seolri" data-kind="tel" href="tel:0558678816" aria-label="055-867-8816 바로 전화"><span>📞 바로 전화</span><b>055-867-8816</b></a>
+<a class="btn primary tel-btn" data-link-id="ryuanlee" data-kind="tel" href="tel:07046576335" aria-label="070-4657-6335 바로 전화"><span>📞 바로 전화</span><b>070-4657-6335</b></a>
+<a class="btn primary tel-btn" data-link-id="bomnyeoum" data-kind="tel" href="tel:07043766422" aria-label="070-4376-6422 바로 전화"><span>📞 바로 전화</span><b>070-4376-6422</b></a>
+<a class="btn primary tel-btn" data-link-id="dalbitmaru" data-kind="tel" href="tel:0558635412" aria-label="055-863-5412 바로 전화"><span>📞 바로 전화</span><b>055-863-5412</b></a>
+<a class="btn primary tel-btn" data-link-id="santafe" data-kind="tel" href="tel:01043171109" aria-label="010-4317-1109 바로 전화"><span>📞 바로 전화</span><b>010-4317-1109</b></a>
+<a class="btn primary tel-btn" data-link-id="manoa" data-kind="tel" href="tel:01045594344" aria-label="010-4559-4344 바로 전화"><span>📞 바로 전화</span><b>010-4559-4344</b></a>
+<a class="btn primary tel-btn" data-link-id="haru" data-kind="tel" href="tel:01082034445" aria-label="010-8203-4445 바로 전화"><span>📞 바로 전화</span><b>010-8203-4445</b></a>
+<a class="btn primary tel-btn" data-link-id="camp" data-kind="tel" href="tel:0558631004" aria-label="055-863-1004 바로 전화"><span>📞 바로 전화</span><b>055-863-1004</b></a>
+<a class="btn primary tel-btn" data-link-id="gounmisso" data-kind="tel" href="tel:0558643677" aria-label="055-864-3677 바로 전화"><span>📞 바로 전화</span><b>055-864-3677</b></a>
+<a class="btn primary tel-btn" data-link-id="haebyeon" data-kind="tel" href="tel:01099955698" aria-label="010-9995-5698 바로 전화"><span>📞 바로 전화</span><b>010-9995-5698</b></a>
+<a class="btn primary tel-btn" data-link-id="gwanum" data-kind="tel" href="tel:01023609975" aria-label="010-2360-9975 바로 전화"><span>📞 바로 전화</span><b>010-2360-9975</b></a>
+<a class="btn primary tel-btn" data-link-id="sandeulhae" data-kind="tel" href="tel:01095757885" aria-label="010-9575-7885 바로 전화"><span>📞 바로 전화</span><b>010-9575-7885</b></a>
+<a class="btn primary tel-btn" data-link-id="jeokjeong" data-kind="tel" href="tel:01047255078" aria-label="010-4725-5078 바로 전화"><span>📞 바로 전화</span><b>010-4725-5078</b></a>
+<a class="btn primary tel-btn" data-link-id="galmaegi" data-kind="tel" href="tel:0558625355" aria-label="055-862-5355 바로 전화"><span>📞 바로 전화</span><b>055-862-5355</b></a>
 </div>
 </div>
 
@@ -1080,6 +1082,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 전화번호 → tel: 링크용 숫자만 (하이픈 제거) */
+  function telDigits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
   function featClass(f) { return FEAT_CLASS[f] || 'region-badge'; }
   function fmtPrice(n) {
     if (n == null || !isFinite(n)) return '요금 문의';
@@ -1544,7 +1548,7 @@
         '<button type="button" class="home-copy-btn-sub" data-home-url="' + esc(s.homeUrl) + '" aria-label="홈페이지 주소 복사">열리지 않으면 주소 복사</button>' +
         '<p class="home-copy-fallback" id="homeCopyFallback" hidden></p>' +
       '</div>' : '') +
-      (s.phoneExtra ? '<p class="tel-extra-text">추가 번호 ' + esc(s.phoneExtra) + '</p>' : '') +
+      (s.phoneExtra ? '<p class="tel-extra-text">추가 번호 <a class="tel-extra-link" href="tel:' + telDigits(s.phoneExtra) + '">' + esc(s.phoneExtra) + '</a></p>' : '') +
       (s.phone ? '' : '<p class="tel-missing">전화번호 미확인 — 아래 카카오맵에서 숙소를 검색해 확인하세요.</p>') +
       ((!s.official && s.phone) ? '<p class="tel-direct-note"><b>📞 전화 직접 예약</b> — 숙소에 바로 전화해 예약할 수 있어요.</p>' : '') +
       '<div class="maplinks" id="sheetMapBox"></div><p class="tel-fallback" id="telFallback" hidden></p></div>';
@@ -1556,7 +1560,7 @@
     h += '<div class="info-row"><dt>체크아웃</dt><dd>' + esc(s.checkout || '미확인') + '</dd></div>';
     h += '<div class="info-row"><dt>가격대</dt><dd>' + esc(fmtPrice(s.priceFrom)) + (s.priceText ? '<span class="sub">' + esc(s.priceText) + '</span>' : '') + '</dd></div>';
     if (s.ratingText) h += '<div class="info-row"><dt>평점</dt><dd>' + esc(s.ratingText) + '</dd></div>';
-    if (s.phone) h += '<div class="info-row"><dt>전화</dt><dd>' + esc(s.phone) + (s.phoneExtra ? ' / ' + esc(s.phoneExtra) : '') + '</dd></div>';
+    if (s.phone) h += '<div class="info-row"><dt>전화</dt><dd><a class="tel-inline" href="tel:' + telDigits(s.phone) + '">' + esc(s.phone) + '</a>' + (s.phoneExtra ? ' / <a class="tel-inline" href="tel:' + telDigits(s.phoneExtra) + '">' + esc(s.phoneExtra) + '</a>' : '') + '</dd></div>';
     h += '</dl>';
     if (extras) h += '<div class="feat-wrap">' + extras + '</div>';
     if (s.caution) h += '<p class="sect-warn">' + ICON.warn + '<span>' + esc(s.caution) + '</span></p>';
@@ -1600,7 +1604,7 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1700);
   }
 
-  /* ── 전화번호 복사 (tel: 링크 대신 버튼 — 고유 링크 상한 절약) ── */
+  /* ── 전화번호 바로 걸기 (tel: 링크 · 예전 복사 버튼 자리) ── */
   function telFallbackShow(btn, phone) {
     var box = btn && btn.parentNode ? btn.parentNode : null;
     if (!box) return;

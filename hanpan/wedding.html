@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-25T10:15:17+09:00">
+<meta name="wedding-built-at" content="2026-12-25T10:52:11+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -1085,7 +1085,7 @@
       var tel = String(w.funeral_tel || '').trim();
       if (/^0[2-6][0-9]?-\d{3,4}-\d{4}$/.test(tel)) {
         var ta = el('a', 'inv-btn tel-btn', '📞 장례식장 전화 ' + tel);
-        ta.href = 'tel:' + tel;
+        ta.href = 'tel:' + tel.replace(/[^0-9]/g, '');
         ta.setAttribute('aria-label', '장례식장 전화 ' + tel + ' 걸기');
         art.appendChild(ta);
       }

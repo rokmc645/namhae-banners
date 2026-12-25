@@ -1119,6 +1119,14 @@
     word-break: keep-all;
   }
   .sheet-note b { font-weight: 900; color: var(--ink); }
+  .phone-call-note {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    line-height: 1.45;
+  }
+  .phone-call-note b { color: var(--accent-deep); font-weight: 900; }
   .sheet-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
   .sheet-group-title {
     margin: 0;
@@ -2214,7 +2222,7 @@
     <a data-hp-clk="clk_eat" class="app-card app-eat" href="./eat/">
       <span class="app-kicker">🍽️ 남해 맛집</span>
       <span class="app-name">뭐먹을래? 남해 맛집</span>
-      <span class="app-desc">현지인 추천 식당 60곳 · 카페·베이커리 7곳 · 랜덤순 · 전화번호&nbsp;복사 · 길찾기</span>
+      <span class="app-desc">현지인 추천 식당 60곳 · 카페·베이커리 7곳 · 랜덤순 · 전화 바로 걸기 · 길찾기</span>
       <span class="app-cta">바로 열기 ›</span>
     </a>
     <a data-hp-clk="clk_stay" class="app-card app-stay" href="./stay/">
@@ -2273,7 +2281,7 @@
       <details class="news-sunrise">
         <summary><span><b>그 외 해맞이 명소</b> · 1월 1일 일출 07:36</span><span class="ns-caret" aria-hidden="true">⌄</span></summary>
         <p class="news-sunrise-body">2027년 1월 1일 · 여명 07:08, 해발 0m 기준<br>
-        <b>물미해안전망대·설리스카이워크</b>(1/1 오전 6시~오후 3시 특별 개장) · <b>금산 보리암</b>(산 위라 몇 분 더 빠름, 새벽 버스 <a href="tel:055-862-6500">055-862-6500</a> 확인) · <b>가천다랭이마을</b>(세부 식순 <a href="tel:055-860-8601">055-860-8601</a> 확인) · <b>미조항</b></p>
+        <b>물미해안전망대·설리스카이워크</b>(1/1 오전 6시~오후 3시 특별 개장) · <b>금산 보리암</b>(산 위라 몇 분 더 빠름, 새벽 버스 <a href="tel:0558626500">055-862-6500</a> 확인) · <b>가천다랭이마을</b>(세부 식순 <a href="tel:0558608601">055-860-8601</a> 확인) · <b>미조항</b></p>
       </details>
       <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이 · 남해관광문화재단·한국천문연구원 기준</p>
     </article>
@@ -2419,20 +2427,38 @@
       <h2 class="sheet-title" id="phoneTitle">🚨 생활·응급 전화</h2>
       <button type="button" class="sheet-x" data-sheet-close aria-label="생활·응급 전화 닫기">✕</button>
     </div>
-    <p class="sheet-note">번호를 누르면 <b>바로 전화</b>가 연결됩니다.</p>
+    <p class="sheet-note phone-call-note">번호를 누르면 <b>바로 전화</b>가 연결됩니다.</p>
     <div class="sheet-group">
-      <p class="sheet-group-title">긴급</p>
+      <p class="sheet-group-title">자주 쓰는 번호</p>
       <div class="urgent-grid">
-        <a class="urgent-btn" href="tel:119"><span class="ub-num">119</span><span class="ub-lbl">응급·화재</span></a>
-        <a class="urgent-btn" href="tel:112"><span class="ub-num">112</span><span class="ub-lbl">경찰</span></a>
-        <a class="urgent-btn" href="tel:1339"><span class="ub-num">1339</span><span class="ub-lbl">응급의료상담</span></a>
-        <a class="urgent-btn" href="tel:1330"><span class="ub-num">1330</span><span class="ub-lbl">관광통역</span></a>
+        <a class="urgent-btn" href="tel:123"><span class="ub-num">123</span><span class="ub-lbl">전기 고장·정전</span></a>
+        <a class="urgent-btn" href="tel:110"><span class="ub-num">110</span><span class="ub-lbl">정부민원안내</span></a>
+        <a class="urgent-btn" href="tel:129"><span class="ub-num">129</span><span class="ub-lbl">보건복지상담</span></a>
+        <a class="urgent-btn" href="tel:1330"><span class="ub-num">1330</span><span class="ub-lbl">관광통역안내</span></a>
       </div>
     </div>
     <div class="sheet-group">
       <p class="sheet-group-title">병원</p>
       <div class="tel-list">
         <a class="tel-btn" href="tel:0558606630"><span class="tel-info"><b class="tel-name">남해병원 응급실</b><small class="tel-sub">24시간 · 대표 055-863-2201</small></span><span class="tel-num">055-860-6630</span></a>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <p class="sheet-group-title">재난·신고</p>
+      <div class="tel-list">
+        <a class="tel-btn" href="tel:0558603299"><span class="tel-info"><b class="tel-name">남해군 재난종합상황실</b><small class="tel-sub">24시간 · 재난 상황</small></span><span class="tel-num">055-860-3299</span></a>
+        <a class="tel-btn" href="tel:0558603222"><span class="tel-info"><b class="tel-name">남해군청 당직실</b><small class="tel-sub">야간·휴일</small></span><span class="tel-num">055-860-3222</span></a>
+        <a class="tel-btn" href="tel:15444500"><span class="tel-info"><b class="tel-name">가스사고 신고</b><small class="tel-sub">한국가스안전공사</small></span><span class="tel-num">1544-4500</span></a>
+        <a class="tel-btn" href="tel:0424814119"><span class="tel-info"><b class="tel-name">산불 신고</b><small class="tel-sub">산림청 중앙산림재난상황실</small></span><span class="tel-num">042-481-4119</span></a>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <p class="sheet-group-title">생활 민원</p>
+      <div class="tel-list">
+        <a class="tel-btn" href="tel:0558608701"><span class="tel-info"><b class="tel-name">남해군 보건소</b><small class="tel-sub">평일 09~18시</small></span><span class="tel-num">055-860-8701</span></a>
+        <a class="tel-btn" href="tel:0558603321"><span class="tel-info"><b class="tel-name">상하수도과 급수운영팀</b><small class="tel-sub">누수·단수·수도 고장</small></span><span class="tel-num">055-860-3321</span></a>
+        <a class="tel-btn" href="tel:0558603331"><span class="tel-info"><b class="tel-name">상하수도과 하수도팀</b><small class="tel-sub">하수도 막힘·역류</small></span><span class="tel-num">055-860-3331</span></a>
+        <a class="tel-btn" href="tel:0558603311"><span class="tel-info"><b class="tel-name">건설교통과 도로팀</b><small class="tel-sub">도로 파손·포트홀</small></span><span class="tel-num">055-860-3311</span></a>
       </div>
     </div>
     <div class="sheet-group">
@@ -2451,7 +2477,7 @@
         <a class="tel-btn" href="tel:15664488"><span class="tel-info"><b class="tel-name">경남 광역접수</b></span><span class="tel-num">1566-4488</span></a>
       </div>
     </div>
-    <p class="sheet-note">번호는 바뀔 수 있어 위급 시 119로 바로 연락하세요.</p>
+    <p class="sheet-note">번호는 바뀔 수 있어요. 연락 전에 한 번 더 확인하세요.</p>
   </div>
 </div>
 

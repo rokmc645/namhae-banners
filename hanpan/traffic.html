@@ -543,6 +543,22 @@
   .kv .v { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.4; font-variant-numeric: tabular-nums; word-break: keep-all; }
   .hint { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--sub); line-height: 1.5; word-break: keep-all; }
   .hint b { color: var(--ink); }
+  a.tel-a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -11px 0;
+    padding: 0 4px;
+    border-radius: 8px;
+    color: var(--accent-deep);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.tel-a:active { background: var(--chip-bg); }
+  a.tel-a:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   .fsec { gap: 8px; }
   .sec-h {
     display: flex;
@@ -1095,7 +1111,7 @@
     <div class="card info" aria-label="사천공항 가는 길·주차">
       <div class="kv"><span class="k">🚗 남해읍 ↔ 사천공항</span><span class="v">51.1km · 53분</span></div>
       <div class="kv"><span class="k">🅿️ 여객주차장</span><span class="v">206면 · 24시간 · 1일 최대 6,000원</span></div>
-      <p class="hint">경차·저공해 1·2종·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <b>055-831-9374</b></p>
+      <p class="hint">경차·저공해 1·2종·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <a class="tel-a" href="tel:0558319374">055-831-9374</a></p>
     </div>
 
     <section class="card fsec" aria-label="사천 → 김포 출발">
@@ -1137,7 +1153,7 @@
       <h2 class="sec-h"><span aria-hidden="true">✈️</span> 여수공항 <span class="sec-tag">김포 ↔ 여수 · 매일</span></h2>
       <div class="kv"><span class="k">🚗 남해읍 ↔ 여수공항</span><span class="v">69.3km · 61분</span></div>
       <div class="kv"><span class="k">🅿️ 여객주차장</span><span class="v">852면 · 24시간 · 1일 5,000원</span></div>
-      <p class="hint">경차·저공해·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <b>061-689-6255</b></p>
+      <p class="hint">경차·저공해·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <a class="tel-a" href="tel:0616896255">061-689-6255</a></p>
     </div>
 
     <section class="card fsec" aria-label="여수 → 김포 출발">
@@ -1161,7 +1177,7 @@
     </section>
 
     <p class="note">※ 항공기 기종은 항공사 운항 사정에 따라 변경될 수 있습니다.</p>
-    <p class="note"><span class="js-today">오늘</span> 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항·여수공항(1661-2626) 확인</p>
+    <p class="note"><span class="js-today">오늘</span> 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항·여수공항(<a class="tel-a" href="tel:16612626">1661-2626</a>) 확인</p>
   </section>
 
   <!-- ══════════ 3. 농어촌·시외버스 ══════════ -->
@@ -1198,7 +1214,7 @@
       <section class="card term" aria-label="남해공용터미널 안내">
         <h3 class="term-name">🚌 남해공용터미널</h3>
         <p>남해읍 남해대로 2835 (북변리 316-3)</p>
-        <p>터미널 문의 <b>055-863-5050</b> · <b>055-863-5056</b></p>
+        <p>터미널 문의 <a class="tel-a" href="tel:0558635050">055-863-5050</a> · <a class="tel-a" href="tel:0558635056">055-863-5056</a></p>
       </section>
       <div class="bar">
         <span class="count" id="busInterCount">7개 노선 · 78회</span>
