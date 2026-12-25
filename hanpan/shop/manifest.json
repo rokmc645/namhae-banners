@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "남해 시금치 · 미니단호박 — 파란바람 · 이장님표 남해 농산물",
+  "short_name": "남해 시금치",
+  "description": "남해 겨울 노지시금치 3·5·8·10kg · 남해 미니단호박 여름 제철 — 파란바람 · 이장님표 남해 농산물",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?v=20261225",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0E4D2B",
+  "background_color": "#0E4D2B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
