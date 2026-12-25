@@ -868,7 +868,6 @@
     if (!postcodeLayer || postcodeLayer.hidden) return;
     postcodeLayer.hidden = true;
     document.body.classList.remove('postcode-open');
-    if (postcodeEmbed) postcodeEmbed.innerHTML = '';
     if (addrSearchBtn) addrSearchBtn.focus();
   }
 
@@ -883,6 +882,7 @@
     document.body.classList.add('postcode-open');
     if (postcodeClose) postcodeClose.focus();
     try {
+      postcodeEmbed.innerHTML = '';
       new window.daum.Postcode({
         oncomplete: function (data) {
           var base = data.roadAddress || data.jibunAddress || data.address || '';
