@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-25T14:16:34+09:00">
+<meta name="wedding-built-at" content="2026-12-25T14:40:25+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -365,6 +365,7 @@
     min-width: 0;
     position: relative;
     overflow: hidden;
+    scroll-margin-top: 12px; /* #id 바로가기로 스크롤할 때 카드 위 여백 */
   }
   .w-card::before {
     content: "";
@@ -627,6 +628,7 @@
     background: var(--closed-bg);
     color: var(--closed-ink);
     min-width: 0;
+    scroll-margin-top: 12px; /* #id 바로가기로 스크롤할 때 카드 위 여백 */
   }
   .closed-em { font-size: 22px; line-height: 1; flex: none; }
   .closed-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -1169,6 +1171,7 @@
     var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
     var art = el('article', 'w-card ' + kindCls + ' st-' + st.key);
     art.setAttribute('data-id', w.id || '');
+    if (w.id) art.setAttribute('id', w.id); /* 바로가기 링크(#id)용 */
     art.setAttribute('data-kind', w.kind);
     art.setAttribute('data-status', st.key);
     if (w.region) art.setAttribute('data-region', w.region);
@@ -1338,6 +1341,8 @@
     var emoji = kind === 'wedding' ? '💍' : (kind === 'event' ? '🎉' : (kind === 'special' ? '🎪' : '🕯️'));
     var main = kind === 'wedding' ? WEDDING_CLOSING_MAIN : ((kind === 'event' || kind === 'special') ? EVENT_CLOSING_MAIN : CLOSING_MAIN);
     var art = el('article', 'closed-card');
+    art.setAttribute('data-id', (w && w.id) || '');
+    if (w && w.id) art.setAttribute('id', w.id); /* 바로가기 링크(#id)용 */
     art.setAttribute('data-kind', kind);
     art.setAttribute('data-status', 'closed');
     art.appendChild(el('span', 'closed-em', emoji));
@@ -1453,6 +1458,45 @@
 
   buildChips();
   render();
+
+  /* 바로가기: ?tab=special|wedding|event|obituary 로 필터 탭 선택, #<id> 카드로 즉시 스크롤
+     · 예) ./wedding.html?tab=special#event-20261226-morinnae-market
+     · 해시 대상이 현재 필터에 숨겨져 있으면 전체로 바꾼 뒤 그 카드로 스크롤 */
+  var FILTER_KEYS = ['all', 'special', 'wedding', 'event', 'obituary'];
+  function tabFromQuery() {
+    var t = '';
+    try { t = (new URLSearchParams(location.search).get('tab') || '').trim().toLowerCase(); } catch (e) { t = ''; }
+    return FILTER_KEYS.indexOf(t) !== -1 ? t : '';
+  }
+  function hashTargetId() {
+    if (!location.hash) return '';
+    var raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch (e) { /* 그대로 사용 */ }
+    return raw.trim();
+  }
+  function scrollToHash() {
+    var id = hashTargetId();
+    if (!id) return false;
+    var target = document.getElementById(id);
+    if (!target && state.filter !== 'all') {
+      state.filter = 'all';
+      syncChipState();
+      render();
+      target = document.getElementById(id);
+    }
+    if (!target || typeof target.scrollIntoView !== 'function') return false;
+    target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    return true;
+  }
+  var initialTab = tabFromQuery();
+  if (initialTab && initialTab !== state.filter) {
+    state.filter = initialTab;
+    syncChipState();
+    render();
+  }
+  if (location.hash) scrollToHash();
+  window.addEventListener('hashchange', function () { scrollToHash(); });
+  window.addEventListener('load', function () { if (location.hash) scrollToHash(); });
 
   /* 로컬 검증용(화면 동작에는 영향 없음) */
   window.__weddingCore = {
