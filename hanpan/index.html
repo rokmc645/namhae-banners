@@ -2952,9 +2952,9 @@
       var cell = document.createElement('span');
       cell.className = 'wx-hour' + ((x.pr >= 0.1 || x.pp >= 30) ? ' wet' : '');
       var hh = document.createElement('b');
-      hh.textContent = (x.h < 10 ? '0' : '') + x.h + '시';
+      hh.textContent = (x.next ? '내일 ' : '') + (x.h < 10 ? '0' : '') + x.h + '시';
       var pp = document.createElement('span');
-      pp.textContent = '💧 ' + Math.round(x.pp) + '%';
+      pp.textContent = '💧 ' + (x.hasPp ? Math.round(x.pp) + '%' : '–%');
       cell.appendChild(hh);
       cell.appendChild(pp);
       if (x.pr >= 0.05) {
@@ -2984,7 +2984,10 @@
     feelEl.textContent = '체감 ' + deg(cur.apparent_temperature);
     setDate(daily.time && daily.time[dayIdx]);
 
-    /* 시간대별 강수 (오늘 24시간 · KST) + 지난/앞으로 12시간 강수량 */
+    /* 시간대별 강수 · 지난/앞으로 12시간 강수량 · 앞으로 12시간 비 올 확률 (모두 KST '지금' 기준)
+       · Open-Meteo hourly precipitation·precipitation_probability는 '직전 1시간(그 시각까지)' 값
+         → (지금−12h, 지금] 이 지난 12시간, (지금, 지금+12h] 가 앞으로 12시간 (과거 시간대 제외)
+       · 표시 시각은 그 시간대의 시작 시각(hBeg)으로 맞춘다 */
     var hourly = d.hourly || {};
     var times = hourly.time || [];
     var probs = hourly.precipitation_probability || [];
@@ -2992,48 +2995,51 @@
     var hrs = [];
     var dayStart = nowWall - (nowWall % DAY_MS);
     var pastSum = 0, pastN = 0, nextSum = 0, nextN = 0;
+    var nextProbMax = null, wetNext = [];
     for (var i = 0; i < times.length; i++) {
       var t = parseKstTime(times[i]);
       if (isNaN(t)) continue;
-      var pp = num(probs[i]) ? probs[i] : 0;
-      var hasPr = num(precs[i]);
-      var pr = hasPr ? precs[i] : 0;
-      /* Open-Meteo hourly precipitation은 '직전 1시간(그 시각까지)' 합계 →
-         (지금−12h, 지금] 이 지난 12시간, (지금, 지금+12h] 가 앞으로 12시간 */
-      if (t > nowWall - 12 * HOUR_MS && t <= nowWall) { if (hasPr) { pastSum += pr; pastN++; } }
-      else if (t > nowWall && t <= nowWall + 12 * HOUR_MS) { if (hasPr) { nextSum += pr; nextN++; } }
-      if (t >= dayStart && t < dayStart + DAY_MS && hrs.length < 24) {
-        var h = parseInt(String(times[i]).slice(11, 13), 10);
-        if (isNaN(h)) h = hrs.length;
-        hrs.push({ h: h, pp: pp, pr: pr });
+      var hasPp = num(probs[i]), pp = hasPp ? probs[i] : 0;
+      var hasPr = num(precs[i]), pr = hasPr ? precs[i] : 0;
+      var hEnd = parseInt(String(times[i]).slice(11, 13), 10);
+      if (isNaN(hEnd)) hEnd = new Date(t).getUTCHours();
+      var hBeg = (hEnd + 23) % 24;
+      if (t > nowWall - 12 * HOUR_MS && t <= nowWall) {
+        if (hasPr) { pastSum += pr; pastN++; }
+      } else if (t > nowWall && t <= nowWall + 12 * HOUR_MS) {
+        if (hasPr) { nextSum += pr; nextN++; }
+        if (hasPp && (nextProbMax === null || pp > nextProbMax)) nextProbMax = pp;
+        /* 비 시작/종료 시각은 거짓예보를 막기 위해 안전 기준(확률 30% 이상 또는 0.5mm 이상)만 사용 */
+        if ((hasPp && pp >= 30) || pr >= 0.5) wetNext.push({ hBeg: hBeg, hEnd: hEnd, t: t });
+      }
+      /* 시간대별 강수: 자정 00시가 아니라 지금 시간대부터 앞으로 24시간 */
+      if (t > nowWall && t <= nowWall + 24 * HOUR_MS && hrs.length < 24) {
+        hrs.push({ h: hBeg, next: (t - HOUR_MS) >= dayStart + DAY_MS, pp: pp, pr: pr, hasPp: hasPp });
       }
     }
     if (rainPastEl) rainPastEl.textContent = pastN ? pastSum.toFixed(1) + 'mm' : '–';
     if (rainNextEl) rainNextEl.textContent = nextN ? nextSum.toFixed(1) + 'mm' : '–';
-    var maxProb = (daily.precipitation_probability_max && num(daily.precipitation_probability_max[dayIdx]))
-      ? daily.precipitation_probability_max[dayIdx]
-      : hrs.reduce(function (m, x) { return Math.max(m, x.pp); }, 0);
-    /* 비 시작/종료 시각은 거짓예보를 막기 위해 안전 기준(확률 30% 이상 또는 0.5mm 이상)만 사용 */
-    var wet = hrs.filter(function (x) { return x.pp >= 30 || x.pr >= 0.5; });
+    var probTxt = nextProbMax === null ? '–' : Math.round(nextProbMax) + '%';
+    function hKo(h) { return h === 0 ? '자정' : h + '시'; }
 
-    if (!wet.length) {
-      rainMain.textContent = '💧 강수 없음';
-      rainSub.textContent = '최대 ' + Math.round(maxProb) + '%';
+    rainMain.textContent = '💧 앞으로 12시간 ' + probTxt;
+    if (!wetNext.length) {
+      rainSub.textContent = '비 올 확률 · 비 예상 없음';
     } else {
-      var first = wet[0], last = wet[wet.length - 1];
+      var first = wetNext[0], last = wetNext[wetNext.length - 1];
       var nowH = new Date(nowWall).getUTCHours();
-      var startTxt, stopTxt = '';
-      if (nowH > last.h) {
-        startTxt = '비 예상 시간대 지남';
-      } else if (nowH >= first.h) {
-        startTxt = '지금 비 예상';
-      } else {
-        startTxt = first.h + '시 무렵 비 예상';
+      var firstDayNext = (first.t - HOUR_MS) >= dayStart + DAY_MS;
+      var startTxt = (first.hBeg === nowH && !firstDayNext)
+        ? '지금 비 예상'
+        : (firstDayNext ? '내일 ' : '') + hKo(first.hBeg) + ' 무렵 비 예상';
+      var winEnd = Math.floor((nowWall + 12 * HOUR_MS) / HOUR_MS) * HOUR_MS;
+      var stopTxt = '';
+      if (last.t < winEnd) {
+        stopTxt = last.hEnd === 0
+          ? ' · 자정 무렵 그침'
+          : ' · ' + (last.t >= dayStart + DAY_MS ? '내일 ' : '') + last.hEnd + '시 무렵 그침';
       }
-      var stopH = last.h + 1;
-      if (nowH <= last.h && stopH <= 23) stopTxt = ' · ' + stopH + '시 무렵 그침';
-      rainMain.textContent = '💧 강수 최대 ' + Math.round(maxProb) + '%';
-      rainSub.textContent = startTxt + stopTxt;
+      rainSub.textContent = '비 올 확률 · ' + startTxt + stopTxt;
     }
 
     /* 바람 */
