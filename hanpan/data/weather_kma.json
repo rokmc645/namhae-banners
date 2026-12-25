@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T23:17:06+09:00",
+ "updatedAt": "2026-12-26T00:17:04+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -34,27 +34,27 @@
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2026-12-25 23:11",
-  "temp": -0.4,
-  "feelsLike": -5.1,
-  "windSpeed": 4.5,
+  "time": "2026-12-26 00:11",
+  "temp": -0.7,
+  "feelsLike": -5.2,
+  "windSpeed": 4.0,
   "windDir": "북서",
-  "gust": 6.4,
-  "humidity": 57,
+  "gust": 4.6,
+  "humidity": 53,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
-  "rainDay": 2.7,
+  "rainDay": null,
   "precip": "X"
  },
  "now": {
-  "obsTime": "2026-12-25 23:11",
+  "obsTime": "2026-12-26 00:11",
   "fcstTime": "2026-12-26T01:00",
-  "temp": -0.4,
-  "feelsLike": -5.1,
-  "windSpeed": 4.5,
+  "temp": -0.7,
+  "feelsLike": -5.2,
+  "windSpeed": 4.0,
   "windDir": "북서",
-  "gust": 6.4,
-  "humidity": 57,
+  "gust": 4.6,
+  "humidity": 53,
   "sky": 1,
   "skyText": "맑음",
   "pty": 0,
@@ -65,7 +65,7 @@
  },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2026-12-25 23:11",
+  "obsTime": "2026-12-26 00:11",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
@@ -1512,22 +1512,6 @@
  ],
  "daily": [
   {
-   "index": 0,
-   "date": "2026-12-25",
-   "dow": 5,
-   "source": null,
-   "sky": null,
-   "skyText": null,
-   "pty": null,
-   "wf": null,
-   "pop": null,
-   "popText": null,
-   "min": null,
-   "max": null,
-   "minNote": null,
-   "maxNote": null
-  },
-  {
    "date": "2026-12-26",
    "dow": 6,
    "source": "short",
@@ -1541,7 +1525,7 @@
    "max": 0.0,
    "minNote": null,
    "maxNote": null,
-   "index": 1
+   "index": 0
   },
   {
    "date": "2026-12-27",
@@ -1557,7 +1541,7 @@
    "max": 3.0,
    "minNote": null,
    "maxNote": null,
-   "index": 2
+   "index": 1
   },
   {
    "date": "2026-12-28",
@@ -1573,7 +1557,7 @@
    "max": 8.0,
    "minNote": null,
    "maxNote": null,
-   "index": 3
+   "index": 2
   },
   {
    "date": "2026-12-29",
@@ -1589,7 +1573,7 @@
    "max": 7.0,
    "minNote": null,
    "maxNote": null,
-   "index": 4
+   "index": 3
   },
   {
    "date": "2026-12-30",
@@ -1605,7 +1589,7 @@
    "max": 8.0,
    "minNote": null,
    "maxNote": null,
-   "index": 5
+   "index": 4
   },
   {
    "date": "2026-12-31",
@@ -1621,7 +1605,7 @@
    "max": 8.0,
    "minNote": null,
    "maxNote": null,
-   "index": 6
+   "index": 5
   },
   {
    "date": "2027-01-01",
@@ -1634,6 +1618,22 @@
    "pop": null,
    "popText": "거의없음",
    "min": -1.0,
+   "max": 5.0,
+   "minNote": null,
+   "maxNote": null,
+   "index": 6
+  },
+  {
+   "date": "2027-01-02",
+   "dow": 6,
+   "source": "mid",
+   "sky": 1,
+   "skyText": "맑음",
+   "pty": 0,
+   "wf": "맑음",
+   "pop": null,
+   "popText": "거의없음",
+   "min": -3.0,
    "max": 5.0,
    "minNote": null,
    "maxNote": null,
