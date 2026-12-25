@@ -184,10 +184,6 @@
     --wx-wk-sat: #0A5FA8;
     --wx-wk-sun: #B3261E;
     --wx-wk-div: #BFE0F2;
-    --wx-wk-today-bg: #FFFFFF;
-    --wx-wk-today-bd: #3F9BD8;
-    --wx-wk-today-ink: #084B73;
-    --wx-wk-today-pill: #D6EEFC;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -292,10 +288,6 @@
       --wx-wk-sat: #7DD3FC;
       --wx-wk-sun: #FFB4A8;
       --wx-wk-div: #1E4E66;
-      --wx-wk-today-bg: #123E5A;
-      --wx-wk-today-bd: #4FB3E8;
-      --wx-wk-today-ink: #D3F0FF;
-      --wx-wk-today-pill: #0B2C40;
     }
   }
   * { box-sizing: border-box; }
@@ -787,7 +779,7 @@
     color: var(--footer);
     word-break: keep-all;
   }
-  /* ── 7일간 주간 예보 (가로 7칸 · 오늘 날씨 아래) ── */
+  /* ── 내일부터 7일간 주간 예보 (가로 7칸 · 서리·빙결 주의 아래) ── */
   .wx-week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -813,12 +805,6 @@
     font-variant-numeric: tabular-nums;
   }
   .wx-wk-cell:first-child { border-left: 0; }
-  .wx-wk-cell.today {
-    border-left-color: transparent;
-    background: var(--wx-wk-today-bg);
-    box-shadow: inset 0 0 0 1.5px var(--wx-wk-today-bd);
-  }
-  .wx-wk-cell.today + .wx-wk-cell { border-left-color: transparent; }
   .wx-wk-day {
     display: inline-flex;
     align-items: center;
@@ -835,10 +821,6 @@
   }
   .wx-wk-day.sat { color: var(--wx-wk-sat); }
   .wx-wk-day.sun { color: var(--wx-wk-sun); }
-  .wx-wk-cell.today .wx-wk-day {
-    background: var(--wx-wk-today-pill);
-    color: var(--wx-wk-today-ink);
-  }
   .wx-wk-ico {
     display: block;
     height: 24px;
@@ -2327,7 +2309,6 @@
         <span class="wx-feel" id="wxFeel">체감 --°</span>
       </span>
     </div>
-    <div class="wx-week" id="wxWeek" role="list" aria-label="남해 7일간 주간 예보"></div>
     <div class="wx-chips" id="wxChips">
       <div class="wx-chip wx-rain" id="wxRainChip">
         <b id="wxRainMain">💧 강수 확인 중</b>
@@ -2343,6 +2324,7 @@
       </div>
       <div class="wx-chip wx-warn" id="wxWarnChip" hidden></div>
     </div>
+    <div class="wx-week" id="wxWeek" role="list" aria-label="내일부터 7일간 주간 예보"></div>
     <button type="button" class="wx-toggle" id="wxToggle" aria-expanded="false" aria-controls="wxHourly">
       <span id="wxToggleLabel">시간대별 강수 보기</span><span class="wx-caret" aria-hidden="true">⌄</span>
     </button>
@@ -3071,7 +3053,7 @@
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'
     + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m'
     + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max'
-    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_hours=24&forecast_hours=24&forecast_days=7';
+    + '&wind_speed_unit=ms&timezone=Asia%2FSeoul&past_hours=24&forecast_hours=24&forecast_days=8';
   var DIRS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   /* 한국시간(KST, UTC+9)은 서머타임이 없어 고정 오프셋으로 계산 — 브라우저 타임존과 무관 */
@@ -3171,7 +3153,7 @@
     }
   }
 
-  /* 7일간 주간 예보: 오늘(KST)부터 7칸 · daily.time/weather_code/최고·최저/강수확률 */
+  /* 내일부터 7일간 주간 예보: 오늘(KST)은 위에 있으니 빼고 index 1..7 · daily.time/weather_code/최고·최저/강수확률 */
   function renderWeek(daily, todayStr) {
     if (!weekEl) return;
     var times = (daily && daily.time) || [];
@@ -3184,12 +3166,12 @@
     var wall = kstWallMs();
     var wallDay0 = wall - (wall % DAY_MS);
     weekEl.innerHTML = '';
-    for (var k = 0; k < 7; k++) {
+    for (var k = 1; k <= 7; k++) {
       var idx = start + k;
       var t = times[idx] ? String(times[idx]) : null;
       var dayMs = t ? parseKstTime(t + 'T00:00') : (wallDay0 + k * DAY_MS);
       var dow = isNaN(dayMs) ? (new Date(wallDay0 + k * DAY_MS)).getUTCDay() : (new Date(dayMs)).getUTCDay();
-      var label = k === 0 ? '오늘' : DAYS[dow];
+      var label = DAYS[dow];
       var code = num(codes[idx]) ? codes[idx] : null;
       var w = code == null ? null : wmo(code);
       var hi = r0(maxs[idx]), lo = r0(mins[idx]);
@@ -3197,12 +3179,12 @@
       var showPp = pp != null && pp >= 20;
 
       var cell = document.createElement('div');
-      cell.className = 'wx-wk-cell' + (k === 0 ? ' today' : '');
+      cell.className = 'wx-wk-cell';
       cell.setAttribute('role', 'listitem');
       cell.setAttribute('data-date', t || '');
 
       var dayEl = document.createElement('span');
-      dayEl.className = 'wx-wk-day' + (k !== 0 && dow === 6 ? ' sat' : '') + (k !== 0 && dow === 0 ? ' sun' : '');
+      dayEl.className = 'wx-wk-day' + (dow === 6 ? ' sat' : '') + (dow === 0 ? ' sun' : '');
       dayEl.textContent = label;
 
       var icoEl = document.createElement('span');
@@ -3227,7 +3209,7 @@
       cell.appendChild(ppEl);
       cell.appendChild(hiEl);
       cell.appendChild(loEl);
-      cell.setAttribute('aria-label', (k === 0 ? '오늘' : label + '요일') + (w ? ' ' + w.t : '') +
+      cell.setAttribute('aria-label', label + '요일' + (w ? ' ' + w.t : '') +
         (hi == null ? '' : ' 최고 ' + hi + '도') + (lo == null ? '' : ' 최저 ' + lo + '도') +
         (showPp ? ' 강수확률 ' + pp + '%' : ''));
       weekEl.appendChild(cell);
