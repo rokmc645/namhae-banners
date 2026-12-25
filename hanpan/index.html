@@ -780,7 +780,7 @@
     color: var(--footer);
     word-break: keep-all;
   }
-  /* ── 내일부터 7일간 주간 예보 (가로 7칸 · 서리·빙결 주의 아래) ── */
+  /* ── 내일부터 7일간 주간 예보 (가로 7칸 · 서리·결빙구간 주의 아래) ── */
   .wx-week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -3500,7 +3500,7 @@
     /* 주의 배지 (해당할 때만) */
     var warns = [];
     if (num(m.todayMin) && m.todayMin <= -4) warns.push('한파 주의');
-    else if (num(m.todayMin) && m.todayMin <= 0) warns.push('서리·빙결 주의');
+    else if (num(m.todayMin) && m.todayMin <= 0) warns.push('서리·결빙구간 주의');
     if (num(nowObj.gust) && nowObj.gust >= 10) warns.push('강풍 주의');
     if (warns.length) {
       warnChip.textContent = '⚠️ ' + warns.join(' · ');
