@@ -789,6 +789,20 @@
   .bus-run.inter-run.has-via { grid-template-columns: auto auto auto minmax(0, 1fr); }
   .bus-via-tag { font-size: 14px; font-weight: 900; color: var(--chip-ink); white-space: nowrap; line-height: 1.35; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .bus-fare { font-size: 16px; font-weight: 900; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* ── 마산·창원 통합 카드(왕복) ── */
+  .bus-run.mw-run { padding: 9px 2px; }
+  .mw-fares { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; line-height: 1.3; }
+  .mw-fare { display: inline-flex; align-items: center; gap: 5px; font-size: 15.5px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mw-dest { display: inline-block; font-size: 12.5px; font-weight: 900; border-radius: 6px; padding: 0 6px; line-height: 1.5; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); }
+  .bus-run.cm-run { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 9px 2px; }
+  .cm-line { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px; }
+  .cm-tag { display: inline-block; font-size: 12.5px; font-weight: 900; border-radius: 6px; padding: 0 6px; line-height: 1.55; white-space: nowrap; }
+  .cm-cw { background: var(--bg); color: var(--ink); border: 1.5px solid var(--accent); }
+  .cm-ms { background: var(--bg); color: var(--ink); border: 1.5px solid var(--line-strong); }
+  .cm-line .bus-fare { font-size: 16px; }
+  @media (max-width:380px) { .cm-line { gap: 6px; } .mw-fare { font-size: 15px; } }
+  .bus-run.bus-info { display: flex; align-items: center; min-height: 0; padding: 8px 2px; }
+  .bus-info-t { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; }
   .term { gap: 4px; border: 1.5px solid var(--line-strong); }
   .term-name { margin: 0; font-size: clamp(20px, 5.6vw, 23px); font-weight: 900; line-height: 1.25; color: var(--ink); letter-spacing: -.02em; }
   .term p { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
@@ -1218,7 +1232,7 @@
         <p>터미널 문의 <a class="tel-a" href="tel:0558635050">055-863-5050</a> · <a class="tel-a" href="tel:0558635056">055-863-5056</a></p>
       </section>
       <div class="bar">
-        <span class="count" id="busInterCount">11개 노선 · 115회</span>
+        <span class="count" id="busInterCount">11개 노선 · 84회</span>
         <span class="summary" id="busInterSummary">남해 출발·도착 전체</span>
         <button type="button" class="reset-btn" id="busInterReset" hidden>초기화</button>
       </div>
@@ -1355,9 +1369,9 @@
     });
   });
 
-  /* ── 버스 시간표 (농어촌 8개 노선 78회 · 시외버스 11개 노선 115회) ── */
+  /* ── 버스 시간표 (농어촌 8개 노선 78회 · 시외버스 11개 노선 84회) ── */
   var BUS_RULE_RURAL = '남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)';
-  function busRuleInter() { return '남해 출발·도착 시외버스 (오늘(' + todayKo() + ') 기준 · 성인 1명 편도 요금)'; }
+  function busRuleInter() { return '남해 출발·도착 시외버스 (오늘(' + todayKo() + ') 기준 · 성인 1명 편도 요금) · 남해 출발 시외버스는 모두 진교 경유 · 진교 요금 4,200원'; }
   function busInterFootText() { return '오늘(' + todayKo() + ') 기준 · 출처: 남해군청 시외버스 시간표·버스타고 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인'; }
 
 var RURAL = [
@@ -1496,18 +1510,13 @@ var RURAL = [
       ['15:00', '일반', 7800], ['15:40', '일반', 7800], ['16:20', '일반', 7800], ['17:20', '일반', 7800], ['18:00', '일반', 7800],
       ['19:00', '일반', 7800], ['20:00', '일반', 7800]
     ] },
-    { id: 'masan', name: '남해 → 마산', dur: '약 1시간 30분', note: '일반', runs: [
-      ['06:40', '일반', 12200], ['09:35', '일반', 12200], ['12:55', '일반', 12200], ['16:25', '일반', 12200], ['19:00', '일반', 12200]
+    { id: 'masan_changwon', name: '남해 → 마산·창원', dur: '마산 약 1시간 30분 · 창원 약 1시간 50분', note: '일반', runs: [
+      ['06:40', '일반', 12200, 13300], ['09:35', '일반', 12200, 13300], ['12:55', '일반', 12200, 13300], ['16:25', '일반', 12200, 13300], ['19:00', '일반', 12200, 13300]
     ] },
-    { id: 'changwon', name: '남해 → 창원', dur: '약 1시간 50분', note: '일반', runs: [
-      ['06:40', '일반', 13300], ['09:35', '일반', 13300], ['12:55', '일반', 13300], ['16:25', '일반', 13300], ['19:00', '일반', 13300]
+    { id: 'changwon_masan_in', name: '창원·마산 → 남해', dur: '창원 약 1시간 50분 · 마산 약 1시간 30분', note: '일반', runs: [
+      ['06:40', '07:00', '일반', 13300, 12200], ['09:40', '10:10', '일반', 13300, 12200], ['12:30', '13:00', '일반', 13300, 12200], ['15:40', '16:10', '일반', 13300, 12200], ['19:00', '19:30', '일반', 13300, 12200]
     ] },
-    { id: 'jingyo', name: '남해 → 진교', dur: '', note: '하동 진교 방면 · 일반', runs: [
-      ['06:20', '일반', 4200], ['06:30', '일반', 4200], ['06:40', '일반', 4200], ['07:00', '일반', 4200], ['07:40', '일반', 4200], ['08:05', '일반', 4200], ['08:25', '일반', 4200], ['08:40', '일반', 4200],
-      ['09:20', '일반', 4200], ['09:30', '일반', 4200], ['09:35', '일반', 4200], ['10:00', '일반', 4200], ['10:40', '일반', 4200], ['11:15', '일반', 4200], ['12:10', '일반', 4200], ['12:45', '일반', 4200],
-      ['12:50', '일반', 4200], ['12:55', '일반', 4200], ['13:30', '일반', 4200], ['14:20', '일반', 4200], ['15:10', '일반', 4200], ['15:20', '일반', 4200], ['16:10', '일반', 4200], ['16:25', '일반', 4200],
-      ['16:30', '일반', 4200], ['17:10', '일반', 4200], ['18:15', '일반', 4200], ['18:20', '일반', 4200], ['19:00', '일반', 4200], ['19:20', '일반', 4200], ['20:00', '일반', 4200]
-    ] }
+    { id: 'jingyo_in', name: '진교 → 남해', dur: '현장발권 · 성인 4,200원', note: '진교 정류소 055-883-8264', info: ['남해로 오는 시외버스(서울·부산·진주·마산·창원·대전발)가 모두 진교를 들러요.', '진교 출발 시각은 남해군청 시간표·버스타고에 나오지 않아요. 진교 정류소에서 현장발권.'], runs: [] }
   ];
 
   var state = { busMode: 'rural', busQ: '', busRoute: 'all', busOpen: {} };
@@ -1517,6 +1526,9 @@ var RURAL = [
   function allIn(hay, toks) {
     for (var i = 0; i < toks.length; i++) { if (toks[i] && hay.indexOf(toks[i]) === -1) return false; }
     return true;
+  }
+  function runHay(x) {
+    return x.map(function (v) { return typeof v === 'number' ? fmtWon(v) : String(v == null ? '' : v); }).join(' ');
   }
   function ruralCardHTML(r, runs, forceOpen) {
     var open = !!(forceOpen || state.busOpen[r.id]);
@@ -1535,7 +1547,7 @@ var RURAL = [
   }
   function interCardHTML(r, runs, forceOpen) {
     var open = !!(forceOpen || state.busOpen[r.id]);
-    var cnt = runs.length === r.runs.length ? (r.runs.length + '회') : (runs.length + ' / ' + r.runs.length + '회');
+    var cnt = r.info ? '안내' : (runs.length === r.runs.length ? (r.runs.length + '회') : (runs.length + ' / ' + r.runs.length + '회'));
     var sub = [];
     if (r.dur) sub.push(r.dur);
     if (r.note) sub.push(r.note);
@@ -1545,11 +1557,17 @@ var RURAL = [
         '<span class="bus-card-meta"><b>' + cnt + '</b><span class="bus-caret" aria-hidden="true">▾</span></span>' +
       '</button>' +
       '<div class="bus-card-body" id="busBody-' + esc(r.id) + '"' + (open ? '' : ' hidden') + '><ul class="bus-runs">' +
-      runs.map(function (x) {
+      (r.info ? r.info.map(function (t) { return '<li class="bus-run bus-info"><span class="bus-info-t">' + esc(t) + '</span></li>'; }).join('') : runs.map(function (x) {
+        if (r.id === 'masan_changwon') {
+          return '<li class="bus-run inter-run mw-run"><span class="bus-time">' + esc(x[0]) + '</span><span class="bus-grade grade g-normal">' + esc(x[1]) + '</span><span class="bus-fare mw-fares"><span class="mw-fare"><span class="mw-dest">마산</span>' + esc(fmtWon(x[2])) + '</span><span class="mw-fare"><span class="mw-dest">창원</span>' + esc(fmtWon(x[3])) + '</span></span></li>';
+        }
+        if (r.id === 'changwon_masan_in') {
+          return '<li class="bus-run mw-run cm-run"><span class="cm-line"><span class="cm-tag cm-cw">창원 출발</span><span class="bus-time">' + esc(x[0]) + '</span><span class="bus-fare">' + esc(fmtWon(x[3])) + '</span></span><span class="cm-line"><span class="cm-tag cm-ms">마산 경유</span><span class="bus-time">' + esc(x[1]) + '</span><span class="bus-fare">' + esc(fmtWon(x[4])) + '</span></span></li>';
+        }
         var gc = x[1] === '우등' ? 'g-woo' : (x[1] === '프리미엄' ? 'g-prem' : 'g-normal');
         var via = x[3] ? '<span class="bus-via-tag">(' + esc(x[3]) + ')</span>' : '';
         return '<li class="bus-run inter-run' + (x[3] ? ' has-via' : '') + '"><span class="bus-time">' + esc(x[0]) + '</span>' + via + '<span class="bus-grade grade ' + gc + '">' + esc(x[1]) + '</span><span class="bus-fare">' + esc(fmtWon(x[2])) + '</span></li>';
-      }).join('') +
+      }).join('')) +
       '</ul></div></article>';
     return h;
   }
@@ -1592,7 +1610,7 @@ var RURAL = [
     INTER.forEach(function (r) {
       var runs = r.runs.filter(function (x) {
         if (!toks.length) return true;
-        return allIn((r.name + ' ' + x[0] + ' ' + x[1] + ' ' + fmtWon(x[2]) + ' ' + (x[3] || '')).toLowerCase(), toks);
+        return allIn((r.name + ' ' + runHay(x)).toLowerCase(), toks);
       });
       if (toks.length && !runs.length) {
         if (allIn((r.name + ' ' + (r.dur || '') + ' ' + (r.note || '')).toLowerCase(), toks)) runs = r.runs; else return;
