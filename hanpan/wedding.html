@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-25T13:54:27+09:00">
+<meta name="wedding-built-at" content="2026-12-25T14:16:34+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -75,6 +75,7 @@
     --src-bg: #F1EEE6; --src-ink: #5A5F70; --src-bd: #DAD3C2;
     --kw-bg: #F7E7C2; --kw-ink: #6B4E16; --kw-bd: #D9BE8A;
     --ke-bg: #D5F0EC; --ke-ink: #0B4F4A; --ke-bd: #7FC7BE;
+    --ks-bg: #FCE9D4; --ks-ink: #8A3E0C; --ks-bd: #E8B77E;
     --ko-bg: #E6E9F0; --ko-ink: #2F3B52; --ko-bd: #AEB8CA;
     --closed-bg: #F4F2EC; --closed-ink: #3F4859; --closed-bd: #C9C4B7;
     --acct-bg: #F6F1E4; --acct-bd: #DCC79B;
@@ -114,6 +115,7 @@
       --src-bg: #232B3D; --src-ink: #C0C7D6; --src-bd: #44506B;
       --kw-bg: #3A3220; --kw-ink: #F0D9A8; --kw-bd: #7A5A28;
       --ke-bg: #0C3B39; --ke-ink: #A7F3E5; --ke-bd: #1E7A72;
+      --ks-bg: #3A2A12; --ks-ink: #FBD79F; --ks-bd: #7A5A28;
       --ko-bg: #1E293B; --ko-ink: #D7DEEA; --ko-bd: #475569;
       --closed-bg: #1B2333; --closed-ink: #D3D7E0; --closed-bd: #3D4A60;
       --acct-bg: #1E2A40; --acct-bd: #4A5C86;
@@ -275,6 +277,8 @@
     touch-action: manipulation;
   }
   .chips.kind-chips .chip { width: 100%; min-width: 0; padding: 0 6px; }
+  /* 종류 필터 5개: 맨 위 1줄 전폭 '전체' + 아래 2×2 (특별행사 | 결혼·피로연 / 연합회·체육행사 | 조사(부고)) */
+  .chips.kind-chips .chip[data-filter="all"] { grid-column: 1 / -1; }
   .chip.active { background: var(--pill-on-bg); border-color: var(--pill-on-bg); color: var(--pill-on-ink); }
   .chip:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
 
@@ -370,6 +374,7 @@
     background: linear-gradient(90deg, #C7A45C 0%, #E9D3A2 50%, #C7A45C 100%);
   }
   .w-card.k-event::before { background: linear-gradient(90deg, #0E8F7A 0%, #7FD6C6 50%, #0E8F7A 100%); }
+  .w-card.k-special::before { background: linear-gradient(90deg, #C2620E 0%, #F5B46B 50%, #C2620E 100%); }
   .w-card.k-obit::before { background: linear-gradient(90deg, #64748B 0%, #AAB6C8 50%, #64748B 100%); }
   .w-card.st-past { border-color: var(--line); box-shadow: 0 4px 14px rgba(90, 62, 15, .06); }
   .w-card.st-past::before { opacity: .6; }
@@ -409,6 +414,7 @@
     white-space: nowrap;
   }
   .k-event .kind-chip { border-color: var(--ke-bd); background: var(--ke-bg); color: var(--ke-ink); }
+  .k-special .kind-chip { border-color: var(--ks-bd); background: var(--ks-bg); color: var(--ks-ink); }
   .k-obit .kind-chip { border-color: var(--ko-bd); background: var(--ko-bg); color: var(--ko-ink); }
   .status {
     display: inline-flex;
@@ -821,14 +827,14 @@
   <footer>남해 한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-25"},{"id":"obit-20261225-01","kind":"obituary","region":"남면 덕월마을","deceased_name":"장명우","deceased_note":"여","relation":"고재길 님 빙모상","family":"자(아들) 송재춘 · 송재복 · 송재평 · 송본욱\n녀(딸) 송문엽\n사위 고기성 · 고재길","funeral_hall":"부산시민장례식장 501호","funeral_address":"부산광역시 부산진구 자유평화로 31 (범천동)","funeral_tel":"051-636-4444","funeral_date":"2026-12-26","funeral_time":"07시 00분","burial_place":"남해화장장 / 남해선영","obituary_url":"https://funein.com/b/f/3055822/1692314/","source":"모바일 부고장","added_at":"2026-12-25"},{"id":"event-20261226-morinnae-market","kind":"event","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로","event_address":"남해대로2363번길 5 · 추위로 창고 안에서 진행","description":"오뎅·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해 한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"accounts":[{"bank":"농협","number":"883-12-063170","holder":"박태용"},{"bank":"농협","number":"831064-52-069592","holder":"정옥경"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"accounts":[{"bank":"농협","number":"831019-52-193164","holder":"강태환"},{"bank":"농협","number":"150051-51-048270","holder":"서영희"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"accounts":[{"bank":"경남은행","number":"556-22-0109129","holder":"빈종수"},{"bank":"농협","number":"883-02-307001","holder":"차연화"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"accounts":[{"bank":"농협","number":"883-06-008115","holder":"고원오"},{"bank":"농협","number":"803-02-426953","holder":"하미옥"}],"source":"신문광고 제보","added_at":"2026-12-25"}]</script>
+<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-25"},{"id":"obit-20261225-01","kind":"obituary","region":"남면 덕월마을","deceased_name":"장명우","deceased_note":"여","relation":"고재길 님 빙모상","family":"자(아들) 송재춘 · 송재복 · 송재평 · 송본욱\n녀(딸) 송문엽\n사위 고기성 · 고재길","funeral_hall":"부산시민장례식장 501호","funeral_address":"부산광역시 부산진구 자유평화로 31 (범천동)","funeral_tel":"051-636-4444","funeral_date":"2026-12-26","funeral_time":"07시 00분","burial_place":"남해화장장 / 남해선영","obituary_url":"https://funein.com/b/f/3055822/1692314/","source":"모바일 부고장","added_at":"2026-12-25"},{"id":"event-20261226-morinnae-market","kind":"special","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로","event_address":"남해대로2363번길 5 · 추위로 창고 안에서 진행","description":"오뎅·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해 한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"accounts":[{"bank":"농협","number":"883-12-063170","holder":"박태용"},{"bank":"농협","number":"831064-52-069592","holder":"정옥경"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"accounts":[{"bank":"농협","number":"831019-52-193164","holder":"강태환"},{"bank":"농협","number":"150051-51-048270","holder":"서영희"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"accounts":[{"bank":"경남은행","number":"556-22-0109129","holder":"빈종수"},{"bank":"농협","number":"883-02-307001","holder":"차연화"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"accounts":[{"bank":"농협","number":"883-06-008115","holder":"고원오"},{"bank":"농협","number":"803-02-426953","holder":"하미옥"}],"source":"신문광고 제보","added_at":"2026-12-25"}]</script>
 <script>
 (function () {
   'use strict';
 
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
-  var KIND_LABEL = { wedding: '결혼·피로연', event: '연합회·체육행사', obituary: '조사(부고)' };
-  var KIND_ICON = { wedding: '💍', event: '🎉', obituary: '🕯️' };
+  var KIND_LABEL = { wedding: '결혼·피로연', event: '연합회·체육행사', special: '특별행사', obituary: '조사(부고)' };
+  var KIND_ICON = { wedding: '💍', event: '🎉', special: '🎪', obituary: '🕯️' };
   var CLOSING_MAIN = '고인의 명복을 빕니다.';
   var CLOSING_SUB = '발인이 마무리되어 부고 안내를 종료합니다.';
   var WEDDING_CLOSING_MAIN = '예식이 마무리되어 안내를 종료합니다.';
@@ -947,7 +953,7 @@
     if (w.redacted === true) {
       return { key: 'closed', label: w.kind === 'obituary' ? '부고 안내 종료' : '안내 종료', dday: '' };
     }
-    if (w.kind === 'event') {
+    if (w.kind === 'event' || w.kind === 'special') {
       var d = w.event_date || '';
       var endAt = parseKstIsoMs(w.event_end_at);
       var pinnedTop = w.pinned_top === true;
@@ -1029,7 +1035,7 @@
   }
 
   function sortDate(w) {
-    if (w.kind === 'event') return w.event_date || '';
+    if (w.kind === 'event' || w.kind === 'special') return w.event_date || '';
     if (w.kind === 'obituary') return w.funeral_date || '';
     var ds = [w.ceremony_date || '', w.reception_date || ''].filter(Boolean).sort();
     return ds.length ? ds[ds.length - 1] : '';
@@ -1160,7 +1166,7 @@
 
   function buildCard(w, st, today) {
     if (st.key === 'closed') return buildClosedCard(w);
-    var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding');
+    var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
     var art = el('article', 'w-card ' + kindCls + ' st-' + st.key);
     art.setAttribute('data-id', w.id || '');
     art.setAttribute('data-kind', w.kind);
@@ -1168,7 +1174,7 @@
     if (w.region) art.setAttribute('data-region', w.region);
     art.appendChild(topRow(w, st));
 
-    if (w.kind === 'event') {
+    if (w.kind === 'event' || w.kind === 'special') {
       art.appendChild(el('h2', 'w-head', w.title || ''));
       var rowE = rowsOf(art);
       var dWhen = rowE('일시');
@@ -1328,9 +1334,9 @@
 
   /* 조사(부고)는 발인이 끝나면 명복 인사 카드만, 결혼·피로연은 본식이, 연합회·체육행사는 행사가 끝나면 종료 안내 카드만 남긴다 */
   function buildClosedCard(w) {
-    var kind = (w && w.kind === 'wedding') ? 'wedding' : ((w && w.kind === 'event') ? 'event' : 'obituary');
-    var emoji = kind === 'wedding' ? '💍' : (kind === 'event' ? '🎉' : '🕯️');
-    var main = kind === 'wedding' ? WEDDING_CLOSING_MAIN : (kind === 'event' ? EVENT_CLOSING_MAIN : CLOSING_MAIN);
+    var kind = (w && w.kind === 'wedding') ? 'wedding' : ((w && w.kind === 'event') ? 'event' : ((w && w.kind === 'special') ? 'special' : 'obituary'));
+    var emoji = kind === 'wedding' ? '💍' : (kind === 'event' ? '🎉' : (kind === 'special' ? '🎪' : '🕯️'));
+    var main = kind === 'wedding' ? WEDDING_CLOSING_MAIN : ((kind === 'event' || kind === 'special') ? EVENT_CLOSING_MAIN : CLOSING_MAIN);
     var art = el('article', 'closed-card');
     art.setAttribute('data-kind', kind);
     art.setAttribute('data-status', 'closed');
@@ -1346,6 +1352,7 @@
     chipsEl.innerHTML = '';
     var base = [
       { key: 'all', label: '전체' },
+      { key: 'special', label: '🎪 특별행사' },
       { key: 'wedding', label: '💍 결혼·피로연' },
       { key: 'event', label: '🎉 연합회·체육행사' },
       { key: 'obituary', label: '🕯️ 조사(부고)' }
@@ -1379,7 +1386,7 @@
   }
   function haystack(w, st) {
     if (st.key === 'closed') return ''; /* 종료된 부고·예식 안내는 검색에도 남기지 않는다 */
-    return [w.kind, w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
+    return [w.kind, KIND_LABEL[w.kind] || '', w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
       w.ceremony_venue, w.ceremony_address, w.ceremony_note, w.reception_venue,
       w.event_venue, w.event_address, w.host, w.description, w.note,
       w.deceased_name, w.deceased_note, w.family, w.relation, w.death_date, w.funeral_hall,
