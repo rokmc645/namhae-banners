@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>남해 한판 교통 시간표 — 서울↔KTX↔남해 · 사천공항 · 농어촌·시외버스</title>
-<meta name="description" content="남해 한판 교통 시간표 — 서울↔KTX↔남해(순천역·구례구역·진주역)와 서울남부 직행버스, 사천공항 김포·제주 항공편과 주차, 남해 농어촌버스 8개 노선·시외버스 시간표를 한 번에">
-<meta name="keywords" content="남해한판, 남해교통, 남해KTX, 순천역, 구례구역, 진주역, 서울남부남해버스, 사천공항, 사천공항시간표, 남해버스시간표, 남해농어촌버스, 남해시외버스, 남해여행">
+<title>남해 한판 교통 시간표 — 서울↔KTX↔남해 · 사천·여수공항 · 농어촌·시외버스</title>
+<meta name="description" content="남해 한판 교통 시간표 — 서울↔KTX↔남해(순천역·구례구역·진주역)와 서울남부 직행버스, 사천공항·여수공항 김포 항공편과 주차, 남해 농어촌버스 8개 노선·시외버스 시간표를 한 번에">
+<meta name="keywords" content="남해한판, 남해교통, 남해KTX, 순천역, 구례구역, 진주역, 서울남부남해버스, 사천공항, 사천공항시간표, 여수공항, 여수공항시간표, 김포여수항공, 남해버스시간표, 남해농어촌버스, 남해시외버스, 남해여행">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/traffic.html">
 <meta name="theme-color" content="#0B6EA8">
@@ -22,8 +22,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="남해 한판">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="남해 한판 교통 시간표 — KTX·사천공항·농어촌·시외버스">
-<meta property="og:description" content="서울↔KTX↔남해(순천·구례구·진주), 사천공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
+<meta property="og:title" content="남해 한판 교통 시간표 — KTX·사천·여수공항·농어촌·시외버스">
+<meta property="og:description" content="서울↔KTX↔남해(순천·구례구·진주), 사천공항·여수공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
 <meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -33,8 +33,8 @@
 
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="남해 한판 교통 시간표 — KTX·사천공항·농어촌·시외버스">
-<meta name="twitter:description" content="서울↔KTX↔남해(순천·구례구·진주), 사천공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
+<meta name="twitter:title" content="남해 한판 교통 시간표 — KTX·사천·여수공항·농어촌·시외버스">
+<meta name="twitter:description" content="서울↔KTX↔남해(순천·구례구·진주), 사천공항·여수공항 항공편·주차, 농어촌버스·시외버스 시간표를 한 번에.">
 <meta name="twitter:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
 
 <style>
@@ -567,6 +567,8 @@
     white-space: nowrap;
   }
   .sec-sub { margin: -2px 0 0; font-size: 14px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
+  .info .sec-h { margin: 0 0 2px; }
+  .info .sec-tag { background: var(--card); border: 1.5px solid var(--line-strong); }
   .flights { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .flight {
     display: grid;
@@ -895,12 +897,12 @@
     </div>
     <p class="eyebrow">🚄 ✈️ 🚌 남해 오가는 길</p>
     <h1>교통 시간표</h1>
-    <p class="tagline">서울↔KTX↔남해 · 사천공항 · 농어촌·시외버스</p>
+    <p class="tagline">서울↔KTX↔남해 · 사천·여수공항 · 농어촌·시외버스</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="교통 시간표 탭" aria-orientation="vertical">
     <button type="button" class="tab t-ktx on" id="tabKtx" role="tab" data-tab="ktx" aria-selected="true" aria-controls="panel-ktx">🚄 서울↔KTX↔남해</button>
-    <button type="button" class="tab t-air" id="tabAirport" role="tab" data-tab="airport" aria-selected="false" aria-controls="panel-airport" tabindex="-1">✈️ 사천공항</button>
+    <button type="button" class="tab t-air" id="tabAirport" role="tab" data-tab="airport" aria-selected="false" aria-controls="panel-airport" tabindex="-1">✈️ 사천·여수공항</button>
     <button type="button" class="tab t-bus" id="tabBus" role="tab" data-tab="bus" aria-selected="false" aria-controls="panel-bus" tabindex="-1">🚌 농어촌·시외버스</button>
   </nav>
 
@@ -1131,8 +1133,35 @@
       </ul>
     </section>
 
+    <div class="card info" aria-label="여수공항 가는 길·주차">
+      <h2 class="sec-h"><span aria-hidden="true">✈️</span> 여수공항 <span class="sec-tag">김포 ↔ 여수 · 매일</span></h2>
+      <div class="kv"><span class="k">🚗 남해읍 ↔ 여수공항</span><span class="v">69.3km · 61분</span></div>
+      <div class="kv"><span class="k">🅿️ 여객주차장</span><span class="v">852면 · 24시간 · 1일 5,000원</span></div>
+      <p class="hint">경차·저공해·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <b>061-689-6255</b></p>
+    </div>
+
+    <section class="card fsec" aria-label="여수 → 김포 출발">
+      <h2 class="sec-h"><span aria-hidden="true">🛫</span> 여수 → 김포 <span class="sec-tag">출발 · 하루 3편 · 매일</span></h2>
+      <p class="sec-sub">대한항공 A220-300·A321 2편 · 진에어 B737-800 1편</p>
+      <ul class="flights">
+        <li class="flight"><span class="f-time">10:05</span><span class="f-air">대한항공</span><span class="f-no">KE1914</span><span class="f-acft"><span class="f-acft-m">A220-300·A321</span><span class="f-acft-s">제트기 · 기종 변동</span></span></li>
+        <li class="flight"><span class="f-time">17:40</span><span class="f-air">진에어</span><span class="f-no">LJ6952</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">18:10</span><span class="f-air">대한항공</span><span class="f-no">KE1918</span><span class="f-acft"><span class="f-acft-m">A220-300·A321</span><span class="f-acft-s">제트기 · 기종 변동</span></span></li>
+      </ul>
+    </section>
+
+    <section class="card fsec" aria-label="김포 → 여수 도착">
+      <h2 class="sec-h"><span aria-hidden="true">🛬</span> 김포 → 여수 <span class="sec-tag">도착 · 하루 3편 · 매일</span></h2>
+      <p class="sec-sub">대한항공 A220-300·A321 2편 · 진에어 B737-800 1편</p>
+      <ul class="flights">
+        <li class="flight"><span class="f-time">06:50</span><span class="f-air">진에어</span><span class="f-no">LJ6951</span><span class="f-acft"><span class="f-acft-m">B737-800</span><span class="f-acft-s">189석 · 제트기</span></span></li>
+        <li class="flight"><span class="f-time">08:25</span><span class="f-air">대한항공</span><span class="f-no">KE1913</span><span class="f-acft"><span class="f-acft-m">A220-300·A321</span><span class="f-acft-s">제트기 · 기종 변동</span></span></li>
+        <li class="flight"><span class="f-time">16:30</span><span class="f-air">대한항공</span><span class="f-no">KE1917</span><span class="f-acft"><span class="f-acft-m">A220-300·A321</span><span class="f-acft-s">제트기 · 기종 변동</span></span></li>
+      </ul>
+    </section>
+
     <p class="note">※ 항공기 기종은 항공사 운항 사정에 따라 변경될 수 있습니다.</p>
-    <p class="note"><span class="js-today">오늘</span> 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항(1661-2626) 확인</p>
+    <p class="note"><span class="js-today">오늘</span> 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항·여수공항(1661-2626) 확인</p>
   </section>
 
   <!-- ══════════ 3. 농어촌·시외버스 ══════════ -->

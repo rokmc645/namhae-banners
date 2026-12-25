@@ -461,6 +461,8 @@
   .tr-v{font-size:16.5px; font-weight:900; color:var(--ink); line-height:1.35; font-variant-numeric:tabular-nums; word-break:keep-all}
   .tr-hint{margin:0; font-size:14px; font-weight:800; color:var(--ink-2); line-height:1.45; word-break:keep-all}
   .tr-hint b{font-weight:900; color:var(--ink)}
+  .tr-info .tr-sec-h{margin:0 0 2px}
+  .tr-info .tr-sec-tag{background:var(--card); border:1.5px solid var(--tr-border)}
   .tr-sec{margin-top:16px}
   .tr-sec-h{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin:0 0 8px; font-size:18px; font-weight:900; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
   .tr-sec-ic{font-size:19px; line-height:1}
@@ -833,12 +835,12 @@
     </button>
   </section>
 
-  <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천공항 시간표">
-    <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천공항 비행기 시간표 보기">
+  <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
+    <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
       <span class="trib-ic" aria-hidden="true">✈️</span>
-      <span class="trib-title">서울↔KTX↔남해 · 사천공항 시간표</span>
+      <span class="trib-title">서울↔KTX↔남해 · 사천·여수공항 시간표</span>
       <span class="trib-more" aria-hidden="true">시간표 ›</span>
-      <span class="trib-sub">순천·구례구·진주 KTX · 사천 비행기 · 직행버스</span>
+      <span class="trib-sub">순천·구례구·진주 KTX · 사천·여수 비행기 · 직행버스</span>
     </button>
   </section>
 
@@ -1093,11 +1095,11 @@
   <div class="sheet travel-sheet" id="travelSheet" role="dialog" aria-modal="true" aria-labelledby="travelTitle">
     <div class="sheet-head">
       <div class="badge-row"><span class="badge tr-badge">✈️ 서울↔남해 교통</span></div>
-      <button type="button" class="sheet-x" id="travelX" aria-label="서울↔KTX↔남해·사천공항 시간표 닫기">✕</button>
+      <button type="button" class="sheet-x" id="travelX" aria-label="서울↔KTX↔남해·사천·여수공항 시간표 닫기">✕</button>
     </div>
-    <h2 class="sheet-name" id="travelTitle">서울↔KTX↔남해 · <span class="tr-nowrap">사천공항 시간표</span></h2>
+    <h2 class="sheet-name" id="travelTitle">서울↔KTX↔남해 · <span class="tr-nowrap">사천·여수공항 시간표</span></h2>
     <div class="tr-tabs" id="travelTabs" role="tablist" aria-label="시간표 선택">
-      <button type="button" class="tr-tab on" id="travelTabAir" role="tab" data-travel-tab="air" aria-selected="true" aria-controls="travelPanel">✈️ 사천공항</button>
+      <button type="button" class="tr-tab on" id="travelTabAir" role="tab" data-travel-tab="air" aria-selected="true" aria-controls="travelPanel">✈️ 사천·여수공항</button>
       <button type="button" class="tr-tab" id="travelTabRail" role="tab" data-travel-tab="rail" aria-selected="false" aria-controls="travelPanel" tabindex="-1"><span class="tr-tab-main">🚄 서울↔KTX↔남해</span><span class="tr-tab-sub">시간표·버스</span></button>
     </div>
     <div class="tr-panel" id="travelPanel" role="tabpanel" aria-labelledby="travelTabAir"></div>
@@ -1773,7 +1775,8 @@
   var TR_ACFT = {
     atr: ['ATR 72-600', '72석 · 터보프롭'],
     b738: ['B737-800', '189석 · 제트기'],
-    b739: ['B737-900', '제트기 · 일자별 변동 가능']
+    b739: ['B737-900', '제트기 · 일자별 변동 가능'],
+    ke22: ['A220-300·A321', '제트기 · 기종 변동']
   };
   function travelFlightSection(title, emoji, tag, rows, dirMode) {
     var h = '<section class="tr-sec"><h3 class="tr-sec-h"><span class="tr-sec-ic" aria-hidden="true">' + emoji + '</span>' + esc(title) +
@@ -1820,8 +1823,24 @@
       ['13:30', '제주→사천 도착', 'KE1586', 'b739'],
       ['14:25', '사천→제주 출발', 'KE1585', 'b739']
     ], true);
+    h += '<section class="tr-info tr-sec" aria-label="여수공항 가는 길·주차">' +
+      '<h3 class="tr-sec-h"><span class="tr-sec-ic" aria-hidden="true">✈️</span>여수공항<span class="tr-sec-tag">김포 ↔ 여수 · 매일</span></h3>' +
+      '<div class="tr-kv"><span class="tr-k">🚗 남해읍 ↔ 여수공항</span><span class="tr-v">69.3km · 61분</span></div>' +
+      '<div class="tr-kv"><span class="tr-k">🅿️ 여객주차장</span><span class="tr-v">852면 · 24시간 · 1일 5,000원</span></div>' +
+      '<p class="tr-hint">경차·저공해·장애인·다자녀 <b>50% 할인</b> · 주차 문의 <b>061-689-6255</b></p>' +
+      '</section>';
+    h += travelFlightSection('여수 → 김포', '🛫', '출발 · 하루 3편 · 매일', [
+      ['10:05', '대한항공', 'KE1914', 'ke22'],
+      ['17:40', '진에어', 'LJ6952', 'b738'],
+      ['18:10', '대한항공', 'KE1918', 'ke22']
+    ], false);
+    h += travelFlightSection('김포 → 여수', '🛬', '도착 · 하루 3편 · 매일', [
+      ['06:50', '진에어', 'LJ6951', 'b738'],
+      ['08:25', '대한항공', 'KE1913', 'ke22'],
+      ['16:30', '대한항공', 'KE1917', 'ke22']
+    ], false);
     h += '<p class="tr-note tr-acft-note">※ 항공기 기종은 항공사 운항 사정에 따라 변경될 수 있습니다.</p>';
-    h += '<p class="tr-note">' + todayKo() + ' 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항(1661-2626) 확인</p>';
+    h += '<p class="tr-note">' + todayKo() + ' 운항 기준 · 기상/동·하계 스케줄 변경 가능, 예매 전 각 항공사·사천공항·여수공항(1661-2626) 확인</p>';
     return h;
   }
   function travelStationCard(st) {
