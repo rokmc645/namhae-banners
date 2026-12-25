@@ -71,7 +71,6 @@
     --cardpay-top:#1E7FA6; --cardpay-bottom:#165B7A;
     --shadow:0 1px 2px rgba(30,40,20,.06), 0 10px 24px rgba(30,40,20,.08);
     --toast-bg:#1B2A1A; --toast-ink:#FFFFFF;
-    --topbar-bg:rgba(255,253,247,.94);
     --focus:#1E7FA6;
   }
   @media (prefers-color-scheme: dark){
@@ -86,13 +85,12 @@
       --cardpay-top:#257FA5; --cardpay-bottom:#1B6385;
       --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.45);
       --toast-bg:#EAF4E4; --toast-ink:#10160E;
-      --topbar-bg:rgba(15,19,13,.94);
       --focus:#8BD0F0;
     }
   }
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{-webkit-text-size-adjust:100%; scroll-padding-top:120px}
+  html{-webkit-text-size-adjust:100%; scroll-padding-top:24px}
   html,body{margin:0; padding:0}
   body{
     background:var(--bg); color:var(--ink);
@@ -106,42 +104,23 @@
   img{max-width:100%}
   :focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 
-  /* ── 상단 바 ── */
-  .topbar{
-    position:sticky; top:0; z-index:40;
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    min-height:52px; padding:0 14px;
-    background:var(--topbar-bg);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar a{display:inline-flex; align-items:center; gap:5px; min-height:44px; font-size:16.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap}
-  .topbar .tb-back{color:var(--ink); padding:0 2px}
-
   .app{max-width:720px; margin:0 auto; padding:12px 14px 0}
 
-  /* ── 히어로 (딥그린 그라데이션 · 배경 사진 없음) ── */
+  /* ── 히어로 (딥그린 그라데이션 · 브랜드명 + 제목 2줄만) ── */
   .hero{
-    position:relative; display:flex; align-items:flex-end;
-    border-radius:24px; overflow:hidden;
+    position:relative; overflow:hidden;
+    border-radius:24px;
     box-shadow:0 10px 26px rgba(7,43,23,.28);
     background:radial-gradient(115% 80% at 100% 0%, rgba(122,214,163,.24) 0%, rgba(122,214,163,0) 58%), linear-gradient(155deg, #17633C 0%, #0E4D2B 48%, #072B17 100%);
   }
-  .hero-body{position:relative; z-index:1; padding:20px 16px 18px; color:#FFFFFF; width:100%}
+  .hero-body{position:relative; z-index:1; padding:18px 18px 19px; color:#FFFFFF; width:100%}
   .hero-brand{
     display:inline-block; margin:0 0 8px; padding:3px 11px; border-radius:999px;
     background:#FFE14D; color:#243616; font-size:13.5px; font-weight:900; letter-spacing:-.01em;
   }
   .hero h1{
-    margin:0 0 8px; font-size:clamp(32px, 9.6vw, 44px); line-height:1.08; font-weight:900;
-    letter-spacing:-.035em; color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.22); word-break:keep-all;
-  }
-  .hero-sub{margin:0; font-size:15.5px; font-weight:700; line-height:1.45; color:rgba(255,255,255,.96); text-shadow:0 1px 4px rgba(0,0,0,.25); word-break:keep-all}
-  .hero-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
-  .hero-chips span{
-    display:inline-flex; align-items:center; min-height:28px; padding:3px 10px; border-radius:999px;
-    background:rgba(0,0,0,.34); border:1px solid rgba(255,255,255,.48);
-    color:#FFFFFF; font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; text-shadow:0 1px 4px rgba(0,0,0,.5);
+    margin:0; font-size:clamp(26px, 8.4vw, 40px); line-height:1.12; font-weight:900;
+    letter-spacing:-.035em; color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.22); word-break:keep-all; white-space:nowrap;
   }
 
   /* ── 홈 화면에 앱처럼 추가 (상단 버튼 + 안내 시트) ── */
@@ -216,7 +195,7 @@
   /* ── 💬 카톡으로 지인에게 추천하기 (카카오 노란색 · 진한 글씨) ── */
   .kakao-cta{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    width:100%; min-height:62px; margin:10px 0 0; padding:8px 14px 10px;
+    width:100%; min-height:62px; margin:14px 0 0; padding:8px 14px 10px;
     border-radius:20px; border:2px solid #D9BE00;
     background:#FEE500; color:#191919;
     box-shadow:0 6px 16px rgba(160,130,0,.28), inset 0 1px 0 rgba(255,255,255,.5);
@@ -404,13 +383,10 @@
   .notice b{font-weight:900; color:var(--ink)}
   .notice a{color:var(--brand); font-weight:900; text-decoration:underline; text-underline-offset:2px}
 
-  /* ── 푸터 ── */
+  /* ── 푸터 (브랜드 · 사업장 주소·연락처 2줄) ── */
   .foot{margin:22px 0 0; padding:18px 14px 20px; border-top:1px solid var(--line); text-align:center}
   .foot-brand{margin:0; font-size:16px; font-weight:900; letter-spacing:-.02em; color:var(--ink)}
-  .foot-tel{margin:6px 0 0; font-size:13px; font-weight:700; letter-spacing:.01em; color:var(--muted)}
-  .foot-links{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 10px; margin:11px 0 0; font-size:15px; font-weight:800; color:var(--ink-2)}
-  .foot-links a, .foot-links button{display:inline-flex; align-items:center; min-height:40px; padding:0 6px; color:var(--ink-2); font-weight:800; text-decoration:underline; text-underline-offset:3px}
-  .foot-since{margin:8px 0 0; font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--muted)}
+  .foot-addr{margin:6px 0 0; font-size:13.5px; font-weight:700; letter-spacing:.005em; line-height:1.5; color:var(--muted); word-break:keep-all}
 
   /* ── 토스트 ── */
   .toast{
@@ -424,7 +400,7 @@
 
   @media (min-width:700px){
     .app{padding-top:20px}
-    .hero-body{padding:30px 26px 28px}
+    .hero-body{padding:22px 26px 24px}
   }
 </style>
 
@@ -449,22 +425,13 @@
 </head>
 <body>
 
-<header class="topbar">
-  <a class="tb-back" href="../" aria-label="남해 한판으로 돌아가기">← 남해 한판</a>
-</header>
-
 <main class="app">
 
-  <!-- 히어로 -->
+  <!-- 히어로 (브랜드명 + 제목 2줄만) -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-body">
       <p class="hero-brand">파란바람 · 이장님표 남해 농산물</p>
-      <h1 id="heroTitle">남해 겨울<br>노지시금치</h1>
-      <p class="hero-sub">서리 맞은 남해 노지 밭의 겨울 시금치<br>2kg · 3kg · 5kg · 8kg · 10kg · 택배비 포함</p>
-      <div class="hero-chips">
-        <span>🥬 지금 주문 가능</span>
-        <span>🚚 택배비 포함</span>
-      </div>
+      <h1 id="heroTitle">남해 겨울 노지시금치</h1>
     </div>
   </section>
 
@@ -472,12 +439,6 @@
   <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
     <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
     <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
-  </button>
-
-  <!-- 💬 카톡으로 지인에게 추천하기 -->
-  <button type="button" class="kakao-cta" id="kakaoShareBtn" aria-label="카카오톡으로 지인에게 이 주문 페이지 추천하기">
-    <span class="kakao-cta-main">💬 카톡으로 지인에게 추천하기</span>
-    <span class="kakao-cta-sub">카카오톡 친구에게 주문 페이지를 보내요</span>
   </button>
 
   <!-- ───────── 🥬 남해 겨울 노지시금치 ───────── -->
@@ -666,20 +627,15 @@
     </section>
   </section>
 
-  <!-- 공유 -->
-  <div class="foot-links" style="margin-top:20px">
-    <button type="button" id="shareBtn">📤 이 페이지 카톡·문자로 공유</button>
-  </div>
+  <!-- 💬 카톡으로 지인에게 추천하기 (하단 · 주문 안내 아래) -->
+  <button type="button" class="kakao-cta" id="kakaoShareBtn" aria-label="카카오톡으로 지인에게 이 주문 페이지 추천하기">
+    <span class="kakao-cta-main">💬 카톡으로 지인에게 추천하기</span>
+    <span class="kakao-cta-sub">카카오톡 친구에게 주문 페이지를 보내요</span>
+  </button>
 
   <footer class="foot">
     <p class="foot-brand">파란바람 · 이장님표 남해 농산물</p>
-    <p class="foot-tel">남해 농산물 · 010-2362-9633</p>
-    <div class="foot-links">
-      <a href="../">← 남해 한판</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://abstore.kr" target="_blank" rel="noopener">파란바람 쇼핑몰 ↗</a>
-    </div>
-    <p class="foot-since">Since 2026.12.25</p>
+    <p class="foot-addr">경남 남해군 서면 남서대로 2524-10 · 010-2362-9633</p>
   </footer>
 </main>
 
@@ -961,18 +917,6 @@
 
   if (copyBtn) copyBtn.addEventListener('click', function () {
     copyText(spinachMessage(), '✅ 주문 내용이 복사됐어요. 문자·카카오톡에 붙여넣어 보내 주세요', '❌ 복사에 실패했어요. 내용을 길게 눌러 복사해 주세요');
-  });
-
-  /* ── 공유 ── */
-  var shareBtn = $('shareBtn');
-  if (shareBtn) shareBtn.addEventListener('click', function () {
-    var url = location.href.split('#')[0];
-    var data = { title: '남해 겨울 노지시금치 — 파란바람 · 이장님표 남해 농산물', text: '남해 겨울 노지시금치 2·3·5·8·10kg · 택배비 포함', url: url };
-    if (navigator.share) {
-      navigator.share(data).catch(function () {});
-    } else {
-      copyText(url, '✅ 주소가 복사됐어요. 카카오톡·문자에 붙여넣어 보내 주세요', '❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요');
-    }
   });
 
   /* ── 💬 카톡으로 지인에게 추천하기 (카카오 JS SDK · 미로드/오류 시 공유·링크 복사 폴백) ── */
