@@ -2034,6 +2034,7 @@
   }
 
   /* ── 홈 화면에 앱처럼 추가 (상단 CTA + 안내 시트) ── */
+  /* 2026-12-25 회장님 지시: 연하늘 배경 위 흰 바탕이라 묻히던 버튼 → 진한 네이비~로열블루 그라데이션 + 흰색 900 글씨 고대비 */
   .install-cta {
     display: flex;
     flex-direction: column;
@@ -2042,13 +2043,14 @@
     gap: 1px;
     width: 100%;
     min-height: 56px;
-    padding: 7px 14px;
+    margin: -2px 0;
+    padding: 3px 12px 8px;
     border-radius: 20px;
-    border: 2px solid var(--accent);
-    background: var(--card);
-    color: var(--ink);
+    border: 2px solid #082F62;
+    background: linear-gradient(135deg, #0B3A75 0%, #0F4A9A 100%);
+    color: #FFFFFF;
     font-family: inherit;
-    box-shadow: 0 6px 16px rgba(10, 94, 158, .14), inset 0 1px 0 rgba(255, 255, 255, .45);
+    box-shadow: 0 6px 16px rgba(11, 58, 117, .30), 0 2px 5px rgba(11, 58, 117, .22), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -4px 0 rgba(255, 214, 0, .92);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
@@ -2060,20 +2062,28 @@
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.2;
-    color: var(--accent-deep);
+    color: #FFFFFF;
     text-align: center;
     word-break: keep-all;
   }
   .install-cta-sub {
-    font-size: 12.5px;
+    font-size: clamp(12.5px, 3.5vw, 13.5px);
     font-weight: 700;
     letter-spacing: -.01em;
     line-height: 1.25;
-    color: var(--sub);
+    color: rgba(255, 255, 255, .92);
     text-align: center;
     word-break: keep-all;
   }
   .install-cta[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .install-cta {
+      border-color: #FFE14D;
+      background: linear-gradient(135deg, #0F4A96 0%, #114D9A 100%);
+      padding: 4px 12px 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+  }
   .install-cta:focus-visible,
   .install-native-btn:focus-visible,
   .install-open-btn:focus-visible,
@@ -2302,6 +2312,12 @@
     <p class="hero-sub"><span class="hs-stats">관광 58 · 맛집 60 · 카페 7 · 숙소 33</span><span class="hs-transit">KTX·사천·여수공항·버스</span></p>
   </header>
 
+  <!-- 📲 홈 화면에 앱처럼 추가 — 2026-12-25 회장님 지시: 히어로(‘남해 한판’) 바로 아래로 이동 · 고대비 네이비→로열블루 -->
+  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
+    <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
+    <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
+  </button>
+
   <!-- 🌤️ 오늘 날씨 — 남해 기준 · 기상청 공식 예보(weather.go.kr) · data/weather_kma.json 자동 갱신 -->
   <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 남해">
     <div class="wx-head">
@@ -2365,11 +2381,6 @@
       </p>
     </div>
   </section>
-
-  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
-    <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
-    <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
-  </button>
 
   <section class="apps" aria-label="남해 3개 앱 바로가기">
     <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
