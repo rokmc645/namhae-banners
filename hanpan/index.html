@@ -2920,7 +2920,34 @@
     deferredPrompt = null;
   }
 
-  if (isStandalone()) markInstalled();
+  /* 홈 화면 아이콘(standalone)으로 열어도 처음 5번 방문까지는 설치 버튼 유지, 6회차부터 숨김.
+     새로 열 때마다 +1 (같은 탭 새로고침은 sessionStorage 로 중복 증가 방지).
+     localStorage 접근 오류 시에는 안전하게 표시 유지. */
+  var STANDALONE_VISIT_KEY = 'nh_standalone_visits';
+  var STANDALONE_VISIT_SESSION_KEY = 'nh_standalone_visit_counted';
+
+  function countStandaloneVisit() {
+    try {
+      var n = parseInt(window.localStorage.getItem(STANDALONE_VISIT_KEY) || '0', 10);
+      if (!isFinite(n) || n < 0) n = 0;
+      if (!window.sessionStorage.getItem(STANDALONE_VISIT_SESSION_KEY)) {
+        n += 1;
+        window.localStorage.setItem(STANDALONE_VISIT_KEY, String(n));
+        window.sessionStorage.setItem(STANDALONE_VISIT_SESSION_KEY, '1');
+      }
+      return n;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  if (isStandalone()) {
+    var standaloneVisits = countStandaloneVisit();
+    if (nativeBtn) nativeBtn.hidden = true;
+    if (nativeTip) nativeTip.hidden = true;
+    deferredPrompt = null;
+    if (standaloneVisits > 5 && installCta) installCta.hidden = true;
+  }
 
   function installToast(msg) {
     var t = document.getElementById('shareToast');
