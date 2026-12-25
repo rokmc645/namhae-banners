@@ -72,6 +72,8 @@
     --shadow:0 1px 2px rgba(30,40,20,.06), 0 10px 24px rgba(30,40,20,.08);
     --toast-bg:#1B2A1A; --toast-ink:#FFFFFF;
     --focus:#1E7FA6;
+    --pay-soft:#E8F4F9; --pay-line:#8FC2DA;
+    --danger:#B3261E; --danger-soft:#FDECEA; --err-ink:#8F1D16;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -86,6 +88,8 @@
       --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.45);
       --toast-bg:#EAF4E4; --toast-ink:#10160E;
       --focus:#8BD0F0;
+      --pay-soft:#122E3B; --pay-line:#3D86A3;
+      --danger:#FF9A91; --danger-soft:#3A1815; --err-ink:#FFC2BC;
     }
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -122,6 +126,21 @@
     margin:0; font-size:clamp(26px, 8.4vw, 40px); line-height:1.12; font-weight:900;
     letter-spacing:-.035em; color:#FFFFFF; text-shadow:0 2px 8px rgba(0,0,0,.22); word-break:keep-all; white-space:nowrap;
   }
+  /* 브랜드 알약(왼쪽) + 회원가입 버튼(오른쪽 위) */
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px}
+  .hero-top .hero-brand{flex:0 1 auto; min-width:0; margin:0; padding:3px 10px; font-size:clamp(12px, 3.3vw, 13.5px)}
+  .hero-join{
+    flex:none; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    min-height:40px; padding:5px 12px; border-radius:16px; border:2px solid #FFFFFF;
+    background:#FFFFFF; color:#0B4A2A;
+    font-family:inherit; font-size:clamp(13px, 3.6vw, 14.5px); font-weight:900; letter-spacing:-.02em; line-height:1.12;
+    white-space:nowrap; cursor:pointer; touch-action:manipulation;
+    box-shadow:0 4px 12px rgba(0,0,0,.24), inset 0 -2px 0 rgba(14,77,43,.16);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .hero-join:active{transform:scale(.97); filter:brightness(.97)}
+  .hero-join:focus-visible{outline:3px solid #FFE14D; outline-offset:2px}
+  .hero-join .hj-sub{max-width:72px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(11.5px, 3.1vw, 12.5px); font-weight:800; letter-spacing:-.01em; line-height:1.15; color:#0E4D2B}
 
   /* ── 홈 화면에 앱처럼 추가 (상단 버튼 + 안내 시트) ── */
   .install-cta{
@@ -368,9 +387,24 @@
   .hint{margin:11px 0 0; font-size:13.5px; font-weight:600; color:var(--muted); line-height:1.55; word-break:keep-all}
   .hint b{font-weight:900; color:var(--ink-2)}
 
-  .method-plain{padding:16px 15px 15px}
-  .method-plain .btn-card{margin-top:12px}
+  /* ── ② 파란바람 쇼핑몰 카드결제 (배송 메모 아래 · 문자 주문 버튼 위) ── */
+  .cardpay{margin-top:12px; padding:13px 13px 11px; border-radius:18px; background:var(--pay-soft); border:2px solid var(--pay-line)}
+  .cardpay .btn-card{margin-top:11px; padding-left:8px; padding-right:8px; font-size:clamp(16px, 4.5vw, 19px)}
+  .cardpay .method-num{background:var(--cardpay-bottom)}
   .open-note{margin:8px 0 0; font-size:13px; font-weight:700; color:var(--muted); text-align:center}
+
+  /* ── 👤 저장된 정보 칩 (주문서 1탭 불러오기) ── */
+  .saved-members{margin-top:12px}
+  .sm-label{display:block; margin:0 0 6px; font-size:13px; font-weight:800; letter-spacing:-.01em; color:var(--muted)}
+  .sm-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .sm-chip{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    min-height:44px; padding:6px 13px; border-radius:999px;
+    border:2px solid var(--brand); background:var(--brand-soft); color:var(--brand-ink);
+    font-family:inherit; font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
+    cursor:pointer; touch-action:manipulation;
+  }
+  .sm-chip:active{transform:scale(.98)}
 
   /* ── 주문 안내 ── */
   .notice{margin-top:14px; padding:15px 15px 13px; border-radius:22px; background:var(--card); border:1px solid var(--line)}
@@ -385,6 +419,55 @@
   .foot-title{margin:0 0 7px; font-size:13.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-2)}
   .foot-info p{margin:0; font-size:13px; font-weight:600; letter-spacing:.005em; line-height:1.68; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
 
+  /* ── 👤 간편 회원가입 · 내 정보 (휴대폰 브라우저에만 저장) ── */
+  body.join-open{overflow:hidden}
+  .join-modal{position:fixed; inset:0; z-index:1100; display:flex; align-items:flex-end; justify-content:center}
+  .join-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.55)}
+  .join-sheet{
+    position:relative; width:100%; max-width:520px; max-height:92vh; max-height:92dvh; overflow-y:auto;
+    -webkit-overflow-scrolling:touch; background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-bottom:none; border-radius:24px 24px 0 0;
+    padding:10px 18px calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 40px rgba(0,0,0,.30);
+    display:flex; flex-direction:column; gap:10px; animation:sheetIn .22s ease;
+  }
+  .join-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .join-title{margin:0; font-size:21px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+  .join-close{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:56px; min-height:44px; padding:0 12px;
+    border-radius:12px; border:2px solid var(--line-strong); background:var(--bg); color:var(--ink);
+    font-family:inherit; font-size:15.5px; font-weight:900; cursor:pointer; touch-action:manipulation;
+  }
+  .join-sub{margin:0; font-size:14.5px; font-weight:700; color:var(--ink-2); line-height:1.5; word-break:keep-all}
+  .join-saved{display:flex; flex-direction:column; gap:7px}
+  .join-saved-label{margin:0; font-size:13px; font-weight:800; color:var(--muted)}
+  .join-chips{display:flex; flex-wrap:wrap; gap:7px}
+  .join-chip{
+    display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:6px 13px; border-radius:999px;
+    border:2px solid var(--line-strong); background:var(--bg-2); color:var(--ink);
+    font-family:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
+    cursor:pointer; touch-action:manipulation;
+  }
+  .join-chip.on{border-color:var(--brand); background:var(--brand-soft); color:var(--brand-ink)}
+  .join-add{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:8px 12px;
+    border-radius:13px; border:2px dashed var(--brand); background:transparent; color:var(--brand-ink);
+    font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; touch-action:manipulation;
+  }
+  .join-note{
+    margin:0; padding:11px 13px; border-radius:13px; background:var(--brand-soft); border:1.5px solid var(--brand);
+    color:var(--brand-ink); font-size:14px; font-weight:800; line-height:1.5; word-break:keep-all;
+  }
+  .join-privacy{margin:0; font-size:13px; font-weight:700; color:var(--muted); line-height:1.5; word-break:keep-all}
+  .join-err{margin:0; padding:9px 12px; border-radius:12px; background:var(--danger-soft); border:1.5px solid var(--danger); color:var(--err-ink); font-size:14px; font-weight:800; line-height:1.45; word-break:keep-all}
+  .join-save{margin-top:2px; min-height:56px; background:linear-gradient(180deg, var(--sms-top) 0%, var(--sms-bottom) 100%); color:#FFFFFF; box-shadow:0 8px 18px rgba(14,77,43,.30), inset 0 1px 0 rgba(255,255,255,.25)}
+  .join-delete{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; padding:10px 12px; border-radius:14px;
+    border:2px solid var(--danger); background:var(--card); color:var(--danger);
+    font-family:inherit; font-size:15.5px; font-weight:800; cursor:pointer; touch-action:manipulation;
+  }
+  .join-sheet .field{margin-top:4px}
+
   /* ── 토스트 ── */
   .toast{
     position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:1200;
@@ -394,6 +477,7 @@
     box-shadow:0 10px 26px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+  .toast.ok{background:#1B7343; color:#FFFFFF}
 
   @media (min-width:700px){
     .app{padding-top:20px}
@@ -424,10 +508,13 @@
 
 <main class="app">
 
-  <!-- 히어로 (브랜드명 + 제목 2줄만) -->
+  <!-- 히어로 (브랜드명 + 회원가입 버튼 + 제목) -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-body">
-      <p class="hero-brand">파란바람 · 이장님표 남해 농산물</p>
+      <div class="hero-top">
+        <p class="hero-brand">파란바람 · 이장님표 남해 농산물</p>
+        <button type="button" class="hero-join" id="joinBtn" aria-haspopup="dialog" aria-controls="joinModal">회원가입</button>
+      </div>
       <h1 id="heroTitle">남해 겨울 노지시금치</h1>
     </div>
   </section>
@@ -555,6 +642,12 @@
         </div>
       </div>
 
+      <!-- 👤 저장된 정보 (간편 회원가입으로 저장한 이름·연락처·주소 · 1탭 불러오기) -->
+      <div class="saved-members" id="savedMembers" hidden>
+        <span class="sm-label">👤 저장된 정보 · 눌러서 불러오기</span>
+        <div class="sm-chips" id="savedChips"></div>
+      </div>
+
       <label class="field" for="oName">받는 분 성함
         <input id="oName" name="oName" type="text" autocomplete="name" placeholder="예) 홍길동">
       </label>
@@ -572,6 +665,19 @@
       <label class="field" for="oMemo">배송 메모<small>선택</small>
         <input id="oMemo" name="oMemo" type="text" placeholder="예) 문 앞에 놓아 주세요">
       </label>
+
+      <!-- ② 파란바람 쇼핑몰 카드결제 (배송 메모 아래 · 문자 주문 버튼 위) -->
+      <div class="cardpay" role="group" aria-labelledby="m2Title">
+        <div class="method-head">
+          <span class="method-num" aria-hidden="true">2</span>
+          <div>
+            <h2 id="m2Title">파란바람 쇼핑몰에서 카드결제</h2>
+            <p class="m-sub">카드 결제를 원하시면 파란바람 쇼핑몰로 이동해 주세요.</p>
+          </div>
+        </div>
+        <a class="btn btn-card" id="shopBtn" href="https://abstore.kr" target="_blank" rel="noopener">🛒 파란바람 쇼핑몰 (카드결제) ↗</a>
+        <p class="open-note">↗ 새 창으로 열립니다 · 파란바람 (abstore.kr)</p>
+      </div>
 
       <div class="msg-preview">
         <span class="mp-label">문자에 담길 내용</span>
@@ -591,19 +697,6 @@
 
       <p class="hint">💡 문자 앱이 열리면 그대로 <b>보내기</b>만 누르시면 됩니다. <b>입금 계좌</b>와 <b>출하 시작일</b>은 문자 주문 후 안내드립니다.</p>
       <p class="hint">🌱 수확·포장 작업 중에는 전화 응대가 어렵습니다. 문자 주문으로 남겨 주시면 순차적으로 답장드립니다.</p>
-    </section>
-
-    <!-- ② 파란바람 쇼핑몰 카드결제 -->
-    <section class="method method-plain" aria-labelledby="m2Title">
-      <div class="method-head">
-        <span class="method-num" aria-hidden="true">2</span>
-        <div>
-          <h2 id="m2Title">파란바람 쇼핑몰에서 카드결제</h2>
-          <p class="m-sub">카드 결제를 원하시면 파란바람 쇼핑몰로 이동해 주세요.</p>
-        </div>
-      </div>
-      <a class="btn btn-card" id="shopBtn" href="https://abstore.kr" target="_blank" rel="noopener">🛒 파란바람 쇼핑몰 (카드결제) ↗</a>
-      <p class="open-note">↗ 새 창으로 열립니다 · 파란바람 (abstore.kr)</p>
     </section>
 
     <!-- 주문 안내 -->
@@ -687,6 +780,45 @@
   </div>
 </div>
 
+<!-- 👤 간편 회원가입 · 내 정보 (이름 · 연락처 · 주소 → 휴대폰 브라우저에만 저장) -->
+<div class="join-modal" id="joinModal" hidden>
+  <div class="join-backdrop" id="joinBackdrop"></div>
+  <div class="join-sheet" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="install-handle" aria-hidden="true"></div>
+    <div class="join-head">
+      <h2 class="join-title" id="joinTitle">간편 회원가입</h2>
+      <button type="button" class="join-close" id="joinClose">닫기</button>
+    </div>
+    <p class="join-sub">비밀번호 없이 이름 · 연락처 · 주소만 적으면 다음 주문부터 편해져요.</p>
+
+    <div class="join-saved" id="joinSaved" hidden>
+      <p class="join-saved-label">저장된 정보 · 눌러서 불러오기</p>
+      <div class="join-chips" id="joinChips"></div>
+      <button type="button" class="join-add" id="joinAdd">＋ 다른 사람 추가</button>
+    </div>
+
+    <label class="field" for="jName">이름
+      <input id="jName" name="jName" type="text" autocomplete="name" placeholder="예) 홍길동">
+    </label>
+    <label class="field" for="jPhone">연락처
+      <input id="jPhone" name="jPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-0000-0000">
+    </label>
+    <div class="field addr-field">
+      <span class="addr-label">주소 <small>🔍 주소 찾기로 도로명 주소를 자동으로 채워요</small></span>
+      <button type="button" class="addr-find-btn" id="jAddrSearchBtn" aria-haspopup="dialog" aria-controls="postcodeLayer">🔍 주소 찾기</button>
+      <input id="jAddrBase" name="jAddrBase" type="text" autocomplete="address-line1" placeholder="기본 주소 (도로명·지번)" readonly aria-label="기본 주소">
+      <label class="addr-detail-label" for="jAddrDetail">상세 주소 <small>동·호수, 건물명 입력</small></label>
+      <input id="jAddrDetail" name="jAddrDetail" type="text" autocomplete="address-line2" placeholder="동·호수, 건물명 입력">
+    </div>
+
+    <p class="join-note">💡 다음 구매 시 이름 또는 연락처만 입력하면 주소가 자동으로 채워집니다.</p>
+    <p class="join-privacy">🔒 이 정보는 서버로 전송되지 않고 고객님 휴대폰 브라우저에만 저장됩니다.</p>
+    <p class="join-err" id="joinErr" role="alert" hidden></p>
+    <button type="button" class="btn join-save" id="joinSave">저장하기</button>
+    <button type="button" class="join-delete" id="joinDelete" hidden>저장된 정보 삭제하기</button>
+  </div>
+</div>
+
 <!-- 📷 사진 크게 보기 라이트박스 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시금치 사진 크게 보기" hidden>
   <div class="lightbox-top">
@@ -743,12 +875,13 @@
   }
 
   var toastEl = $('toast'), toastTimer = null;
-  function toast(msg) {
+  function toast(msg, ok) {
     if (!toastEl) return;
     toastEl.textContent = msg;
+    toastEl.classList.toggle('ok', !!ok);
     toastEl.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3800);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ok ? 2600 : 3800);
   }
 
   function copyText(text, okMsg, failMsg) {
@@ -825,8 +958,216 @@
 
   ['oName', 'oPhone', 'oAddrBase', 'oAddrDetail', 'oMemo'].forEach(function (id) {
     var el = $(id);
-    if (el) el.addEventListener('input', syncSpinach);
+    if (el) el.addEventListener('input', function () {
+      if (id === 'oName' || id === 'oPhone') autoFillFromSaved();
+      syncSpinach();
+    });
   });
+
+  /* ── 👤 간편 회원가입 · 저장된 정보 (이름·연락처·주소 → 휴대폰 브라우저에만 저장) ── */
+  var MEMBERS_KEY = 'nh_shop_members_v1', ACTIVE_KEY = 'nh_shop_members_active_v1';
+  var joinBtn = $('joinBtn'), joinModal = $('joinModal'), joinBackdrop = $('joinBackdrop'), joinClose = $('joinClose');
+  var joinTitle = $('joinTitle'), joinSaved = $('joinSaved'), joinChips = $('joinChips'), joinAdd = $('joinAdd');
+  var jName = $('jName'), jPhone = $('jPhone'), jAddrBase = $('jAddrBase'), jAddrDetail = $('jAddrDetail');
+  var jAddrSearchBtn = $('jAddrSearchBtn'), joinErr = $('joinErr'), joinSave = $('joinSave'), joinDelete = $('joinDelete');
+  var savedMembers = $('savedMembers'), savedChips = $('savedChips');
+  var joinEditingId = null, lastAutoId = '';
+
+  function trimStr(v) { return String(v == null ? '' : v).replace(/^\s+|\s+$/g, ''); }
+  function normPhone(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function fmtPhone(v) {
+    var d = normPhone(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d;
+  }
+  function loadMembers() {
+    try {
+      var arr = JSON.parse(window.localStorage.getItem(MEMBERS_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter(function (m) { return m && typeof m === 'object' && (m.name || m.phone); }) : [];
+    } catch (e) { return []; }
+  }
+  function storeMembers(arr) {
+    try { window.localStorage.setItem(MEMBERS_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function getActiveMember() {
+    var list = loadMembers();
+    if (!list.length) return null;
+    var id = '';
+    try { id = window.localStorage.getItem(ACTIVE_KEY) || ''; } catch (e) {}
+    for (var i = 0; i < list.length; i++) if (id && list[i].id === id) return list[i];
+    return list[list.length - 1];
+  }
+  function setActiveMember(id) {
+    try { window.localStorage.setItem(ACTIVE_KEY, id || ''); } catch (e) {}
+  }
+  function syncJoinBtn() {
+    if (!joinBtn) return;
+    var m = getActiveMember();
+    joinBtn.innerHTML = '';
+    if (m) {
+      joinBtn.setAttribute('aria-label', '저장된 내 정보 보기 · ' + m.name);
+      var t = document.createElement('span'); t.textContent = '내 정보';
+      var s = document.createElement('span'); s.className = 'hj-sub'; s.textContent = '(' + m.name + ')';
+      joinBtn.appendChild(t); joinBtn.appendChild(s);
+    } else {
+      joinBtn.setAttribute('aria-label', '간편 회원가입');
+      joinBtn.textContent = '회원가입';
+    }
+  }
+  function fillOrderFromMember(m, force) {
+    if (!m) return;
+    var nameEl = $('oName'), phoneEl = $('oPhone'), baseEl = $('oAddrBase'), detEl = $('oAddrDetail');
+    if (nameEl && (force || !raw('oName')) && m.name) nameEl.value = m.name;
+    if (phoneEl && (force || !normPhone(raw('oPhone'))) && m.phone) phoneEl.value = fmtPhone(m.phone);
+    if (baseEl && m.addrBase) baseEl.value = m.addrBase;
+    if (detEl) detEl.value = m.addrDetail || '';
+    syncSpinach();
+  }
+  function findMemberFor(name, phone, list) {
+    var digits = normPhone(phone);
+    if (digits.length >= 10) {
+      for (var i = 0; i < list.length; i++) if (normPhone(list[i].phone) === digits) return list[i];
+    }
+    var nm = trimStr(name);
+    if (nm) {
+      for (var j = 0; j < list.length; j++) if (trimStr(list[j].name) === nm) return list[j];
+    }
+    return null;
+  }
+  function autoFillFromSaved() {
+    var list = loadMembers();
+    if (!list.length) { lastAutoId = ''; return; }
+    var m = findMemberFor(raw('oName'), raw('oPhone'), list);
+    if (!m) { lastAutoId = ''; return; }
+    var id = m.id || (m.name + '|' + normPhone(m.phone));
+    if (id === lastAutoId) return;
+    lastAutoId = id;
+    var nameEl = $('oName'), phoneEl = $('oPhone');
+    var willChange = !!(m.addrBase && raw('oAddrBase') !== m.addrBase) || (raw('oAddrDetail') !== (m.addrDetail || '')) ||
+      !!(nameEl && !raw('oName') && m.name) || !!(phoneEl && !normPhone(raw('oPhone')) && m.phone);
+    if (!willChange) return;
+    fillOrderFromMember(m, false);
+    toast('저장된 주소를 불러왔어요!', true);
+  }
+  function highlightJoinChip() {
+    if (!joinChips) return;
+    Array.prototype.forEach.call(joinChips.querySelectorAll('.join-chip'), function (b) {
+      b.classList.toggle('on', !!joinEditingId && b.getAttribute('data-mid') === joinEditingId);
+    });
+  }
+  function loadJoinForm(m) {
+    joinEditingId = m && m.id ? m.id : null;
+    if (jName) jName.value = m ? (m.name || '') : '';
+    if (jPhone) jPhone.value = m ? fmtPhone(m.phone) : '';
+    if (jAddrBase) jAddrBase.value = m ? (m.addrBase || '') : '';
+    if (jAddrDetail) jAddrDetail.value = m ? (m.addrDetail || '') : '';
+    if (joinErr) joinErr.hidden = true;
+    if (joinDelete) joinDelete.hidden = !m;
+    if (joinTitle) joinTitle.textContent = m ? '내 정보' : '간편 회원가입';
+    highlightJoinChip();
+  }
+  function renderSaved() {
+    var list = loadMembers();
+    var active = getActiveMember();
+    var activeId = active && active.id ? active.id : '';
+    if (savedMembers && savedChips) {
+      savedChips.innerHTML = '';
+      list.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sm-chip';
+        b.textContent = '👤 ' + m.name + ' · ' + fmtPhone(m.phone);
+        b.addEventListener('click', function () {
+          fillOrderFromMember(m, true);
+          if (m.id) setActiveMember(m.id);
+          syncJoinBtn();
+          toast('저장된 주소를 불러왔어요!', true);
+        });
+        savedChips.appendChild(b);
+      });
+      savedMembers.hidden = !list.length;
+    }
+    if (joinSaved && joinChips) {
+      joinChips.innerHTML = '';
+      list.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'join-chip' + (m.id && m.id === activeId ? ' on' : '');
+        b.setAttribute('data-mid', m.id || '');
+        b.textContent = m.name + ' · ' + fmtPhone(m.phone);
+        b.addEventListener('click', function () { loadJoinForm(m); });
+        joinChips.appendChild(b);
+      });
+      joinSaved.hidden = !list.length;
+    }
+  }
+  function openJoinModal() {
+    if (!joinModal) return;
+    renderSaved();
+    var list = loadMembers();
+    var active = getActiveMember();
+    loadJoinForm(list.length && active ? active : null);
+    joinModal.hidden = false;
+    document.body.classList.add('join-open');
+    if (joinClose) joinClose.focus();
+  }
+  function closeJoinModal() {
+    if (!joinModal || joinModal.hidden) return;
+    joinModal.hidden = true;
+    document.body.classList.remove('join-open');
+    if (joinBtn) joinBtn.focus();
+  }
+  function joinFail(msg, focusEl) {
+    if (joinErr) { joinErr.textContent = msg; joinErr.hidden = false; }
+    if (focusEl) focusEl.focus();
+  }
+  function saveMember() {
+    if (!jName || !jPhone || !jAddrBase) return;
+    var name = trimStr(jName.value), digits = normPhone(jPhone.value);
+    var base = trimStr(jAddrBase.value), detail = jAddrDetail ? trimStr(jAddrDetail.value) : '';
+    if (!name) { joinFail('이름을 적어 주세요', jName); return; }
+    if (digits.length < 10 || digits.length > 11) { joinFail('연락처를 정확히 적어 주세요 (예: 010-1234-5678)', jPhone); return; }
+    if (!base) { joinFail('🔍 주소 찾기를 눌러 주소를 먼저 찾아 주세요', jAddrSearchBtn); return; }
+    if (joinErr) joinErr.hidden = true;
+
+    var list = loadMembers(), idx = -1;
+    for (var i = 0; i < list.length; i++) if (joinEditingId && list[i].id === joinEditingId) idx = i;
+    if (idx < 0) for (var k = 0; k < list.length; k++) if (normPhone(list[k].phone) === digits) { idx = k; break; }
+    var rec = {
+      id: idx >= 0 && list[idx].id ? list[idx].id : ('m' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36)),
+      name: name, phone: fmtPhone(digits), addrBase: base, addrDetail: detail, updatedAt: Date.now()
+    };
+    if (idx >= 0) list[idx] = rec; else list.push(rec);
+    storeMembers(list);
+    setActiveMember(rec.id);
+    joinEditingId = rec.id;
+    renderSaved();
+    syncJoinBtn();
+    closeJoinModal();
+    toast('✅ 저장됐어요! 다음 구매 때 이름·연락처를 적으면 주소가 자동으로 채워집니다', true);
+  }
+  function deleteMember() {
+    if (!joinEditingId) return;
+    var list = loadMembers().filter(function (m) { return m.id !== joinEditingId; });
+    storeMembers(list);
+    setActiveMember(list.length ? list[list.length - 1].id : '');
+    joinEditingId = null;
+    renderSaved();
+    syncJoinBtn();
+    closeJoinModal();
+    toast('저장된 정보를 지웠어요');
+  }
+
+  renderSaved();
+  syncJoinBtn();
+  if (joinBtn) joinBtn.addEventListener('click', openJoinModal);
+  if (joinClose) joinClose.addEventListener('click', closeJoinModal);
+  if (joinBackdrop) joinBackdrop.addEventListener('click', closeJoinModal);
+  if (joinAdd) joinAdd.addEventListener('click', function () { loadJoinForm(null); if (jName) jName.focus(); });
+  if (joinSave) joinSave.addEventListener('click', saveMember);
+  if (joinDelete) joinDelete.addEventListener('click', deleteMember);
+  if (jAddrSearchBtn) jAddrSearchBtn.addEventListener('click', function () { openPostcodeLayer('join'); });
+  if (jAddrBase) jAddrBase.addEventListener('click', function () { if (jAddrBase.readOnly) openPostcodeLayer('join'); });
 
   /* ── 🔍 주소 찾기 (Daum 주소 검색 · 모바일 임베드 레이어) ── */
   var oAddrBase = $('oAddrBase'), oAddrDetail = $('oAddrDetail');
@@ -852,14 +1193,17 @@
     postcodeScript.addEventListener('error', markDaumFailed);
   }
 
+  var postcodeTarget = 'order';
   function closePostcodeLayer() {
     if (!postcodeLayer || postcodeLayer.hidden) return;
     postcodeLayer.hidden = true;
     document.body.classList.remove('postcode-open');
-    if (addrSearchBtn) addrSearchBtn.focus();
+    var back = postcodeTarget === 'join' ? jAddrSearchBtn : addrSearchBtn;
+    if (back) back.focus();
   }
 
-  function openPostcodeLayer() {
+  function openPostcodeLayer(target) {
+    postcodeTarget = target === 'join' ? 'join' : 'order';
     if (!(window.daum && window.daum.Postcode)) {
       setAddrFallback(true);
       toast('주소 찾기를 불러오지 못했어요. 잠시 후 다시 눌러 주세요');
@@ -874,10 +1218,16 @@
       new window.daum.Postcode({
         oncomplete: function (data) {
           var base = data.roadAddress || data.jibunAddress || data.address || '';
-          if (oAddrBase) oAddrBase.value = base;
-          closePostcodeLayer();
-          syncSpinach();
-          if (oAddrDetail) oAddrDetail.focus();
+          if (postcodeTarget === 'join') {
+            if (jAddrBase) jAddrBase.value = base;
+            closePostcodeLayer();
+            if (jAddrDetail) jAddrDetail.focus();
+          } else {
+            if (oAddrBase) oAddrBase.value = base;
+            closePostcodeLayer();
+            syncSpinach();
+            if (oAddrDetail) oAddrDetail.focus();
+          }
         },
         onclose: function () { closePostcodeLayer(); },
         width: '100%',
@@ -895,7 +1245,9 @@
   if (postcodeClose) postcodeClose.addEventListener('click', closePostcodeLayer);
   if (postcodeLayer) postcodeLayer.addEventListener('click', function (e) { if (e.target === postcodeLayer) closePostcodeLayer(); });
   document.addEventListener('keydown', function (e) {
-    if ((e.key === 'Escape' || e.key === 'Esc') && postcodeLayer && !postcodeLayer.hidden) closePostcodeLayer();
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    if (postcodeLayer && !postcodeLayer.hidden) { closePostcodeLayer(); return; }
+    if (joinModal && !joinModal.hidden) closeJoinModal();
   });
 
   if (smsBtn) smsBtn.addEventListener('click', function (e) {
