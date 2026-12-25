@@ -1,7 +1,7 @@
 /* 남해 겨울 노지시금치 판매 페이지 서비스워커 — 네트워크 우선(항상 최신본), 오프라인일 때만 캐시 사용
    · Android Chrome '홈 화면에 앱처럼 추가'(beforeinstallprompt) 조건 충족용 최소 SW
    · 설치 즉시 skipWaiting + clients.claim 으로 옛 버전 고정 없음 */
-var VERSION = 'hanpan-shop-v8';
+var VERSION = 'hanpan-shop-v9';
 var CORE = ['./', './manifest.json', './og.jpg', './icon-180.png', './icon-192.png', './icon-512.png'];
 var SCOPE = new URL('./', self.registration.scope).href;
 
