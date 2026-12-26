@@ -13,14 +13,14 @@
   var doc = document;
   var root = doc.documentElement;
   var KEY = 'nh_font_large';   // localStorage 키
-  var SCALE = 1.28;            // '크게' 배율 (글자 크기 × 1.28 — 390·360px 가로 넘침 0 확인)
+  var SCALE = 1.45;            // '크게' 배율 (글자 크기 × 1.28 — 390·360px 가로 넘침 0 확인)
   var HOLD_MS = 260;           // 꾹 누름 판정 시간
   var MOVE_TOL = 10;           // 이 이상 움직이면 스크롤로 보고 꾹 누름 취소
   var MAX_CHARS = 900;         // 돋보기로 읽을 '영역 전체' 텍스트 최대 길이
   var SHORT_MAX = 14;          // 이 이하 길이의 짧은 줄은 ' · ' 로 이어 붙여 세로 낭비를 줄임
   var MERGED_MAX = 26;         // 이어 붙인 줄의 최대 길이
-  var FONT_MAX = 26;           // 돋보기 글자 최대 크기(px) — 2026-12-25 회장님 '돋보기 선택 시 폰트 좀 더 크게'
-  var FONT_MIN = 17;           // 창에 맞추는 최소 크기(px) — 항상 큼직하고 선명하게
+  var FONT_MAX = 28;           // 돋보기 글자 최대 크기(px) — 2026-12-25 회장님 '돋보기 선택 시 폰트 좀 더 크게'
+  var FONT_MIN = 18;           // 창에 맞추는 최소 크기(px) — 항상 큼직하고 선명하게
   var FONT_LH = 1.44;
 
   var largeOn = false;
@@ -31,16 +31,16 @@
     '#nh-zoom-btn[aria-pressed="true"]{background:#FFE14D;color:#1B1B1B;border-color:#5E5200}',
     '#nh-zoom-btn:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}',
     'html.nh-has-tabbar #nh-zoom-btn{bottom:calc(70px + env(safe-area-inset-bottom))}',
-    'body{padding-bottom:84px}',
+    'body{padding-bottom:96px}',
     'html.nh-has-tabbar body{padding-bottom:calc(138px + env(safe-area-inset-bottom))}',
     'html.nh-has-tabbar .app{padding-bottom:0}',
     'html.nh-large .tabbar .tab-btn{min-width:0}',
     'html.nh-large .tabbar .tab-btn>span:not(.tab-badge){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px !important}',
     'html.nh-large body :where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,td,th,span,a,button,strong,em,b,small,figcaption,label,summary){overflow-wrap:anywhere}',
-    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(94vw,440px);max-height:60vh;box-sizing:border-box;margin:0;padding:8px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
+    '#nh-lens{position:fixed;z-index:2147483000;left:8px;top:8px;width:min(94vw,440px);max-height:68vh;box-sizing:border-box;margin:0;padding:8px 15px 12px;border-radius:18px;border:4px solid var(--brand,var(--accent,#0A5E9E));background:var(--card,#FFFFFF);color:var(--ink,#111111);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35);overflow:hidden;pointer-events:none;display:none;text-align:left}',
     '#nh-lens.on{display:block}',
     '#nh-lens-hint{display:block;margin:0 0 4px;padding:0 0 4px;border-bottom:1.5px solid currentColor;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:11.5px;line-height:1.2;font-weight:700;letter-spacing:-.01em;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:26px;line-height:1.44;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;color:inherit}',
+    '#nh-lens-text{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:28px;line-height:1.44;font-weight:800;letter-spacing:-.01em;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;color:inherit}',
     'html.nh-lensing,html.nh-lensing *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}'
   ].join('\n');
 
