@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
+<!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<script id="nh-sec-guard">
+(function () {
+  try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) { /* sandboxed iframe */ }
+  document.addEventListener('contextmenu', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
+})();
+</script>
 <title>남해 한판 — 남해 관광·맛집·숙소·교통 한 번에</title>
 <meta name="description" content="남해 한판 — 남해 관광 59곳(1박2일·2박3일 코스), 현지인 추천 맛집 62곳 · 카페·베이커리 6곳, 가성비 숙소 33곳, KTX·사천·여수공항·농어촌·시외버스 시간표를 한 곳에서 보는 남해 여행 통합 안내">
 <meta name="keywords" content="남해한판, 남해여행, 남해가볼만한곳, 남해맛집, 남해숙소, 남해펜션, 남해가성비숙소, 남해관광지, 남해1박2일, 남해2박3일, 남해여행코스, 남해독일마을, 다랭이마을, 보리암, 상주은모래비치, 남해카페, 남해오션뷰숙소, 남해바래길, 남해버스시간표, 남해시외버스, 서울남부남해버스, 사천공항, 사천공항시간표, 여수공항, 여수공항시간표, 남해KTX, 순천역남해, 구례구역남해, 진주역남해, 남해뚜벅이여행, 남해자유여행, 남해어디갈래, 남해뭐먹을래, 남해어디서잘래, 남해한판제보방">
