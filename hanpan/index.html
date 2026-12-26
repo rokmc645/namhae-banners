@@ -578,7 +578,8 @@
   .cc-day { display: flex; align-items: flex-start; gap: 6px; font-size: 15.5px; font-weight: 800; line-height: 1.45; color: var(--ink); letter-spacing: -.01em; word-break: keep-all; }
   .cc-day b { flex: none; display: inline-flex; align-items: center; min-height: 23px; margin-top: 1px; padding: 0 7px; border-radius: 7px; background: var(--cc-soft); color: var(--cc-accent); border: 1px solid var(--cc-bd); font-size: 12.5px; font-weight: 900; line-height: 1; white-space: nowrap; }
   .cc-go { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 4px; padding: 0 10px; border-radius: 12px; background: var(--cc-accent); color: #FFFFFF; font-size: 16.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 14px rgba(0, 0, 0, .16); }
-  .cc-tue { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0 0; padding: 9px 11px; border-radius: 12px; background: #FFF6E0; border: 1.5px solid #D99A00; color: #5C3600; font-size: 14.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; }
+  .cc-tue { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0 0; padding: 9px 11px; border-radius: 12px; background: #FFF6E0; border: 1.5px solid #D99A00; color: #5C3600; font-size: 14.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; box-sizing: border-box; min-width: 0; max-width: 100%; }
+  .cc-tue > span:not(.cc-tue-ic) { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
   .cc-tue b { font-weight: 900; }
   .cc-tue-ic { flex: none; line-height: 1.45; }
   @media (prefers-color-scheme: dark) {
@@ -2577,7 +2578,7 @@
         <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
       </a>
     </div>
-    <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크·원예예술촌·파독전시관·보물섬전망대·남해각·유배문학관·편백휴양림은 매주 화요일 쉬어요.</span></p>
+    <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>
   </section>
 
   <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 -->

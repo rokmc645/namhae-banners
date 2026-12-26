@@ -932,9 +932,27 @@
   .ct-inline{display:inline-flex; align-items:center; min-height:44px; padding:0 9px; margin:2px 1px; border-radius:10px; border:1.5px solid #5B34B0; background:var(--card); color:#4B2A8A; font-size:15.5px; font-weight:900; letter-spacing:-.01em; line-height:1.2; word-break:keep-all; vertical-align:middle}
   .ct-inline:active{transform:scale(.97)}
   .ct-inline:focus-visible{outline:3px solid #5B34B0; outline-offset:2px}
-  .ct-tue{display:flex; align-items:flex-start; gap:6px; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#FFF3D6; border:1.5px solid #D99A00; color:#5C3600; font-size:15px; font-weight:800; line-height:1.5; letter-spacing:-.01em; word-break:keep-all}
+  .ct-tue{display:flex; align-items:flex-start; gap:6px; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#FFF3D6; border:1.5px solid #D99A00; color:#5C3600; font-size:15px; font-weight:800; line-height:1.5; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere; box-sizing:border-box; min-width:0; max-width:100%}
+  .ct-tue > span:not(.ct-tue-ic){flex:1 1 auto; min-width:0; overflow-wrap:anywhere; word-break:keep-all}
   .ct-tue b{font-weight:900}
   .ct-tue-ic{flex:none; line-height:1.5}
+  /* 금산산장 컵라면 사진 카드 */
+  .ct-photo{margin:0 0 4px 37px; max-width:460px; min-width:0; box-sizing:border-box}
+  .ct-photo-btn{position:relative; display:block; width:100%; min-width:0; padding:0; border:1.5px solid var(--line-strong); border-radius:14px; overflow:hidden; background:var(--card); cursor:zoom-in; -webkit-tap-highlight-color:transparent}
+  .ct-photo-btn:active{transform:scale(.995)}
+  .ct-photo-btn:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .ct-photo-btn img{display:block; width:100%; height:clamp(150px, 42vw, 220px); object-fit:cover; object-position:center 42%}
+  .ct-photo-hint{position:absolute; right:8px; bottom:8px; display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; background:rgba(8,20,30,.62); color:#FFFFFF; font-size:12.5px; font-weight:800; line-height:1.3; letter-spacing:-.01em; white-space:nowrap}
+  .ct-photo-cap{margin:6px 2px 0; font-size:14.5px; font-weight:800; line-height:1.5; color:var(--ink-2); word-break:keep-all; overflow-wrap:anywhere}
+  .ct-photo-credit{margin:3px 2px 0; font-size:12.5px; font-weight:700; line-height:1.4; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
+  /* 사진 크게 보기 */
+  .photo-zoom-overlay{z-index:70; align-items:center; padding:14px; box-sizing:border-box}
+  .photo-zoom-box{position:relative; width:100%; max-width:760px; max-height:94vh; min-width:0; display:flex; flex-direction:column; gap:6px; padding:12px; border-radius:18px; background:var(--sheet-bg); box-shadow:0 12px 40px rgba(0,0,0,.35); overflow-y:auto}
+  .photo-zoom-x{position:absolute; top:10px; right:10px; width:44px; height:44px; border-radius:50%; background:var(--bg); color:var(--ink-2); font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-strong); cursor:pointer; z-index:2}
+  .photo-zoom-x:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .photo-zoom-img{display:block; width:100%; max-height:68vh; object-fit:contain; border-radius:12px; background:#0B1A26}
+  .photo-zoom-cap{margin:2px 2px 0; font-size:15px; font-weight:800; line-height:1.5; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+  .photo-zoom-credit{margin:0 2px 2px; font-size:12.5px; font-weight:700; line-height:1.4; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
   @media (max-width: 359px){ .ct-tab .tt-e{font-size:13px} .ct-tab .tt-d{font-size:11.5px} .ct-stop{font-size:15.5px} }
   @media (prefers-color-scheme: dark){
     .badge.ct-badge{background:#2C2255; color:#DCCFFF}
@@ -1503,6 +1521,15 @@
   </div>
 </div>
 
+<div class="overlay photo-zoom-overlay" id="photoZoomOverlay" hidden>
+  <div class="photo-zoom-box" role="dialog" aria-modal="true" aria-labelledby="photoZoomCap">
+    <button type="button" class="photo-zoom-x" id="photoZoomX" aria-label="사진 크게 보기 닫기">✕</button>
+    <img class="photo-zoom-img" id="photoZoomImg" alt="" decoding="async">
+    <p class="photo-zoom-cap" id="photoZoomCap"></p>
+    <p class="photo-zoom-credit" id="photoZoomCredit"></p>
+  </div>
+</div>
+
 <div class="overlay travel-overlay" id="travelOverlay" hidden>
   <div class="sheet travel-sheet" id="travelSheet" role="dialog" aria-modal="true" aria-labelledby="travelTitle">
     <div class="sheet-head">
@@ -1686,7 +1713,10 @@
         ] },
         { label: '2일차', theme: '남부 → 서남', stops: [
           { name: '금산·보리암', id: 'boriam', tag: '일출' },
-          { name: '금산산장 컵라면', id: '', tag: '보리암 아래' },
+          { name: '금산산장 컵라면', id: '', tag: '보리암 아래', photo: 'photos/geumsan-ramen.webp',
+            photoAlt: '금산산장 나무 테이블 위 컵라면과 파전, 멀리 상주은모래비치 쪽 남해 바다가 내려다보이는 풍경',
+            photoCap: '상주해수욕장 뷰 — 상주은모래비치(상주해수욕장)가 한눈에 내려다보이는 금산산장 나무 테이블 위 컵라면 한 그릇. 보리암에서 도보 5~10분(약 300m)이에요.',
+            photoCredit: '사진: 한국관광공사 포토코리아 · 김정흠 (공공누리 제1유형)' },
           { name: '상주은모래비치', id: 'sangju-eunmorae' },
           { name: '가천 암수바위·다랭이마을', id: 'darangyi', tag: '노을' }
         ] }
@@ -2603,7 +2633,7 @@
     h += '<h3 class="ct-course-title">' + esc(c.title) + '</h3>';
     h += '<p class="ct-course-lead">' + esc(c.lead) + '</p>';
     h += '<p class="ct-course-meta">장소 ' + courseStopsCount(c) + '곳 · 탭하면 관광지 상세로 이동</p>';
-    h += '<p class="ct-tue"><span class="ct-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크·원예예술촌·파독전시관·보물섬전망대·남해각·유배문학관·편백휴양림은 매주 화요일 쉬어요.</span></p>';
+    h += '<p class="ct-tue"><span class="ct-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>';
     var no = 0;
     c.days.forEach(function (d) {
       h += '<section class="ct-day ' + courseDayClass(d.label) + '" aria-label="' + esc(d.label) + '">';
@@ -2626,6 +2656,15 @@
               '<span class="ct-no" aria-hidden="true">' + no + '</span>' +
               '<span class="ct-nm">' + esc(s.name) + '</span>' +
               (tag ? '<span class="ct-tag">' + esc(tag) + '</span>' : '') + '</div>';
+          }
+          if (s.photo) {
+            h += '<div class="ct-photo">' +
+              '<button type="button" class="ct-photo-btn" data-course-photo="' + esc(s.photo) + '" data-photo-cap="' + esc(s.photoCap || '') + '" data-photo-credit="' + esc(s.photoCredit || '') + '" data-photo-alt="' + esc(s.photoAlt || s.name) + '" aria-label="' + esc(s.name) + ' 사진 크게 보기">' +
+              '<img src="' + esc(s.photo) + '" alt="' + esc(s.photoAlt || s.name) + '" loading="lazy" decoding="async">' +
+              '<span class="ct-photo-hint" aria-hidden="true">🔍 크게 보기</span></button>' +
+              (s.photoCap ? '<p class="ct-photo-cap">' + esc(s.photoCap) + '</p>' : '') +
+              (s.photoCredit ? '<p class="ct-photo-credit">' + esc(s.photoCredit) + '</p>' : '') +
+              '</div>';
           }
         });
         h += '</div>';
@@ -2659,6 +2698,26 @@
     if (!ov || ov.hidden) return;
     ov.hidden = true;
     document.body.classList.remove('course-open');
+  }
+  /* ── 코스 사진 크게 보기 ── */
+  function openPhotoZoom(src, cap, credit, alt) {
+    var ov = byId('photoZoomOverlay');
+    if (!ov || !src) return;
+    var im = byId('photoZoomImg');
+    im.src = src;
+    im.alt = alt || '';
+    byId('photoZoomCap').textContent = cap || '';
+    byId('photoZoomCredit').textContent = credit || '';
+    ov.hidden = false;
+    setTimeout(function () {
+      var c = byId('photoZoomX');
+      if (c) { try { c.focus({ preventScroll: true }); } catch (e0) { try { c.focus(); } catch (e1) {} } }
+    }, 40);
+  }
+  function closePhotoZoom() {
+    var ov = byId('photoZoomOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
   }
   function setCourseTab(key) {
     if (!findCourse(key) || state.courseTab === key) return;
@@ -3598,6 +3657,12 @@
     if ((t = e.target.closest('[data-festival-open]'))) { openFestival(t.getAttribute('data-festival-open')); return; }
     if ((t = e.target.closest('#festivalX, #festivalClose'))) { closeFestival(); return; }
     if ((t = e.target.closest('[data-fest-place]'))) { var fpid = t.getAttribute('data-fest-place'); closeFestival(); openSheet(fpid); return; }
+    if ((t = e.target.closest('[data-course-photo]'))) {
+      openPhotoZoom(t.getAttribute('data-course-photo'), t.getAttribute('data-photo-cap') || '', t.getAttribute('data-photo-credit') || '', t.getAttribute('data-photo-alt') || '');
+      return;
+    }
+    if ((t = e.target.closest('#photoZoomX'))) { closePhotoZoom(); return; }
+    if (e.target === byId('photoZoomOverlay')) { closePhotoZoom(); return; }
     if ((t = e.target.closest('[data-course-open]'))) { openCourse(); return; }
     if ((t = e.target.closest('#courseX'))) { closeCourse(); return; }
     if ((t = e.target.closest('#courseTabs .ct-tab'))) { setCourseTab(t.getAttribute('data-course-tab')); return; }
@@ -3694,6 +3759,7 @@
     if ((t = e.target.closest('[data-open]'))) { openSheet(t.getAttribute('data-open')); return; }
   }
   function onDocKey(e) {
+    if (e.key === 'Escape' && !byId('photoZoomOverlay').hidden) { closePhotoZoom(); return; }
     if (e.key === 'Escape' && !byId('festivalOverlay').hidden) { closeFestival(); return; }
     if (e.key === 'Escape' && !byId('reportOverlay').hidden) { closeReport(); return; }
     if (e.key === 'Escape' && !byId('locGuideOverlay').hidden) { closeLocGuide(); return; }
