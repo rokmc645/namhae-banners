@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
+<!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<script id="nh-sec-guard">
+(function () {
+  var framed = false;
+  try { framed = (window.top !== window.self); } catch (e) { framed = true; }
+  if (framed) {
+    try { window.top.location = window.self.location; } catch (e) { /* sandboxed iframe */ }
+    /* 최신 브라우저는 사용자 동작 없는 교차 출처 top 이동을 막으므로, 프레임 안에서는 내용을 숨겨 복제·클릭재킹을 막는다 */
+    try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+  }
+  document.addEventListener('contextmenu', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
+})();
+</script>
 <title>직거래 주문장</title>
 <meta name="description" content="남해 농산물 직거래 주문 관리 · 바탕화면 바로가기">
 <meta name="robots" content="noindex, nofollow, noarchive">
