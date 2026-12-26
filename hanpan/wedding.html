@@ -37,7 +37,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="남해 경조사">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-26T09:16:46+09:00">
+<meta name="wedding-built-at" content="2026-12-26T19:18:41+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
@@ -96,7 +96,6 @@
     --ks-bg: #FCE9D4; --ks-ink: #8A3E0C; --ks-bd: #E8B77E;
     --ko-bg: #E6E9F0; --ko-ink: #2F3B52; --ko-bd: #AEB8CA;
     --closed-bg: #F4F2EC; --closed-ink: #3F4859; --closed-bd: #C9C4B7;
-    --acct-bg: #F6F1E4; --acct-bd: #DCC79B;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -136,7 +135,6 @@
       --ks-bg: #3A2A12; --ks-ink: #FBD79F; --ks-bd: #7A5A28;
       --ko-bg: #1E293B; --ko-ink: #D7DEEA; --ko-bd: #475569;
       --closed-bg: #1B2333; --closed-ink: #D3D7E0; --closed-bd: #3D4A60;
-      --acct-bg: #1E2A40; --acct-bd: #4A5C86;
     }
   }
   [hidden] { display: none !important; }
@@ -507,7 +505,7 @@
   .w-row.rec dt { color: var(--st-rec-ink); }
   .w-row.rec .big { color: var(--ink); }
 
-  /* ── 결혼식 연락처 · 계좌번호 ── */
+  /* ── 결혼식 연락처 ── */
   .tel-links { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
   .tel-link {
     display: inline-flex;
@@ -530,50 +528,6 @@
   }
   .tel-link:active { background: var(--chip-bg); }
   .tel-link:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-  .acct-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .acct-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 13px;
-    background: var(--acct-bg);
-    border: 1.5px solid var(--acct-bd);
-    min-width: 0;
-  }
-  .acct-main { flex: 1; min-width: 0; }
-  .acct-top { display: block; font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.3; word-break: keep-all; }
-  .acct-num {
-    display: block;
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--ink);
-    line-height: 1.3;
-    letter-spacing: -.01em;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-  .copy-btn {
-    flex: none;
-    min-width: 58px;
-    min-height: 44px;
-    padding: 0 10px;
-    border-radius: 12px;
-    border: 2px solid var(--accent);
-    background: var(--card);
-    color: var(--accent-deep);
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -.02em;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-  .copy-btn:active { background: var(--chip-bg); }
-  .copy-btn.copied { background: var(--st-up-bg); border-color: var(--st-up-bd); color: var(--st-up-ink); }
-  .copy-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   .rec-done {
     display: inline-block;
     margin-left: 4px;
@@ -612,18 +566,6 @@
   .inv-btn:active { transform: scale(.985); filter: brightness(.96); }
   .inv-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
 
-  .w-priv-note {
-    margin: 2px 0 0;
-    padding: 7px 10px;
-    border-radius: 10px;
-    background: var(--note-bg);
-    border: 1px dashed var(--note-bd);
-    color: var(--note-ink);
-    font-size: 13.5px;
-    font-weight: 800;
-    line-height: 1.45;
-    word-break: keep-all;
-  }
   .w-foot {
     display: flex;
     flex-wrap: wrap;
@@ -734,21 +676,6 @@
   }
   .report-btn:active { background: var(--chip-bg); }
   .report-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-  .privacy-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--chip-bg);
-    border: 1px solid var(--line);
-    color: var(--chip-ink);
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.5;
-    word-break: keep-all;
-  }
-
   .home-btn {
     display: flex;
     align-items: center;
@@ -774,15 +701,6 @@
     color: var(--footer);
     text-align: center;
     line-height: 1.5;
-  }
-  footer .copy {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: -.01em;
-    line-height: 1.45;
-    word-break: keep-all;
   }
   @media (max-width: 370px) {
     .w-row { grid-template-columns: 54px minmax(0, 1fr); }
@@ -860,15 +778,14 @@
     <h2>📣 남해 한판! 남해 제보방</h2>
     <p>남해 한판 오류·추천 장소·소식·경조사 제보방입니다.<br>· 사진제보 : 상호·메뉴판·가격·영업시간 등<br>· 링크(URL): 모바일 청첩장·부고장<br>· 행사: 띠별 연합회·각종 체육행사</p>
     <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 남해 한판! 남해 제보방 열기 ↗</a>
-    <p class="privacy-note"><span aria-hidden="true">🔒</span><span>결혼식 계좌번호·연락처는 신문 광고 원문 그대로 본식 시각부터 2시간까지 안내하고, 그 뒤에는 화면에서 자동으로 가립니다. 부고의 계좌번호·개인 연락처는 공개하지 않으며, 발인 시각이 지나면 안내를 종료합니다.</span></p>
   </section>
 
   <a class="home-btn" href="./">← 남해 한판 첫 페이지로</a>
 
-  <footer>남해 한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에 <span class="copy">© 남해 한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</span></footer>
+  <footer>남해 한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-25"},{"id":"obit-redacted-02","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-26"},{"id":"event-20261226-morinnae-market","kind":"special","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로 옆 마을창고 마당","event_address":"남해대로2363번길 5","description":"어묵·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"오늘(12/26)은 추위로 인해 창고 안에서 진행합니다. · 매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해 한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"accounts":[{"bank":"농협","number":"883-12-063170","holder":"박태용"},{"bank":"농협","number":"831064-52-069592","holder":"정옥경"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"accounts":[{"bank":"농협","number":"831019-52-193164","holder":"강태환"},{"bank":"농협","number":"150051-51-048270","holder":"서영희"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"accounts":[{"bank":"경남은행","number":"556-22-0109129","holder":"빈종수"},{"bank":"농협","number":"883-02-307001","holder":"차연화"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"accounts":[{"bank":"농협","number":"883-06-008115","holder":"고원오"},{"bank":"농협","number":"803-02-426953","holder":"하미옥"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_date":"2026-12-26","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[{"name":"심수남","tel":"010-3845-6333"},{"name":"강정혜","tel":"010-3870-5281"}],"accounts":[{"bank":"농협","number":"178013-52-032338","holder":"심수남"},{"bank":"농협","number":"831019-52-155187","holder":"강정혜"}],"source":"카톡 제보","added_at":"2026-12-26"}]</script>
+<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-25"},{"id":"obit-redacted-02","kind":"obituary","redacted":true,"source":"남해 한판","added_at":"2026-12-26"},{"id":"event-20261226-morinnae-market","kind":"special","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로 옆 마을창고 마당","event_address":"남해대로2363번길 5","description":"어묵·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"오늘(12/26)은 추위로 인해 창고 안에서 진행합니다. · 매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해 한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_date":"2026-12-26","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[{"name":"심수남","tel":"010-3845-6333"},{"name":"강정혜","tel":"010-3870-5281"}],"source":"카톡 제보","added_at":"2026-12-26"}]</script>
 <script>
 (function () {
   'use strict';
@@ -984,6 +901,17 @@
     var t = Date.parse(s);
     return isNaN(t) ? null : t;
   }
+  /* 특별행사(special — 주말장터 등)는 마감 시각이 지나면 카드 자체를 화면에서 내린다.
+     · event_end_at(예: 2026-12-26T17:00:00+09:00)이 있으면 그 시각이 지난 뒤 숨김
+     · event_end_at이 없으면 행사 날짜(event_date)가 지난 뒤 숨김
+     · pinned_top: true 여도 마감 뒤에는 내려가고, 다음 회차 항목이 새로 등록되면 다시 위에 올라온다 */
+  function isExpiredSpecial(w) {
+    if (!w || w.kind !== 'special') return false;
+    var endAt = parseKstIsoMs(w.event_end_at);
+    if (endAt !== null) return Date.now() > endAt;
+    var d = w.event_date || '';
+    return !!d && d < TODAY;
+  }
 
   function hasReception(w) {
     return !!(w.reception_date || w.reception_time || w.reception_venue);
@@ -1052,7 +980,7 @@
     /* 종료 기준은 결혼식(본식) 날짜·시각(KST). 피로연이 먼저 끝나더라도 본식 기준 */
     var baseDate = c || r;
     if (!baseDate) return { key: 'closed', label: '예식 안내 종료', dday: '' };
-    /* event_at(예: 본식 시각 +2시간, KST ISO)이 있으면 그 시각이 지날 때까지 계좌·연락처 안내를 유지하고 이후 종료 카드로 전환 */
+    /* event_at(예: 본식 시각 +2시간, KST ISO)이 있으면 그 시각이 지날 때까지 연락처 안내를 유지하고 이후 종료 카드로 전환 */
     var eventAtMs = parseKstIsoMs(w.event_at);
     if (eventAtMs !== null) {
       var eventAtDate = w.event_at.slice(0, 10);
@@ -1117,6 +1045,8 @@
   var state = { filter: 'all', q: '' };
   var TODAY = todayKST();
   var NOW_MIN = nowMinutesKST();
+  /* 마감 시각이 지난 특별행사(주말장터 등)는 목록·건수에서 자동으로 내린다 (2026-12-26 회장님 지시) */
+  RAW = RAW.filter(function (w) { return !isExpiredSpecial(w); });
   var listEl = document.getElementById('list');
   var chipsEl = document.getElementById('chips');
   var qEl = document.getElementById('q');
@@ -1173,42 +1103,6 @@
     nb.appendChild(el('span', null, '⚠️'));
     nb.appendChild(el('span', null, text));
     dd.appendChild(nb);
-  }
-
-  /* 계좌번호 복사: navigator.clipboard 우선, 막히면 textarea + execCommand 폴백 */
-  function fallbackCopy(text, done) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.left = '-1000px';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      done(!!ok);
-    } catch (e) {
-      done(false);
-    }
-  }
-  function copyText(text, btn) {
-    function done(ok) {
-      btn.textContent = ok ? '복사됨' : '복사 실패';
-      btn.classList.toggle('copied', ok);
-      setTimeout(function () {
-        btn.textContent = '복사';
-        btn.classList.remove('copied');
-      }, 1600);
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
-        return;
-      }
-    } catch (e) { /* 아래 폴백 */ }
-    fallbackCopy(text, done);
   }
 
   function buildCard(w, st, today) {
@@ -1324,7 +1218,7 @@
         }
         if (w.reception_venue) rd.appendChild(el('span', 'venue', w.reception_venue));
       }
-      /* 연락처(tel: 바로 전화) · 계좌번호(복사 버튼) — 결혼식 한정 공개 */
+      /* 연락처(tel: 바로 전화) — 결혼식 한정 공개 */
       /* 2026-12-25 회장님 지시(상시 규칙): 연락처는 항상 번호 앞에 성함(부모님 이름 등)을 붙여 표기 */
       var cts = Array.isArray(w.contacts) ? w.contacts.map(function (x) {
         if (typeof x === 'string' && /^01[016789]-\d{3,4}-\d{4}$/.test(x)) return { name: '', tel: x };
@@ -1344,34 +1238,7 @@
         });
         ctD.appendChild(tl);
       }
-      var accs = Array.isArray(w.accounts) ? w.accounts.filter(function (a) {
-        return a && typeof a.bank === 'string' && typeof a.number === 'string' && typeof a.holder === 'string';
-      }) : [];
-      if (accs.length) {
-        var sideShort = w.side === '신부' ? '신부측' : (w.side === '신랑' ? '신랑측' : '양가');
-        var acD = rowW('계좌', 'acct');
-        var al = el('div', 'acct-list');
-        accs.forEach(function (a) {
-          var ai = el('div', 'acct-item');
-          var am = el('div', 'acct-main');
-          am.appendChild(el('span', 'acct-top', sideShort + ' · ' + a.bank + ' · ' + a.holder));
-          am.appendChild(el('span', 'acct-num', a.number));
-          ai.appendChild(am);
-          var cb = el('button', 'copy-btn', '복사');
-          cb.type = 'button';
-          cb.setAttribute('data-copy', a.number);
-          cb.setAttribute('aria-label', a.holder + ' ' + a.bank + ' ' + a.number + ' 복사');
-          cb.addEventListener('click', function () { copyText(a.number, cb); });
-          ai.appendChild(cb);
-          al.appendChild(ai);
-        });
-        acD.appendChild(al);
-      }
-      /* 공개 기간 안내 — 결혼식 계좌·연락처는 본식 시각 +2시간(event_at)까지 공개 후 화면에서 자동 가림 */
-      var evMs = parseKstIsoMs(w.event_at);
-      if (evMs !== null && (cts.length || accs.length)) {
-        art.appendChild(el('p', 'w-priv-note', '🔒 공개 기간 안내 — 계좌·연락처는 본식 시각 +2시간인 ' + fmtKstDateTime(evMs) + '까지 공개하고, 그 뒤에는 화면에서 자동으로 가려집니다.'));
-      }
+      /* 2026-12-26 회장님 지시: 안내 박스는 두지 않는다(영구 규칙) */
       var url = String(w.invitation_url || '').trim();
       if (/^https:\/\//i.test(url)) {
         var a = el('a', 'inv-btn', '💌 모바일 청첩장 보기 ↗');
@@ -1510,7 +1377,7 @@
   render();
 
   /* 바로가기: ?tab=special|wedding|event|obituary 로 필터 탭 선택, #<id> 카드로 즉시 스크롤
-     · 예) ./wedding.html?tab=special#event-20261226-morinnae-market
+     · 예) ./wedding.html?tab=special#<행사 id>
      · 해시 대상이 현재 필터에 숨겨져 있으면 전체로 바꾼 뒤 그 카드로 스크롤 */
   var FILTER_KEYS = ['all', 'special', 'wedding', 'event', 'obituary'];
   function tabFromQuery() {
@@ -1560,6 +1427,7 @@
     eventEndDate: eventEndDate,
     parseKstIsoMs: parseKstIsoMs,
     statusOf: statusOf,
+    isExpiredSpecial: isExpiredSpecial,
     sortItems: sortItems,
     headlineOf: headlineOf,
     hasReception: hasReception,
