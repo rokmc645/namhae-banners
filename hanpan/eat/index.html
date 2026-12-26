@@ -7,7 +7,51 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
 <!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
-<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  /* ── 열차 시간표 (서울발·용산발·수서발 ↔ 순천·구례구·진주) ── */
+  .tr-tt-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tr-tt-head { padding: 2px 2px 0; }
+  .tr-tt-title { margin: 0; font-size: clamp(20px, 5.6vw, 23px); font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+  .tr-tt-lead { margin: 4px 0 0; font-size: 15px; font-weight: 800; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .tr-tt-lead b { color: var(--ink); font-weight: 900; }
+  .tr-tt-acc { background: var(--card); border: 2px solid var(--line-strong); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 34, 56, .08); min-width: 0; scroll-margin-top: 12px; }
+  .tr-tt-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; min-height: 60px; padding: 12px 14px; cursor: pointer; background: var(--tr-soft); list-style: none; -webkit-tap-highlight-color: transparent; }
+  .tr-tt-sum::-webkit-details-marker { display: none; }
+  .tr-tt-sum:focus-visible { outline: 3px solid var(--tr-ink); outline-offset: -3px; }
+  .tr-tt-sum-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .tr-tt-sum-t { font-size: 19px; font-weight: 900; color: var(--tr-ink); letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+  .tr-tt-sum-s { font-size: 14px; font-weight: 800; color: var(--tr-ink); line-height: 1.35; word-break: keep-all; }
+  .tr-tt-caret { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--card); border: 1.5px solid var(--line-strong); color: var(--tr-ink); font-size: 18px; line-height: 1; transition: transform .15s; }
+  .tr-tt-acc[open] .tr-tt-caret { transform: rotate(180deg); }
+  .tr-tt-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); min-width: 0; }
+  .tr-tt-dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tr-tt-dir { min-height: 48px; padding: 7px 8px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--card); color: var(--tr-ink); font-family: inherit; font-size: 14px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; word-break: keep-all; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tr-tt-dir.on { background: linear-gradient(180deg, var(--tr-accent), var(--tr-ink)); border-color: var(--tr-ink); color: #FFFFFF; }
+  .tr-tt-dir:focus-visible { outline: 3px solid var(--tr-ink); outline-offset: 2px; }
+  .tr-tt-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tr-tt-g { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 10px 2px; background: var(--card); min-width: 0; }
+  .tr-tt-g-h { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
+  .tr-tt-g-h b { font-size: 22px; font-weight: 900; color: var(--tr-ink); letter-spacing: -.02em; }
+  .tr-tt-g-n { margin-left: auto; font-size: 14.5px; font-weight: 900; color: var(--tr-ink); white-space: nowrap; }
+  .tr-tt-list { list-style: none; margin: 0; padding: 0; }
+  .tr-tt-row { display: flex; flex-direction: column; gap: 1px; padding: 8px 2px 9px; border-top: 1px dashed var(--line); min-width: 0; }
+  .tr-tt-row:first-child { border-top: 0; }
+  .tr-tt-times { display: flex; align-items: baseline; gap: 8px; font-size: 22px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
+  .tr-tt-arrow { font-size: 16px; font-weight: 900; color: var(--muted); }
+  .tr-tt-next { font-size: 12.5px; font-weight: 900; color: var(--tr-ink); white-space: nowrap; }
+  .tr-tt-dur { margin-left: auto; font-size: 16px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .tr-tt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 15px; font-weight: 800; color: var(--ink-2); line-height: 1.35; }
+  .tr-tt-no { font-variant-numeric: tabular-nums; }
+  .tr-tt-fare { color: var(--ink); font-weight: 900; }
+  .tr-tt-day { display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 900; line-height: 1.45; padding: 0 7px; border-radius: 7px; background: var(--gold-bg); color: var(--gold-ink); border: 1px solid var(--gold-bg); white-space: nowrap; }
+  .tr-tt-note { margin: 4px 2px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .tr-tt-note b { font-weight: 900; color: var(--ink); }
+  @media (max-width: 359px) {
+    .tr-tt-dir { font-size: 13px; padding: 6px 6px; }
+    .tr-tt-times { font-size: 20px; }
+  }
+
+</style>
 <script id="nh-sec-guard">
 (function () {
   var framed = false;
@@ -2097,6 +2141,63 @@
     h += '</dl></section>';
     return h;
   }
+
+  /* ── 열차 전체 시간표 (서울발·용산발·수서발 ↔ 순천·구례구·진주) ── */
+  var RAIL_TT = [{"anchor":"tt-suncheon","summary":"서울발·용산발·수서발 ↔ 순천발","sub":"순천역 · 3개 출발역 양방향","dirs":[{"key":"sc-to","label":"서울발·용산발·수서발 → 순천역","groups":[{"origin":"서울발","dest":"순천역","rows":[["06:44","09:43","KTX","505","2시간 59분","42,600원","매일"],["07:05","10:40","KTX-산천","541","3시간 35분","42,100원","매일"],["07:39","10:20","KTX-산천","561","2시간 41분","42,600원","금·토·일"],["08:04","12:40","새마을호","2521","4시간 36분","38,100원","월·목·금·토·일"],["12:19","15:01","KTX","513","2시간 42분","42,600원","매일"],["16:29","19:24","KTX-산천","521","2시간 55분","42,600원","매일"],["18:36","21:28","KTX-산천","525","2시간 52분","42,600원","매일"]]},{"origin":"용산발","dest":"순천역","rows":[["05:08","07:51","KTX-산천","501","2시간 43분","42,300원","매일"],["05:25","10:12","ITX-마음","1501","4시간 47분","37,800원","매일"],["05:48","08:31","KTX-산천","503","2시간 43분","42,300원","매일"],["06:53","09:43","KTX","505","2시간 50분","42,300원","매일"],["07:08","11:42","ITX-새마을","1503","4시간 34분","37,800원","매일"],["07:13","10:40","KTX-산천","541","3시간 27분","41,800원","매일"],["07:43","11:02","KTX-산천","581·543","3시간 19분","41,800원","매일"],["07:47","10:20","KTX-산천","561","2시간 33분","42,300원","금·토·일"],["08:40","11:20","KTX","507","2시간 40분","42,300원","매일"],["09:47","13:59","ITX-마음","1511","4시간 12분","37,800원","매일"],["09:53","12:34","KTX-산천","509","2시간 41분","42,300원","매일"],["09:53","12:34","KTX-산천","9509","2시간 41분","42,300원","금·토·일"],["10:53","13:35","KTX","511","2시간 42분","42,300원","매일"],["12:28","15:01","KTX","513","2시간 33분","42,300원","매일"],["12:45","15:19","KTX-산천","515","2시간 34분","42,300원","매일"],["13:11","16:35","KTX-산천","583","3시간 24분","41,800원","금·토·일"],["13:11","15:56","KTX","4007","2시간 45분","42,300원","목"],["13:30","16:08","KTX","517","2시간 38분","42,300원","매일"],["14:08","16:55","KTX-산천","519","2시간 47분","42,300원","매일"],["16:38","19:24","KTX-산천","521","2시간 46분","42,300원","매일"],["16:42","21:02","ITX-새마을","1505","4시간 20분","37,800원","매일"],["17:18","21:18","ITX-마음","1507","4시간 00분","37,800원","매일"],["17:44","20:19","KTX-산천","523","2시간 35분","42,300원","매일"],["18:48","21:28","KTX-산천","525","2시간 40분","42,300원","매일"],["20:09","22:48","KTX-산천","527","2시간 39분","42,300원","매일"],["20:33","23:19","KTX","529","2시간 46분","42,300원","매일"],["21:48","00:12","KTX-산천","531","2시간 24분","42,300원","매일"]]},{"origin":"수서발","dest":"순천역","rows":[["06:39","09:18","KTX-산천","661","2시간 39분","41,200원","매일"],["10:20","13:06","KTX-산천","663","2시간 46분","41,200원","매일"],["13:09","15:51","KTX-산천","665","2시간 42분","41,200원","매일"],["19:08","21:55","KTX-산천","667","2시간 47분","41,200원","매일"]]}]},{"key":"sc-from","label":"순천발 → 서울역·용산역·수서역","groups":[{"origin":"순천발","dest":"서울역","rows":[["05:26","08:21","KTX-산천","502","2시간 55분","42,600원","매일"],["06:25","09:19","KTX","504","2시간 54분","42,600원","매일"],["09:01","11:46","KTX-산천","508","2시간 45분","42,600원","매일"],["10:42","13:34","KTX-산천","510","2시간 52분","42,600원","매일"],["11:44","15:22","KTX-산천","584","3시간 38분","42,100원","금·토·일"],["12:50","15:31","KTX","514","2시간 41분","42,600원","매일"],["15:18","18:08","KTX","522","2시간 50분","42,600원","매일"],["16:08","18:56","KTX","524","2시간 48분","42,600원","매일"],["17:46","22:15","새마을호","2522","4시간 29분","38,100원","월·목·금·토·일"],["18:25","21:20","KTX","528","2시간 55분","42,600원","매일"],["19:46","22:41","KTX-산천","530","2시간 55분","42,600원","매일"]]},{"origin":"순천발","dest":"용산역","rows":[["05:26","08:13","KTX-산천","502","2시간 47분","42,300원","매일"],["06:25","09:10","KTX","504","2시간 45분","42,300원","매일"],["08:08","10:59","KTX-산천","506","2시간 51분","42,300원","매일"],["09:01","11:38","KTX-산천","508","2시간 37분","42,300원","매일"],["09:19","13:49","ITX-새마을","1502","4시간 30분","37,800원","매일"],["10:42","13:26","KTX-산천","510","2시간 44분","42,300원","매일"],["11:27","15:39","ITX-마음","1512","4시간 12분","37,800원","매일"],["11:44","15:12","KTX-산천","584","3시간 28분","41,800원","금·토·일"],["12:17","15:03","KTX","512","2시간 46분","42,300원","매일"],["12:50","15:22","KTX","514","2시간 32분","42,300원","매일"],["13:06","15:52","KTX-산천","516","2시간 46분","42,300원","매일"],["13:51","16:26","KTX-산천","562·518","2시간 35분","42,300원","매일"],["14:22","17:03","KTX-산천","520","2시간 41분","42,300원","매일"],["14:34","19:06","ITX-새마을","1504","4시간 32분","37,800원","매일"],["15:18","18:01","KTX","522","2시간 43분","42,300원","매일"],["16:02","20:27","ITX-마음","1514","4시간 25분","37,800원","매일"],["16:08","18:49","KTX","524","2시간 41분","42,300원","매일"],["16:56","19:36","KTX-산천","526","2시간 40분","42,300원","매일"],["17:07","20:42","KTX-산천","588","3시간 35분","41,800원","금·토·일"],["17:19","19:53","KTX-산천","564","2시간 34분","42,300원","금·토·일"],["17:19","19:53","KTX","4008","2시간 34분","42,300원","목"],["18:25","21:13","KTX","528","2시간 48분","42,300원","매일"],["19:39","00:31","ITX-마음","1506","4시간 52분","37,800원","매일"],["19:46","22:34","KTX-산천","530","2시간 48분","42,300원","매일"],["20:44","23:26","KTX-산천","532","2시간 42분","42,300원","매일"],["22:15","00:44","KTX-산천","534","2시간 29분","42,300원","매일"]]},{"origin":"순천발","dest":"수서역","rows":[["07:07","09:56","KTX-산천","662","2시간 49분","41,200원","매일"],["10:05","12:35","KTX-산천","664","2시간 30분","41,200원","매일"],["14:51","17:36","KTX-산천","666","2시간 45분","41,200원","매일"],["19:00","21:44","KTX-산천","672·668","2시간 44분","41,200원","매일"]]}]}]},{"anchor":"tt-guryegu","summary":"서울발·용산발·수서발 ↔ 구례구발","sub":"구례구역 · KTX 일부 정차 + ITX","dirs":[{"key":"gg-to","label":"서울발·용산발·수서발 → 구례구역","groups":[{"origin":"서울발","dest":"구례구역","rows":[["06:44","09:27","KTX","505","2시간 43분","40,100원","매일"],["07:05","10:25","KTX-산천","541","3시간 20분","39,600원","매일"],["08:04","12:18","새마을호","2521","4시간 14분","35,300원","월·목·금·토·일"],["16:29","19:08","KTX-산천","521","2시간 39분","40,100원","매일"],["18:36","21:13","KTX-산천","525","2시간 37분","40,100원","매일"]]},{"origin":"용산발","dest":"구례구역","rows":[["05:08","07:35","KTX-산천","501","2시간 27분","39,800원","매일"],["05:25","09:56","ITX-마음","1501","4시간 31분","35,000원","매일"],["06:53","09:27","KTX","505","2시간 34분","39,800원","매일"],["07:08","11:25","ITX-새마을","1503","4시간 17분","35,000원","매일"],["07:13","10:25","KTX-산천","541","3시간 12분","39,300원","매일"],["09:47","13:42","ITX-마음","1511","3시간 55분","35,000원","매일"],["12:45","15:03","KTX-산천","515","2시간 18분","39,800원","매일"],["13:11","16:20","KTX-산천","583","3시간 9분","39,300원","금·토·일"],["14:08","16:40","KTX-산천","519","2시간 32분","39,800원","매일"],["16:38","19:08","KTX-산천","521","2시간 30분","39,800원","매일"],["16:42","20:46","ITX-새마을","1505","4시간 4분","35,000원","매일"],["18:48","21:13","KTX-산천","525","2시간 25분","39,800원","매일"]]},{"origin":"수서발","dest":"구례구역","rows":[["10:20","12:51","KTX-산천","663","2시간 31분","38,600원","매일"],["19:08","21:40","KTX-산천","667","2시간 32분","38,600원","매일"]]}]},{"key":"gg-from","label":"구례구발 → 서울역·용산역·수서역","groups":[{"origin":"구례구발","dest":"서울역","rows":[["05:41","08:21","KTX-산천","502","2시간 40분","40,100원","매일"],["09:16","11:46","KTX-산천","508","2시간 30분","40,100원","매일"],["13:05","15:31","KTX","514","2시간 26분","40,100원","매일"],["15:33","18:08","KTX","522","2시간 35분","40,100원","매일"],["18:03","22:15","새마을호","2522","4시간 12분","35,300원","월·목·금·토·일"],["18:40","21:20","KTX","528","2시간 40분","40,100원","매일"]]},{"origin":"구례구발","dest":"용산역","rows":[["05:41","08:13","KTX-산천","502","2시간 32분","39,800원","매일"],["08:23","10:59","KTX-산천","506","2시간 36분","39,800원","매일"],["09:16","11:38","KTX-산천","508","2시간 22분","39,800원","매일"],["09:35","13:49","ITX-새마을","1502","4시간 14분","35,000원","매일"],["13:05","15:22","KTX","514","2시간 17분","39,800원","매일"],["14:50","19:06","ITX-새마을","1504","4시간 16분","35,000원","매일"],["15:33","18:01","KTX","522","2시간 28분","39,800원","매일"],["16:23","20:27","ITX-마음","1514","4시간 4분","35,000원","매일"],["17:34","19:53","KTX-산천","564","2시간 19분","39,800원","금·토·일"],["18:40","21:13","KTX","528","2시간 33분","39,800원","매일"],["20:01","00:31","ITX-마음","1506","4시간 30분","35,000원","매일"],["20:59","23:26","KTX-산천","532","2시간 27분","39,800원","매일"]]},{"origin":"구례구발","dest":"수서역","rows":[["07:22","09:56","KTX-산천","662","2시간 34분","38,600원","매일"],["15:06","17:36","KTX-산천","666","2시간 30분","38,600원","매일"]]}]}]},{"anchor":"tt-jinju","summary":"서울발·수서발 ↔ 진주발","sub":"진주역 · 경전선 KTX","dirs":[{"key":"jj-to","label":"서울발·수서발 → 진주역","groups":[{"origin":"서울발","dest":"진주역","rows":[["05:03","08:33","KTX-산천","201","3시간 30분","53,100원","매일"],["05:38","09:16","KTX-산천","203","3시간 38분","53,100원","매일"],["06:03","09:46","KTX-산천","231","3시간 43분","53,100원","금·토·일"],["08:23","12:00","KTX","205","3시간 37분","52,700원","매일"],["09:33","13:07","KTX-산천","209","3시간 34분","52,700원","매일"],["10:07","13:43","KTX","211","3시간 36분","53,100원","매일"],["10:43","14:20","KTX-산천","213","3시간 37분","53,100원","매일"],["13:38","17:08","KTX","217","3시간 30분","52,700원","매일"],["15:23","18:48","KTX-산천","219","3시간 25분","53,100원","매일"],["15:56","19:18","KTX-산천","237","3시간 22분","53,100원","금·토·일"],["19:25","00:45","ITX-새마을","1111","5시간 20분","45,900원","매일"],["20:38","00:16","KTX-산천","227","3시간 38분","53,100원","매일"]]},{"origin":"수서발","dest":"진주역","rows":[["06:54","10:23","KTX-산천","381","3시간 29분","51,500원","매일"],["12:04","15:44","KTX-산천","383","3시간 40분","51,500원","매일"],["15:04","18:28","KTX-산천","385","3시간 24분","51,500원","매일"],["19:24","22:59","KTX-산천","387","3시간 35분","51,500원","매일"]]}]},{"key":"jj-from","label":"진주발 → 서울역·수서역","groups":[{"origin":"진주발","dest":"서울역","rows":[["06:10","09:52","KTX-산천","204","3시간 42분","53,100원","매일"],["08:03","13:31","ITX-새마을","1112","5시간 28분","45,900원","매일"],["08:56","12:25","KTX-산천","206","3시간 29분","53,100원","매일"],["09:59","13:36","KTX-산천","208","3시간 37분","53,100원","매일"],["11:17","14:56","KTX-산천","232","3시간 39분","52,700원","금·토·일"],["12:46","16:22","KTX","212","3시간 36분","52,700원","매일"],["14:30","17:50","KTX","214","3시간 20분","53,100원","매일"],["15:05","18:47","KTX-산천","216","3시간 42분","52,700원","매일"],["15:42","19:18","KTX-산천","220","3시간 36분","53,100원","매일"],["17:36","21:05","KTX","222","3시간 29분","52,700원","매일"],["19:15","22:47","KTX-산천","224","3시간 32분","53,100원","매일"],["20:05","23:33","KTX-산천","238","3시간 28분","53,100원","금·토·일"]]},{"origin":"진주발","dest":"수서역","rows":[["07:08","10:41","KTX-산천","382","3시간 33분","51,500원","매일"],["11:45","15:09","KTX-산천","384","3시간 24분","51,500원","매일"],["16:41","20:26","KTX-산천","386","3시간 45분","51,500원","매일"],["19:44","23:12","KTX-산천","388","3시간 28분","51,500원","금·토·일"],["21:38","01:06","KTX-산천","390","3시간 28분","51,200원","월~목"]]}]}]}];
+  function railTtRow(r) {
+    var k = r[2].indexOf('KTX') === 0 ? 'k-ktx' : 'k-itx';
+    var nxt = r[1] < r[0] ? ' <span class="tr-tt-next">+1일</span>' : '';
+    var day = r[6] === '매일' ? '' : ' <span class="tr-tt-day">' + esc(r[6]) + '</span>';
+    var nos = r[3].split('·').map(function (n) { return n + '호'; }).join('·');
+    return '<li class="tr-tt-row"><span class="tr-tt-times"><b>' + esc(r[0]) + '</b><span class="tr-tt-arrow" aria-hidden="true">→</span><b>' + esc(r[1]) + '</b>' + nxt +
+      '<span class="tr-tt-dur">' + esc(r[4]) + '</span></span>' +
+      '<span class="tr-tt-meta"><span class="tr-kind ' + k + '">' + esc(r[2]) + '</span><span class="tr-tt-no">' + esc(nos) + '</span>' +
+      '<span class="tr-tt-fare">' + esc(r[5]) + '</span>' + day + '</span></li>';
+  }
+  function railTtHTML() {
+    var h = '<section class="tr-tt-wrap" aria-label="서울발·용산발·수서발 열차 시간표">' +
+      '<div class="tr-tt-head"><h3 class="tr-tt-title">🚄 열차 시간표 — 서울발·용산발·수서발 ↔ 순천·구례구·진주</h3>' +
+      '<p class="tr-tt-lead">출발역별 <b>양방향 전체 시간</b>입니다. 남해에는 기차역이 없어 <b>순천역·구례구역·진주역</b>에서 내려 남해로 옵니다. ' +
+      '무궁화호는 뺐고 KTX·KTX-산천·ITX·새마을호만 실었습니다. 역 이름을 누르면 펼쳐집니다.</p></div>';
+    RAIL_TT.forEach(function (p) {
+      h += '<details class="tr-tt-acc" id="' + p.anchor + '"><summary class="tr-tt-sum"><span class="tr-tt-sum-main"><span class="tr-tt-sum-t">' + esc(p.summary) + '</span>' +
+        '<span class="tr-tt-sum-s">' + esc(p.sub) + '</span></span><span class="tr-tt-caret" aria-hidden="true">▾</span></summary>' +
+        '<div class="tr-tt-body"><div class="tr-tt-dirs" role="tablist" aria-label="방향 선택">';
+      p.dirs.forEach(function (d, di) {
+        h += '<button type="button" class="tr-tt-dir' + (di === 0 ? ' on' : '') + '" data-tt-dir="' + d.key + '" role="tab" aria-selected="' + (di === 0 ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
+      });
+      h += '</div>';
+      p.dirs.forEach(function (d, di) {
+        h += '<div class="tr-tt-pane" data-tt-pane="' + d.key + '" role="tabpanel"' + (di === 0 ? '' : ' hidden') + '>';
+        d.groups.forEach(function (g) {
+          h += '<section class="tr-tt-g"><h4 class="tr-tt-g-h"><b>' + esc(g.origin) + '</b><span>→ ' + esc(g.dest) + '</span><span class="tr-tt-g-n">' + g.rows.length + '편</span></h4><ul class="tr-tt-list">';
+          g.rows.forEach(function (r) { h += railTtRow(r); });
+          h += '</ul></section>';
+        });
+        h += '</div>';
+      });
+      h += '</div></details>';
+    });
+    h += '<p class="tr-tt-note">' + RAIL_TT_NOTE + '</p></section>';
+    return h;
+  }
+  var RAIL_TT_NOTE = '기준일 <b>2026-12-26(토)</b> · 2026-12-26~2027-01-01 운행분 · 출처: 국토교통부 열차정보(공공데이터포털)·SR 공식 조회(etk.srail.kr) · ' +
+    '<b>금·토·일</b> 등 표시한 열차는 그 요일에만 운행 · 무궁화호 제외<br>2026-09-01 고속철도 통합 운영으로 SRT는 <b>KTX-산천</b> 이름으로 코레일+에서 팝니다. ' +
+    '수서발 KTX-산천이 순천 4편 · 구례구 2편 · 진주 4편에 서요.<br>예매 전 코레일+에서 최신 시간·좌석을 확인하세요.';
+  function setRailTtDir(btn) {
+    var body = btn.closest ? btn.closest('.tr-tt-body') : null;
+    if (!body) return;
+    var key = btn.getAttribute('data-tt-dir');
+    Array.prototype.forEach.call(body.querySelectorAll('.tr-tt-dir'), function (x) {
+      var on = x.getAttribute('data-tt-dir') === key;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-tt-pane]'), function (p) {
+      p.hidden = p.getAttribute('data-tt-pane') !== key;
+    });
+  }
+
   function travelRailHTML() {
     var h = '';
     var TR_PICKS = [
@@ -2131,23 +2232,23 @@
     var stations = [
       { no: '1', key: 'suncheon', name: '순천역', badge: '종합 1위 · 시간·편수·가성비', rows: [
         ['남해읍 ↔ 역', '<b>62.2km · 62분</b>'],
-        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>41,800~42,300원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>42,100~42,600원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>41,200원</b></span></span><br><span class="tr-dim">2시간 29~51분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>37,800원</b></span></span><br><span class="tr-dim">4시간 12~52분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
-        ['편수', '용산행 KTX만 하루 20편+ <span class="tr-dim">(막차 22:15)</span>'],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>41,800~42,300원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>42,100~42,600원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>41,200원</b></span></span><br><span class="tr-dim">2시간 24분~3시간 38분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>37,800원</b></span></span><br><span class="tr-dim">4시간 0~52분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
+        ['편수', '서울발·용산발·수서발 → 순천역 하루 37편(토)·33편(월)<br>순천발 → 서울·용산·수서역 하루 40편(토)·36편(월) <span class="tr-dim">(막차 22:15)</span>'],
         ['주차', '180면 · 1일 최대 <b>8,000원</b><br><span class="tr-dim">철도 30% 할인 시 5,600원</span>']
       ] },
       { no: '2', key: 'guryegu', name: '구례구역', badge: '최저가 · 장기주차 1위', rows: [
         ['남해읍 ↔ 역', '<b>75.7km · 65분</b> <span class="tr-dim">(순천 대비 +13.5km)</span>'],
-        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>39,800원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>40,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>38,600원</b></span></span><br><span class="tr-dim">2시간 17~36분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>35,000원</b></span></span><br><span class="tr-dim">4시간 4~30분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
-        ['편수', '용산·서울·수서행 KTX 약 7~8편 <span class="tr-dim">(막차 20:59)</span>'],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>39,300~39,800원</b></span><span class="tr-fline"><span class="tr-fst">서울</span><b>39,600~40,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>38,600원</b></span></span><br><span class="tr-dim">2시간 17분~3시간 20분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">용산</span><b>35,000원</b></span></span><br><span class="tr-dim">3시간 55분~4시간 31분</span>' + travelKinds([['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']])],
+        ['편수', '서울발·용산발·수서발 → 구례구역 하루 19편(토)·18편(월)<br>구례구발 → 서울·용산·수서역 하루 20편(토)·19편(월) <span class="tr-dim">(막차 20:59)</span>'],
         ['주차', '<b>무료</b> <span class="tr-dim">(기차 이용객 대상)</span><br>단 소규모(16~46면 수준), 주말·성수기 만차 주의']
       ] },
       { no: '3', key: 'jinju', name: '진주역', badge: '뚜벅이 환승 1위 · 기차 가성비 최저', rows: [
         ['남해읍 ↔ 역', '<b>55.8km · 62분</b><br>남해↔진주 시외버스 수시 운행, 약 1시간 10분 · <b>7,800원</b>'],
-        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>52,700~53,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="tr-dim">3시간 20~42분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
-        ['ITX-새마을', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>45,900원</b></span></span><br><span class="tr-dim">5시간 28분 · 하루 1편</span>' + travelKinds([['k-itx', 'ITX-새마을']])],
-        ['편수', '서울행 10~12편 + 수서행 4~5편'],
+        ['KTX', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>52,700~53,100원</b></span><span class="tr-fline"><span class="tr-fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="tr-dim">3시간 20~45분</span>' + travelKinds([['k-ktx', 'KTX'], ['k-ktx', 'KTX-산천 (A·B)'], ['k-ktx', 'KTX-산천', '수서행']])],
+        ['ITX-새마을', '<span class="tr-flines"><span class="tr-fline"><span class="tr-fst">서울</span><b>45,900원</b></span></span><br><span class="tr-dim">5시간 20~28분 · 하루 1편</span>' + travelKinds([['k-itx', 'ITX-새마을']])],
+        ['편수', '서울발·수서발 → 진주역 하루 16편(토)·14편(월)<br>진주발 → 서울·수서역 하루 16편(토)·14편(월) <span class="dim">(수서발 막차 19:24)</span>'],
         ['주차', '110면 · 1일 최대 <b>8,000원</b><br><span class="tr-dim">철도 30% 할인 시 5,600원</span>']
       ] },
       { no: '🚌', key: 'bus', name: '남해공용터미널 ↔ 서울남부터미널 직행버스', badge: '뚜벅이 환승 · 직행버스', rows: [
@@ -2158,6 +2259,7 @@
       ] }
     ];
     h += '<div class="tr-st-list">' + stations.map(travelStationCard).join('') + '</div>';
+    h += railTtHTML();
     var trainGuide = [
       { key: 'ktx', detail: 'trainDetailKtx', badges: '<span class="tr-kind k-ktx">KTX</span><span class="tr-type-sub">일반형</span>',
         desc: '20량 대형 편성 · 편수 많음',
@@ -2889,6 +2991,7 @@
     if ((t = e.target.closest('[data-travel-open]'))) { openTravel(); return; }
     if ((t = e.target.closest('#travelX'))) { closeTravel(); return; }
     if ((t = e.target.closest('#travelTabs .tr-tab'))) { setTravelTab(t.getAttribute('data-travel-tab')); return; }
+    if ((t = e.target.closest('[data-tt-dir]'))) { setRailTtDir(t); return; }
     if ((t = e.target.closest('[data-train-toggle]'))) { toggleTrainDetail(t); return; }
     if ((t = e.target.closest('[data-pick-toggle]'))) { togglePickDetail(t); return; }
     if ((t = e.target.closest('[data-tr-scroll]'))) { scrollToTravelCard(t.getAttribute('data-tr-scroll')); return; }

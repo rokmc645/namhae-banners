@@ -7,7 +7,51 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
 <!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
-<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  /* ── 열차 시간표 (서울발·용산발·수서발 ↔ 순천·구례구·진주) ── */
+  .tt-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tt-head { padding: 2px 2px 0; }
+  .tt-title { margin: 0; font-size: clamp(20px, 5.6vw, 23px); font-weight: 900; color: var(--ink); letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+  .tt-lead { margin: 4px 0 0; font-size: 15px; font-weight: 800; color: var(--sub); line-height: 1.5; word-break: keep-all; }
+  .tt-lead b { color: var(--ink); font-weight: 900; }
+  .tt-acc { background: var(--card); border: 2px solid var(--line-strong); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 34, 56, .08); min-width: 0; scroll-margin-top: 12px; }
+  .tt-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; min-height: 60px; padding: 12px 14px; cursor: pointer; background: var(--chip-bg); list-style: none; -webkit-tap-highlight-color: transparent; }
+  .tt-sum::-webkit-details-marker { display: none; }
+  .tt-sum:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .tt-sum-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .tt-sum-t { font-size: 19px; font-weight: 900; color: var(--accent-deep); letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+  .tt-sum-s { font-size: 14px; font-weight: 800; color: var(--accent-deep); line-height: 1.35; word-break: keep-all; }
+  .tt-caret { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--card); border: 1.5px solid var(--line-strong); color: var(--accent-deep); font-size: 18px; line-height: 1; transition: transform .15s; }
+  .tt-acc[open] .tt-caret { transform: rotate(180deg); }
+  .tt-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); min-width: 0; }
+  .tt-dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tt-dir { min-height: 48px; padding: 7px 8px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--card); color: var(--accent-deep); font-family: inherit; font-size: 14px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; word-break: keep-all; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tt-dir.on { background: linear-gradient(180deg, var(--accent), var(--accent-deep)); border-color: var(--accent-deep); color: #FFFFFF; }
+  .tt-dir:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .tt-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tt-g { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 10px 2px; background: var(--card); min-width: 0; }
+  .tt-g-h { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
+  .tt-g-h b { font-size: 22px; font-weight: 900; color: var(--accent-deep); letter-spacing: -.02em; }
+  .tt-g-n { margin-left: auto; font-size: 14.5px; font-weight: 900; color: var(--accent-deep); white-space: nowrap; }
+  .tt-list { list-style: none; margin: 0; padding: 0; }
+  .tt-row { display: flex; flex-direction: column; gap: 1px; padding: 8px 2px 9px; border-top: 1px dashed var(--line); min-width: 0; }
+  .tt-row:first-child { border-top: 0; }
+  .tt-times { display: flex; align-items: baseline; gap: 8px; font-size: 22px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
+  .tt-arrow { font-size: 16px; font-weight: 900; color: var(--muted); }
+  .tt-next { font-size: 12.5px; font-weight: 900; color: var(--accent-deep); white-space: nowrap; }
+  .tt-dur { margin-left: auto; font-size: 16px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .tt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 15px; font-weight: 800; color: var(--sub); line-height: 1.35; }
+  .tt-no { font-variant-numeric: tabular-nums; }
+  .tt-fare { color: var(--ink); font-weight: 900; }
+  .tt-day { display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 900; line-height: 1.45; padding: 0 7px; border-radius: 7px; background: var(--k-itx-bg); color: var(--k-itx-ink); border: 1px solid var(--k-itx-bd); white-space: nowrap; }
+  .tt-note { margin: 4px 2px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .tt-note b { font-weight: 900; color: var(--ink); }
+  @media (max-width: 359px) {
+    .tt-dir { font-size: 13px; padding: 6px 6px; }
+    .tt-times { font-size: 20px; }
+  }
+
+</style>
 <script id="nh-sec-guard">
 (function () {
   var framed = false;
@@ -1023,13 +1067,13 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>62.2km · 62분</b></dd></div>
-          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>41,800~42,300원</b></span><span class="fline"><span class="fst">서울</span><b>42,100~42,600원</b></span><span class="fline"><span class="fst">수서</span><b>41,200원</b></span></span><br><span class="dim">2시간 29~51분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>41,800~42,300원</b></span><span class="fline"><span class="fst">서울</span><b>42,100~42,600원</b></span><span class="fline"><span class="fst">수서</span><b>41,200원</b></span></span><br><span class="dim">2시간 24분~3시간 38분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>37,800원</b></span></span><br><span class="dim">4시간 12~52분</span>
+          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>37,800원</b></span></span><br><span class="dim">4시간 0~52분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
           </dd></div>
-          <div class="row"><dt>편수</dt><dd>용산행 KTX만 하루 20편+ <span class="dim">(막차 22:15)</span></dd></div>
+          <div class="row"><dt>편수</dt><dd>서울발·용산발·수서발 → 순천역 하루 37편(토)·33편(월)<br>순천발 → 서울·용산·수서역 하루 40편(토)·36편(월) <span class="dim">(막차 22:15)</span></dd></div>
           <div class="row"><dt>주차</dt><dd>180면 · 1일 최대 <b>8,000원</b><br><span class="dim">철도 30% 할인 시 5,600원</span></dd></div>
         </dl>
       </article>
@@ -1044,13 +1088,13 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>75.7km · 65분</b> <span class="dim">(순천 대비 +13.5km)</span></dd></div>
-          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>39,800원</b></span><span class="fline"><span class="fst">서울</span><b>40,100원</b></span><span class="fline"><span class="fst">수서</span><b>38,600원</b></span></span><br><span class="dim">2시간 17~36분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>39,300~39,800원</b></span><span class="fline"><span class="fst">서울</span><b>39,600~40,100원</b></span><span class="fline"><span class="fst">수서</span><b>38,600원</b></span></span><br><span class="dim">2시간 17분~3시간 20분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>35,000원</b></span></span><br><span class="dim">4시간 4~30분</span>
+          <div class="row"><dt>ITX</dt><dd><span class="flines"><span class="fline"><span class="fst">용산</span><b>35,000원</b></span></span><br><span class="dim">3시간 55분~4시간 31분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span><span class="kind k-itx">ITX-마음</span></span>
           </dd></div>
-          <div class="row"><dt>편수</dt><dd>용산·서울·수서행 KTX 약 7~8편 <span class="dim">(막차 20:59)</span></dd></div>
+          <div class="row"><dt>편수</dt><dd>서울발·용산발·수서발 → 구례구역 하루 19편(토)·18편(월)<br>구례구발 → 서울·용산·수서역 하루 20편(토)·19편(월) <span class="dim">(막차 20:59)</span></dd></div>
           <div class="row"><dt>주차</dt><dd><b>무료</b> <span class="dim">(기차 이용객 대상)</span><br>단 소규모(16~46면 수준), 주말·성수기 만차 주의</dd></div>
         </dl>
       </article>
@@ -1065,13 +1109,13 @@
         </div>
         <dl class="rows">
           <div class="row"><dt>남해읍 ↔ 역</dt><dd><b>55.8km · 62분</b><br>남해↔진주 시외버스 수시 운행, 약 1시간 10분 · <b>7,800원</b></dd></div>
-          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>52,700~53,100원</b></span><span class="fline"><span class="fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="dim">3시간 20~42분</span>
+          <div class="row"><dt>KTX</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>52,700~53,100원</b></span><span class="fline"><span class="fst">수서</span><b>51,200~51,500원</b></span></span><br><span class="dim">3시간 20~45분</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-ktx">KTX</span><span class="kind k-ktx">KTX-산천 (A·B)</span><span class="kind k-ktx"><span class="kind-pre">수서행</span>KTX-산천</span></span>
           </dd></div>
-          <div class="row"><dt>ITX-새마을</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>45,900원</b></span></span><br><span class="dim">5시간 28분 · 하루 1편</span>
+          <div class="row"><dt>ITX-새마을</dt><dd><span class="flines"><span class="fline"><span class="fst">서울</span><b>45,900원</b></span></span><br><span class="dim">5시간 20~28분 · 하루 1편</span>
             <span class="kinds"><span class="kinds-l">종류</span><span class="kind k-itx">ITX-새마을</span></span>
           </dd></div>
-          <div class="row"><dt>편수</dt><dd>서울행 10~12편 + 수서행 4~5편</dd></div>
+          <div class="row"><dt>편수</dt><dd>서울발·수서발 → 진주역 하루 16편(토)·14편(월)<br>진주발 → 서울·수서역 하루 16편(토)·14편(월) <span class="dim">(수서발 막차 19:24)</span></dd></div>
           <div class="row"><dt>주차</dt><dd>110면 · 1일 최대 <b>8,000원</b><br><span class="dim">철도 30% 할인 시 5,600원</span></dd></div>
         </dl>
       </article>
@@ -1092,6 +1136,234 @@
         </dl>
       </article>
     </div>
+
+    <!-- ══════════ 열차 전체 시간표 (서울발·용산발·수서발 ↔ 순천·구례구·진주) ══════════ -->
+    <section class="tt-wrap" id="trainTimetable" aria-labelledby="tt-Title">
+<div class="tt-head"><h2 class="tt-title" id="tt-Title">🚄 열차 시간표 — 서울발·용산발·수서발 ↔ 순천·구례구·진주</h2><p class="tt-lead">출발역별 <b>양방향 전체 시간</b>입니다. 남해에는 기차역이 없어 <b>순천역·구례구역·진주역</b>에서 내려 남해로 옵니다. 무궁화호는 뺐고 KTX·KTX-산천·ITX·새마을호만 실었습니다. 역 이름을 누르면 펼쳐집니다.</p></div>
+<details class="tt-acc" id="tt-suncheon">
+  <summary class="tt-sum"><span class="tt-sum-main"><span class="tt-sum-t">서울발·용산발·수서발 ↔ 순천발</span><span class="tt-sum-s">순천역 · 3개 출발역 양방향</span></span><span class="tt-caret" aria-hidden="true">▾</span></summary>
+  <div class="tt-body">
+    <div class="tt-dirs" role="tablist" aria-label="방향 선택">
+      <button type="button" class="tt-dir on" data-tt-dir="sc-to" role="tab" aria-selected="true">서울발·용산발·수서발 → 순천역</button>
+      <button type="button" class="tt-dir" data-tt-dir="sc-from" role="tab" aria-selected="false">순천발 → 서울역·용산역·수서역</button>
+    </div>
+    <div class="tt-pane" data-tt-pane="sc-to" role="tabpanel">
+      <section class="tt-g"><h3 class="tt-g-h"><b>서울발</b><span>→ 순천역</span><span class="tt-g-n">7편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>06:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:43</b><span class="tt-dur">2시간 59분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">505호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:40</b><span class="tt-dur">3시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">541호</span><span class="tt-fare">42,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:39</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:20</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">561호</span><span class="tt-fare">42,600원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:04</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:40</b><span class="tt-dur">4시간 36분</span></span><span class="tt-meta"><span class="kind k-itx">새마을호</span><span class="tt-no">2521호</span><span class="tt-fare">38,100원</span> <span class="tt-day">월·목·금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:19</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:01</b><span class="tt-dur">2시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">513호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:29</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:24</b><span class="tt-dur">2시간 55분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">521호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:36</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:28</b><span class="tt-dur">2시간 52분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">525호</span><span class="tt-fare">42,600원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>용산발</b><span>→ 순천역</span><span class="tt-g-n">27편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>07:51</b><span class="tt-dur">2시간 43분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">501호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>05:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:12</b><span class="tt-dur">4시간 47분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1501호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>05:48</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:31</b><span class="tt-dur">2시간 43분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">503호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>06:53</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:43</b><span class="tt-dur">2시간 50분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">505호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:42</b><span class="tt-dur">4시간 34분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1503호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:13</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:40</b><span class="tt-dur">3시간 27분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">541호</span><span class="tt-fare">41,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:43</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:02</b><span class="tt-dur">3시간 19분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">581호·543호</span><span class="tt-fare">41,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:47</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:20</b><span class="tt-dur">2시간 33분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">561호</span><span class="tt-fare">42,300원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:40</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:20</b><span class="tt-dur">2시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">507호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:47</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:59</b><span class="tt-dur">4시간 12분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1511호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:53</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:34</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">509호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:53</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:34</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">9509호</span><span class="tt-fare">42,300원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:53</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:35</b><span class="tt-dur">2시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">511호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:28</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:01</b><span class="tt-dur">2시간 33분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">513호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:45</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:19</b><span class="tt-dur">2시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">515호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:11</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:35</b><span class="tt-dur">3시간 24분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">583호</span><span class="tt-fare">41,800원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:11</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:56</b><span class="tt-dur">2시간 45분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">4007호</span><span class="tt-fare">42,300원</span> <span class="tt-day">목</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:30</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:08</b><span class="tt-dur">2시간 38분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">517호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:55</b><span class="tt-dur">2시간 47분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">519호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:24</b><span class="tt-dur">2시간 46분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">521호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:42</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:02</b><span class="tt-dur">4시간 20분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1505호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:18</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:18</b><span class="tt-dur">4시간 00분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1507호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:19</b><span class="tt-dur">2시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">523호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:48</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:28</b><span class="tt-dur">2시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">525호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:09</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:48</b><span class="tt-dur">2시간 39분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">527호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:33</b><span class="tt-arrow" aria-hidden="true">→</span><b>23:19</b><span class="tt-dur">2시간 46분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">529호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>21:48</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:12</b> <span class="tt-next">+1일</span><span class="tt-dur">2시간 24분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">531호</span><span class="tt-fare">42,300원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>수서발</b><span>→ 순천역</span><span class="tt-g-n">4편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>06:39</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:18</b><span class="tt-dur">2시간 39분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">661호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:20</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:06</b><span class="tt-dur">2시간 46분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">663호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:09</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:51</b><span class="tt-dur">2시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">665호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:55</b><span class="tt-dur">2시간 47분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">667호</span><span class="tt-fare">41,200원</span></span></li>
+      </ul></section>
+    </div>
+    <div class="tt-pane" data-tt-pane="sc-from" role="tabpanel" hidden>
+      <section class="tt-g"><h3 class="tt-g-h"><b>순천발</b><span>→ 서울역</span><span class="tt-g-n">11편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:26</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:21</b><span class="tt-dur">2시간 55분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">502호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>06:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:19</b><span class="tt-dur">2시간 54분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">504호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:01</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:46</b><span class="tt-dur">2시간 45분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">508호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:42</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:34</b><span class="tt-dur">2시간 52분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">510호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>11:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:22</b><span class="tt-dur">3시간 38분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">584호</span><span class="tt-fare">42,100원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:50</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:31</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">514호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:18</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:08</b><span class="tt-dur">2시간 50분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">522호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:56</b><span class="tt-dur">2시간 48분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">524호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:46</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:15</b><span class="tt-dur">4시간 29분</span></span><span class="tt-meta"><span class="kind k-itx">새마을호</span><span class="tt-no">2522호</span><span class="tt-fare">38,100원</span> <span class="tt-day">월·목·금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:20</b><span class="tt-dur">2시간 55분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">528호</span><span class="tt-fare">42,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:46</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:41</b><span class="tt-dur">2시간 55분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">530호</span><span class="tt-fare">42,600원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>순천발</b><span>→ 용산역</span><span class="tt-g-n">26편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:26</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:13</b><span class="tt-dur">2시간 47분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">502호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>06:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:10</b><span class="tt-dur">2시간 45분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">504호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:59</b><span class="tt-dur">2시간 51분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">506호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:01</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:38</b><span class="tt-dur">2시간 37분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">508호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:19</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:49</b><span class="tt-dur">4시간 30분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1502호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:42</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:26</b><span class="tt-dur">2시간 44분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">510호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>11:27</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:39</b><span class="tt-dur">4시간 12분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1512호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>11:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:12</b><span class="tt-dur">3시간 28분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">584호</span><span class="tt-fare">41,800원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:17</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:03</b><span class="tt-dur">2시간 46분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">512호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:50</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:22</b><span class="tt-dur">2시간 32분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">514호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:06</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:52</b><span class="tt-dur">2시간 46분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">516호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:51</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:26</b><span class="tt-dur">2시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">562호·518호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:22</b><span class="tt-arrow" aria-hidden="true">→</span><b>17:03</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">520호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:34</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:06</b><span class="tt-dur">4시간 32분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1504호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:18</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:01</b><span class="tt-dur">2시간 43분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">522호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:02</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:27</b><span class="tt-dur">4시간 25분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1514호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:49</b><span class="tt-dur">2시간 41분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">524호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:56</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:36</b><span class="tt-dur">2시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">526호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:07</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:42</b><span class="tt-dur">3시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">588호</span><span class="tt-fare">41,800원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:19</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:53</b><span class="tt-dur">2시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">564호</span><span class="tt-fare">42,300원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:19</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:53</b><span class="tt-dur">2시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">4008호</span><span class="tt-fare">42,300원</span> <span class="tt-day">목</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:13</b><span class="tt-dur">2시간 48분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">528호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:39</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:31</b> <span class="tt-next">+1일</span><span class="tt-dur">4시간 52분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1506호</span><span class="tt-fare">37,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:46</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:34</b><span class="tt-dur">2시간 48분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">530호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>23:26</b><span class="tt-dur">2시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">532호</span><span class="tt-fare">42,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>22:15</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:44</b> <span class="tt-next">+1일</span><span class="tt-dur">2시간 29분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">534호</span><span class="tt-fare">42,300원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>순천발</b><span>→ 수서역</span><span class="tt-g-n">4편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>07:07</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:56</b><span class="tt-dur">2시간 49분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">662호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:35</b><span class="tt-dur">2시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">664호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:51</b><span class="tt-arrow" aria-hidden="true">→</span><b>17:36</b><span class="tt-dur">2시간 45분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">666호</span><span class="tt-fare">41,200원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:00</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:44</b><span class="tt-dur">2시간 44분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">672호·668호</span><span class="tt-fare">41,200원</span></span></li>
+      </ul></section>
+    </div>
+  </div>
+</details>
+<details class="tt-acc" id="tt-guryegu">
+  <summary class="tt-sum"><span class="tt-sum-main"><span class="tt-sum-t">서울발·용산발·수서발 ↔ 구례구발</span><span class="tt-sum-s">구례구역 · KTX 일부 정차 + ITX</span></span><span class="tt-caret" aria-hidden="true">▾</span></summary>
+  <div class="tt-body">
+    <div class="tt-dirs" role="tablist" aria-label="방향 선택">
+      <button type="button" class="tt-dir on" data-tt-dir="gg-to" role="tab" aria-selected="true">서울발·용산발·수서발 → 구례구역</button>
+      <button type="button" class="tt-dir" data-tt-dir="gg-from" role="tab" aria-selected="false">구례구발 → 서울역·용산역·수서역</button>
+    </div>
+    <div class="tt-pane" data-tt-pane="gg-to" role="tabpanel">
+      <section class="tt-g"><h3 class="tt-g-h"><b>서울발</b><span>→ 구례구역</span><span class="tt-g-n">5편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>06:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:27</b><span class="tt-dur">2시간 43분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">505호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:25</b><span class="tt-dur">3시간 20분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">541호</span><span class="tt-fare">39,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:04</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:18</b><span class="tt-dur">4시간 14분</span></span><span class="tt-meta"><span class="kind k-itx">새마을호</span><span class="tt-no">2521호</span><span class="tt-fare">35,300원</span> <span class="tt-day">월·목·금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:29</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:08</b><span class="tt-dur">2시간 39분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">521호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:36</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:13</b><span class="tt-dur">2시간 37분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">525호</span><span class="tt-fare">40,100원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>용산발</b><span>→ 구례구역</span><span class="tt-g-n">12편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>07:35</b><span class="tt-dur">2시간 27분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">501호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>05:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:56</b><span class="tt-dur">4시간 31분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1501호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>06:53</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:27</b><span class="tt-dur">2시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">505호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:25</b><span class="tt-dur">4시간 17분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1503호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>07:13</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:25</b><span class="tt-dur">3시간 12분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">541호</span><span class="tt-fare">39,300원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:47</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:42</b><span class="tt-dur">3시간 55분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1511호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:45</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:03</b><span class="tt-dur">2시간 18분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">515호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:11</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:20</b><span class="tt-dur">3시간 9분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">583호</span><span class="tt-fare">39,300원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:40</b><span class="tt-dur">2시간 32분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">519호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:08</b><span class="tt-dur">2시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">521호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:42</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:46</b><span class="tt-dur">4시간 4분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1505호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:48</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:13</b><span class="tt-dur">2시간 25분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">525호</span><span class="tt-fare">39,800원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>수서발</b><span>→ 구례구역</span><span class="tt-g-n">2편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>10:20</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:51</b><span class="tt-dur">2시간 31분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">663호</span><span class="tt-fare">38,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:40</b><span class="tt-dur">2시간 32분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">667호</span><span class="tt-fare">38,600원</span></span></li>
+      </ul></section>
+    </div>
+    <div class="tt-pane" data-tt-pane="gg-from" role="tabpanel" hidden>
+      <section class="tt-g"><h3 class="tt-g-h"><b>구례구발</b><span>→ 서울역</span><span class="tt-g-n">6편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:41</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:21</b><span class="tt-dur">2시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">502호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:16</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:46</b><span class="tt-dur">2시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">508호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:31</b><span class="tt-dur">2시간 26분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">514호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:33</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:08</b><span class="tt-dur">2시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">522호</span><span class="tt-fare">40,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:03</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:15</b><span class="tt-dur">4시간 12분</span></span><span class="tt-meta"><span class="kind k-itx">새마을호</span><span class="tt-no">2522호</span><span class="tt-fare">35,300원</span> <span class="tt-day">월·목·금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:40</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:20</b><span class="tt-dur">2시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">528호</span><span class="tt-fare">40,100원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>구례구발</b><span>→ 용산역</span><span class="tt-g-n">12편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:41</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:13</b><span class="tt-dur">2시간 32분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">502호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:23</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:59</b><span class="tt-dur">2시간 36분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">506호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:16</b><span class="tt-arrow" aria-hidden="true">→</span><b>11:38</b><span class="tt-dur">2시간 22분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">508호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:35</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:49</b><span class="tt-dur">4시간 14분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1502호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:22</b><span class="tt-dur">2시간 17분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">514호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:50</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:06</b><span class="tt-dur">4시간 16분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1504호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:33</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:01</b><span class="tt-dur">2시간 28분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">522호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:23</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:27</b><span class="tt-dur">4시간 4분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1514호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:34</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:53</b><span class="tt-dur">2시간 19분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">564호</span><span class="tt-fare">39,800원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>18:40</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:13</b><span class="tt-dur">2시간 33분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">528호</span><span class="tt-fare">39,800원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:01</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:31</b> <span class="tt-next">+1일</span><span class="tt-dur">4시간 30분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-마음</span><span class="tt-no">1506호</span><span class="tt-fare">35,000원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:59</b><span class="tt-arrow" aria-hidden="true">→</span><b>23:26</b><span class="tt-dur">2시간 27분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">532호</span><span class="tt-fare">39,800원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>구례구발</b><span>→ 수서역</span><span class="tt-g-n">2편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>07:22</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:56</b><span class="tt-dur">2시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">662호</span><span class="tt-fare">38,600원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:06</b><span class="tt-arrow" aria-hidden="true">→</span><b>17:36</b><span class="tt-dur">2시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">666호</span><span class="tt-fare">38,600원</span></span></li>
+      </ul></section>
+    </div>
+  </div>
+</details>
+<details class="tt-acc" id="tt-jinju">
+  <summary class="tt-sum"><span class="tt-sum-main"><span class="tt-sum-t">서울발·수서발 ↔ 진주발</span><span class="tt-sum-s">진주역 · 경전선 KTX</span></span><span class="tt-caret" aria-hidden="true">▾</span></summary>
+  <div class="tt-body">
+    <div class="tt-dirs" role="tablist" aria-label="방향 선택">
+      <button type="button" class="tt-dir on" data-tt-dir="jj-to" role="tab" aria-selected="true">서울발·수서발 → 진주역</button>
+      <button type="button" class="tt-dir" data-tt-dir="jj-from" role="tab" aria-selected="false">진주발 → 서울역·수서역</button>
+    </div>
+    <div class="tt-pane" data-tt-pane="jj-to" role="tabpanel">
+      <section class="tt-g"><h3 class="tt-g-h"><b>서울발</b><span>→ 진주역</span><span class="tt-g-n">12편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>05:03</b><span class="tt-arrow" aria-hidden="true">→</span><b>08:33</b><span class="tt-dur">3시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">201호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>05:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:16</b><span class="tt-dur">3시간 38분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">203호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>06:03</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:46</b><span class="tt-dur">3시간 43분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">231호</span><span class="tt-fare">53,100원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:23</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:00</b><span class="tt-dur">3시간 37분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">205호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:33</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:07</b><span class="tt-dur">3시간 34분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">209호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:07</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:43</b><span class="tt-dur">3시간 36분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">211호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>10:43</b><span class="tt-arrow" aria-hidden="true">→</span><b>14:20</b><span class="tt-dur">3시간 37분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">213호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>13:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>17:08</b><span class="tt-dur">3시간 30분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">217호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:23</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:48</b><span class="tt-dur">3시간 25분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">219호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:56</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:18</b><span class="tt-dur">3시간 22분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">237호</span><span class="tt-fare">53,100원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:25</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:45</b> <span class="tt-next">+1일</span><span class="tt-dur">5시간 20분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1111호</span><span class="tt-fare">45,900원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>00:16</b> <span class="tt-next">+1일</span><span class="tt-dur">3시간 38분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">227호</span><span class="tt-fare">53,100원</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>수서발</b><span>→ 진주역</span><span class="tt-g-n">4편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>06:54</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:23</b><span class="tt-dur">3시간 29분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">381호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:04</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:44</b><span class="tt-dur">3시간 40분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">383호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:04</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:28</b><span class="tt-dur">3시간 24분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">385호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:24</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:59</b><span class="tt-dur">3시간 35분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">387호</span><span class="tt-fare">51,500원</span></span></li>
+      </ul></section>
+    </div>
+    <div class="tt-pane" data-tt-pane="jj-from" role="tabpanel" hidden>
+      <section class="tt-g"><h3 class="tt-g-h"><b>진주발</b><span>→ 서울역</span><span class="tt-g-n">12편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>06:10</b><span class="tt-arrow" aria-hidden="true">→</span><b>09:52</b><span class="tt-dur">3시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">204호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:03</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:31</b><span class="tt-dur">5시간 28분</span></span><span class="tt-meta"><span class="kind k-itx">ITX-새마을</span><span class="tt-no">1112호</span><span class="tt-fare">45,900원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>08:56</b><span class="tt-arrow" aria-hidden="true">→</span><b>12:25</b><span class="tt-dur">3시간 29분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">206호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>09:59</b><span class="tt-arrow" aria-hidden="true">→</span><b>13:36</b><span class="tt-dur">3시간 37분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">208호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>11:17</b><span class="tt-arrow" aria-hidden="true">→</span><b>14:56</b><span class="tt-dur">3시간 39분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">232호</span><span class="tt-fare">52,700원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>12:46</b><span class="tt-arrow" aria-hidden="true">→</span><b>16:22</b><span class="tt-dur">3시간 36분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">212호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>14:30</b><span class="tt-arrow" aria-hidden="true">→</span><b>17:50</b><span class="tt-dur">3시간 20분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">214호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>18:47</b><span class="tt-dur">3시간 42분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">216호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>15:42</b><span class="tt-arrow" aria-hidden="true">→</span><b>19:18</b><span class="tt-dur">3시간 36분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">220호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>17:36</b><span class="tt-arrow" aria-hidden="true">→</span><b>21:05</b><span class="tt-dur">3시간 29분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX</span><span class="tt-no">222호</span><span class="tt-fare">52,700원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:15</b><span class="tt-arrow" aria-hidden="true">→</span><b>22:47</b><span class="tt-dur">3시간 32분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">224호</span><span class="tt-fare">53,100원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>20:05</b><span class="tt-arrow" aria-hidden="true">→</span><b>23:33</b><span class="tt-dur">3시간 28분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">238호</span><span class="tt-fare">53,100원</span> <span class="tt-day">금·토·일</span></span></li>
+      </ul></section>
+      <section class="tt-g"><h3 class="tt-g-h"><b>진주발</b><span>→ 수서역</span><span class="tt-g-n">5편</span></h3><ul class="tt-list">
+<li class="tt-row"><span class="tt-times"><b>07:08</b><span class="tt-arrow" aria-hidden="true">→</span><b>10:41</b><span class="tt-dur">3시간 33분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">382호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>11:45</b><span class="tt-arrow" aria-hidden="true">→</span><b>15:09</b><span class="tt-dur">3시간 24분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">384호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>16:41</b><span class="tt-arrow" aria-hidden="true">→</span><b>20:26</b><span class="tt-dur">3시간 45분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">386호</span><span class="tt-fare">51,500원</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>19:44</b><span class="tt-arrow" aria-hidden="true">→</span><b>23:12</b><span class="tt-dur">3시간 28분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">388호</span><span class="tt-fare">51,500원</span> <span class="tt-day">금·토·일</span></span></li>
+<li class="tt-row"><span class="tt-times"><b>21:38</b><span class="tt-arrow" aria-hidden="true">→</span><b>01:06</b> <span class="tt-next">+1일</span><span class="tt-dur">3시간 28분</span></span><span class="tt-meta"><span class="kind k-ktx">KTX-산천</span><span class="tt-no">390호</span><span class="tt-fare">51,200원</span> <span class="tt-day">월~목</span></span></li>
+      </ul></section>
+    </div>
+  </div>
+</details>
+<p class="tt-note">기준일 <b>2026-12-26(토)</b> · 2026-12-26~2027-01-01 운행분 · 출처: 국토교통부 열차정보(공공데이터포털)·SR 공식 조회(etk.srail.kr) · <b>금·토·일</b> 등 표시한 열차는 그 요일에만 운행 · 무궁화호 제외<br>2026-09-01 고속철도 통합 운영으로 SRT는 <b>KTX-산천</b> 이름으로 코레일+에서 팝니다. 수서발 KTX-산천이 순천 4편 · 구례구 2편 · 진주 4편에 서요.<br>예매 전 코레일+에서 최신 시간·좌석을 확인하세요.</p>
+    </section>
 
     <section class="guide" aria-label="열차 종류 한눈에 보기">
       <button type="button" class="guide-toggle" data-trainguide-toggle aria-expanded="true" aria-controls="trTypeWrap">
@@ -1393,6 +1665,23 @@
       var open = b.getAttribute('aria-expanded') === 'true';
       b.setAttribute('aria-expanded', open ? 'false' : 'true');
       if (body) body.hidden = open;
+    });
+  });
+
+  /* ── 열차 시간표 방향 탭 ── */
+  Array.prototype.forEach.call(document.querySelectorAll('.tt-dir[data-tt-dir]'), function (b) {
+    b.addEventListener('click', function () {
+      var body = b.closest ? b.closest('.tt-body') : null;
+      if (!body) return;
+      var key = b.getAttribute('data-tt-dir');
+      Array.prototype.forEach.call(body.querySelectorAll('.tt-dir'), function (x) {
+        var on = x.getAttribute('data-tt-dir') === key;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(body.querySelectorAll('[data-tt-pane]'), function (p) {
+        p.hidden = p.getAttribute('data-tt-pane') !== key;
+      });
     });
   });
 
