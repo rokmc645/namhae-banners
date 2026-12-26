@@ -614,6 +614,40 @@
     .cc-drive { background: #0E2A42; border-color: #3E7FB8; color: #CFE8FF; }
   }
 
+  /* ── 📸 청춘존 · 인생샷 17곳 직결 배너 (2026-12-26) ── */
+  .yzone {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 60px;
+    padding: 13px 16px 13px 18px;
+    border-radius: 16px;
+    border: 2px solid #FFC79A;
+    background:
+      radial-gradient(130px 96px at 100% 0%, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(135deg, #D81B60 0%, #E8501A 56%, #C97A0A 100%);
+    color: #FFFFFF;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(216, 27, 96, .26), inset 0 1px 0 rgba(255, 255, 255, .36);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .yzone::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: rgba(255, 255, 255, .92); pointer-events: none; }
+  .yzone::after { content: ""; position: absolute; right: -26px; bottom: -34px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 68%); pointer-events: none; }
+  .yzone:active { transform: scale(.988); }
+  .yzone:focus-visible { outline: 3px solid #FFD54A; outline-offset: 2px; }
+  .yzone .yz-title { position: relative; z-index: 1; font-size: 18.5px; font-weight: 900; letter-spacing: -.03em; line-height: 1.32; word-break: keep-all; overflow-wrap: anywhere; text-shadow: 0 1px 4px rgba(90, 15, 0, .30); }
+  .yzone .yz-nw { white-space: nowrap; }
+  .yzone .yz-sub { position: relative; z-index: 1; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; color: rgba(255, 255, 255, .95); word-break: keep-all; overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) {
+    .yzone { border-color: #FFB27A; box-shadow: 0 10px 22px rgba(0, 0, 0, .50), inset 0 1px 0 rgba(255, 255, 255, .30); }
+  }
+
   /* ── 오늘 날씨 (남해 기준 · 당일 예보만) ── */
   .wx-card {
     position: relative;
@@ -2645,6 +2679,11 @@
         <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
       </a>
     </div>
+    <!-- 📸 청춘존 · 인생샷 17곳 직결 — 누르면 어디갈래? 청춘존 필터(?cat=youth)가 바로 선택됨 -->
+    <a data-hp-clk="clk_youth_zone" class="yzone" href="./tour/?cat=youth">
+      <span class="yz-title">📸 남해 청춘존 · 인생샷 <span class="yz-nw">17곳 바로 보기 ›</span></span>
+      <span class="yz-sub">노을·야경 스팟 17곳 · 일출·일몰 시각까지</span>
+    </a>
     <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>
     <p class="cc-drive"><span class="cc-drive-ic" aria-hidden="true">🚗</span><span><b>드라이브 꿀팁</b> — 남해 해안도로는 반시계방향으로 바깥차선을 타고 돌면 남해 바다를 가장 탁 트이게 감상할 수 있어요!</span></p>
   </section>
