@@ -10,7 +10,13 @@
 <style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
 <script id="nh-sec-guard">
 (function () {
-  try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) { /* sandboxed iframe */ }
+  var framed = false;
+  try { framed = (window.top !== window.self); } catch (e) { framed = true; }
+  if (framed) {
+    try { window.top.location = window.self.location; } catch (e) { /* sandboxed iframe */ }
+    /* 최신 브라우저는 사용자 동작 없는 교차 출처 top 이동을 막으므로, 프레임 안에서는 내용을 숨겨 복제·클릭재킹을 막는다 */
+    try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+  }
   document.addEventListener('contextmenu', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
   document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
 })();
