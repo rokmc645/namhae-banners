@@ -396,6 +396,14 @@
   .maplinks{display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:8px}
   .maplinks.cols2{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .map-btn{min-height:46px; font-size:15px}
+  /* ── ▶️ 유튜브 영상으로 보기 — 맛집 소개 영상 외부 링크(장항동횟집) ── */
+  .yt-video-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:54px; padding:0 16px; border-radius:14px; border:2px solid #C50000; background:#FFF3F3; color:#8E0000; font-size:18px; font-weight:900; letter-spacing:-.02em; line-height:1.2; text-align:center; text-decoration:none; -webkit-tap-highlight-color:transparent; transition:transform .1s, filter .12s}
+  .yt-video-btn:active{transform:scale(.98); filter:brightness(.96)}
+  .yt-video-btn:focus-visible{outline:3px solid #C50000; outline-offset:2px}
+  @media (prefers-color-scheme: dark){
+    .yt-video-btn{border-color:#FF6B6B; background:#2B1010; color:#FFD2D2}
+    .yt-video-btn:focus-visible{outline-color:#FF6B6B}
+  }
   #pinPreview .pv-actions .tel-btn{flex:1; width:auto; min-height:48px; padding:0 16px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15.5px; justify-content:center; gap:6px}
   #pinPreview .pv-actions .tel-btn b{display:none}
   #pinPreview .pv-actions .tel-btn span{font-size:0}
@@ -991,6 +999,9 @@
 </div>
 <div class="static-link-tier" data-tier="event">
 <a class="btn map-btn" data-link-id="dow" data-kind="event" href="https://m.site.naver.com/20M3Y">리뷰이벤트</a>
+</div>
+<div class="static-link-tier" data-tier="video">
+<a class="yt-video-btn" data-link-id="janghangdong-hoetjip" data-kind="video" href="https://www.youtube.com/watch?v=VtZz8kopDoA" target="_blank" rel="noopener noreferrer" aria-label="장항동횟집 유튜브 영상 새 창으로 보기">▶️ 영상으로 보기</a>
 </div>
 </div>
 
@@ -1920,11 +1931,14 @@
     var mapBox = byId('sheetMapBox');
     if (!cta || !mapBox) return;
     var maps = [];
+    var video = null;
     linkAnchors(id).forEach(function (a) {
       var kind = a.getAttribute('data-kind');
       if (kind === 'tel' || kind === 'tel-extra') cta.insertBefore(a, cta.firstChild);
+      else if (kind === 'video') video = a;
       else maps.push(a);
     });
+    if (video) cta.insertBefore(video, mapBox);
     maps.sort(function (a, b) { return (MAP_ORDER[a.getAttribute('data-kind')] || 9) - (MAP_ORDER[b.getAttribute('data-kind')] || 9); });
     mapBox.classList.toggle('cols2', maps.length === 4);
     maps.forEach(function (a) { mapBox.appendChild(a); });

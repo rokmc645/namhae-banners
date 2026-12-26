@@ -130,6 +130,7 @@
     --tour-bg: #E3F6F1; --tour-bd: #0E8F7A; --tour-ink: #096B5C;
     --eat-bg: #FFF0E4; --eat-bd: #FF5A1F; --eat-ink: #B83400;
     --stay-bg: #E9F0FF; --stay-bd: #2563EB; --stay-ink: #1D4ED8;
+    --taxi-bg: #FFF3F3; --taxi-bd: #D90000; --taxi-ink: #8E0000; --taxi-play-bg: #E60000; --taxi-play-ink: #FFFFFF; --taxi-sub: #6A2A2A;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -162,6 +163,7 @@
       --tour-bg: #083630; --tour-bd: #1FB49B; --tour-ink: #A7F3E5;
       --eat-bg: #3A2414; --eat-bd: #FF7A3D; --eat-ink: #FFD0B0;
       --stay-bg: #102A52; --stay-bd: #5B8CF5; --stay-ink: #CFE0FF;
+      --taxi-bg: #2B1010; --taxi-bd: #FF6B6B; --taxi-ink: #FFD2D2; --taxi-play-bg: #FF3B3B; --taxi-play-ink: #2B0000; --taxi-sub: #E8BDBD;
     }
   }
   [hidden] { display: none !important; }
@@ -881,6 +883,31 @@
   .empty h3 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
   .empty p { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
 
+  /* ── 🚕 남해군 관광택시 소개 영상 — 컴팩트 외부 링크 ── */
+  .taxi-video-a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 12px 8px 12px;
+    border-radius: 16px;
+    border: 2px solid var(--taxi-bd);
+    background: var(--taxi-bg);
+    color: var(--taxi-ink);
+    text-decoration: none;
+    box-shadow: 0 6px 14px rgba(0, 34, 56, .08);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .taxi-video-a:active { transform: scale(.985); filter: brightness(.96); }
+  .taxi-video-a:focus-visible { outline: 3px solid var(--taxi-bd); outline-offset: 2px; }
+  .taxi-video-ic { flex: none; font-size: 24px; line-height: 1; }
+  .taxi-video-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+  .taxi-video-title { font-size: clamp(16.5px, 4.7vw, 19px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; color: var(--taxi-ink); word-break: keep-all; }
+  .taxi-video-sub { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: var(--taxi-sub); word-break: keep-all; }
+  .taxi-video-go { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--taxi-play-bg); color: var(--taxi-play-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; padding-left: 3px; }
+
   /* ── 하단 다른 페이지 링크 ── */
   .more-links { display: flex; flex-direction: column; gap: 8px; }
   .more-a {
@@ -1542,6 +1569,18 @@
       </div>
       <p class="bus-foot" id="busInterFoot">오늘 기준 · 출처: 남해군청 시외버스 시간표·버스타고 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인</p>
     </div>
+  </section>
+
+  <!-- 🚕 남해군 관광택시 소개 영상 — *아아! 이장입니다. (@ROKMC_645) -->
+  <section aria-label="남해군 관광택시 소개 영상">
+    <a class="taxi-video-a" href="https://www.youtube.com/watch?v=r8hDywMbsoY" target="_blank" rel="noopener noreferrer" aria-label="남해군 관광택시 소개 영상 — 유튜브 새 창으로 보기">
+      <span class="taxi-video-ic" aria-hidden="true">🚕</span>
+      <span class="taxi-video-txt">
+        <span class="taxi-video-title">남해군 관광택시 소개 영상</span>
+        <span class="taxi-video-sub">남해 현지 이동 · 유튜브에서 보기</span>
+      </span>
+      <span class="taxi-video-go" aria-hidden="true">▶</span>
+    </a>
   </section>
 
   <!-- ══════════ 하단: 다른 페이지 링크 · 안내 ══════════ -->

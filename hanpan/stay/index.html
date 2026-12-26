@@ -445,6 +445,14 @@
   .maplinks{display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:8px}
   .maplinks.cols2{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .map-btn{min-height:46px; font-size:15px}
+  /* ── ▶️ 유튜브 영상으로 보기 — 숙소 소개 영상 외부 링크(고운재) ── */
+  .yt-video-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:54px; padding:0 16px; border-radius:14px; border:2px solid #C50000; background:#FFF3F3; color:#8E0000; font-size:18px; font-weight:900; letter-spacing:-.02em; line-height:1.2; text-align:center; text-decoration:none; -webkit-tap-highlight-color:transparent; transition:transform .1s, filter .12s}
+  .yt-video-btn:active{transform:scale(.98); filter:brightness(.96)}
+  .yt-video-btn:focus-visible{outline:3px solid #C50000; outline-offset:2px}
+  @media (prefers-color-scheme: dark){
+    .yt-video-btn{border-color:#FF6B6B; background:#2B1010; color:#FFD2D2}
+    .yt-video-btn:focus-visible{outline-color:#FF6B6B}
+  }
   #pinPreview .pv-actions .tel-btn{flex:1; width:auto; min-height:48px; padding:0 16px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15.5px; justify-content:center; gap:6px}
   #pinPreview .pv-actions .tel-btn b{display:none}
   #pinPreview .pv-actions .tel-btn span{font-size:0}
@@ -811,6 +819,9 @@
 </div>
 <div class="static-link-tier" data-tier="home">
 <a class="btn home-copy-btn" data-link-id="gounjae" data-kind="home" href="https://rokmc645.github.io/namhae-banners/guj/" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 새 창으로 열기"><span>🌐 홈페이지 열기 (새 창)</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+</div>
+<div class="static-link-tier" data-tier="video">
+<a class="yt-video-btn" data-link-id="gounjae" data-kind="video" href="https://www.youtube.com/watch?v=abFAqztqkoo" target="_blank" rel="noopener noreferrer" aria-label="고운재 한옥펜션 유튜브 영상 새 창으로 보기">▶️ 영상으로 보기</a>
 </div>
 <div class="static-link-tier" data-tier="tel">
 <a class="btn primary tel-btn" data-link-id="gounjae" data-kind="tel" href="tel:01085804282" aria-label="010-8580-4282 바로 전화"><span>📞 바로 전화</span><b>010-8580-4282</b></a>
@@ -1582,16 +1593,23 @@
     var maps = [];
     var book = null;
     var home = null;
+    var video = null;
     var telSlot = cta.querySelector('.tel-extra-text, .tel-missing, .tel-direct-note, #sheetMapBox') || cta.firstChild;
     linkAnchors(id).forEach(function (a) {
       var kind = a.getAttribute('data-kind');
       if (kind === 'tel') cta.insertBefore(a, telSlot);
       else if (kind === 'book') book = a;
       else if (kind === 'home') home = a;
+      else if (kind === 'video') video = a;
       else maps.push(a);
     });
     if (book) cta.insertBefore(book, mapBox);
     if (home) { var hslot = byId('homeLinkSlot'); if (hslot) hslot.appendChild(home); }
+    if (video) {
+      var hbox = byId('homeCopyBox');
+      if (hbox && hbox.parentNode === cta) cta.insertBefore(video, hbox.nextSibling);
+      else cta.insertBefore(video, cta.firstChild);
+    }
     maps.sort(function (a, b) { return (MAP_ORDER[a.getAttribute('data-kind')] || 9) - (MAP_ORDER[b.getAttribute('data-kind')] || 9); });
     mapBox.classList.toggle('cols2', maps.length === 4);
     maps.forEach(function (a) { mapBox.appendChild(a); });
