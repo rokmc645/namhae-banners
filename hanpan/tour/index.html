@@ -893,7 +893,10 @@
   .course-sheet .sheet-name{font-size:clamp(22px, 6.4vw, 26px); line-height:1.22; margin:4px 0 0}
   .badge.ct-badge{background:#EDE4FF; color:#4B2A8A; font-size:14px; font-weight:900; padding:3px 9px}
   .ct-tabs{display:flex; gap:8px; margin-top:12px; min-width:0}
-  .ct-tab{flex:1 1 0; min-width:0; min-height:50px; padding:0 6px; border-radius:12px; border:2px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:18px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center}
+  .ct-tab{flex:1 1 0; min-width:0; min-height:56px; padding:5px 4px; border-radius:12px; border:2px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:15px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.15}
+  .ct-tab .tt-e{font-size:14.5px; font-weight:900; line-height:1.15}
+  .ct-tab .tt-d{font-size:12.5px; font-weight:800; line-height:1.15; opacity:.9}
+  .ct-tab.on .tt-d{opacity:1}
   .ct-tab.on{background:#5B34B0; border-color:#5B34B0; color:#FFFFFF}
   .ct-tab:active{transform:scale(.97)}
   .ct-tab:focus-visible{outline:3px solid #5B34B0; outline-offset:2px}
@@ -913,6 +916,9 @@
   .ct-stop:active{transform:scale(.99); background:var(--bg)}
   .ct-stop:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
   .ct-stop.opt{border-style:dashed; background:var(--bg)}
+  .ct-stop.plain{cursor:default; background:var(--bg)}
+  .ct-stop.plain:active{transform:none; background:var(--bg)}
+  .ct-stop.plain .ct-go{display:none}
   .ct-no{flex:none; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14.5px; font-weight:900; line-height:1; color:#FFFFFF; background:var(--ct-accent, #5B34B0); font-variant-numeric:tabular-nums}
   .ct-nm{flex:1; min-width:0; word-break:keep-all; line-height:1.3}
   .ct-tag{flex:none; font-size:12.5px; font-weight:900; color:var(--ct-accent-ink, #432187); background:var(--ct-accent-soft, #EDE4FF); border-radius:999px; padding:2px 8px; white-space:nowrap; line-height:1.3}
@@ -926,12 +932,16 @@
   .ct-inline{display:inline-flex; align-items:center; min-height:44px; padding:0 9px; margin:2px 1px; border-radius:10px; border:1.5px solid #5B34B0; background:var(--card); color:#4B2A8A; font-size:15.5px; font-weight:900; letter-spacing:-.01em; line-height:1.2; word-break:keep-all; vertical-align:middle}
   .ct-inline:active{transform:scale(.97)}
   .ct-inline:focus-visible{outline:3px solid #5B34B0; outline-offset:2px}
-  @media (max-width: 359px){ .ct-tab{font-size:16px} .ct-stop{font-size:15.5px} }
+  .ct-tue{display:flex; align-items:flex-start; gap:6px; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#FFF3D6; border:1.5px solid #D99A00; color:#5C3600; font-size:15px; font-weight:800; line-height:1.5; letter-spacing:-.01em; word-break:keep-all}
+  .ct-tue b{font-weight:900}
+  .ct-tue-ic{flex:none; line-height:1.5}
+  @media (max-width: 359px){ .ct-tab .tt-e{font-size:13px} .ct-tab .tt-d{font-size:11.5px} .ct-stop{font-size:15.5px} }
   @media (prefers-color-scheme: dark){
     .badge.ct-badge{background:#2C2255; color:#DCCFFF}
     .ct-tip{background:#241D44; border-color:#54459B}
     .ct-tip-h{color:#D9CCFF}
     .ct-inline{background:#241D44; border-color:#9C86F0; color:#E6DCFF}
+    .ct-tue{background:#3A2A06; border-color:#B88600; color:#FFE4B0}
     .ct-day.d1{--ct-accent-soft:#2C2255; --ct-accent-ink:#DCCFFF}
     .ct-day.d2{--ct-accent-soft:#0F322B; --ct-accent-ink:#8CEBD0}
     .ct-day.d3{--ct-accent-soft:#33210F; --ct-accent-ink:#FFD9B0}
@@ -1151,12 +1161,12 @@
     </button>
   </section>
 
-  <section class="courseb-wrap" id="courseBannerWrap" aria-label="1박2일·2박3일 추천코스">
-    <button type="button" class="courseb" id="courseBanner" data-course-open="1" aria-haspopup="dialog" aria-label="1박 2일·2박 3일 남해 추천코스 보기">
+  <section class="courseb-wrap" id="courseBannerWrap" aria-label="추천 여행 코스 3선">
+    <button type="button" class="courseb" id="courseBanner" data-course-open="1" aria-haspopup="dialog" aria-label="추천 여행 코스 3선 보기 — 인스타 1박2일·해맞이 1박2일·섬 한바퀴 2박3일">
       <span class="courseb-ic" aria-hidden="true">🧭</span>
       <span class="courseb-main">
-        <span class="courseb-title">1박2일 · 2박3일 추천코스</span>
-        <span class="courseb-sub">독일마을·다랭이마을·보리암 핵심 동선</span>
+        <span class="courseb-title">추천 여행 코스 3선</span>
+        <span class="courseb-sub">인스타 · 해맞이 · 섬 한바퀴 3코스</span>
       </span>
       <span class="courseb-more" aria-hidden="true">코스 ›</span>
     </button>
@@ -1483,12 +1493,13 @@
       <div class="badge-row"><span class="badge ct-badge">🧭 추천코스</span></div>
       <button type="button" class="sheet-x" id="courseX" aria-label="추천코스 닫기">✕</button>
     </div>
-    <h2 class="sheet-name" id="courseTitle">1박2일 · 2박3일 남해 추천코스</h2>
-    <div class="ct-tabs" id="courseTabs" role="tablist" aria-label="추천코스 선택">
-      <button type="button" class="ct-tab" id="courseTab1n2d" role="tab" data-course-tab="1n2d" aria-selected="false" aria-controls="coursePanel" tabindex="-1">1박 2일</button>
-      <button type="button" class="ct-tab" id="courseTab2n3d" role="tab" data-course-tab="2n3d" aria-selected="false" aria-controls="coursePanel" tabindex="-1">2박 3일</button>
+    <h2 class="sheet-name" id="courseTitle">🗺️ 추천 여행 코스 3선</h2>
+    <div class="ct-tabs" id="courseTabs" role="tablist" aria-label="추천 여행 코스 선택">
+      <button type="button" class="ct-tab" id="courseTabInsta" role="tab" data-course-tab="insta" aria-selected="false" aria-controls="coursePanel" tabindex="-1"><span class="tt-e">📸 인스타</span><span class="tt-d">1박2일</span></button>
+      <button type="button" class="ct-tab" id="courseTabSunrise" role="tab" data-course-tab="sunrise" aria-selected="false" aria-controls="coursePanel" tabindex="-1"><span class="tt-e">🌅 해맞이</span><span class="tt-d">1박2일</span></button>
+      <button type="button" class="ct-tab" id="courseTab3day" role="tab" data-course-tab="3day" aria-selected="false" aria-controls="coursePanel" tabindex="-1"><span class="tt-e">🏝️ 한바퀴</span><span class="tt-d">2박3일</span></button>
     </div>
-    <div class="ct-panel" id="coursePanel" role="tabpanel" aria-labelledby="courseTab1n2d"></div>
+    <div class="ct-panel" id="coursePanel" role="tabpanel" aria-labelledby="courseTabInsta"></div>
   </div>
 </div>
 
@@ -1657,81 +1668,78 @@
     }
   ];
 
-  /* ── 1박2일 · 2박3일 추천코스 (코스·순서를 바꾸려면 COURSES만 수정 — stops의 id는 places.json의 관광지 id) ── */
+  /* ── 추천 여행 코스 3선 (코스·순서를 바꾸려면 COURSES만 수정 — stops의 id는 places.json의 관광지 id, id가 없으면 글로만 표시) ── */
   var COURSES = [
     {
-      key: '1n2d',
-      tab: '1박 2일',
-      title: '독일마을 포함 핵심 한 바퀴',
-      lead: '노량대교에서 시작해 다랭이마을·보리암·독일마을을 거쳐 창선으로 나가는 핵심 동선이에요.',
+      key: 'insta',
+      title: '📸 1박2일 · 인스타·릴스 왕도',
+      lead: '커플·친구 · 사진 명소 중심 — 동부 지족해협 죽방렴에서 남부 미조·상주·다랭이 노을까지',
       days: [
-        { label: '1일차 오전', stops: [
-          { name: '노량대교', id: 'noryang-bridge' },
-          { name: '남해각', id: 'namhaegak' },
-          { name: '남해대교', id: 'namhae-bridge' },
-          { name: '남해 충렬사', id: 'chungnyeolsa' },
-          { name: '이순신 바다공원', id: 'leesunsin-park' }
-        ] },
-        { label: '1일차 오후', stops: [
-          { name: '가천 암수바위·다랭이마을', id: 'darangyi' },
-          { name: '섬이정원', id: 'seomi-garden' },
-          { name: '남해 이터널저니', id: 'eternal-journey', opt: true }
-        ] },
-        { label: '1일차 숙박', note: ['남면 · 상주 · ', { b: '독일마을 권역' }] },
-        { label: '2일차 오전', stops: [
-          { name: '금산·보리암', id: 'boriam' },
-          { name: '상주은모래비치', id: 'sangju-eunmorae' },
-          { name: '설리스카이워크', id: 'seolli-skywalk', opt: true }
-        ] },
-        { label: '2일차 오후', stops: [
+        { label: '1일차', theme: '동부 → 남부', stops: [
+          { name: '창선교·지족해협 죽방렴', id: 'jukbangnyeom' },
           { name: '남해 독일마을·파독전시관', id: 'german-village' },
           { name: '원예예술촌', id: 'horticulture' },
-          { name: '물건리 방조어부림·물미해안도로', id: 'mulgeon' },
-          { name: '창선·삼천포대교', id: 'changseon-samcheonpo' }
+          { name: '물미해안전망대·남해 보물섬전망대', id: 'bomulseom' },
+          { name: '설리스카이워크', id: 'seolli-skywalk' },
+          { name: '미조항', id: 'mijo-port' },
+          { name: '스페이스 미조', id: 'space-mijo' }
+        ] },
+        { label: '2일차', theme: '남부 → 서남', stops: [
+          { name: '금산·보리암', id: 'boriam', tag: '일출' },
+          { name: '금산산장 컵라면', id: '', tag: '보리암 아래' },
+          { name: '상주은모래비치', id: 'sangju-eunmorae' },
+          { name: '가천 암수바위·다랭이마을', id: 'darangyi', tag: '노을' }
         ] }
       ],
-      tip: '삼천포대교로 먼저 들어오면 1일차 오후에 독일마을·노을·숙박, 2일차에 보리암 → 다랭이마을 → 남해대교 역방향 동선도 좋아요.'
+      tip: '사진 명소는 오전 햇살이 좋아요. 해 뜨기·해 넘어가기 30분 전에 도착하고, 화요일에는 쉬는 곳을 피해 일정을 짜 주세요.'
     },
     {
-      key: '2n3d',
-      tab: '2박 3일',
-      title: '여유 완성 코스',
-      lead: '서쪽 역사 유적·남해읍에서 시작해 남면·상주·미조 해안, 삼동 숲·독일마을을 거쳐 창선으로 나가는 3일 코스예요.',
+      key: 'sunrise',
+      title: '🌅 1박2일 · 겨울 해맞이·가족',
+      lead: '연말~1월 부모님·아이와 함께 — 실내 전시와 겨울 일출을 무리 없이 담은 코스',
       days: [
-        { label: '1일차', theme: '서쪽 역사 → 남해읍', stops: [
-          { name: '노량대교', id: 'noryang-bridge' },
-          { name: '남해각', id: 'namhaegak' },
+        { label: '1일차', theme: '남해대교 → 남해읍 → 상주', stops: [
           { name: '남해대교', id: 'namhae-bridge' },
-          { name: '남해 충렬사', id: 'chungnyeolsa' },
-          { name: '관음포 이충무공 유적', id: 'gwaneumpo' },
-          { name: '이순신 바다공원', id: 'leesunsin-park' },
+          { name: '남해각', id: 'namhaegak' },
           { name: '남해유배문학관', id: 'exile-museum' },
-          { name: '남해전통시장', id: 'namhae-market' },
-          { name: '망운산 정상', id: 'mangunsan-peak', opt: true, tag: '5월 추천' }
+          { name: '상주은모래비치', id: 'sangju-eunmorae', tag: '해넘이' }
+        ], note: ['상주·미조 숙박 · 저녁은 겨울 제철 ', { b: '물메기(아귀) 요리' }] },
+        { label: '2일차', theme: '일출 → 삼동', stops: [
+          { name: '금산·보리암', id: 'boriam', tag: '일출' },
+          { name: '상주은모래비치 해돋이', id: '', opt: true, tag: '또는' },
+          { name: '국립남해편백자연휴양림', id: 'pyeonbaek-forest', tag: '12~3월 입장 무료' },
+          { name: '남해 독일마을·파독전시관', id: 'german-village' }
+        ] }
+      ],
+      tip: '겨울 해맞이는 해 뜨기 40분 전에 도착해야 붉은 여운을 볼 수 있어요. 보리암 일출이 힘들면 상주은모래비치 해돋이로 바꿔 보세요.'
+    },
+    {
+      key: '3day',
+      title: '🏝️ 2박3일 · 섬 한 바퀴 정복',
+      lead: '동·남·서 하루 한 권역 · 동선 낭비 0 — 1일차 동부, 2일차 남부, 3일차 서부',
+      days: [
+        { label: '1일차', theme: '동부권', stops: [
+          { name: '창선교·지족해협 죽방렴', id: 'jukbangnyeom' },
+          { name: '남해 독일마을·파독전시관', id: 'german-village' },
+          { name: '원예예술촌', id: 'horticulture' },
+          { name: '물미해안전망대·남해 보물섬전망대', id: 'bomulseom' },
+          { name: '국립남해편백자연휴양림', id: 'pyeonbaek-forest' }
         ] },
-        { label: '2일차', theme: '남면·상주·미조 해안', stops: [
-          { name: '남해바래길 작은미술관', id: 'baraegil-art' },
-          { name: '가천 암수바위·다랭이마을', id: 'darangyi' },
-          { name: '섬이정원', id: 'seomi-garden' },
+        { label: '2일차', theme: '남부권', stops: [
           { name: '금산·보리암', id: 'boriam' },
           { name: '상주은모래비치', id: 'sangju-eunmorae' },
           { name: '설리스카이워크', id: 'seolli-skywalk' },
-          { name: '설리해수욕장', id: 'seolli-beach' },
-          { name: '미조항', id: 'mijo-port' },
-          { name: '스페이스 미조', id: 'space-mijo', opt: true }
+          { name: '스페이스 미조', id: 'space-mijo' }
         ] },
-        { label: '3일차', theme: '삼동 숲·독일마을 → 창선 출구', stops: [
-          { name: '물건리 방조어부림·물미해안도로', id: 'mulgeon' },
-          { name: '물미해안전망대·남해 보물섬전망대', id: 'bomulseom' },
-          { name: '남해 독일마을·파독전시관', id: 'german-village' },
-          { name: '원예예술촌', id: 'horticulture' },
-          { name: '바람흔적미술관', id: 'baram-museum' },
-          { name: '국립남해편백자연휴양림', id: 'pyeonbaek-forest', opt: true, tag: '또는' },
-          { name: '창선교·지족해협 죽방렴', id: 'jukbangnyeom' },
-          { name: '창선·삼천포대교', id: 'changseon-samcheonpo' }
+        { label: '3일차', theme: '서부권', stops: [
+          { name: '섬이정원', id: 'seomi-garden' },
+          { name: '가천 암수바위·다랭이마을', id: 'darangyi' },
+          { name: '이순신 바다공원 (이순신순국공원)', id: 'leesunsin-park' },
+          { name: '남해대교', id: 'namhae-bridge' },
+          { name: '남해각', id: 'namhaegak' }
         ] }
       ],
-      tip: ['아이 동반이면 3일차에 ', { name: '양마르뜨언덕', id: 'yangmartre' }, '이나 ', { name: '남해힐링숲타운', id: 'naebi-park' }, ' 추가 추천!']
+      tip: '하루 한 권역씩 돌면 왕복 운전이 없어요. 1일차 동부(삼동·창선), 2일차 남부(상주·미조), 3일차 서부(남면·설천) 순서예요.'
     }
   ];
 
@@ -1799,7 +1807,7 @@
     return n;
   }
 
-  var state = { tab: 'list', q: '', cat: '전체', region: '전체', bg: 'all', pinId: null, sheetId: null, festivalId: null, courseTab: '1n2d', travelTab: 'air', loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, trainGuideOpen: true, trainOpen: {}, pickOpen: {} };
+  var state = { tab: 'list', q: '', cat: '전체', region: '전체', bg: 'all', pinId: null, sheetId: null, festivalId: null, courseTab: 'insta', travelTab: 'air', loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, trainGuideOpen: true, trainOpen: {}, pickOpen: {} };
 
   /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
   var LOC_KEY = 'w2g_my_loc_v1';
@@ -2595,6 +2603,7 @@
     h += '<h3 class="ct-course-title">' + esc(c.title) + '</h3>';
     h += '<p class="ct-course-lead">' + esc(c.lead) + '</p>';
     h += '<p class="ct-course-meta">장소 ' + courseStopsCount(c) + '곳 · 탭하면 관광지 상세로 이동</p>';
+    h += '<p class="ct-tue"><span class="ct-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크·원예예술촌·파독전시관·보물섬전망대·남해각·유배문학관·편백휴양림은 매주 화요일 쉬어요.</span></p>';
     var no = 0;
     c.days.forEach(function (d) {
       h += '<section class="ct-day ' + courseDayClass(d.label) + '" aria-label="' + esc(d.label) + '">';
@@ -2604,14 +2613,20 @@
       if (d.stops && d.stops.length) {
         h += '<div class="ct-stops">';
         d.stops.forEach(function (s) {
-          if (!findPlace(s.id)) return;
           no++;
           var tag = s.tag || (s.opt ? '선택' : '');
-          h += '<button type="button" class="ct-stop' + (s.opt ? ' opt' : '') + '" data-course-place="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 관광지 상세 보기">' +
-            '<span class="ct-no" aria-hidden="true">' + no + '</span>' +
-            '<span class="ct-nm">' + esc(s.name) + '</span>' +
-            (tag ? '<span class="ct-tag">' + esc(tag) + '</span>' : '') +
-            '<span class="ct-go" aria-hidden="true">›</span></button>';
+          if (s.id && findPlace(s.id)) {
+            h += '<button type="button" class="ct-stop' + (s.opt ? ' opt' : '') + '" data-course-place="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 관광지 상세 보기">' +
+              '<span class="ct-no" aria-hidden="true">' + no + '</span>' +
+              '<span class="ct-nm">' + esc(s.name) + '</span>' +
+              (tag ? '<span class="ct-tag">' + esc(tag) + '</span>' : '') +
+              '<span class="ct-go" aria-hidden="true">›</span></button>';
+          } else {
+            h += '<div class="ct-stop plain' + (s.opt ? ' opt' : '') + '">' +
+              '<span class="ct-no" aria-hidden="true">' + no + '</span>' +
+              '<span class="ct-nm">' + esc(s.name) + '</span>' +
+              (tag ? '<span class="ct-tag">' + esc(tag) + '</span>' : '') + '</div>';
+          }
         });
         h += '</div>';
       }
@@ -2620,7 +2635,8 @@
     if (c.tip) h += '<div class="ct-tip"><p class="ct-tip-h">💡 추천 팁</p><p class="ct-tip-text">' + courseRich(c.tip) + '</p></div>';
     h += '<p class="sheet-foot">운영시간·요금은 방문 전에 한 번 더 확인해 주세요.</p>';
     byId('coursePanel').innerHTML = h;
-    byId('coursePanel').setAttribute('aria-labelledby', 'courseTab' + (c.key === '1n2d' ? '1n2d' : '2n3d'));
+    var tabBtn = document.querySelector('#courseTabs .ct-tab[data-course-tab="' + c.key + '"]');
+    if (tabBtn && tabBtn.id) byId('coursePanel').setAttribute('aria-labelledby', tabBtn.id);
     Array.prototype.forEach.call(document.querySelectorAll('#courseTabs .ct-tab'), function (b) {
       var on = b.getAttribute('data-course-tab') === c.key;
       b.classList.toggle('on', on);
@@ -3762,6 +3778,18 @@
   bindEvents();
   setLocUI();
   render();
+  /* ?course=insta|sunrise|3day — 남해 한판 추천 코스에서 바로 열기 */
+  (function () {
+    var ck = '';
+    try {
+      ck = (new URLSearchParams(location.search).get('course') || '').trim();
+      if (!ck && /^#course(=|$)/.test(location.hash)) ck = decodeURIComponent(location.hash.replace(/^#course=?/, ''));
+    } catch (e) {}
+    if (ck && findCourse(ck)) {
+      state.courseTab = ck;
+      openCourse();
+    }
+  })();
 })();
 </script>
 <!-- HP_COUNTER_START pv_tour -->
