@@ -950,6 +950,10 @@
   .ct-tue > span:not(.ct-tue-ic){flex:1 1 auto; min-width:0; overflow-wrap:anywhere; word-break:keep-all}
   .ct-tue b{font-weight:900}
   .ct-tue-ic{flex:none; line-height:1.5}
+  .ct-drive{display:flex; align-items:flex-start; gap:6px; margin:8px 0 0; padding:10px 12px; border-radius:12px; background:#E8F4FF; border:1.5px solid #4A90D9; color:#0F3557; font-size:15px; font-weight:800; line-height:1.5; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere; box-sizing:border-box; min-width:0; max-width:100%}
+  .ct-drive > span:not(.ct-drive-ic){flex:1 1 auto; min-width:0; overflow-wrap:anywhere; word-break:keep-all}
+  .ct-drive b{font-weight:900}
+  .ct-drive-ic{flex:none; line-height:1.5}
   /* 금산산장 컵라면 사진 카드 */
   .ct-photo{margin:0 0 4px 37px; max-width:460px; min-width:0; box-sizing:border-box}
   .ct-photo-btn{position:relative; display:block; width:100%; min-width:0; padding:0; border:1.5px solid var(--line-strong); border-radius:14px; overflow:hidden; background:var(--card); cursor:zoom-in; -webkit-tap-highlight-color:transparent}
@@ -974,6 +978,7 @@
     .ct-tip-h{color:#D9CCFF}
     .ct-inline{background:#241D44; border-color:#9C86F0; color:#E6DCFF}
     .ct-tue{background:#3A2A06; border-color:#B88600; color:#FFE4B0}
+    .ct-drive{background:#0E2A42; border-color:#3E7FB8; color:#CFE8FF}
     .ct-day.d1{--ct-accent-soft:#2C2255; --ct-accent-ink:#DCCFFF}
     .ct-day.d2{--ct-accent-soft:#0F322B; --ct-accent-ink:#8CEBD0}
     .ct-day.d3{--ct-accent-soft:#33210F; --ct-accent-ink:#FFD9B0}
@@ -2701,6 +2706,7 @@
     h += '<p class="ct-course-lead">' + esc(c.lead) + '</p>';
     h += '<p class="ct-course-meta">장소 ' + courseStopsCount(c) + '곳 · 탭하면 관광지 상세로 이동</p>';
     h += '<p class="ct-tue"><span class="ct-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>';
+    h += '<p class="ct-drive"><span class="ct-drive-ic" aria-hidden="true">🚗</span><span><b>드라이브 꿀팁</b> — 남해 해안도로는 반시계방향으로 바깥차선을 타고 돌면 남해 바다를 가장 탁 트이게 감상할 수 있어요!</span></p>';
     var no = 0;
     c.days.forEach(function (d) {
       h += '<section class="ct-day ' + courseDayClass(d.label) + '" aria-label="' + esc(d.label) + '">';

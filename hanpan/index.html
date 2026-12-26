@@ -582,12 +582,17 @@
   .cc-tue > span:not(.cc-tue-ic) { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
   .cc-tue b { font-weight: 900; }
   .cc-tue-ic { flex: none; line-height: 1.45; }
+  .cc-drive { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0 0; padding: 9px 11px; border-radius: 12px; background: #E8F4FF; border: 1.5px solid #4A90D9; color: #0F3557; font-size: 14.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; box-sizing: border-box; min-width: 0; max-width: 100%; }
+  .cc-drive > span:not(.cc-drive-ic) { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+  .cc-drive b { font-weight: 900; }
+  .cc-drive-ic { flex: none; line-height: 1.45; }
   @media (prefers-color-scheme: dark) {
     .cc-insta   { --cc-accent: #FF8AC0; --cc-bd: #C2477F; --cc-soft: #35132A; }
     .cc-sunrise { --cc-accent: #FFB454; --cc-bd: #C97A1A; --cc-soft: #362208; }
     .cc-3day    { --cc-accent: #B79CFF; --cc-bd: #7A63CC; --cc-soft: #1E1840; }
     .cc-badge, .cc-go { color: #06141F; }
     .cc-tue { background: #3A2A06; border-color: #B88600; color: #FFE4B0; }
+    .cc-drive { background: #0E2A42; border-color: #3E7FB8; color: #CFE8FF; }
   }
 
   /* ── 오늘 날씨 (남해 기준 · 당일 예보만) ── */
@@ -2579,6 +2584,7 @@
       </a>
     </div>
     <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>
+    <p class="cc-drive"><span class="cc-drive-ic" aria-hidden="true">🚗</span><span><b>드라이브 꿀팁</b> — 남해 해안도로는 반시계방향으로 바깥차선을 타고 돌면 남해 바다를 가장 탁 트이게 감상할 수 있어요!</span></p>
   </section>
 
   <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 -->
