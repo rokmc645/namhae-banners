@@ -3689,6 +3689,7 @@
 
   var loading = false;
   var hasData = false;
+  var lastKma = null, lastOm = null, lastDay = kstDayStr(kstWallMs());
 
   function num(v) { return typeof v === 'number' && isFinite(v); }
   function r0(v) { return num(v) ? Math.round(v) : null; }
@@ -3908,9 +3909,14 @@
         source: d.source || null
       });
     }
+    /* JSON 의 날짜(todayDate) — 자정이 지나 어제 JSON 이 남아 있으면 todayStr(KST 오늘)과 다르다 */
+    var kDate = (typeof k.todayDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k.todayDate))
+      ? k.todayDate : ((daily.length && daily[0].date) ? String(daily[0].date) : null);
+    var sameDay = (!kDate || kDate === todayStr);
     var todayRow = null;
     for (j = 0; j < daily.length; j++) if (daily[j].date === todayStr) { todayRow = daily[j]; break; }
-    if (!todayRow && daily.length) todayRow = daily[0];
+    /* 오늘 행이 없을 때 daily[0] 로 대체하는 것은 JSON 이 오늘 것(sameDay)일 때만 — 어제 행을 오늘로 보여 주지 않는다 */
+    if (!todayRow && sameDay && daily.length) todayRow = daily[0];
     var n = k.now || {};
     var nowHour = new Date(nowWall).getUTCHours();
     var isDayNow = (nowHour >= 6 && nowHour < 18) ? 1 : 0;
@@ -3930,9 +3936,11 @@
     if (k.pubDateShort || midRegion || awsUsed) src += ')';
     /* 오늘 최저·최고는 weather_kma.json 의 todayMin·todayMax(오늘 하루 전체 00:00~23:59 값)를 먼저 쓴다.
        2026-12-27 회장님 지시: 저녁에 남은 시간대 예보만 계산한 '최저 1° / 최고 1°'로 깨지던 문제 수정.
-       todayMin·todayMax 가 없을 때만 daily[오늘] 행 값으로 보완한다. */
-    var kTodayMin = num(k.todayMin) ? k.todayMin : null;
-    var kTodayMax = num(k.todayMax) ? k.todayMax : null;
+       2026-12-28 회장님 지시: 자정(00:00 KST)이 지나 JSON 이 아직 어제 것이면(todayDate ≠ 오늘)
+       어제 todayMin·todayMax 를 그대로 보여 주지 않고, daily[] 에서 오늘(KST) 날짜와 일치하는 행의
+       최저·최고를 꺼내 쓴다. todayMin·todayMax 가 없을 때도 daily[오늘] 행 값으로 보완한다. */
+    var kTodayMin = (sameDay && num(k.todayMin)) ? k.todayMin : null;
+    var kTodayMax = (sameDay && num(k.todayMax)) ? k.todayMax : null;
     return {
       todayStr: todayStr,
       now: {
@@ -4142,6 +4150,7 @@
           return res.json();
         })
         .then(function (d) {
+          lastOm = d; lastKma = null;
           hasData = true;
           render(buildModelFromOm(d));
         });
@@ -4153,6 +4162,8 @@
       })
       .then(function (k) {
         if (!k || !k.hourly || !k.hourly.length || !k.daily || !k.daily.length) throw new Error('bad kma json');
+        lastKma = k; lastOm = null;
+        lastDay = kstDayStr(kstWallMs());
         hasData = true;
         render(buildModelFromKma(k));
       })
@@ -4170,6 +4181,20 @@
     });
   }
   refreshBtn.addEventListener('click', function () { load(); });
+
+  /* 자정(00:00 KST)이 지나면 — 페이지를 열어 둔 채여도 — 오늘 날짜 기준으로 다시 그린다.
+     · 어제 JSON 이 남아 있어도 buildModelFromKma 가 daily[오늘] 행으로 최저·최고를 바꿔 표시한다.
+     · 날짜가 바뀌면 즉시 재렌더(날짜·최저·최고가 바로 오늘로 전환) 후 최신 JSON 을 다시 받는다. */
+  function checkDayChange() {
+    var d = kstDayStr(kstWallMs());
+    if (d === lastDay) return;
+    lastDay = d;
+    if (lastKma) { try { render(buildModelFromKma(lastKma)); } catch (e) {} }
+    else if (lastOm) { try { render(buildModelFromOm(lastOm)); } catch (e) {} }
+    load();
+  }
+  setInterval(checkDayChange, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkDayChange(); });
 
   setDate(null);
   renderWeek(null, null);
