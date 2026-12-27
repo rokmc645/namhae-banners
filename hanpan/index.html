@@ -1087,7 +1087,7 @@
     color: var(--wx-wet-ink);
   }
   .wx-hour.wet b { color: var(--wx-wet-ink); }
-  .wx-foot .wx-nw { white-space: nowrap; }
+  .wx-foot .wx-nw { display: block; white-space: normal; text-wrap: balance; }
   .wx-foot {
     margin: 0;
     font-size: 12px;
@@ -2833,7 +2833,7 @@
       <span id="wxToggleLabel">시간대별 강수 보기</span><span class="wx-caret" aria-hidden="true">⌄</span>
     </button>
     <div class="wx-hourly" id="wxHourly" hidden></div>
-    <p class="wx-foot" id="wxFoot">해안·산지에 따라 체감·바람 차이 <span class="wx-nw" id="wxFootSrc">· 출처: 기상청</span></p>
+    <p class="wx-foot" id="wxFoot">해안·산지에 따라 체감·바람 차이 <span class="wx-nw" id="wxFootSrc">· 출처: 기상청 기준</span></p>
     <div class="wx-tide" id="wxTide" aria-label="여수 물때 · 오늘 만조·간조">
       <div class="wx-tide-head">
         <h3 class="wx-tide-title">🌊 여수 물때<span id="wxTideName"></span></h3>
@@ -3892,12 +3892,16 @@
     var past = (k.rainPast12h && num(k.rainPast12h.mm)) ? k.rainPast12h.mm : null;
     var note = '';
     if (k.rainPast12h && k.rainPast12h.obsTime) note = '기상청 AWS 남해 관측 ' + k.rainPast12h.obsTime + ' 기준 지난 12시간 강수량';
-    /* 출처 문구 — 발표시각과 중기 권역값 여부를 그대로 밝힌다 */
-    var src = '· 출처: 기상청';
+    /* 출처 문구 — 기상청 기준임을 밝히고 발표시각·중기 권역값·AWS 남해 실측 여부를 그대로 적는다 */
+    var src = '· 출처: 기상청 기준';
     if (k.pubDateShort) src += ' (' + pubText(k.pubDateShort) + ' 발표';
     var midRegion = (k.mid && k.mid.region) ? k.mid.region : null;
     if (midRegion) src += (k.pubDateShort ? ' · ' : ' (') + '중기 ' + midRegion + ' 권역';
-    if (k.pubDateShort || midRegion) src += ')';
+    var tr = k.todayRange || {};
+    var awsUsed = !!((k.obs && (num(k.obs.temp) || num(k.obs.feelsLike))) ||
+      /^aws/.test(String(tr.minSource || '')) || /^aws/.test(String(tr.maxSource || '')));
+    if (awsUsed) src += ((k.pubDateShort || midRegion) ? ' · ' : ' (') + 'AWS 남해 실측';
+    if (k.pubDateShort || midRegion || awsUsed) src += ')';
     /* 오늘 최저·최고는 weather_kma.json 의 todayMin·todayMax(오늘 하루 전체 00:00~23:59 값)를 먼저 쓴다.
        2026-12-27 회장님 지시: 저녁에 남은 시간대 예보만 계산한 '최저 1° / 최고 1°'로 깨지던 문제 수정.
        todayMin·todayMax 가 없을 때만 daily[오늘] 행 값으로 보완한다. */
