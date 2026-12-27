@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-남해 한판 — 기상청 공식 예보 수집 스크립트 (표준 라이브러리만 사용)
+남해한판 — 기상청 공식 예보 수집 스크립트 (표준 라이브러리만 사용)
 
   · 단기(1시간 단위 동네예보 RSS, 남해읍 X=77 Y=68 zone=4884025000)
         https://www.weather.go.kr/w/rss/dfs/hr1-forecast.do?zone=4884025000
@@ -533,7 +533,7 @@ def build(now=None):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     default_out = os.path.abspath(os.path.join(here, '..', 'hanpan', 'data', 'weather_kma.json'))
-    ap = argparse.ArgumentParser(description='남해 한판 기상청 공식 날씨 JSON 갱신')
+    ap = argparse.ArgumentParser(description='남해한판 기상청 공식 날씨 JSON 갱신')
     ap.add_argument('--out', default=default_out)
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
