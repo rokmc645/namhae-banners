@@ -2810,7 +2810,7 @@
       <span class="wx-cond" id="wxCond">불러오는 중…</span>
       <span class="wx-figs">
         <span class="wx-range" id="wxRange">최저 --° / 최고 --°</span>
-        <span class="wx-feel" id="wxFeel">체감 --°</span>
+        <span class="wx-feel" id="wxFeel">현재 체감 --°</span>
       </span>
     </div>
     <div class="wx-chips" id="wxChips">
@@ -3997,7 +3997,7 @@
     tempEl.textContent = deg(nowObj.temp);
     condEl.textContent = nowObj.wf || '날씨';
     rangeEl.innerHTML = '최저 <b>' + deg(m.todayMin) + '</b> / 최고 <b>' + deg(m.todayMax) + '</b>';
-    feelEl.textContent = nowObj.feels == null ? '체감 –' : '체감 ' + deg(nowObj.feels);
+    feelEl.textContent = nowObj.feels == null ? '현재 체감 –' : '현재 체감 ' + deg(nowObj.feels);
     setDate(todayStr);
     renderWeek(m.daily, todayStr);
     if (footSrcEl && m.footSrc) footSrcEl.textContent = m.footSrc;
