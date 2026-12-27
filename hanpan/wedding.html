@@ -845,6 +845,20 @@
     white-space: nowrap;
   }
   .price-src { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  /* 2026-12-27 회장님 지시: 품종 이름 기준 설명 — 보물초 평균 카드 바로 아래 굵고 또렷하게 */
+  .price-var-note {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--chip-bg);
+    border: 1.5px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: -.01em;
+    word-break: keep-all;
+  }
 
   .ws-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .ws-row {
@@ -2143,6 +2157,8 @@
       wsRows.appendChild(row);
     });
     wsBlock.appendChild(wsRows);
+    /* 2026-12-27 회장님 지시: 품종 이름 기준 설명 */
+    wsBlock.appendChild(el('p', 'price-var-note', "※ 똑같은 남해군 시금치이며, 경매장에 등록된 품종 이름 기준입니다. '남해군산 평균'은 일반·육지초 등 전체 합계이고, '보물초 평균'은 품종란에 '보물초'로 등록된 물량만 집계했습니다."));
     if (ws.note) wsBlock.appendChild(el('p', 'price-src', ws.note));
     if (d.sources && d.sources.wholesale) wsBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.wholesale));
     body.appendChild(wsBlock);
