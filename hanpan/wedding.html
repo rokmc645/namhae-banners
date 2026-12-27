@@ -505,29 +505,7 @@
   .w-row.rec dt { color: var(--st-rec-ink); }
   .w-row.rec .big { color: var(--ink); }
 
-  /* ── 결혼식 연락처 ── */
-  .tel-links { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  .tel-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15.5px;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -.01em;
-    line-height: 1.2;
-    text-decoration: none;
-    white-space: nowrap;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tel-link:active { background: var(--chip-bg); }
-  .tel-link:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  /* 2026-12-27 회장님 지시: 청첩장 연락처(tel: 링크·전화번호 행)는 표시·보관하지 않는다(영구 규칙) */
   .rec-done {
     display: inline-block;
     margin-left: 4px;
@@ -589,23 +567,7 @@
   }
   .added { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  /* ── 종료된 부고 안내 ── */
-  .closed-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 14px;
-    border-radius: 18px;
-    border: 1.5px dashed var(--closed-bd);
-    background: var(--closed-bg);
-    color: var(--closed-ink);
-    min-width: 0;
-    scroll-margin-top: 12px; /* #id 바로가기로 스크롤할 때 카드 위 여백 */
-  }
-  .closed-em { font-size: 22px; line-height: 1; flex: none; }
-  .closed-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .closed-main { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
-  .closed-sub { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  /* 2026-12-27 회장님 지시: 종료(마감·발인·본식 후) 항목은 종료 안내 카드를 만들지 않고 목록에서 완전히 제외한다(영구 규칙) */
 
   /* ── 빈 목록 ── */
   .empty {
@@ -860,13 +822,13 @@
   .price-unit {
     display: inline-block;
     margin-left: 4px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 900;
     color: var(--chip-ink);
     background: var(--chip-bg);
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 3px 9px;
     vertical-align: middle;
     white-space: nowrap;
   }
@@ -890,13 +852,21 @@
   }
   .ws-name { font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
   .ws-price {
-    font-size: clamp(20px, 5.8vw, 25px);
+    font-size: clamp(22px, 6vw, 26px);
     font-weight: 900;
     color: var(--ink);
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     letter-spacing: -.02em;
+    text-align: right;
+  }
+  .ws-perkg {
+    margin-right: 2px;
+    font-size: clamp(15px, 4.2vw, 17px);
+    font-weight: 900;
+    color: var(--sub);
+    letter-spacing: -.01em;
   }
   .ws-row.ws-bomulcho .ws-price { color: #14532D; }
   .ws-meta {
@@ -909,36 +879,50 @@
     word-break: keep-all;
   }
 
-  .garak-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .garak-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
   .garak-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    padding: 8px 2px 9px;
-    border-radius: 12px;
+    gap: 1px;
+    padding: 9px 3px 10px;
+    border-radius: 13px;
     background: var(--bg);
     border: 1.5px solid var(--line-strong);
     min-width: 0;
     text-align: center;
   }
-  .garak-cell.g-teuk { background: #EEF8EC; border-color: #2E7D32; }
-  .garak-grade { font-size: 15px; font-weight: 900; color: var(--sub); line-height: 1.2; }
+  .garak-cell.g-teuk { background: #EEF8EC; border-color: #2E7D32; border-width: 2px; }
+  .garak-grade { font-size: 17px; font-weight: 900; color: var(--sub); line-height: 1.2; }
   .garak-price {
-    font-size: clamp(15.5px, 4.3vw, 19px);
+    font-size: clamp(24px, 6.5vw, 26px);
     font-weight: 900;
     color: var(--ink);
-    line-height: 1.15;
+    line-height: 1.12;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    letter-spacing: -.03em;
+    letter-spacing: -.035em;
   }
   .garak-cell.g-teuk .garak-price { color: #14532D; }
-  .garak-won { font-size: 12.5px; font-weight: 900; color: var(--sub); line-height: 1.2; }
-  @media (max-width: 480px) {
-    .garak-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .garak-grade { font-size: 16px; }
-    .garak-price { font-size: clamp(20px, 5.8vw, 24px); }
+  .garak-unit { font-size: 14px; font-weight: 900; color: var(--sub); line-height: 1.25; white-space: nowrap; }
+  .garak-perkg {
+    margin-top: 2px;
+    padding: 1px 6px 2px;
+    border-radius: 8px;
+    background: rgba(20, 83, 45, .08);
+    font-size: clamp(18px, 5vw, 21px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+  }
+  .garak-perkg-label { font-weight: 900; }
+  .garak-cell.g-teuk .garak-perkg { color: #14532D; }
+  @media (min-width: 600px) {
+    .garak-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .garak-perkg { padding: 1px 4px 2px; font-size: 17px; }
   }
   @media (prefers-color-scheme: dark) {
     .price-card { border-color: #2E6B47; }
@@ -946,6 +930,8 @@
     .ws-row.ws-bomulcho .ws-price { color: #C6F6D5; }
     .garak-cell.g-teuk { background: #123322; border-color: #4CAF6A; }
     .garak-cell.g-teuk .garak-price { color: #C6F6D5; }
+    .garak-perkg { background: rgba(198, 246, 213, .10); }
+    .garak-cell.g-teuk .garak-perkg { color: #C6F6D5; }
   }
 
   .mart-stores { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -1060,9 +1046,6 @@
     word-break: keep-all;
   }
   .jobs-form p { margin: 0; font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
-  @media (max-width: 370px) {
-    .ws-price { font-size: 20px; }
-  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1196,7 +1179,7 @@
   <footer>남해한판 · 남해 관광·맛집·숙소·교통·우리동네 소식 한 번에</footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해한판","added_at":"2026-12-25"},{"id":"obit-redacted-02","kind":"obituary","redacted":true,"source":"남해한판","added_at":"2026-12-26"},{"id":"event-20261226-morinnae-market","kind":"special","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로 옆 마을창고 마당","event_address":"남해대로2363번길 5","description":"어묵·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"오늘(12/26)은 추위로 인해 창고 안에서 진행합니다. · 매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_date":"2026-12-26","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[{"name":"심수남","tel":"010-3845-6333"},{"name":"강정혜","tel":"010-3870-5281"}],"source":"카톡 제보","added_at":"2026-12-26"}]</script>
+<script id="weddingData" type="application/json">[{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_date":"2026-12-26","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[],"source":"카톡 제보","added_at":"2026-12-26"}]</script>
 <script>
 (function () {
   'use strict';
@@ -1204,10 +1187,7 @@
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var KIND_LABEL = { wedding: '결혼·피로연', event: '연합회·체육행사', special: '특별행사', obituary: '조사(부고)' };
   var KIND_ICON = { wedding: '💍', event: '🎉', special: '🎪', obituary: '🕯️' };
-  var CLOSING_MAIN = '고인의 명복을 빕니다.';
-  var CLOSING_SUB = '발인이 마무리되어 부고 안내를 종료합니다.';
-  var WEDDING_CLOSING_MAIN = '예식이 마무리되어 안내를 종료합니다.';
-  var EVENT_CLOSING_MAIN = '행사가 마무리되어 안내를 종료합니다.';
+  /* 2026-12-27 회장님 지시: 마감·발인·본식이 끝난 소식은 '종료 안내 카드'를 남기지 않고 목록에서 완전히 내린다(영구 규칙) */
 
   var RAW = [];
   try {
@@ -1329,13 +1309,13 @@
   }
 
   /* 오늘 날짜 기준 상태
-     - wedding: 예정 예식 / 피로연 임박 / closed(본식 날짜·시각 KST 지나면 → 종료 카드. 피로연이 먼저 끝나도 본식 기준)
-     - event: 행사 예정(D-n) / 행사 진행 중(기간 행사) / closed(행사 날짜·시각 또는 event_end_at KST 지나면 → 종료 카드)
+     - wedding: 예정 예식 / 피로연 임박 / closed(본식 날짜·시각 KST 지나면 → 목록에서 내림. 피로연이 먼저 끝나도 본식 기준)
+     - event: 행사 예정(D-n) / 행사 진행 중(기간 행사) / closed(행사 날짜·시각 또는 event_end_at KST 지나면 → 목록에서 내림)
        ※ pinned_top: true 인 행사는 종료 시각(event_end_at·event_time)을 무시하고 늘 열린 상태(행사 예정 → 행사 진행 중)로 남는다
-     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 종료 카드)
+     - obituary: 조사(부고)(발인 D-n · 오늘 발인) / closed(발인 후 → 목록에서 내림)
      ※ 등록·공개 기준: 피로연이 있으면 피로연 15일 전, 없으면 본식·행사 15일 전에 올린다(운영 기준). */
   function statusOf(w, today) {
-    /* 발인 후 개인정보를 모두 지우고 redacted: true만 남긴 종료 기록은 날짜와 무관하게 종료 카드 */
+    /* 발인 후 개인정보를 모두 지우고 redacted: true만 남긴 종료 기록은 날짜와 무관하게 closed(목록 제외) */
     if (w.redacted === true) {
       return { key: 'closed', label: w.kind === 'obituary' ? '부고 안내 종료' : '안내 종료', dday: '' };
     }
@@ -1344,7 +1324,7 @@
       var endAt = parseKstIsoMs(w.event_end_at);
       var pinnedTop = w.pinned_top === true;
       if (endAt !== null) {
-        /* 기간 행사: 종료 판정 시각(event_end_at, KST) 전까지는 진행 중, 그 시각이 지나면 종료 카드
+        /* 기간 행사: 종료 판정 시각(event_end_at, KST) 전까지는 진행 중, 그 시각이 지나면 closed(목록 제외)
            pinned_top: true 는 종료 시각을 무시하고 늘 열린 상태로 둔다(다음 회차로 교체될 때까지) */
         var endDate = w.event_end_at.slice(0, 10);
         if (!pinnedTop) {
@@ -1364,7 +1344,7 @@
       if (de === null) return { key: 'upcoming', label: '행사 예정', dday: '' };
       if (!pinnedTop) {
         if (de < 0) return { key: 'closed', label: '행사 안내 종료', dday: '' };
-        /* 행사 당일에는 행사 시각(예: 10:00 · 10시 30분)이 지나면 바로 종료 카드로 전환 */
+        /* 행사 당일에는 행사 시각(예: 10:00 · 10시 30분)이 지나면 바로 closed(목록 제외) */
         if (de === 0 && today === TODAY) {
           var em = parseTimeMinutes(w.event_time);
           if (em !== null && NOW_MIN >= em) return { key: 'closed', label: '행사 안내 종료', dday: '' };
@@ -1378,7 +1358,7 @@
       var df = f ? daysBetween(today, f) : null;
       if (df === null) return { key: 'obit', label: '조사(부고)', dday: '' };
       if (df < 0) return { key: 'closed', label: '부고 안내 종료', dday: '' };
-      /* 발인일에는 발인 시각(예: 07시 50분)이 지나면 바로 종료 카드로 전환 */
+      /* 발인일에는 발인 시각(예: 07시 50분)이 지나면 바로 closed(목록 제외) */
       if (df === 0 && today === TODAY) {
         var fm = parseTimeMinutes(w.funeral_time);
         if (fm !== null && NOW_MIN >= fm) return { key: 'closed', label: '부고 안내 종료', dday: '' };
@@ -1391,7 +1371,7 @@
     /* 종료 기준은 결혼식(본식) 날짜·시각(KST). 피로연이 먼저 끝나더라도 본식 기준 */
     var baseDate = c || r;
     if (!baseDate) return { key: 'closed', label: '예식 안내 종료', dday: '' };
-    /* event_at(예: 본식 시각 +2시간, KST ISO)이 있으면 그 시각이 지날 때까지 연락처 안내를 유지하고 이후 종료 카드로 전환 */
+    /* event_at(예: 본식 시각 +2시간, KST ISO)이 있으면 그 시각까지 게시하고 이후 closed(목록 제외) */
     var eventAtMs = parseKstIsoMs(w.event_at);
     if (eventAtMs !== null) {
       var eventAtDate = w.event_at.slice(0, 10);
@@ -1456,8 +1436,9 @@
   var state = { filter: 'all', q: '' };
   var TODAY = todayKST();
   var NOW_MIN = nowMinutesKST();
-  /* 마감 시각이 지난 특별행사(주말장터 등)는 목록·건수에서 자동으로 내린다 (2026-12-26 회장님 지시) */
-  RAW = RAW.filter(function (w) { return !isExpiredSpecial(w); });
+  /* 마감 시각이 지난 특별행사(주말장터 등)는 목록·건수에서 자동으로 내린다 (2026-12-26 회장님 지시)
+     · 2026-12-27 회장님 지시: 본식·발인·행사가 끝난 항목은 종료 안내 카드 없이 목록·검색·건수에서 완전히 제외한다 */
+  RAW = RAW.filter(function (w) { return !isExpiredSpecial(w) && statusOf(w, TODAY).key !== 'closed'; });
   var listEl = document.getElementById('list');
   var chipsEl = document.getElementById('chips');
   var qEl = document.getElementById('q');
@@ -1517,7 +1498,7 @@
   }
 
   function buildCard(w, st, today) {
-    if (st.key === 'closed') return buildClosedCard(w);
+    if (st.key === 'closed') return null; /* 종료된 항목은 카드 자체를 만들지 않는다 (2026-12-27 회장님 지시) */
     var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
     var art = el('article', 'w-card ' + kindCls + ' st-' + st.key);
     art.setAttribute('data-id', w.id || '');
@@ -1629,26 +1610,7 @@
         }
         if (w.reception_venue) rd.appendChild(el('span', 'venue', w.reception_venue));
       }
-      /* 연락처(tel: 바로 전화) — 결혼식 한정 공개 */
-      /* 2026-12-25 회장님 지시(상시 규칙): 연락처는 항상 번호 앞에 성함(부모님 이름 등)을 붙여 표기 */
-      var cts = Array.isArray(w.contacts) ? w.contacts.map(function (x) {
-        if (typeof x === 'string' && /^01[016789]-\d{3,4}-\d{4}$/.test(x)) return { name: '', tel: x };
-        if (x && typeof x.tel === 'string' && /^01[016789]-\d{3,4}-\d{4}$/.test(x.tel)) {
-          return { name: typeof x.name === 'string' ? x.name.trim() : '', tel: x.tel };
-        }
-        return null;
-      }).filter(function (x) { return !!x; }) : [];
-      if (cts.length) {
-        var ctD = rowW('연락처');
-        var tl = el('div', 'tel-links');
-        cts.forEach(function (c) {
-          var ta = el('a', 'tel-link', '📞 ' + (c.name ? c.name + ' ' : '') + c.tel);
-          ta.href = 'tel:' + c.tel.replace(/[^0-9]/g, '');
-          ta.setAttribute('aria-label', (c.name ? c.name + ' ' : '') + c.tel + ' 바로 전화');
-          tl.appendChild(ta);
-        });
-        ctD.appendChild(tl);
-      }
+      /* 2026-12-27 회장님 지시: 청첩장 연락처(tel: 링크·전화번호 행)는 표시·보관하지 않는다(영구 규칙) */
       /* 2026-12-26 회장님 지시: 안내 박스는 두지 않는다(영구 규칙) */
       var url = String(w.invitation_url || '').trim();
       if (/^https:\/\//i.test(url)) {
@@ -1660,24 +1622,6 @@
       }
     }
     addFoot(art, w);
-    return art;
-  }
-
-  /* 조사(부고)는 발인이 끝나면 명복 인사 카드만, 결혼·피로연은 본식이, 연합회·체육행사는 행사가 끝나면 종료 안내 카드만 남긴다 */
-  function buildClosedCard(w) {
-    var kind = (w && w.kind === 'wedding') ? 'wedding' : ((w && w.kind === 'event') ? 'event' : ((w && w.kind === 'special') ? 'special' : 'obituary'));
-    var emoji = kind === 'wedding' ? '💍' : (kind === 'event' ? '🎉' : (kind === 'special' ? '🎪' : '🕯️'));
-    var main = kind === 'wedding' ? WEDDING_CLOSING_MAIN : ((kind === 'event' || kind === 'special') ? EVENT_CLOSING_MAIN : CLOSING_MAIN);
-    var art = el('article', 'closed-card');
-    art.setAttribute('data-id', (w && w.id) || '');
-    if (w && w.id) art.setAttribute('id', w.id); /* 바로가기 링크(#id)용 */
-    art.setAttribute('data-kind', kind);
-    art.setAttribute('data-status', 'closed');
-    art.appendChild(el('span', 'closed-em', emoji));
-    var body = el('div', 'closed-body');
-    body.appendChild(el('p', 'closed-main', main));
-    if (kind === 'obituary') body.appendChild(el('p', 'closed-sub', CLOSING_SUB));
-    art.appendChild(body);
     return art;
   }
 
@@ -1718,7 +1662,7 @@
     return w.kind === state.filter;
   }
   function haystack(w, st) {
-    if (st.key === 'closed') return ''; /* 종료된 부고·예식 안내는 검색에도 남기지 않는다 */
+    if (st.key === 'closed') return ''; /* 종료된 항목은 검색에도 남기지 않는다 */
     return [w.kind, KIND_LABEL[w.kind] || '', w.region, w.title, w.groom_name, w.groom_parents, w.bride_name, w.bride_parents,
       w.ceremony_venue, w.ceremony_address, w.ceremony_note, w.reception_venue,
       w.event_venue, w.event_address, w.host, w.description, w.note,
@@ -1739,10 +1683,14 @@
     var sorted = sortItems(RAW, TODAY);
     var shown = sorted.filter(function (w) {
       var st = statusOf(w, TODAY);
+      if (st.key === 'closed') return false; /* 종료 안내 카드는 만들지 않고 완전히 제외 */
       return matchesFilter(w, st) && matchesQuery(w, st);
     });
 
-    shown.forEach(function (w) { listEl.appendChild(buildCard(w, statusOf(w, TODAY), TODAY)); });
+    shown.forEach(function (w) {
+      var card = buildCard(w, statusOf(w, TODAY), TODAY);
+      if (card) listEl.appendChild(card);
+    });
 
     var isFiltered = state.filter !== 'all' || state.q.trim() !== '';
     emptyAll.hidden = !(RAW.length === 0);
@@ -1842,10 +1790,7 @@
     sortItems: sortItems,
     headlineOf: headlineOf,
     hasReception: hasReception,
-    count: RAW.length,
-    closing: CLOSING_MAIN + ' ' + CLOSING_SUB,
-    weddingClosing: WEDDING_CLOSING_MAIN,
-    eventClosing: EVENT_CLOSING_MAIN
+    count: RAW.length
   };
 })();
 </script>
@@ -1888,7 +1833,11 @@
     (ws.rows || []).forEach(function (r) {
       var row = el('div', 'ws-row' + (r.key === 'bomulcho' ? ' ws-bomulcho' : ''));
       row.appendChild(el('span', 'ws-name', r.label || ''));
-      row.appendChild(el('span', 'ws-price', fmt(r.avg_per_kg) + '원/kg'));
+      /* 1kg당 가격 — '1kg당' 단위와 금액을 함께 크고 굵게 (2026-12-27 회장님 지시) */
+      var wPrice = el('span', 'ws-price');
+      wPrice.appendChild(el('span', 'ws-perkg', '1kg당 '));
+      wPrice.appendChild(document.createTextNode(fmt(r.avg_per_kg) + '원'));
+      row.appendChild(wPrice);
       row.appendChild(el('span', 'ws-meta', fmt(r.count) + '건 · ' + tonsText(r.volume_tons)));
       wsRows.appendChild(row);
     });
@@ -1904,16 +1853,29 @@
     gH.appendChild(el('span', 'price-unit', g.spec || '8kg 상자'));
     gBlock.appendChild(gH);
     var grid = el('div', 'garak-grid');
+    /* 2026-12-27 회장님 지시: 8kg 상자 가격·'8kg 상자' 단위·등급별 1kg당 환산가를 크고 굵게 */
+    var boxSpec = g.spec || '8kg 상자';
+    var boxKgMatch = /(\d+(?:\.\d+)?)\s*kg/i.exec(boxSpec);
+    var boxKg = boxKgMatch ? parseFloat(boxKgMatch[1]) : 8;
     (g.grades || []).forEach(function (x) {
       var cell = el('div', 'garak-cell' + (x.grade === '특' ? ' g-teuk' : ''));
       cell.appendChild(el('span', 'garak-grade', x.grade || ''));
       cell.appendChild(el('span', 'garak-price', fmt(x.price) + '원'));
+      cell.appendChild(el('span', 'garak-unit', boxSpec));
+      var perKg = (x.grade === '특' && typeof g.teuk_per_kg === 'number')
+        ? g.teuk_per_kg
+        : ((typeof x.price === 'number' && boxKg > 0) ? Math.round(x.price / boxKg) : null);
+      if (typeof perKg === 'number') {
+        var pk = el('span', 'garak-perkg');
+        pk.appendChild(el('span', 'garak-perkg-label', '1kg당 '));
+        pk.appendChild(document.createTextNode(fmt(perKg) + '원'));
+        cell.appendChild(pk);
+      }
       grid.appendChild(cell);
     });
     gBlock.appendChild(grid);
     var gFoot = [];
     if (g.date_text) gFoot.push('기준일 ' + g.date_text);
-    if (typeof g.teuk_per_kg === 'number') gFoot.push('특 1kg 환산 ' + fmt(g.teuk_per_kg) + '원');
     if (g.note) gFoot.push(g.note);
     if (gFoot.length) gBlock.appendChild(el('p', 'price-src', gFoot.join(' · ')));
     if (d.sources && d.sources.garak) gBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.garak));
