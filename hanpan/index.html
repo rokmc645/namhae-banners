@@ -605,11 +605,13 @@
   }
   .bc-v b { font-size: 28px; font-weight: 900; letter-spacing: -.03em; }
   .bc-v small { font-size: 15px; font-weight: 900; }
-  .bc-grades { display: flex; flex-direction: column; gap: 1px; }
+  .bc-grades { display: flex; flex-direction: column; gap: 3px; }
   .bc-grade {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: start;
     align-items: baseline;
-    gap: 4px;
+    column-gap: 4px;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
@@ -633,6 +635,26 @@
   .bc-grade.bc-teuk em { background: #C23500; border-color: #C23500; color: #FFFFFF; }
   .bc-grade b { font-size: 21px; font-weight: 900; letter-spacing: -.02em; color: var(--bc-num); }
   .bc-grade small { font-size: 13.5px; font-weight: 800; color: var(--bc-chip-ink); }
+  /* 8kg 상자 가격 바로 아래 1kg 환산값 (2026-12-27 · 위 숫자와 같은 줄에 맞춤) */
+  .bc-kg {
+    grid-column: 2 / 4;
+    justify-self: start;
+    display: inline-flex;
+    align-items: baseline;
+    margin: 2px 0 1px;
+    padding: 1px 7px 2px;
+    border-radius: 8px;
+    background: var(--bc-chip);
+    border: 1px solid var(--bc-chip-bd);
+    color: var(--bc-chip-ink);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bc-kg[hidden] { display: none; }
   .bc-foot {
     display: flex;
     align-items: center;
@@ -2737,7 +2759,7 @@
   </header>
 
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
-  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 대전 경매장 1kg 평균. 누르면 보물초 시세로 이동">
+  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 1kg 환산값, 대전 경매장 1kg 평균. 누르면 보물초 시세로 이동">
     <div class="bc-head">
       <h2 class="bc-title">🥬 오늘 보물초(남해 시금치) 시세</h2>
     </div>
@@ -2745,8 +2767,8 @@
       <div class="bc-fig bc-fig-garak">
         <span class="bc-k">서울 가락동 (8kg 상자)</span>
         <span class="bc-grades">
-          <span class="bc-grade bc-teuk"><em>특</em><b id="bcTeuk">–</b><small>원</small></span>
-          <span class="bc-grade"><em>상</em><b id="bcSang">–</b><small>원</small></span>
+          <span class="bc-grade bc-teuk"><em>특</em><b id="bcTeuk">–</b><small>원</small><span class="bc-kg" id="bcTeukKg">1kg –</span></span>
+          <span class="bc-grade"><em>상</em><b id="bcSang">–</b><small>원</small><span class="bc-kg" id="bcSangKg">1kg –</span></span>
         </span>
       </div>
       <div class="bc-fig bc-fig-daejeon">
@@ -4219,6 +4241,8 @@
   var figsEl = document.getElementById('bcFigs'),
       teukEl = document.getElementById('bcTeuk'),
       sangEl = document.getElementById('bcSang'),
+      teukKgEl = document.getElementById('bcTeukKg'),
+      sangKgEl = document.getElementById('bcSangKg'),
       djNameEl = document.getElementById('bcDaejeonName'),
       djAvgEl = document.getElementById('bcDaejeonAvg'),
       dateEl = document.getElementById('bcDate'),
@@ -4263,6 +4287,15 @@
       if (tv == null && sv == null && dv == null) { fail(); return; }
       teukEl.textContent = tv == null ? '–' : tv;
       sangEl.textContent = sv == null ? '–' : sv;
+      /* 8kg 상자 가격 → 1kg 환산값 자동 계산 (상자 중량은 spec에서 읽고, 없으면 8kg) */
+      var gSpec = (d && d.garak_bomulcho && d.garak_bomulcho.spec) || '';
+      var boxKgM = /(\d+(?:\.\d+)?)\s*kg/i.exec(gSpec);
+      var boxKg = boxKgM ? parseFloat(boxKgM[1]) : 8;
+      if (!(boxKg > 0)) boxKg = 8;
+      var tkv = (teuk && typeof teuk.price === 'number' && isFinite(teuk.price)) ? fmt(Math.round(teuk.price / boxKg)) : null;
+      var skv = (sang && typeof sang.price === 'number' && isFinite(sang.price)) ? fmt(Math.round(sang.price / boxKg)) : null;
+      if (teukKgEl) teukKgEl.textContent = tkv == null ? '1kg –' : ('1kg ' + tkv + '원');
+      if (sangKgEl) sangKgEl.textContent = skv == null ? '1kg –' : ('1kg ' + skv + '원');
       if (djNameEl) {
         var nm = djBest ? String(djBest.market || djBest.label || '') : '';
         if (nm) {
