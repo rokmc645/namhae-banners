@@ -514,9 +514,21 @@
   .bg-sheet-metrics{margin-top:12px}
 
   /* ── 2026-12-27 첫 화면 상단 배너 → 컴팩트 가로 스와이프 1줄 (검색창을 첫 화면으로 끌어올림) ── */
-  .banner-strip{display:flex; align-items:stretch; gap:8px; margin:10px -16px 0; padding:0 16px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity}
+  .banner-strip-wrap{position:relative; margin:10px -16px 0}
+  body:not([data-tab="list"]) .banner-strip-wrap{display:none}
+  .banner-strip{display:flex; align-items:stretch; gap:8px; margin:0; padding:0 16px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-left:16px}
   .banner-strip::-webkit-scrollbar{display:none}
   body:not([data-tab="list"]) .banner-strip{display:none}
+  /* 옆으로 밀기 화살표 안내 — 오른쪽 가장자리 페이드 + 고대비 칩, 밀면 사라짐(2026-12-27) */
+  .strip-hint{position:absolute; top:0; right:0; height:74px; display:flex; align-items:center; padding:0 7px 0 40px; margin:0; border:0; border-radius:14px; background:linear-gradient(to right, transparent 0%, var(--bg) 46%, var(--bg) 100%); color:inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; z-index:3; opacity:1; visibility:visible; transition:opacity .28s ease, visibility .28s ease; touch-action:manipulation}
+  .strip-hint.is-hidden{opacity:0; visibility:hidden; pointer-events:none}
+  .strip-hint:focus-visible{outline:3px solid var(--brand); outline-offset:-1px}
+  .strip-hint-pill{display:inline-flex; align-items:center; gap:3px; height:34px; padding:0 9px 0 12px; border-radius:999px; background:#0B6EA8; border:2px solid #FFFFFF; color:#FFFFFF; font-size:14px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap; box-shadow:0 3px 10px rgba(0,34,56,.30)}
+  .strip-hint-chev{display:inline-block; font-style:normal; font-size:21px; font-weight:900; line-height:1; margin-top:-2px; animation:stripNudge 1.25s ease-in-out infinite}
+  @keyframes stripNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+  @media (prefers-reduced-motion: reduce){ .strip-hint-chev{animation:none} }
+  @media (max-width: 380px){ .strip-hint{padding-left:30px} .strip-hint-pill{font-size:13px; height:32px; padding:0 8px 0 10px} }
+  @media (prefers-color-scheme: dark){ .strip-hint-pill{background:#5EC5F5; border-color:#0C141A; color:#062330} }
   .banner-strip > section{flex:0 0 auto; width:232px; margin-top:0 !important; scroll-snap-align:start}
   .banner-strip .festb-wrap{display:contents}
   body:not([data-tab="list"]) .banner-strip .festb-wrap{display:none}
@@ -612,9 +624,6 @@
   /* ── 첫 화면 축제 코너 배너 ── */
   .festb-wrap{margin-top:8px; display:flex; flex-direction:column; gap:8px}
   body:not([data-tab="list"]) .festb-wrap{display:none}
-  .festb.festb-green{border-color:#14532D; background:linear-gradient(135deg, #14532D 0%, #166534 55%, #15803D 100%)}
-  .festb.festb-green:focus-visible{outline-color:#22C55E}
-  .festb.festb-green .festb-more{color:#14532D}
   .festb{display:flex; align-items:center; gap:9px; width:100%; min-width:0; min-height:60px; padding:3px 10px; border-radius:16px; border:1.5px solid #C2410C; background:linear-gradient(135deg, #8A2B08 0%, #B03A0B 55%, #C2410C 100%); box-shadow:var(--shadow); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s}
   .festb:active{transform:scale(.99)}
   .festb:focus-visible{outline:3px solid #EA580C; outline-offset:2px}
@@ -1241,7 +1250,8 @@
     <p class="hero-credit">사진: Google Maps</p>
   </section>
 
-  <!-- 2026-12-27: 상단 배너 5종을 컴팩트 가로 스와이프 1줄로 압축 -->
+  <!-- 2026-12-27: 상단 배너 5종을 컴팩트 가로 스와이프 1줄로 압축 (종료된 축제는 제외) -->
+  <div class="banner-strip-wrap" id="bannerStripWrap">
   <div class="banner-strip" id="bannerStrip" role="group" aria-label="빠른 안내 — 옆으로 넘겨 보기">
   <section class="road-wrap" id="roadWrap" aria-label="대한민국 관광도로 2호 남해 다랭이바닷길">
     <button type="button" class="road-banner" data-open="road-daraengi" aria-label="대한민국 관광도로 2호 남해 다랭이바닷길 37km 10대 명소 자세히 보기">
@@ -1294,15 +1304,9 @@
       </span>
       <span class="festb-more" aria-hidden="true">일정 ›</span>
     </button>
-    <button type="button" class="festb festb-green" id="festivalBannerBomul" data-festival-open="bomulcho-2026" aria-haspopup="dialog" aria-label="축제 — 제3회 남해 보물초 시금치축제 (2026.12.18(금) ~ 12.19(토), 종료) 일정 보기">
-      <span class="festb-tagbox" aria-hidden="true"><span class="festb-emoji">🥬</span><span class="festb-tag">축제</span></span>
-      <span class="festb-main">
-        <span class="festb-title">제3회 남해 보물초 시금치축제</span>
-        <span class="festb-date">2026.12.18~19 · 종료</span>
-      </span>
-      <span class="festb-more" aria-hidden="true">일정 ›</span>
-    </button>
   </section>
+  </div>
+  <button type="button" class="strip-hint" id="stripHint" aria-label="옆으로 밀기 — 다음 안내 보기"><span class="strip-hint-pill">옆으로 밀기<i class="strip-hint-chev" aria-hidden="true">›</i></span></button>
   </div>
 
   <section class="filters" id="filters" aria-label="검색과 필터">
@@ -1723,52 +1727,6 @@
       placeId: 'sangju-eunmorae',
       placeLabel: '상주은모래비치 장소 보기'
     },
-    {
-      id: 'bomulcho-2026',
-      label: '🎉 축제',
-      title: '제3회 남해 보물초 시금치축제',
-      status: '2026년 제3회 종료',
-      period: '2026. 12. 18(금) ~ 12. 19(토)',
-      region: '이동면',
-      poster: '',
-      posterAlt: '',
-      intro: '남해의 대표 겨울 채소 보물초를 주제로 매년 12월 이동면 일원에서 열리는 겨울 축제예요. 5분 안에 시금치를 한 묶음 300g씩 맞춰 묶는 보물초 묶음 명인전, 8m 초대형 보물초 김밥 나누기, 보물초 토크쇼와 공연·장터·체험 부스가 함께 펼쳐집니다.',
-      info: [
-        ['기간', '2026. 12. 18(금) ~ 12. 19(토) (제3회 · 종료)'],
-        ['장소', '18일 전야제 이동면행정복지센터 주차장 일원 / 19일 본행사 동남해농협 농산물집하장'],
-        ['추진·참여', '남해보물초시금치축제추진위원회(이민식 위원장) · 동남해농협(이은영 조합장) · 이동면·상주면 주민자치회 · 이동면새마을부녀회 · 이동초 댄스부 · 국립창원대 남해캠퍼스 학생 등'],
-        ['출처', '남해군 보도자료']
-      ],
-      days: [
-        {
-          date: '2026.12.18(금) 전야제',
-          place: '이동면행정복지센터 주차장 일원',
-          rows: [
-            { part: '전야제', time: '', what: '낭만포차 · 버스킹 공연' },
-            { part: '전야제', time: '', what: '남해바래길 야간 걷기행사' },
-            { part: '전야제', time: '', what: '보물초 달빛 장터 — 소포장 시금치 · 지역 농특산물 판매' }
-          ]
-        },
-        {
-          date: '2026.12.19(토) 본행사',
-          place: '동남해농협 농산물집하장',
-          rows: [
-            { part: '경연', time: '', what: '보물초 묶음 명인전 — 5분 안에 시금치를 한 묶음 300g씩 맞춰 묶기' },
-            { part: '개막식', time: '', what: '8m 초대형 보물초 김밥 나누기' },
-            { part: '토크쇼', time: '', what: '보물초 토크쇼 — 재배 농업인 · 귀농인 · 남해군 농업기술센터 관계자' },
-            { part: '무대', time: '', what: '뽀빠이 선발대회 · 보물초 시니어 런웨이 · 낭만콘서트 5080' },
-            { part: '홍보관', time: '', what: '보물초 홍보관 — 시금치 할인 판매' },
-            { part: '체험', time: '', what: '보물초 요리 · 전통연 만들기 체험 부스' },
-            { part: '참여', time: '', what: '이동면·상주면 주민자치회 · 이동초 댄스부 · 이동면새마을부녀회 · 국립창원대 남해캠퍼스 학생 등' }
-          ]
-        }
-      ],
-      extrasTitle: '',
-      extras: [],
-      note: '※ 2026년 제3회는 12월 18~19일 이동면 일원에서 열렸습니다. 매년 12월 개최',
-      placeId: '',
-      placeLabel: ''
-    }
   ];
 
   /* ── 추천 여행 코스 3선 (코스·순서를 바꾸려면 COURSES만 수정 — stops의 id는 places.json의 관광지 id, id가 없으면 글로만 표시) ── */
@@ -3940,6 +3898,39 @@
     if (pin) { e.preventDefault(); selectPin(pin.getAttribute('data-pin')); return; }
   }
 
+  /* ── 상단 슬라이딩 배너: '옆으로 밀기' 화살표 안내 (스크롤 필요 없으면 숨김 · 한 번 밀면 사라짐) ── */
+  function initBannerStripHint() {
+    var strip = byId('bannerStrip');
+    var hint = byId('stripHint');
+    if (!strip || !hint) return;
+    var swiped = false;
+    function apply() {
+      var visible = strip.clientWidth > 0;
+      var need = visible && (strip.scrollWidth > strip.clientWidth + 4) && !swiped;
+      hint.classList.toggle('is-hidden', !need);
+      hint.setAttribute('aria-hidden', need ? 'false' : 'true');
+      hint.tabIndex = need ? 0 : -1;
+    }
+    strip.addEventListener('scroll', function () {
+      if (strip.scrollLeft > 12) swiped = true;
+      apply();
+    }, { passive: true });
+    hint.addEventListener('click', function () {
+      var first = strip.firstElementChild;
+      var step = first ? Math.round(first.getBoundingClientRect().width) + 8 : 240;
+      swiped = true;
+      apply();
+      try { strip.scrollBy({ left: step, behavior: 'smooth' }); }
+      catch (e) { strip.scrollLeft += step; }
+    });
+    window.addEventListener('resize', apply);
+    window.addEventListener('orientationchange', apply);
+    if (typeof ResizeObserver !== 'undefined') { try { new ResizeObserver(apply).observe(strip); } catch (e0) {} }
+    apply();
+    requestAnimationFrame(apply);
+    setTimeout(apply, 350);
+  }
+
   function bindEvents() {
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onDocKey);
@@ -3965,6 +3956,7 @@
       try { inp.focus(); } catch (e) {}
       renderBus();
     });
+    initBannerStripHint();
   }
 
   /* ?cat=youth|#cat=youth — 남해한판 메인 '청춘존 · 인생샷 18곳' 직결 필터 선택 */
