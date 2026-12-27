@@ -486,10 +486,9 @@ def build(now=None, prev=None):
     if fc is None:
         fc = hourly[-1]
 
-    # 오늘 일예보(최저/최고)
+    # 오늘 일예보(최저/최고) — 오늘 날짜 행이 없으면(매일 23:00 발표분은 내일부터 시작) None 그대로 둔다.
+    # 내일 행(short['daily'][0])으로 대체하면 내일 최고/최저가 오늘 todayMin·todayMax 로 섞인다.
     today_short = next((d for d in short['daily'] if d['date'] == today_str), None)
-    if today_short is None and short['daily']:
-        today_short = short['daily'][0]
 
     # ── 오늘 하루 전체(00:00~23:59 KST) 최저·최고 ──────────────────────────────
     #  2026-12-27 회장님 지시: 저녁이 되면 단기예보의 '남은 시간대'만으로 오늘 최저·최고를 계산해
