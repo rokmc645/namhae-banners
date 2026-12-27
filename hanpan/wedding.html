@@ -895,6 +895,12 @@
     letter-spacing: -.01em;
   }
   .ws-row.ws-bomulcho .ws-price { color: #14532D; }
+  /* 2026-12-27 회장님 지시: 일반·육지초가 섞인 전체 평균 행을 빼고 남해군산 보물초 평균 1행만 남아, 이 한 줄을 더 큼직하게 보여 준다 */
+  .ws-rows.ws-single .ws-row { padding: 13px 14px; gap: 4px 10px; border-width: 2px; }
+  .ws-rows.ws-single .ws-name { font-size: 18px; }
+  .ws-rows.ws-single .ws-price { font-size: clamp(28px, 8vw, 34px); }
+  .ws-rows.ws-single .ws-perkg { font-size: clamp(16px, 4.6vw, 19px); }
+  .ws-rows.ws-single .ws-meta { font-size: 15.5px; }
   .ws-meta {
     grid-column: 1 / -1;
     font-size: 14px;
@@ -2134,6 +2140,7 @@
     wsH.appendChild(el('span', 'price-unit', ws.unit_price || '1kg 평균'));
     wsBlock.appendChild(wsH);
     var wsRows = el('div', 'ws-rows');
+    if ((ws.rows || []).length === 1) wsRows.className = 'ws-rows ws-single';
     (ws.rows || []).forEach(function (r) {
       var row = el('div', 'ws-row' + (r.key === 'bomulcho' ? ' ws-bomulcho' : ''));
       row.appendChild(el('span', 'ws-name', r.label || ''));
@@ -2147,7 +2154,7 @@
     });
     wsBlock.appendChild(wsRows);
     /* 2026-12-27 회장님 지시: 품종 이름 기준 설명 */
-    wsBlock.appendChild(el('p', 'price-var-note', "※ 똑같은 남해군 시금치이며, 경매장에 등록된 품종 이름 기준입니다. '남해군산 평균'은 일반·육지초 등 전체 합계이고, '보물초 평균'은 품종란에 '보물초'로 등록된 물량만 집계했습니다."));
+    wsBlock.appendChild(el('p', 'price-var-note', "※ 전국 공영도매시장 중 산지가 '남해군'이고 품종이 '보물초'로 등록된 물량만 집계했습니다. (타 지역·일반 시금치·전국 평균 제외)"));
     if (ws.note) wsBlock.appendChild(el('p', 'price-src', ws.note));
     if (d.sources && d.sources.wholesale) wsBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.wholesale));
     body.appendChild(wsBlock);
