@@ -970,7 +970,8 @@
   .mart-item {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1px 8px;
+    gap: 2px 8px;
+    align-items: baseline;
     padding: 8px 0 0;
     border-top: 1px dashed var(--line);
     min-width: 0;
@@ -985,8 +986,9 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .mart-pack { font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
-  .mart-check { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* 2행 왼쪽 '1kg당 ○○원' — 절대 줄바꿈되지 않게(2026-12-27 회장님 지시) */
+  .mart-pack { font-size: 15px; font-weight: 900; color: var(--ink); line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; justify-self: start; }
+  .mart-check { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; justify-self: end; }
   .mart-note { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
   .mart-recheck { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
 
@@ -2048,10 +2050,19 @@
       st.appendChild(head);
       (s.items || []).forEach(function (it) {
         var item = el('div', 'mart-item');
-        item.appendChild(el('span', 'mart-product', it.product || ''));
+        /* 2026-12-27 회장님 지시: 1행 '상품명 + 규격'(끝 '봉'→'봉지' 통일 · 이미 규격이 있으면 중복 생략) · 판매가,
+           2행 '1kg당 ○○원'(줄바꿈 금지) · '확인 시각', 메모는 3행 그대로 */
+        var name = String(it.product || '').trim();
+        var pack = String(it.pack || '').trim();
+        if (/봉$/.test(name)) name = name.replace(/봉$/, '봉지');
+        if (/봉$/.test(pack)) pack = pack.replace(/봉$/, '봉지');
+        var missing = pack ? pack.split(/\s+/).filter(function (t) { return name.indexOf(t) < 0; }) : [];
+        var title = name;
+        if (missing.length && name.indexOf(pack) < 0) title = (name ? name + ' ' : '') + missing.join(' ');
+        item.appendChild(el('span', 'mart-product', title));
         item.appendChild(el('span', 'mart-price', fmt(it.price) + '원'));
-        var packTxt = (it.pack || '') + (typeof it.per_kg === 'number' ? ' · 1kg당 ' + fmt(it.per_kg) + '원' : '');
-        item.appendChild(el('span', 'mart-pack', packTxt));
+        var perKgTxt = (typeof it.per_kg === 'number' && isFinite(it.per_kg)) ? '1kg당 ' + fmt(it.per_kg) + '원' : '';
+        item.appendChild(el('span', 'mart-pack', perKgTxt));
         item.appendChild(el('span', 'mart-check', it.checked_at ? '확인 ' + it.checked_at : ''));
         if (it.note) item.appendChild(el('span', 'mart-note', it.note));
         st.appendChild(item);
