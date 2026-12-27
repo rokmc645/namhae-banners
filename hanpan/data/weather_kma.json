@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T21:17:14+09:00",
+ "updatedAt": "2026-12-27T21:41:14+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -34,27 +34,27 @@
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2026-12-27 21:11",
-  "temp": 0.8,
-  "feelsLike": -1.5,
-  "windSpeed": 2.0,
-  "windDir": "서",
-  "gust": 3.2,
-  "humidity": 63,
+  "time": "2026-12-27 21:35",
+  "temp": -0.6,
+  "feelsLike": -0.6,
+  "windSpeed": 0.8,
+  "windDir": "남서",
+  "gust": 1.0,
+  "humidity": 71,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
   "rainDay": null,
   "precip": "X"
  },
  "now": {
-  "obsTime": "2026-12-27 21:11",
+  "obsTime": "2026-12-27 21:35",
   "fcstTime": "2026-12-27T22:00",
-  "temp": 0.8,
-  "feelsLike": -1.5,
-  "windSpeed": 2.0,
-  "windDir": "서",
-  "gust": 3.2,
-  "humidity": 63,
+  "temp": -0.6,
+  "feelsLike": -0.6,
+  "windSpeed": 0.8,
+  "windDir": "남서",
+  "gust": 1.0,
+  "humidity": 71,
   "sky": 1,
   "skyText": "맑음",
   "pty": 0,
@@ -63,9 +63,22 @@
   "pop": 0,
   "pcp": 0.0
  },
+ "todayDate": "2026-12-27",
+ "todayMin": -6.0,
+ "todayMax": 3.3,
+ "todayRange": {
+  "date": "2026-12-27",
+  "min": -6.0,
+  "minSource": "aws-day",
+  "minTime": "07:16",
+  "max": 3.3,
+  "maxSource": "aws-day",
+  "maxTime": "15:02",
+  "note": "오늘 하루 전체(00:00~23:59 KST) 최저·최고 — 기상청 AWS 남해(295) 일극값 우선, 없으면 단기예보 tmn/tmx·같은 날짜 기존 저장값·현재 AWS 관측 기온과 비교해 하루 중 유지·갱신"
+ },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2026-12-27 21:11",
+  "obsTime": "2026-12-27 21:35",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
@@ -1566,11 +1579,13 @@
    "wf": "구름 많음",
    "pop": 20,
    "popText": null,
-   "min": 1.0,
-   "max": 1.0,
-   "minNote": "단기예보 오늘 최저 미제공 → 남은 시간대 최저",
-   "maxNote": "단기예보 최고 미제공 → 시간대 최고",
-   "index": 0
+   "min": -6.0,
+   "max": 3.3,
+   "minNote": null,
+   "maxNote": null,
+   "index": 0,
+   "minSource": "aws-day",
+   "maxSource": "aws-day"
   },
   {
    "date": "2026-12-28",
@@ -1688,6 +1703,6 @@
  "notes": [
   "지난 12시간 강수량: 기상청 AWS 남해(남해군 이동면 다정리) 관측 awsPcpHr12",
   "중기예보(4~10일): 기상청 경남남서부 권역 대표값 — 남해군 별도 값이 아닌 권역 값",
-  "단기예보 오늘 최저(tmn)는 발표시각에 따라 제공되지 않아 남은 시간대 최저값으로 보완"
+  "오늘 최저·최고(todayMin·todayMax): 오늘 하루 전체(00:00~23:59 KST) 값 — 기상청 AWS 남해(295) 일극값(일최저·일최고) 우선, 없으면 단기예보 tmn/tmx·기존 저장값(todayDate==오늘)·현재 AWS 관측 기온과 비교해 유지·갱신"
  ]
 }

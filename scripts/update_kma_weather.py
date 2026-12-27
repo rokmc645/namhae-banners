@@ -9,6 +9,8 @@
         https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=159&mIdx=2
   · 관측(AWS 남해 stn=295, 남해군 이동면 다정리 — 지난 12시간 강수량·체감온도·현재 기온)
         https://www.weather.go.kr/w/observation/land/aws-obs-data.do?db=MINDB_60M&stnId=295...
+  · 일극값(AWS 남해 stn=295, 오늘 하루 일최저·일최고 → todayMin/todayMax)
+        https://www.weather.go.kr/w/observation/land/aws-obs-data.do?db=DAYDB&stnId=295...
 
 출력: hanpan/data/weather_kma.json
 사용:
@@ -42,6 +44,8 @@ MID_REGION = '경남남서부'
 MID_FALLBACK_REGION = '부산.울산.경상남도'
 AWS_URL = ('https://www.weather.go.kr/w/observation/land/aws-obs-data.do'
            '?db=MINDB_60M&stnId=295&sidoCode=4800000000&sort=&config=')
+AWS_DAY_URL = ('https://www.weather.go.kr/w/observation/land/aws-obs-data.do'
+               '?db=DAYDB&stnId=295&sidoCode=4800000000&sort=&config=')
 AWS_STN_ID = 295
 
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
@@ -399,13 +403,53 @@ def parse_aws(json_text):
     }
 
 
+def parse_aws_hourly_range(json_text, date_str):
+    """AWS 납해(295) 60분 관측(MINDB_60M) items 에서 date_str(YYYY-MM-DD) 하루 관측 기온의 최저·최고.
+    일극값(DAYDB)을 받지 못했을 때의 보완 근거 — 실제 관측값끼리 비교해 하루 중 유지·갱신한다."""
+    data = json.loads(json_text)
+    cdate = date_str.replace('-', '')
+    temps = []
+    for row in (data.get('items') or []):
+        tm = str(row.get('tm') or '')
+        if not tm.startswith(cdate):
+            continue
+        t = valid_temp(to_float(row.get('awsTmp')))
+        if t is not None:
+            temps.append(t)
+    if not temps:
+        return None, None
+    return min(temps), max(temps)
+
+
+def parse_aws_day(json_text):
+    """AWS 남해(295) 일극값(DAYDB) — 날짜별 일최저·일최고와 그 시각.
+    응답 items 는 하루 1건씩: tm=YYYYMMDD, awsTaMin(일 최저기온), awsTaMax(일 최고기온),
+    awsTaMinTm / awsTaMaxTm(그 시각). 관측이 없으면 null."""
+    data = json.loads(json_text)
+    out = {}
+    for row in (data.get('items') or []):
+        tm = str(row.get('tm') or '').strip()
+        if len(tm) != 8 or not tm.isdigit():
+            continue
+        d = '%s-%s-%s' % (tm[0:4], tm[4:6], tm[6:8])
+        out[d] = {
+            'date': d,
+            'min': valid_temp(to_float(row.get('awsTaMin'))),
+            'minTime': (row.get('awsTaMinTm') or '').strip() or None,
+            'max': valid_temp(to_float(row.get('awsTaMax'))),
+            'maxTime': (row.get('awsTaMaxTm') or '').strip() or None,
+        }
+    return out
+
+
 # ────────────────────────── 조합 ──────────────────────────
 SKY_TEXT = {1: '맑음', 2: '구름조금', 3: '구름많음', 4: '흐림'}
 PTY_TEXT = {0: '없음', 1: '비', 2: '비/눈', 3: '눈', 4: '소나기',
             5: '빗방울', 6: '빗방울눈날림', 7: '눈날림'}
 
 
-def build(now=None):
+def build(now=None, prev=None):
+    """prev: 직전 weather_kma.json 내용(dict) — 같은 날짜의 todayMin/todayMax 를 하루 중 이어 간다."""
     now = now or datetime.now(KST)
     today = now.date()
     today_str = today.strftime('%Y-%m-%d')
@@ -422,6 +466,7 @@ def build(now=None):
         warning.append('중기예보 수집 실패: %s' % e)
         mid = {'pubDateMid': None, 'region': None, 'dates': [], 'daily': []}
 
+    aws_text = None
     try:
         aws_text = fetch(AWS_URL)
         obs = parse_aws(aws_text)
@@ -445,6 +490,89 @@ def build(now=None):
     today_short = next((d for d in short['daily'] if d['date'] == today_str), None)
     if today_short is None and short['daily']:
         today_short = short['daily'][0]
+
+    # ── 오늘 하루 전체(00:00~23:59 KST) 최저·최고 ──────────────────────────────
+    #  2026-12-27 회장님 지시: 저녁이 되면 단기예보의 '남은 시간대'만으로 오늘 최저·최고를 계산해
+    #  '최저 1° / 최고 1°'처럼 하루 전체와 다른 값이 뜨던 문제를 고친다.
+    #  ① 기상청 AWS 남해(295) 일극값(DAYDB)의 오늘 값 — 실제 관측 일최저·일최고
+    #  ①-2 AWS 남해 60분 관측(MINDB_60M)의 오늘 관측 기온 최저·최고 — 일극값을 못 받을 때 보완
+    #  ② 단기예보 오늘 tmn/tmx(발표시각에 따라 제공될 때만)
+    #  ③ 기존 weather_kma.json 에 같은 날짜(todayDate)로 저장된 todayMin/todayMax — 하루 중 누적 유지
+    #  ④ 현재 AWS 관측 기온
+    #  최저는 가장 낮은 값, 최고는 가장 높은 값으로 하루 동안 유지·갱신한다.
+    aws_days = {}
+    try:
+        aws_days = parse_aws_day(fetch(AWS_DAY_URL))
+    except Exception as e:  # 일극값 실패해도 다른 근거로 계속
+        warning.append('AWS 일극값 수집 실패: %s' % e)
+
+    aws_day_today = aws_days.get(today_str) or {}
+    prev_today = {}
+    if isinstance(prev, dict) and prev.get('todayDate') == today_str:
+        prev_today = {
+            'min': valid_temp(to_float(prev.get('todayMin'))),
+            'max': valid_temp(to_float(prev.get('todayMax'))),
+            'minTime': (prev.get('todayRange') or {}).get('minTime'),
+            'maxTime': (prev.get('todayRange') or {}).get('maxTime'),
+        }
+
+    hr_min = hr_max = None
+    if aws_text:
+        try:
+            hr_min, hr_max = parse_aws_hourly_range(aws_text, today_str)
+        except Exception:
+            hr_min = hr_max = None
+
+    tmn = today_short.get('min') if (today_short and today_short.get('minNote') is None) else None
+    tmx = today_short.get('max') if (today_short and today_short.get('maxNote') is None) else None
+    obs_temp = valid_temp(obs.get('temp')) if (obs and obs.get('temp') is not None) else None
+
+    min_parts, max_parts = [], []       # 우선순위 순 (값, 출처, 시각)
+    if aws_day_today.get('min') is not None:
+        min_parts.append((aws_day_today['min'], 'aws-day', aws_day_today.get('minTime')))
+    if aws_day_today.get('max') is not None:
+        max_parts.append((aws_day_today['max'], 'aws-day', aws_day_today.get('maxTime')))
+    if hr_min is not None:              # 60분 관측값으로 오늘 하루 최저·최고 보완
+        min_parts.append((hr_min, 'aws-60m', None))
+    if hr_max is not None:
+        max_parts.append((hr_max, 'aws-60m', None))
+    if tmn is not None:
+        min_parts.append((valid_temp(tmn), 'kma-tmn', None))
+    if tmx is not None:
+        max_parts.append((valid_temp(tmx), 'kma-tmx', None))
+    if prev_today.get('min') is not None:
+        min_parts.append((prev_today['min'], 'prev', prev_today.get('minTime')))
+    if prev_today.get('max') is not None:
+        max_parts.append((prev_today['max'], 'prev', prev_today.get('maxTime')))
+    if obs_temp is not None:
+        min_parts.append((obs_temp, 'aws-obs', None))
+        max_parts.append((obs_temp, 'aws-obs', None))
+    if not min_parts and today_short:   # 최후 폴백(예전 동작): 예보의 남은 시간대 값
+        if today_short.get('min') is not None:
+            min_parts.append((today_short['min'], 'short-hourly', None))
+    if not max_parts and today_short:
+        if today_short.get('max') is not None:
+            max_parts.append((today_short['max'], 'short-hourly', None))
+
+    def _pick(parts, want_min):
+        vals = [p for p in parts if p[0] is not None]
+        if not vals:
+            return None, None, None
+        best = (min if want_min else max)(p[0] for p in vals)
+        for v, src, tm_ in vals:        # 같은 값이면 우선순위가 높은 출처를 쓴다
+            if v == best:
+                return best, src, tm_
+        return best, None, None
+
+    today_min, today_min_src, today_min_tm = _pick(min_parts, True)
+    today_max, today_max_src, today_max_tm = _pick(max_parts, False)
+    today_range = {
+        'date': today_str,
+        'min': today_min, 'minSource': today_min_src, 'minTime': today_min_tm,
+        'max': today_max, 'maxSource': today_max_src, 'maxTime': today_max_tm,
+        'note': '오늘 하루 전체(00:00~23:59 KST) 최저·최고 — 기상청 AWS 남해(295) 일극값 우선, '
+                '없으면 단기예보 tmn/tmx·같은 날짜 기존 저장값·현재 AWS 관측 기온과 비교해 하루 중 유지·갱신',
+    }
 
     # 지난 12시간 강수량 (AWS 관측)
     rain_past = None
@@ -494,6 +622,19 @@ def build(now=None):
             r['index'] = k
             daily.append(r)
 
+    # 오늘(index 0) 행도 하루 전체 최저·최고(todayMin·todayMax)로 맞춘다 — 남은 시간대 값으로 덮이지 않게
+    if today_min is not None or today_max is not None:
+        for r in daily:
+            if r.get('date') == today_str:
+                if today_min is not None:
+                    r['min'] = today_min
+                if today_max is not None:
+                    r['max'] = today_max
+                r['minNote'] = None
+                r['maxNote'] = None
+                r['minSource'] = today_min_src
+                r['maxSource'] = today_max_src
+
     mid_note = None
     if mid.get('daily'):
         mid_note = '중기예보(%s~)는 기상청 %s 권역 값' % (
@@ -518,13 +659,18 @@ def build(now=None):
         },
         'obs': obs,
         'now': temps,
+        'todayDate': today_str,
+        'todayMin': today_min,
+        'todayMax': today_max,
+        'todayRange': today_range,
         'rainPast12h': rain_past,
         'hourly': hourly,
         'daily': daily,
         'notes': [
             '지난 12시간 강수량: 기상청 AWS 남해(남해군 이동면 다정리) 관측 awsPcpHr12',
             '중기예보(4~10일): 기상청 경남남서부 권역 대표값 — 남해군 별도 값이 아닌 권역 값',
-            '단기예보 오늘 최저(tmn)는 발표시각에 따라 제공되지 않아 남은 시간대 최저값으로 보완',
+            '오늘 최저·최고(todayMin·todayMax): 오늘 하루 전체(00:00~23:59 KST) 값 — 기상청 AWS 남해(295) '
+            '일극값(일최저·일최고) 우선, 없으면 단기예보 tmn/tmx·기존 저장값(todayDate==오늘)·현재 AWS 관측 기온과 비교해 유지·갱신',
         ] + warning,
     }
     return out
@@ -538,7 +684,16 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
-    data = build()
+    out_path = os.path.abspath(args.out)
+    prev = None
+    if os.path.exists(out_path):
+        try:
+            with io.open(out_path, encoding='utf-8') as f:
+                prev = json.load(f)
+        except Exception:  # 기존 파일이 깨져 있어도 새 수집은 계속
+            prev = None
+
+    data = build(prev=prev)
 
     if args.dry_run:
         print(json.dumps({
@@ -547,13 +702,16 @@ def main():
             'pubDateMid': data['pubDateMid'],
             'midTermNote': data['midTermNote'],
             'now': data['now'],
+            'todayDate': data['todayDate'],
+            'todayMin': data['todayMin'],
+            'todayMax': data['todayMax'],
+            'todayRange': data['todayRange'],
             'rainPast12h': data['rainPast12h'],
             'daily': data['daily'],
             'warnings': [n for n in data['notes'] if '실패' in n],
         }, ensure_ascii=False, indent=2))
         return 0
 
-    out_path = os.path.abspath(args.out)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, indent=1) + '\n'
 
@@ -570,6 +728,9 @@ def main():
     print('저장: %s (%d bytes)' % (out_path, len(payload.encode('utf-8'))))
     print('  단기 발표 %s · 중기 발표 %s · 관측 %s' % (
         data['pubDateShort'], data['pubDateMid'], (data.get('obs') or {}).get('time')))
+    print('  오늘 하루 최저·최고: %s° / %s° (%s / %s)' % (
+        data.get('todayMin'), data.get('todayMax'),
+        (data.get('todayRange') or {}).get('minSource'), (data.get('todayRange') or {}).get('maxSource')))
     return 0
 
 

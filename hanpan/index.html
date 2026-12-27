@@ -3898,6 +3898,11 @@
     var midRegion = (k.mid && k.mid.region) ? k.mid.region : null;
     if (midRegion) src += (k.pubDateShort ? ' · ' : ' (') + '중기 ' + midRegion + ' 권역';
     if (k.pubDateShort || midRegion) src += ')';
+    /* 오늘 최저·최고는 weather_kma.json 의 todayMin·todayMax(오늘 하루 전체 00:00~23:59 값)를 먼저 쓴다.
+       2026-12-27 회장님 지시: 저녁에 남은 시간대 예보만 계산한 '최저 1° / 최고 1°'로 깨지던 문제 수정.
+       todayMin·todayMax 가 없을 때만 daily[오늘] 행 값으로 보완한다. */
+    var kTodayMin = num(k.todayMin) ? k.todayMin : null;
+    var kTodayMax = num(k.todayMax) ? k.todayMax : null;
     return {
       todayStr: todayStr,
       now: {
@@ -3906,8 +3911,8 @@
         ws: num(n.windSpeed) ? n.windSpeed : null, wd: n.windDir || '',
         gust: num(n.gust) ? n.gust : null
       },
-      todayMin: todayRow ? todayRow.min : null,
-      todayMax: todayRow ? todayRow.max : null,
+      todayMin: kTodayMin != null ? kTodayMin : (todayRow ? todayRow.min : null),
+      todayMax: kTodayMax != null ? kTodayMax : (todayRow ? todayRow.max : null),
       daily: daily, hourly: hourly,
       rainPast: past, rainPastNote: note,
       footSrc: src, footTitle: k.midTermNote || ''
