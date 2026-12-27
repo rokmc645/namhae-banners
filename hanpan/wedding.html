@@ -96,6 +96,9 @@
     --ks-bg: #FCE9D4; --ks-ink: #8A3E0C; --ks-bd: #E8B77E;
     --ko-bg: #E6E9F0; --ko-ink: #2F3B52; --ko-bd: #AEB8CA;
     --closed-bg: #F4F2EC; --closed-ink: #3F4859; --closed-bd: #C9C4B7;
+    --dui-bg: #FFF1EE; --dui-bd: #E9A79C; --dui-accent: #C62828; --dui-on-accent: #FFFFFF;
+    --dui-ink: #7A1212; --dui-sub: #8A3227;
+    --dui-chip-bg: #FBD9D3; --dui-chip-ink: #8E1A14; --dui-chip-bd: #E39A8F;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -135,6 +138,9 @@
       --ks-bg: #3A2A12; --ks-ink: #FBD79F; --ks-bd: #7A5A28;
       --ko-bg: #1E293B; --ko-ink: #D7DEEA; --ko-bd: #475569;
       --closed-bg: #1B2333; --closed-ink: #D3D7E0; --closed-bd: #3D4A60;
+      --dui-bg: #3A1515; --dui-bd: #8A3B33; --dui-accent: #FF8A7A; --dui-on-accent: #2B0A08;
+      --dui-ink: #FFE2DC; --dui-sub: #F2B5AB;
+      --dui-chip-bg: #5A1E1A; --dui-chip-ink: #FFD0C8; --dui-chip-bd: #A6493F;
     }
   }
   [hidden] { display: none !important; }
@@ -1020,6 +1026,123 @@
     line-height: 1.4;
     word-break: keep-all;
   }
+  /* ③ 군정공지 — 음주운전 단속 · 교통안전 공지 (2026-12-27 회장님 지시: 연중 상시 고정 박스 · 기간 문구만 수시 갈아 끼움) */
+  .dui-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px 13px 13px;
+    border-radius: 16px;
+    background: var(--dui-bg);
+    border: 2px solid var(--dui-bd);
+    border-left: 6px solid var(--dui-accent);
+    min-width: 0;
+    word-break: keep-all;
+  }
+  .dui-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .dui-title {
+    margin: 0;
+    color: var(--dui-ink);
+    font-size: clamp(19px, 5.3vw, 22px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+  .dui-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--dui-accent);
+    color: var(--dui-on-accent);
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .dui-source {
+    margin: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--dui-chip-bg);
+    border: 1px solid var(--dui-chip-bd);
+    color: var(--dui-chip-ink);
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .dui-period {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--dui-chip-bg);
+    border: 1.5px solid var(--dui-chip-bd);
+    color: var(--dui-ink);
+    font-size: clamp(16px, 4.5vw, 18px);
+    font-weight: 900;
+    line-height: 1.42;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .dui-period-sub { display: block; color: var(--dui-sub); font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+  .dui-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .dui-list li {
+    position: relative;
+    padding-left: 15px;
+    color: var(--ink);
+    font-size: clamp(15px, 4.15vw, 16.5px);
+    font-weight: 800;
+    line-height: 1.48;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .dui-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dui-accent);
+  }
+  .dui-list b { color: var(--dui-ink); font-weight: 900; }
+  .dui-actions { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-top: 2px; }
+  .dui-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--dui-accent);
+    background: var(--dui-bg);
+    color: var(--dui-ink);
+    font-size: clamp(16px, 4.4vw, 18px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dui-btn.solid { background: var(--dui-accent); border-color: var(--dui-accent); color: var(--dui-on-accent); }
+  .dui-btn:active { filter: brightness(.95); }
+  .dui-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   .jobs-form {
     display: flex;
     flex-direction: column;
@@ -1139,12 +1262,32 @@
       <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2></div>
       <p class="sec-sub">남해군청 주요 공지·고시·지원사업 소식을 정리해 올리는 공간</p>
     </div>
+    <!-- 🚨 음주운전 단속 · 교통안전 공지 — 2026-12-27 회장님 지시로 연중 상시 고정(자동 삭제 없음).
+         기간·내용이 바뀌면 아래 '연말연시 특별단속' 기간 문구와 목록만 새 공지로 갈아 끼운다. -->
+    <div class="dui-card" id="duiNoticeCard" role="note" aria-label="음주운전 단속 · 교통안전 공지">
+      <div class="dui-top">
+        <h3 class="dui-title">🚨 음주운전 단속 · 교통안전 공지</h3>
+        <span class="dui-badge">연중 고정</span>
+      </div>
+      <p class="dui-source">경찰청 · 경남경찰청 · 남해경찰서</p>
+      <p class="dui-period">연말연시 특별단속: 2026. 12. 1.(화) ~ 2027. 1. 31.(일)<span class="dui-period-sub">2개월 · 주·야간 불문</span></p>
+      <ul class="dui-list">
+        <li>매주 <b>금요일</b> 전국 동시 단속</li>
+        <li>경남경찰청 일제 단속 <b>주 1회</b> · 각 경찰서 단속 <b>주 1회 이상</b></li>
+        <li>출근길·점심시간 <b>숙취·반주운전</b>, 유흥가·주요 교차로 <b>이동식 단속</b>, 신호위반·중앙선 침범 병행 단속</li>
+        <li>술자리엔 <b>대중교통·대리운전</b> 이용, 다음 날 <b>숙취운전</b> 각별히 주의</li>
+      </ul>
+      <div class="dui-actions">
+        <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener">경찰청 공식 안내 보기 ↗</a>
+        <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener">남해경찰서 홈페이지 ↗</a>
+      </div>
+    </div>
     <p class="gov-note">📅 매주 월·목 남해군청 보도자료 점검 후 반영</p>
     <div class="link-btns">
       <a class="link-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 홈페이지 바로 보기 ↗</a>
       <a class="link-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">보도자료 바로 보기 ↗</a>
     </div>
-    <p class="sec-empty" id="govEmpty">아직 올라온 군정공지가 없습니다.<br>남해군청 보도자료에서 확인한 주요 공지·고시·지원사업 소식을 매주 월·목요일에 정리해 올려 드립니다.</p>
+    <p class="sec-empty" id="govEmpty" hidden>아직 올라온 군정공지가 없습니다.<br>남해군청 보도자료에서 확인한 주요 공지·고시·지원사업 소식을 매주 월·목요일에 정리해 올려 드립니다.</p>
   </section>
 
   <!-- ④ 구인·일손 -->
@@ -1448,6 +1591,13 @@
   var countPill = document.getElementById('countPill');
   var summaryLine = document.getElementById('summaryLine');
   var todayNote = document.getElementById('todayNote');
+
+  /* ③ 군정공지 — 음주운전 단속 공지는 연중 상시 고정(2026-12-27 회장님 지시, 자동 삭제 없음).
+     공지 카드가 있는 동안에는 빈 안내 문구를 숨긴다. 나중에 카드를 내리면 빈 안내가 다시 보인다. */
+  (function syncGovEmpty() {
+    var govEmpty = document.getElementById('govEmpty');
+    if (govEmpty) govEmpty.hidden = !!document.getElementById('duiNoticeCard');
+  })();
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
