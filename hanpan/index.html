@@ -483,10 +483,11 @@
     --bc-num: #14532D;
     --bc-chip: #DCFCE7;
     --bc-chip-bd: #86EFAC;
-    --bc-chip-ink: #166534;
+    --bc-chip-ink: #14532D;
     --bc-sub: #2F5B45;
     --bc-tag: #B42318;
     --bc-tag-ink: #FFFFFF;
+    --bc-max-shadow: rgba(217, 119, 6, .30);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -501,6 +502,7 @@
       --bc-sub: #A9D6BC;
       --bc-tag: #FBBF24;
       --bc-tag-ink: #3B1D00;
+      --bc-max-shadow: rgba(0, 0, 0, .55);
     }
   }
   .bc-card {
@@ -552,7 +554,7 @@
   .bc-figs[hidden] { display: none; }
   .bc-fig { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .bc-fig-daejeon { padding-left: 9px; border-left: 1.5px dashed var(--bc-chip-bd); }
-  .bc-dj { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .bc-dj { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .bc-dj-name {
     font-size: 15.5px;
     font-weight: 900;
@@ -575,17 +577,49 @@
     line-height: 1.2;
     vertical-align: 1.5px;
   }
-  .bc-dj-price {
-    display: flex;
+  /* 2026-12-27 대전 경매장 — 1kg 최고가(골드 배지) + 1kg 평균가 두 줄로 왼쪽 특/상·1kg 칸과 균형 */
+  .bc-dj-rows { display: flex; flex-direction: column; gap: 5px; margin-top: 1px; min-width: 0; }
+  .bc-dj-row { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+  .bc-dj-row[hidden] { display: none; }
+  .bc-dj-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px 2px;
+    border-radius: 7px;
+    background: var(--bc-chip);
+    border: 1px solid var(--bc-chip-bd);
+    color: var(--bc-chip-ink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  .bc-dj-val {
+    display: inline-flex;
     align-items: baseline;
     gap: 1px;
     color: var(--bc-num);
     font-variant-numeric: tabular-nums;
-    line-height: 1.02;
+    line-height: 1;
     white-space: nowrap;
   }
-  .bc-dj-price b { font-size: 27px; font-weight: 900; letter-spacing: -.03em; }
-  .bc-dj-price small { font-size: 14.5px; font-weight: 900; }
+  .bc-dj-val b { font-size: clamp(21px, 6vw, 24px); font-weight: 900; letter-spacing: -.03em; }
+  .bc-dj-val small { font-size: 13px; font-weight: 900; }
+  .bc-dj-max {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 2px 7px 3px 5px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FFE08A 0%, #FBBF24 100%);
+    border: 1.5px solid #D97706;
+    box-shadow: 0 2px 6px var(--bc-max-shadow);
+  }
+  .bc-dj-max .bc-dj-tag { background: #3B2500; border-color: #3B2500; color: #FFE08A; }
+  .bc-dj-max .bc-dj-val,
+  .bc-dj-max .bc-dj-val small { color: #3B2500; }
+  .bc-dj-max .bc-dj-val b { font-size: clamp(23px, 6.7vw, 27px); }
   .bc-k {
     font-size: 13px;
     font-weight: 800;
@@ -2395,7 +2429,8 @@
   }
 
   /* ── 홈 화면에 앱처럼 추가 (상단 CTA + 안내 시트) ── */
-  /* 2026-12-25 회장님 지시: 연하늘 배경 위 흰 바탕이라 묻히던 버튼 → 진한 네이비~로열블루 그라데이션 + 흰색 900 글씨 고대비 */
+  /* 2026-12-27 회장님 지시: 파란 바탕에 묻히던 버튼 → 골드·앰버 그라데이션(#FFD166→#F59E0B) + 진한 네이비(#0A192F) 900 글씨, 테두리·그림자 강화
+     대비: #0A192F on #FFD166 12.2:1 · on #F59E0B 7.9:1 (라이트·다크 공통, 최소 7:1 이상) */
   .install-cta {
     display: flex;
     flex-direction: column;
@@ -2407,11 +2442,11 @@
     margin: -2px 0;
     padding: 3px 12px 8px;
     border-radius: 20px;
-    border: 2px solid #082F62;
-    background: linear-gradient(135deg, #0B3A75 0%, #0F4A9A 100%);
-    color: #FFFFFF;
+    border: 2.5px solid #B45309;
+    background: linear-gradient(135deg, #FFD166 0%, #F59E0B 100%);
+    color: #0A192F;
     font-family: inherit;
-    box-shadow: 0 6px 16px rgba(11, 58, 117, .30), 0 2px 5px rgba(11, 58, 117, .22), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -4px 0 rgba(255, 214, 0, .92);
+    box-shadow: 0 8px 20px rgba(217, 119, 6, .42), 0 2px 6px rgba(180, 83, 9, .30), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -3px 0 rgba(180, 83, 9, .28);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
@@ -2423,26 +2458,26 @@
     font-weight: 900;
     letter-spacing: -.02em;
     line-height: 1.2;
-    color: #FFFFFF;
+    color: #0A192F;
     text-align: center;
     word-break: keep-all;
   }
   .install-cta-sub {
     font-size: clamp(12.5px, 3.5vw, 13.5px);
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: -.01em;
     line-height: 1.25;
-    color: rgba(255, 255, 255, .92);
+    color: #0A192F;
     text-align: center;
     word-break: keep-all;
   }
   .install-cta[hidden] { display: none; }
   @media (prefers-color-scheme: dark) {
     .install-cta {
-      border-color: #FFE14D;
-      background: linear-gradient(135deg, #0F4A96 0%, #114D9A 100%);
+      border-color: #FFE9A8;
+      background: linear-gradient(135deg, #FFD166 0%, #F59E0B 100%);
       padding: 4px 12px 6px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 224, 138, .35), 0 2px 6px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .50);
     }
   }
   .install-cta:focus-visible,
@@ -2759,7 +2794,7 @@
   </header>
 
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
-  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 1kg 환산값, 대전 경매장 1kg 평균. 누르면 보물초 시세로 이동">
+  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 누르면 보물초 시세로 이동">
     <div class="bc-head">
       <h2 class="bc-title">🥬 오늘 보물초(남해 시금치) 시세</h2>
     </div>
@@ -2772,10 +2807,19 @@
         </span>
       </div>
       <div class="bc-fig bc-fig-daejeon">
-        <span class="bc-k">대전 경매장 (1kg 평균)</span>
+        <span class="bc-k">대전 경매장 (1kg)</span>
         <span class="bc-dj">
           <span class="bc-dj-name" id="bcDaejeonName">–</span>
-          <span class="bc-dj-price"><b id="bcDaejeonAvg">–</b><small>원</small></span>
+          <span class="bc-dj-rows">
+            <span class="bc-dj-row bc-dj-max" id="bcDaejeonMaxRow">
+              <span class="bc-dj-tag">최고</span>
+              <span class="bc-dj-val"><b id="bcDaejeonMax">–</b><small>원</small></span>
+            </span>
+            <span class="bc-dj-row bc-dj-avg">
+              <span class="bc-dj-tag">평균</span>
+              <span class="bc-dj-val"><b id="bcDaejeonAvg">–</b><small>원</small></span>
+            </span>
+          </span>
         </span>
       </div>
     </div>
@@ -4245,6 +4289,8 @@
       sangKgEl = document.getElementById('bcSangKg'),
       djNameEl = document.getElementById('bcDaejeonName'),
       djAvgEl = document.getElementById('bcDaejeonAvg'),
+      djMaxEl = document.getElementById('bcDaejeonMax'),
+      djMaxRowEl = document.getElementById('bcDaejeonMaxRow'),
       dateEl = document.getElementById('bcDate'),
       closeEl = document.getElementById('bcClosed'),
       msgEl = document.getElementById('bcMsg');
@@ -4284,6 +4330,8 @@
       var tv = teuk ? fmt(teuk.price) : null;
       var sv = sang ? fmt(sang.price) : null;
       var dv = djBest ? fmt(djBest.avg_per_kg) : null;
+      /* 1kg 최고가(max_per_kg) — 없으면 최고 줄은 숨기고 평균만 보여 준다 */
+      var mv = (djBest && typeof djBest.max_per_kg === 'number' && isFinite(djBest.max_per_kg)) ? fmt(djBest.max_per_kg) : null;
       if (tv == null && sv == null && dv == null) { fail(); return; }
       teukEl.textContent = tv == null ? '–' : tv;
       sangEl.textContent = sv == null ? '–' : sv;
@@ -4310,6 +4358,8 @@
         }
       }
       if (djAvgEl) djAvgEl.textContent = dv == null ? '–' : dv;
+      if (djMaxRowEl) djMaxRowEl.hidden = (mv == null);
+      if (djMaxEl) djMaxEl.textContent = mv == null ? '–' : mv;
       var sd = shortDate(d.data_date_text, d.data_date);
       if (dateEl) dateEl.textContent = sd ? (sd + ' 정산') : '기준일 확인';
     })
