@@ -23,7 +23,7 @@
 </script>
 <title>남해 우리동네 소식 (경조사·모임·생활) — 남해한판</title>
 <meta name="description" content="남해 우리동네 소식 — 남해 결혼·피로연, 띠별 연합회·체육행사, 조사(부고), 보물초 가락시장 경매시세·대형마트 판매가, 남해군 군정공지, 구인·일손을 한눈에 — 남해한판.">
-<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판, 남해 우리동네 소식, 보물초 시세, 가락시장 보물초, 남해 시금치 가격, 남해 시금치 마트">
+<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판, 남해 우리동네 소식, 보물초 시세, 가락시장 보물초, 남해 시금치 가격, 남해 시금치 마트, 남해한달살기, 남해에서한달살기, 남해한달살이, 경남한달살기, 남해여행지원금">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/wedding.html">
 <meta name="theme-color" content="#1E3357" media="(prefers-color-scheme: light)">
@@ -99,6 +99,9 @@
     --dui-bg: #FFF1EE; --dui-bd: #E9A79C; --dui-accent: #C62828; --dui-on-accent: #FFFFFF;
     --dui-ink: #7A1212; --dui-sub: #8A3227;
     --dui-chip-bg: #FBD9D3; --dui-chip-ink: #8E1A14; --dui-chip-bd: #E39A8F;
+    --ms-bg: #EEF6FF; --ms-bd: #9CC0E8; --ms-accent: #1D5FA8; --ms-on-accent: #FFFFFF;
+    --ms-ink: #0E3A66; --ms-sub: #2B5A8C;
+    --ms-chip-bg: #D7E8FA; --ms-chip-ink: #0D3F70; --ms-chip-bd: #9CC0E8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -141,6 +144,9 @@
       --dui-bg: #3A1515; --dui-bd: #8A3B33; --dui-accent: #FF8A7A; --dui-on-accent: #2B0A08;
       --dui-ink: #FFE2DC; --dui-sub: #F2B5AB;
       --dui-chip-bg: #5A1E1A; --dui-chip-ink: #FFD0C8; --dui-chip-bd: #A6493F;
+      --ms-bg: #10263D; --ms-bd: #2E5C8A; --ms-accent: #7CC0FF; --ms-on-accent: #061726;
+      --ms-ink: #DCEEFF; --ms-sub: #A9C6E4;
+      --ms-chip-bg: #18385A; --ms-chip-ink: #CBE4FB; --ms-chip-bd: #35689A;
     }
   }
   [hidden] { display: none !important; }
@@ -1145,6 +1151,129 @@
   .dui-btn.solid { background: var(--dui-accent); border-color: var(--dui-accent); color: var(--dui-on-accent); }
   .dui-btn:active { filter: brightness(.95); }
   .dui-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  /* ③ 군정공지 — 🏖️ 남해에서 한 달 살기 (2026-12-27 회장님 지시: 연중 상시 고정 안내 박스 · 자동 삭제 없음) */
+  .ms-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px 13px 13px;
+    border-radius: 16px;
+    background: var(--ms-bg);
+    border: 2px solid var(--ms-bd);
+    border-left: 6px solid var(--ms-accent);
+    min-width: 0;
+    word-break: keep-all;
+  }
+  .ms-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .ms-title {
+    margin: 0;
+    color: var(--ms-ink);
+    font-size: clamp(19px, 5.3vw, 22px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+  .ms-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ms-accent);
+    color: var(--ms-on-accent);
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .ms-badge.sub {
+    background: var(--ms-chip-bg);
+    border: 1px solid var(--ms-chip-bd);
+    color: var(--ms-chip-ink);
+    padding: 2px 9px;
+  }
+  .ms-source {
+    margin: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ms-chip-bg);
+    border: 1px solid var(--ms-chip-bd);
+    color: var(--ms-chip-ink);
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .ms-period {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--ms-chip-bg);
+    border: 1.5px solid var(--ms-chip-bd);
+    color: var(--ms-ink);
+    font-size: clamp(15.5px, 4.3vw, 17.5px);
+    font-weight: 900;
+    line-height: 1.42;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .ms-period-sub { display: block; color: var(--ms-sub); font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .ms-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ms-list li {
+    position: relative;
+    padding-left: 15px;
+    color: var(--ink);
+    font-size: clamp(15px, 4.15vw, 16.5px);
+    font-weight: 800;
+    line-height: 1.48;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .ms-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ms-accent);
+  }
+  .ms-list b { color: var(--ms-ink); font-weight: 900; }
+  .ms-actions { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-top: 2px; }
+  .ms-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--ms-accent);
+    background: var(--ms-bg);
+    color: var(--ms-ink);
+    font-size: clamp(16px, 4.4vw, 18px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ms-btn.solid { background: var(--ms-accent); border-color: var(--ms-accent); color: var(--ms-on-accent); }
+  .ms-btn:active { filter: brightness(.95); }
+  .ms-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   .jobs-form {
     display: flex;
     flex-direction: column;
@@ -1282,6 +1411,26 @@
       <div class="dui-actions">
         <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener">경찰청 공식 안내 보기 ↗</a>
         <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener">남해경찰서 홈페이지 ↗</a>
+      </div>
+    </div>
+    <!-- 🏖️ 남해에서 한 달 살기 — 2026-12-27 회장님 지시로 연중 상시 고정(자동 삭제 없음).
+         새 모집 공고가 나오면 아래 '2026년 2차 모집 기준' 요약만 새 공고로 갈아 끼운다. -->
+    <div class="ms-card" id="monthStayCard" role="note" aria-label="남해에서 한 달 살기 안내">
+      <div class="ms-top">
+        <h3 class="ms-title">🏖️ 남해에서 한 달 살기 안내</h3>
+        <span class="ms-badge">연중 고정</span>
+        <span class="ms-badge sub">2026년 마감 · 2027년 공고 대기</span>
+      </div>
+      <p class="ms-source">남해군 관광진흥과 (문의 055-860-8604)</p>
+      <p class="ms-period">참고 요약 (2026년 2차 모집 기준)<span class="ms-period-sub">지원금은 여행 종료 후 사후 정산</span></p>
+      <ul class="ms-list">
+        <li><b>대상</b> 경남 외 거주 만 19세 이상 · 4~29박 체류 (개인 SNS 홍보 조건)</li>
+        <li><b>지원(사후 정산)</b> 팀당 숙박비 <b>1일 7만 원 이내</b> · 체험비 <b>7~10만 원</b>(청년 10~12만 원) · 보험료 <b>2만 원 이내</b></li>
+        <li><b>일정 참고</b> 2026년 1·2차 모집은 마감됐으며, 예년 패턴상 <b>상반기(4월·7월 무렵)</b> 새 공고 확인 후 갱신</li>
+      </ul>
+      <div class="ms-actions">
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener">남해군청 공지 확인 ↗</a>
+        <a class="ms-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener">남해군청 보도자료 ↗</a>
       </div>
     </div>
     <p class="gov-note">📅 매주 월·목 남해군청 보도자료 점검 후 반영</p>
@@ -1594,11 +1743,11 @@
   var summaryLine = document.getElementById('summaryLine');
   var todayNote = document.getElementById('todayNote');
 
-  /* ③ 군정공지 — 음주운전 단속 공지는 연중 상시 고정(2026-12-27 회장님 지시, 자동 삭제 없음).
+  /* ③ 군정공지 — 음주운전 단속 공지·남해에서 한 달 살기 안내는 연중 상시 고정(2026-12-27 회장님 지시, 자동 삭제 없음).
      공지 카드가 있는 동안에는 빈 안내 문구를 숨긴다. 나중에 카드를 내리면 빈 안내가 다시 보인다. */
   (function syncGovEmpty() {
     var govEmpty = document.getElementById('govEmpty');
-    if (govEmpty) govEmpty.hidden = !!document.getElementById('duiNoticeCard');
+    if (govEmpty) govEmpty.hidden = !!(document.getElementById('duiNoticeCard') || document.getElementById('monthStayCard'));
   })();
 
   function el(tag, cls, text) {
