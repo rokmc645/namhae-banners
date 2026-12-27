@@ -1,6 +1,7 @@
 /*!
  * 남해한판 — 읽기 도우미 (zoom-helper.js)
- *  1) 🔍 크게 버튼: 페이지 글자 1.28배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
+ *  0) 공통 하단 내비(홈·관광·맛집·숙소·교통 5탭) + 오른쪽 '🔍 크게' 슬롯을 모든 페이지에 붙인다 (2026-12-28)
+ *  1) 🔍 크게 버튼: 페이지 글자 1.45배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
  *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
  *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(60vh)에 맞게 글자 크기를 자동 조절 (기본 26px·최소 17px)
  * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html
@@ -27,13 +28,26 @@
 
   /* ───────────────────────── 스타일 ───────────────────────── */
   var CSS = [
-    '#nh-zoom-btn{position:fixed;z-index:45;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-width:44px;height:44px;min-height:44px;padding:0 13px;border-radius:999px;border:2px solid #FFFFFF;background:#0A4D7A;color:#FFFFFF;font:800 15px/1 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 10px rgba(0,0,0,.32);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}',
-    '#nh-zoom-btn[aria-pressed="true"]{background:#FFE14D;color:#1B1B1B;border-color:#5E5200}',
-    '#nh-zoom-btn:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}',
-    'html.nh-has-tabbar #nh-zoom-btn{bottom:calc(70px + env(safe-area-inset-bottom))}',
+    /* 공통 하단 내비(홈·관광·맛집·숙소·교통) + 오른쪽 '크게' 슬롯 — 2026-12-28 UX TOP5 */
+    '#nh-gnav{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;align-items:stretch;background:var(--tabbar-bg,var(--card,#FFFFFF));border-top:1px solid var(--line,#C9D6DF);padding-bottom:env(safe-area-inset-bottom);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -2px 12px rgba(0,0,0,.10)}',
+    '.nh-gnav-a{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;border-top:3px solid transparent;color:var(--muted,#5B6B76);font:800 12px/1.15 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '.nh-gnav-a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+    '.nh-gnav-a span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.nh-gnav-a.on{color:var(--brand,var(--accent,#0A5E9E));border-top-color:var(--brand,var(--accent,#0A5E9E));font-weight:900}',
+    '.nh-gnav-a.on svg{stroke-width:2.3}',
+    '.nh-gnav-a:focus-visible{outline:3px solid var(--brand,var(--accent,#0A5E9E));outline-offset:-3px}',
+    '#nh-zoom-btn{flex:0 0 62px;width:62px;min-width:62px;min-height:56px;margin:0;padding:5px 2px 4px;border:0;border-left:1px solid var(--line,#C9D6DF);border-radius:0;background:transparent;color:var(--brand,var(--accent,#0A5E9E));font:800 12px/1.15 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}',
+    '#nh-zoom-btn .nh-zb-ic{font-size:19px;line-height:1;font-weight:900}',
+    '#nh-zoom-btn[aria-pressed="true"]{background:#FFE14D;color:#1B1B1B}',
+    '#nh-zoom-btn:focus-visible{outline:3px solid var(--brand,var(--accent,#0A5E9E));outline-offset:-3px}',
+    'html.nh-large .nh-gnav-a,html.nh-large #nh-zoom-btn{font-size:14px}',
+    'html.nh-large .nh-gnav-a svg{width:24px;height:24px}',
     'body{padding-bottom:var(--nh-bottom-pad,96px)}',
-    'html.nh-has-tabbar body{padding-bottom:calc(138px + env(safe-area-inset-bottom))}',
+    'html.nh-has-gnav body{padding-bottom:calc(57px + 28px + env(safe-area-inset-bottom))}',
+    'html.nh-has-gnav.nh-has-tabbar body{padding-bottom:calc(57px + 60px + 26px + env(safe-area-inset-bottom))}',
     'html.nh-has-tabbar .app{padding-bottom:0}',
+    'html.nh-has-gnav .tabbar{bottom:calc(57px + env(safe-area-inset-bottom));padding-bottom:0}',
+    'html.nh-has-gnav .toast{bottom:calc(86px + 57px + env(safe-area-inset-bottom))}',
     'html.nh-large .tabbar .tab-btn{min-width:0}',
     'html.nh-large .tabbar .tab-btn>span:not(.tab-badge){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px !important}',
     'html.nh-large body :where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,td,th,span,a,button,strong,em,b,small,figcaption,label,summary){overflow-wrap:anywhere}',
@@ -49,22 +63,49 @@
   styleEl.textContent = CSS;
   (doc.head || root).appendChild(styleEl);
 
-  /* ───────────────────────── 🔍 크게 버튼 ───────────────────────── */
+  /* ───────────────────────── 공통 하단 내비 + 🔍 크게 버튼 ───────────────────────── */
+  var path = location.pathname || '';
+  var sub = path.match(/\/(tour|eat|stay)\/(index\.html)?$/);
+  var base = sub ? '../' : './';
+  var activeKey = sub ? sub[1] : (/\/traffic\.html?$/.test(path) ? 'traffic' : (/\/wedding\.html?$/.test(path) ? 'wedding' : 'home'));
+  var NAV = [
+    { key: 'home', label: '홈', href: base, icon: '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.4 10.2V20h13.2v-9.8"/><path d="M10 20v-5.2h4V20"/>' },
+    { key: 'tour', label: '관광', href: base + 'tour/', icon: '<path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/>' },
+    { key: 'eat', label: '맛집', href: base + 'eat/', icon: '<path d="M7 3v6a2.2 2.2 0 0 0 4.4 0V3"/><path d="M9.2 11.2V21"/><path d="M16.4 3c2 2.6 3 5.6 3 9h-3v9"/>' },
+    { key: 'stay', label: '숙소', href: base + 'stay/', icon: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.6"/>' },
+    { key: 'traffic', label: '교통', href: base + 'traffic.html', icon: '<path d="M5 16V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V16"/><path d="M5 16h14v3.5a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1V18H8.6v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V16z"/><path d="M5 11h14"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>' }
+  ];
+
+  var gnav = doc.createElement('nav');
+  gnav.id = 'nh-gnav';
+  gnav.setAttribute('data-nh-ui', '1');
+  gnav.setAttribute('aria-label', '남해한판 주요 메뉴');
+  var navHTML = '';
+  for (var ni = 0; ni < NAV.length; ni++) {
+    var it = NAV[ni];
+    var on = it.key === activeKey;
+    navHTML += '<a class="nh-gnav-a' + (on ? ' on' : '') + '" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + it.icon + '</svg><span>' + it.label + '</span></a>';
+  }
+  gnav.innerHTML = navHTML;
+
   var btn = doc.createElement('button');
   btn.type = 'button';
   btn.id = 'nh-zoom-btn';
-  btn.setAttribute('data-nh-ui', '1');
   btn.setAttribute('aria-pressed', 'false');
   btn.setAttribute('aria-label', '글자 크게 보기');
-  btn.textContent = '🔍 크게';
-  doc.body.appendChild(btn);
+  btn.innerHTML = '<span class="nh-zb-ic" aria-hidden="true">🔍</span><span class="nh-zb-tx">크게</span>';
+  gnav.appendChild(btn);
+  doc.body.appendChild(gnav);
 
+  root.classList.add('nh-has-gnav');
   if (doc.querySelector('.tabbar')) root.classList.add('nh-has-tabbar');
 
   function updateBtn() {
     btn.setAttribute('aria-pressed', largeOn ? 'true' : 'false');
     btn.setAttribute('aria-label', largeOn ? '글자 원래 크기로 보기' : '글자 크게 보기');
-    btn.textContent = largeOn ? '🔍 원래 크기' : '🔍 크게';
+    var tx = btn.querySelector('.nh-zb-tx');
+    if (tx) tx.textContent = largeOn ? '보통' : '크게';
   }
 
   /* ── 글자 확대: 글자가 직접 들어 있는 요소마다 계산된 font-size × SCALE ── */

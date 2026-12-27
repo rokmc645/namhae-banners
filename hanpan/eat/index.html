@@ -268,7 +268,7 @@
   .rcard-head{display:flex; align-items:flex-start; gap:6px}
   .rcard-title{flex:1; min-width:0}
   .rcard-name{font-family:'Do Hyeon','Pretendard',sans-serif; font-weight:400; font-size:24px; line-height:1.25; margin:0 0 4px; letter-spacing:-.2px; word-break:keep-all}
-  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:32px}
+  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:44px}
   .badge-row{display:flex; flex-wrap:wrap; gap:5px}
   .badge{display:inline-flex; align-items:center; font-size:13.5px; font-weight:800; padding:2px 8px; border-radius:7px; letter-spacing:-.01em; white-space:nowrap; line-height:1.45}
   .badge.c-hansik{background:var(--cat-hansik-bg); color:var(--cat-hansik-ink)}
@@ -830,6 +830,25 @@
     }
     .mk-btn{box-shadow:0 3px 8px rgba(0,0,0,.4)}
   }
+
+  /* ── 2026-12-28 UX TOP5: 접는 필터 + ′크게′ 모드 탭·배너 넘침 해소 ── */
+  .filter-more{margin-top:10px}
+  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:46px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
+  .filter-toggle::-webkit-details-marker{display:none}
+  .filter-toggle .ft-state{margin-left:auto; color:var(--brand); font-weight:900; white-space:nowrap}
+  .filter-toggle .ft-close{display:none}
+  .filter-more[open] .filter-toggle .ft-open{display:none}
+  .filter-more[open] .filter-toggle .ft-close{display:inline}
+  .filter-toggle:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .filter-more .chips:first-of-type{margin-top:9px}
+  .panel > .mk-banner{margin-bottom:0; margin-top:16px}
+  html.nh-large .dining-seg{display:flex; flex-wrap:wrap}
+  html.nh-large .dining-seg-btn{flex:1 1 auto; padding:0 10px; white-space:nowrap}
+  html.nh-large .badge{white-space:normal; overflow-wrap:anywhere; max-width:100%}
+  html.nh-large .badge-row{min-width:0}
+  html.nh-large .mk-btns{grid-template-columns:1fr}
+  html.nh-large .bus-seg{display:flex; flex-wrap:wrap}
+  html.nh-large .bus-seg-btn{flex:1 1 auto; white-space:nowrap; padding:0 10px}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -853,152 +872,152 @@
 <body data-tab="list">
 <div id="staticLinks" hidden>
 <div class="static-link-tier" data-tier="kakao">
-<a class="btn map-btn" data-link-id="kosari-hoegwan" data-kind="kakao" href="https://place.map.kakao.com/555922771">카카오맵</a>
-<a class="btn map-btn" data-link-id="byeolaraka-cafe" data-kind="kakao" href="https://place.map.kakao.com/1812418073">카카오맵</a>
-<a class="btn map-btn" data-link-id="bokrye-gamasot-gukbap" data-kind="kakao" href="https://place.map.kakao.com/18206002">카카오맵</a>
-<a class="btn map-btn" data-link-id="sigol-yeohaeng-kalguksu" data-kind="kakao" href="https://place.map.kakao.com/17660763">카카오맵</a>
-<a class="btn map-btn" data-link-id="sanseong-sikdang" data-kind="kakao" href="https://place.map.kakao.com/23848551">카카오맵</a>
-<a class="btn map-btn" data-link-id="janghangdong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/10727159">카카오맵</a>
-<a class="btn map-btn" data-link-id="cheolddara-matddara" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%B2%A0%EB%94%B0%EB%9D%BC%EB%A7%9B%EB%94%B0%EB%9D%BC%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-hyangchon" data-kind="kakao" href="https://place.map.kakao.com/17508842">카카오맵</a>
-<a class="btn map-btn" data-link-id="myeongsang-ine" data-kind="kakao" href="https://place.map.kakao.com/13103066">카카오맵</a>
-<a class="btn map-btn" data-link-id="myeong-ine" data-kind="kakao" href="https://place.map.kakao.com/17168741">카카오맵</a>
-<a class="btn map-btn" data-link-id="bap-hagi-silheun-nal" data-kind="kakao" href="https://place.map.kakao.com/15747995">카카오맵</a>
-<a class="btn map-btn" data-link-id="haeseong-banjeom" data-kind="kakao" href="https://place.map.kakao.com/9640465">카카오맵</a>
-<a class="btn map-btn" data-link-id="bomulseom-hanwoo-gomtang" data-kind="kakao" href="https://place.map.kakao.com/2052810960">카카오맵</a>
-<a class="btn map-btn" data-link-id="sonamu-jeong" data-kind="kakao" href="https://place.map.kakao.com/27483396">카카오맵</a>
-<a class="btn map-btn" data-link-id="nanhyang" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%9C%ED%96%A5%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="geumsan-hoetjip" data-kind="kakao" href="https://map.kakao.com/link/search/%EA%B8%88%EC%82%B0%ED%9A%9F%EC%A7%91%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="jijok-banjeom" data-kind="kakao" href="https://place.map.kakao.com/10778541">카카오맵</a>
-<a class="btn map-btn" data-link-id="uri-sikdang" data-kind="kakao" href="https://place.map.kakao.com/8525552">카카오맵</a>
-<a class="btn map-btn" data-link-id="baegane-myeolchi-ssambap" data-kind="kakao" href="https://place.map.kakao.com/12539228">카카오맵</a>
-<a class="btn map-btn" data-link-id="cheongjeong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/1489412844">카카오맵</a>
-<a class="btn map-btn" data-link-id="gaennaeeum" data-kind="kakao" href="https://place.map.kakao.com/8789854">카카오맵</a>
-<a class="btn map-btn" data-link-id="daraengi-matjip" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%9B%EC%A7%91%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-jayeon-matjip" data-kind="kakao" href="https://place.map.kakao.com/8247795">카카오맵</a>
-<a class="btn map-btn" data-link-id="pyeongsan-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/16545947">카카오맵</a>
-<a class="btn map-btn" data-link-id="hwarang-galbi" data-kind="kakao" href="https://map.kakao.com/link/search/%ED%99%94%EB%9E%91%EA%B0%88%EB%B9%84%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="cheongchun" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%B2%AD%EC%B6%98%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="seonso-sae-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/9087693">카카오맵</a>
-<a class="btn map-btn" data-link-id="kobi" data-kind="kakao" href="https://place.map.kakao.com/22353674">카카오맵</a>
-<a class="btn map-btn" data-link-id="heunhan-namhae" data-kind="kakao" href="https://place.map.kakao.com/1158192562">카카오맵</a>
-<a class="btn map-btn" data-link-id="jaedu-sikdang" data-kind="kakao" href="https://place.map.kakao.com/1176406598">카카오맵</a>
-<a class="btn map-btn" data-link-id="mukgo-gaesaeu" data-kind="kakao" href="https://place.map.kakao.com/740917353">카카오맵</a>
-<a class="btn map-btn" data-link-id="jjanggu-sikdang" data-kind="kakao" href="https://place.map.kakao.com/8085519">카카오맵</a>
-<a class="btn map-btn" data-link-id="seonso-207" data-kind="kakao" href="https://place.map.kakao.com/1189144138">카카오맵</a>
-<a class="btn map-btn" data-link-id="chukhang-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/16642731">카카오맵</a>
-<a class="btn map-btn" data-link-id="busan-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/9791405">카카오맵</a>
-<a class="btn map-btn" data-link-id="sinkkangtong-dwitsgogi" data-kind="kakao" href="https://place.map.kakao.com/1918324557">카카오맵</a>
-<a class="btn map-btn" data-link-id="dow" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8F%84%EC%9A%B0%20(DOW)%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="shanghai" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%83%B9%ED%95%98%EC%9D%B4%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="arawon" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%95%84%EB%9D%BC%EC%9B%90%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="nawonjeong" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%98%EC%9B%90%EC%A0%95%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="happy-bakery" data-kind="kakao" href="https://map.kakao.com/link/search/%ED%96%89%EB%B3%B5%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20(%EB%B9%B5%EC%8B%9D%EC%9D%B4)%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="yuseobang-hoe" data-kind="kakao" href="https://place.map.kakao.com/550547791">카카오맵</a>
-<a class="btn map-btn" data-link-id="hoechun-jangeo" data-kind="kakao" href="https://place.map.kakao.com/24777369">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-jjim-nara" data-kind="kakao" href="https://place.map.kakao.com/11953884">카카오맵</a>
-<a class="btn map-btn" data-link-id="hoegwan-88" data-kind="kakao" href="https://place.map.kakao.com/1955724528">카카오맵</a>
-<a class="btn map-btn" data-link-id="dotum" data-kind="kakao" href="https://place.map.kakao.com/1185494870">카카오맵</a>
-<a class="btn map-btn" data-link-id="choryangjeong" data-kind="kakao" href="https://place.map.kakao.com/16262300">카카오맵</a>
-<a class="btn map-btn" data-link-id="wang-galbitang" data-kind="kakao" href="https://place.map.kakao.com/1232283775">카카오맵</a>
-<a class="btn map-btn" data-link-id="hanil-sikdang" data-kind="kakao" href="https://place.map.kakao.com/311460243">카카오맵</a>
-<a class="btn map-btn" data-link-id="jinmi-galbi" data-kind="kakao" href="https://place.map.kakao.com/51765321">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-chuksan" data-kind="kakao" href="https://place.map.kakao.com/1587967559">카카오맵</a>
-<a class="btn map-btn" data-link-id="cafe-good-day" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%B9%B4%ED%8E%98%EA%B5%BF%EB%8D%B0%EC%9D%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="haesarang-jeonbok-maeul" data-kind="kakao" href="https://place.map.kakao.com/11196529">카카오맵</a>
-<a class="btn map-btn" data-link-id="mijo-hang-sikdang" data-kind="kakao" href="https://place.map.kakao.com/17882570">카카오맵</a>
-<a class="btn map-btn" data-link-id="bomulseong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/13693044">카카오맵</a>
-<a class="btn map-btn" data-link-id="mongdoljip" data-kind="kakao" href="https://place.map.kakao.com/20305325">카카오맵</a>
-<a class="btn map-btn" data-link-id="jjamppong-house" data-kind="kakao" href="https://place.map.kakao.com/445421550">카카오맵</a>
-<a class="btn map-btn" data-link-id="sujeong-sutbulgalbi" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%88%98%EC%A0%95%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="yeonanok-sikdang" data-kind="kakao" href="https://place.map.kakao.com/11101537">카카오맵</a>
-<a class="btn map-btn" data-link-id="yeongok-1991" data-kind="kakao" href="https://place.map.kakao.com/631703670">카카오맵</a>
-<a class="btn map-btn" data-link-id="pung-cafe" data-kind="kakao" href="https://place.map.kakao.com/21299042">카카오맵</a>
-<a class="btn map-btn" data-link-id="hwangtojip" data-kind="kakao" href="https://place.map.kakao.com/1151377572">카카오맵</a>
-<a class="btn map-btn" data-link-id="yangpyeong-haejangguk" data-kind="kakao" href="https://place.map.kakao.com/8494327">카카오맵</a>
-<a class="btn map-btn" data-link-id="hanchon-seolleongtang" data-kind="kakao" href="https://place.map.kakao.com/26611536">카카오맵</a>
-<a class="btn map-btn" data-link-id="bomulseom-hanwoo-plaza" data-kind="kakao" href="https://place.map.kakao.com/8248479">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-sarangchae" data-kind="kakao" href="https://place.map.kakao.com/17583642">카카오맵</a>
-<a class="btn map-btn" data-link-id="haesong-heukyeomso" data-kind="kakao" href="https://place.map.kakao.com/95288273">카카오맵</a>
-<a class="btn map-btn" data-link-id="dalbaneul" data-kind="kakao" href="https://place.map.kakao.com/15746538">카카오맵</a>
-<a class="btn map-btn" data-link-id="buja-dwaeji-gukbap" data-kind="kakao" href="https://place.map.kakao.com/1071933205">카카오맵</a>
+<a class="btn map-btn" data-link-id="kosari-hoegwan" data-kind="kakao" href="https://place.map.kakao.com/555922771" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="byeolaraka-cafe" data-kind="kakao" href="https://place.map.kakao.com/1812418073" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bokrye-gamasot-gukbap" data-kind="kakao" href="https://place.map.kakao.com/18206002" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sigol-yeohaeng-kalguksu" data-kind="kakao" href="https://place.map.kakao.com/17660763" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sanseong-sikdang" data-kind="kakao" href="https://place.map.kakao.com/23848551" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="janghangdong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/10727159" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="cheolddara-matddara" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%B2%A0%EB%94%B0%EB%9D%BC%EB%A7%9B%EB%94%B0%EB%9D%BC%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-hyangchon" data-kind="kakao" href="https://place.map.kakao.com/17508842" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="myeongsang-ine" data-kind="kakao" href="https://place.map.kakao.com/13103066" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="myeong-ine" data-kind="kakao" href="https://place.map.kakao.com/17168741" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bap-hagi-silheun-nal" data-kind="kakao" href="https://place.map.kakao.com/15747995" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="haeseong-banjeom" data-kind="kakao" href="https://place.map.kakao.com/9640465" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bomulseom-hanwoo-gomtang" data-kind="kakao" href="https://place.map.kakao.com/2052810960" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sonamu-jeong" data-kind="kakao" href="https://place.map.kakao.com/27483396" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="nanhyang" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%9C%ED%96%A5%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="geumsan-hoetjip" data-kind="kakao" href="https://map.kakao.com/link/search/%EA%B8%88%EC%82%B0%ED%9A%9F%EC%A7%91%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jijok-banjeom" data-kind="kakao" href="https://place.map.kakao.com/10778541" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="uri-sikdang" data-kind="kakao" href="https://place.map.kakao.com/8525552" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="baegane-myeolchi-ssambap" data-kind="kakao" href="https://place.map.kakao.com/12539228" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="cheongjeong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/1489412844" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gaennaeeum" data-kind="kakao" href="https://place.map.kakao.com/8789854" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="daraengi-matjip" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%9B%EC%A7%91%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-jayeon-matjip" data-kind="kakao" href="https://place.map.kakao.com/8247795" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="pyeongsan-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/16545947" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hwarang-galbi" data-kind="kakao" href="https://map.kakao.com/link/search/%ED%99%94%EB%9E%91%EA%B0%88%EB%B9%84%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="cheongchun" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%B2%AD%EC%B6%98%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seonso-sae-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/9087693" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="kobi" data-kind="kakao" href="https://place.map.kakao.com/22353674" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="heunhan-namhae" data-kind="kakao" href="https://place.map.kakao.com/1158192562" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jaedu-sikdang" data-kind="kakao" href="https://place.map.kakao.com/1176406598" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mukgo-gaesaeu" data-kind="kakao" href="https://place.map.kakao.com/740917353" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jjanggu-sikdang" data-kind="kakao" href="https://place.map.kakao.com/8085519" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seonso-207" data-kind="kakao" href="https://place.map.kakao.com/1189144138" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="chukhang-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/16642731" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="busan-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/9791405" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sinkkangtong-dwitsgogi" data-kind="kakao" href="https://place.map.kakao.com/1918324557" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dow" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8F%84%EC%9A%B0%20(DOW)%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="shanghai" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%83%B9%ED%95%98%EC%9D%B4%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="arawon" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%95%84%EB%9D%BC%EC%9B%90%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="nawonjeong" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%98%EC%9B%90%EC%A0%95%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="happy-bakery" data-kind="kakao" href="https://map.kakao.com/link/search/%ED%96%89%EB%B3%B5%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20(%EB%B9%B5%EC%8B%9D%EC%9D%B4)%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yuseobang-hoe" data-kind="kakao" href="https://place.map.kakao.com/550547791" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hoechun-jangeo" data-kind="kakao" href="https://place.map.kakao.com/24777369" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-jjim-nara" data-kind="kakao" href="https://place.map.kakao.com/11953884" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hoegwan-88" data-kind="kakao" href="https://place.map.kakao.com/1955724528" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dotum" data-kind="kakao" href="https://place.map.kakao.com/1185494870" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="choryangjeong" data-kind="kakao" href="https://place.map.kakao.com/16262300" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="wang-galbitang" data-kind="kakao" href="https://place.map.kakao.com/1232283775" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hanil-sikdang" data-kind="kakao" href="https://place.map.kakao.com/311460243" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jinmi-galbi" data-kind="kakao" href="https://place.map.kakao.com/51765321" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-chuksan" data-kind="kakao" href="https://place.map.kakao.com/1587967559" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="cafe-good-day" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%B9%B4%ED%8E%98%EA%B5%BF%EB%8D%B0%EC%9D%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="haesarang-jeonbok-maeul" data-kind="kakao" href="https://place.map.kakao.com/11196529" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mijo-hang-sikdang" data-kind="kakao" href="https://place.map.kakao.com/17882570" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bomulseong-hoetjip" data-kind="kakao" href="https://place.map.kakao.com/13693044" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mongdoljip" data-kind="kakao" href="https://place.map.kakao.com/20305325" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jjamppong-house" data-kind="kakao" href="https://place.map.kakao.com/445421550" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sujeong-sutbulgalbi" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%88%98%EC%A0%95%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yeonanok-sikdang" data-kind="kakao" href="https://place.map.kakao.com/11101537" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yeongok-1991" data-kind="kakao" href="https://place.map.kakao.com/631703670" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="pung-cafe" data-kind="kakao" href="https://place.map.kakao.com/21299042" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hwangtojip" data-kind="kakao" href="https://place.map.kakao.com/1151377572" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yangpyeong-haejangguk" data-kind="kakao" href="https://place.map.kakao.com/8494327" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hanchon-seolleongtang" data-kind="kakao" href="https://place.map.kakao.com/26611536" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bomulseom-hanwoo-plaza" data-kind="kakao" href="https://place.map.kakao.com/8248479" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-sarangchae" data-kind="kakao" href="https://place.map.kakao.com/17583642" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="haesong-heukyeomso" data-kind="kakao" href="https://place.map.kakao.com/95288273" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dalbaneul" data-kind="kakao" href="https://place.map.kakao.com/15746538" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="buja-dwaeji-gukbap" data-kind="kakao" href="https://place.map.kakao.com/1071933205" target="_blank" rel="noopener noreferrer">카카오맵</a>
 </div>
 <div class="static-link-tier" data-tier="tel">
-<a class="btn primary tel-btn" data-link-id="kosari-hoegwan" data-kind="tel" href="tel:050713733337" aria-label="0507-1373-3337 바로 전화"><span>📞 바로 전화</span><b>0507-1373-3337</b></a>
-<a class="btn primary tel-btn" data-link-id="byeolaraka-cafe" data-kind="tel" href="tel:0558621510" aria-label="055-862-1510 바로 전화"><span>📞 바로 전화</span><b>055-862-1510</b></a>
-<a class="btn primary tel-btn" data-link-id="bokrye-gamasot-gukbap" data-kind="tel" href="tel:0558635939" aria-label="055-863-5939 바로 전화"><span>📞 바로 전화</span><b>055-863-5939</b></a>
-<a class="btn primary tel-btn" data-link-id="sigol-yeohaeng-kalguksu" data-kind="tel" href="tel:0558676719" aria-label="055-867-6719 바로 전화"><span>📞 바로 전화</span><b>055-867-6719</b></a>
-<a class="btn primary tel-btn" data-link-id="sanseong-sikdang" data-kind="tel" href="tel:0558622868" aria-label="055-862-2868 바로 전화"><span>📞 바로 전화</span><b>055-862-2868</b></a>
-<a class="btn primary tel-btn" data-link-id="janghangdong-hoetjip" data-kind="tel" href="tel:0558635868" aria-label="055-863-5868 바로 전화"><span>📞 바로 전화</span><b>055-863-5868</b></a>
-<a class="btn primary tel-btn" data-link-id="cheolddara-matddara" data-kind="tel" href="tel:01038531888" aria-label="010-3853-1888 바로 전화"><span>📞 바로 전화</span><b>010-3853-1888</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-hyangchon" data-kind="tel" href="tel:0558677791" aria-label="055-867-7791 바로 전화"><span>📞 바로 전화</span><b>055-867-7791</b></a>
-<a class="btn primary tel-btn" data-link-id="myeongsang-ine" data-kind="tel" href="tel:01049450881" aria-label="010-4945-0881 바로 전화"><span>📞 바로 전화</span><b>010-4945-0881</b></a>
-<a class="btn primary tel-btn" data-link-id="myeong-ine" data-kind="tel" href="tel:0558674413" aria-label="055-867-4413 바로 전화"><span>📞 바로 전화</span><b>055-867-4413</b></a>
-<a class="btn primary tel-btn" data-link-id="bap-hagi-silheun-nal" data-kind="tel" href="tel:0558647112" aria-label="055-864-7112 바로 전화"><span>📞 바로 전화</span><b>055-864-7112</b></a>
-<a class="btn primary tel-btn" data-link-id="haeseong-banjeom" data-kind="tel" href="tel:0558625881" aria-label="055-862-5881 바로 전화"><span>📞 바로 전화</span><b>055-862-5881</b></a>
-<a class="btn primary tel-btn" data-link-id="bomulseom-hanwoo-gomtang" data-kind="tel" href="tel:0558620233" aria-label="055-862-0233 바로 전화"><span>📞 바로 전화</span><b>055-862-0233</b></a>
-<a class="btn primary tel-btn" data-link-id="sonamu-jeong" data-kind="tel" href="tel:0558621515" aria-label="055-862-1515 바로 전화"><span>📞 바로 전화</span><b>055-862-1515</b></a>
-<a class="btn primary tel-btn" data-link-id="nanhyang" data-kind="tel" href="tel:0558631455" aria-label="055-863-1455 바로 전화"><span>📞 바로 전화</span><b>055-863-1455</b></a>
-<a class="btn primary tel-btn" data-link-id="geumsan-hoetjip" data-kind="tel" href="tel:0558624284" aria-label="055-862-4284 바로 전화"><span>📞 바로 전화</span><b>055-862-4284</b></a>
-<a class="btn primary tel-btn" data-link-id="jijok-banjeom" data-kind="tel" href="tel:0558672220" aria-label="055-867-2220 바로 전화"><span>📞 바로 전화</span><b>055-867-2220</b></a>
-<a class="btn primary tel-btn" data-link-id="uri-sikdang" data-kind="tel" href="tel:0558670074" aria-label="055-867-0074 바로 전화"><span>📞 바로 전화</span><b>055-867-0074</b></a>
-<a class="btn primary tel-btn" data-link-id="baegane-myeolchi-ssambap" data-kind="tel" href="tel:0558677337" aria-label="055-867-7337 바로 전화"><span>📞 바로 전화</span><b>055-867-7337</b></a>
-<a class="btn primary tel-btn" data-link-id="cheongjeong-hoetjip" data-kind="tel" href="tel:0558627888" aria-label="055-862-7888 바로 전화"><span>📞 바로 전화</span><b>055-862-7888</b></a>
-<a class="btn primary tel-btn" data-link-id="gaennaeeum" data-kind="tel" href="tel:0558671656" aria-label="055-867-1656 바로 전화"><span>📞 바로 전화</span><b>055-867-1656</b></a>
-<a class="btn primary tel-btn" data-link-id="daraengi-matjip" data-kind="tel" href="tel:0558633338" aria-label="055-863-3338 바로 전화"><span>📞 바로 전화</span><b>055-863-3338</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-jayeon-matjip" data-kind="tel" href="tel:0558630863" aria-label="055-863-0863 바로 전화"><span>📞 바로 전화</span><b>055-863-0863</b></a>
-<a class="btn primary tel-btn" data-link-id="pyeongsan-hoetjip" data-kind="tel" href="tel:0558631047" aria-label="055-863-1047 바로 전화"><span>📞 바로 전화</span><b>055-863-1047</b></a>
-<a class="btn primary tel-btn" data-link-id="hwarang-galbi" data-kind="tel" href="tel:0558642360" aria-label="055-864-2360 바로 전화"><span>📞 바로 전화</span><b>055-864-2360</b></a>
-<a class="btn primary tel-btn" data-link-id="cheongchun" data-kind="tel" href="tel:0558640088" aria-label="055-864-0088 바로 전화"><span>📞 바로 전화</span><b>055-864-0088</b></a>
-<a class="btn primary tel-btn" data-link-id="seonso-sae-hoetjip" data-kind="tel" href="tel:0558642857" aria-label="055-864-2857 바로 전화"><span>📞 바로 전화</span><b>055-864-2857</b></a>
-<a class="btn primary tel-btn" data-link-id="kobi" data-kind="tel" href="tel:07077593427" aria-label="070-7759-3427 바로 전화"><span>📞 바로 전화</span><b>070-7759-3427</b></a>
-<a class="btn primary tel-btn" data-link-id="heunhan-namhae" data-kind="tel" href="tel:0558675560" aria-label="055-867-5560 바로 전화"><span>📞 바로 전화</span><b>055-867-5560</b></a>
-<a class="btn primary tel-btn" data-link-id="jaedu-sikdang" data-kind="tel" href="tel:0558626022" aria-label="055-862-6022 바로 전화"><span>📞 바로 전화</span><b>055-862-6022</b></a>
-<a class="btn primary tel-btn" data-link-id="mukgo-gaesaeu" data-kind="tel" href="tel:01065113866" aria-label="010-6511-3866 바로 전화"><span>📞 바로 전화</span><b>010-6511-3866</b></a>
-<a class="btn primary tel-btn" data-link-id="jjanggu-sikdang" data-kind="tel" href="tel:0558646504" aria-label="055-864-6504 바로 전화"><span>📞 바로 전화</span><b>055-864-6504</b></a>
-<a class="btn primary tel-btn" data-link-id="seonso-207" data-kind="tel" href="tel:0558642000" aria-label="055-864-2000 바로 전화"><span>📞 바로 전화</span><b>055-864-2000</b></a>
-<a class="btn primary tel-btn" data-link-id="chukhang-hoetjip" data-kind="tel" href="tel:0558621718" aria-label="055-862-1718 바로 전화"><span>📞 바로 전화</span><b>055-862-1718</b></a>
-<a class="btn primary tel-btn" data-link-id="busan-hoetjip" data-kind="tel" href="tel:0558621709" aria-label="055-862-1709 바로 전화"><span>📞 바로 전화</span><b>055-862-1709</b></a>
-<a class="btn primary tel-btn" data-link-id="sinkkangtong-dwitsgogi" data-kind="tel" href="tel:050713022208" aria-label="0507-1302-2208 바로 전화"><span>📞 바로 전화</span><b>0507-1302-2208</b></a>
-<a class="btn primary tel-btn" data-link-id="dow" data-kind="tel" href="tel:0558675001" aria-label="055-867-5001 바로 전화"><span>📞 바로 전화</span><b>055-867-5001</b></a>
-<a class="btn primary tel-btn" data-link-id="shanghai" data-kind="tel" href="tel:0558647679" aria-label="055-864-7679 바로 전화"><span>📞 바로 전화</span><b>055-864-7679</b></a>
-<a class="btn primary tel-btn" data-link-id="arawon" data-kind="tel" href="tel:0558634771" aria-label="055-863-4771 바로 전화"><span>📞 바로 전화</span><b>055-863-4771</b></a>
-<a class="btn primary tel-btn" data-link-id="nawonjeong" data-kind="tel" href="tel:0558631100" aria-label="055-863-1100 바로 전화"><span>📞 바로 전화</span><b>055-863-1100</b></a>
-<a class="btn primary tel-btn" data-link-id="happy-bakery" data-kind="tel" href="tel:0558648249" aria-label="055-864-8249 바로 전화"><span>📞 바로 전화</span><b>055-864-8249</b></a>
-<a class="btn primary tel-btn" data-link-id="yuseobang-hoe" data-kind="tel" href="tel:01099685440" aria-label="010-9968-5440 바로 전화"><span>📞 바로 전화</span><b>010-9968-5440</b></a>
-<a class="btn primary tel-btn" data-link-id="hoechun-jangeo" data-kind="tel" href="tel:0558620034" aria-label="055-862-0034 바로 전화"><span>📞 바로 전화</span><b>055-862-0034</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-jjim-nara" data-kind="tel" href="tel:0558635300" aria-label="055-863-5300 바로 전화"><span>📞 바로 전화</span><b>055-863-5300</b></a>
-<a class="btn primary tel-btn" data-link-id="hoegwan-88" data-kind="tel" href="tel:0558633588" aria-label="055-863-3588 바로 전화"><span>📞 바로 전화</span><b>055-863-3588</b></a>
-<a class="btn primary tel-btn" data-link-id="dotum" data-kind="tel" href="tel:0558645234" aria-label="055-864-5234 바로 전화"><span>📞 바로 전화</span><b>055-864-5234</b></a>
-<a class="btn primary tel-btn" data-link-id="choryangjeong" data-kind="tel" href="tel:0558631672" aria-label="055-863-1672 바로 전화"><span>📞 바로 전화</span><b>055-863-1672</b></a>
-<a class="btn primary tel-btn" data-link-id="wang-galbitang" data-kind="tel" href="tel:0558635533" aria-label="055-863-5533 바로 전화"><span>📞 바로 전화</span><b>055-863-5533</b></a>
-<a class="btn primary tel-btn" data-link-id="hanil-sikdang" data-kind="tel" href="tel:0558644237" aria-label="055-864-4237 바로 전화"><span>📞 바로 전화</span><b>055-864-4237</b></a>
-<a class="btn primary tel-btn" data-link-id="jinmi-galbi" data-kind="tel" href="tel:0558623263" aria-label="055-862-3263 바로 전화"><span>📞 바로 전화</span><b>055-862-3263</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-chuksan" data-kind="tel" href="tel:0558672277" aria-label="055-867-2277 바로 전화"><span>📞 바로 전화</span><b>055-867-2277</b></a>
-<a class="btn primary tel-btn" data-link-id="cafe-good-day" data-kind="tel" href="tel:050713393265" aria-label="0507-1339-3265 바로 전화"><span>📞 바로 전화</span><b>0507-1339-3265</b></a>
-<a class="btn primary tel-btn" data-link-id="haesarang-jeonbok-maeul" data-kind="tel" href="tel:050713133910" aria-label="0507-1313-3910 바로 전화"><span>📞 바로 전화</span><b>0507-1313-3910</b></a>
-<a class="btn primary tel-btn" data-link-id="mijo-hang-sikdang" data-kind="tel" href="tel:0558675575" aria-label="055-867-5575 바로 전화"><span>📞 바로 전화</span><b>055-867-5575</b></a>
-<a class="btn primary tel-btn" data-link-id="bomulseong-hoetjip" data-kind="tel" href="tel:0558678566" aria-label="055-867-8566 바로 전화"><span>📞 바로 전화</span><b>055-867-8566</b></a>
-<a class="btn primary tel-btn" data-link-id="mongdoljip" data-kind="tel" href="tel:050713791907" aria-label="0507-1379-1907 바로 전화"><span>📞 바로 전화</span><b>0507-1379-1907</b></a>
-<a class="btn primary tel-btn" data-link-id="jjamppong-house" data-kind="tel" href="tel:0558670655" aria-label="055-867-0655 바로 전화"><span>📞 바로 전화</span><b>055-867-0655</b></a>
-<a class="btn primary tel-btn" data-link-id="sujeong-sutbulgalbi" data-kind="tel" href="tel:0558674416" aria-label="055-867-4416 바로 전화"><span>📞 바로 전화</span><b>055-867-4416</b></a>
-<a class="btn primary tel-btn" data-link-id="yeonanok-sikdang" data-kind="tel" href="tel:0558673233" aria-label="055-867-3233 바로 전화"><span>📞 바로 전화</span><b>055-867-3233</b></a>
-<a class="btn primary tel-btn" data-link-id="yeongok-1991" data-kind="tel" href="tel:050713389657" aria-label="0507-1338-9657 바로 전화"><span>📞 바로 전화</span><b>0507-1338-9657</b></a>
-<a class="btn primary tel-btn" data-link-id="pung-cafe" data-kind="tel" href="tel:0558674950" aria-label="055-867-4950 바로 전화"><span>📞 바로 전화</span><b>055-867-4950</b></a>
-<a class="btn primary tel-btn" data-link-id="hwangtojip" data-kind="tel" href="tel:0558621004" aria-label="055-862-1004 바로 전화"><span>📞 바로 전화</span><b>055-862-1004</b></a>
-<a class="btn primary tel-btn" data-link-id="yangpyeong-haejangguk" data-kind="tel" href="tel:0558640690" aria-label="055-864-0690 바로 전화"><span>📞 바로 전화</span><b>055-864-0690</b></a>
-<a class="btn primary tel-btn" data-link-id="hanchon-seolleongtang" data-kind="tel" href="tel:0558640700" aria-label="055-864-0700 바로 전화"><span>📞 바로 전화</span><b>055-864-0700</b></a>
-<a class="btn primary tel-btn" data-link-id="bomulseom-hanwoo-plaza" data-kind="tel" href="tel:0558639292" aria-label="055-863-9292 바로 전화"><span>📞 바로 전화</span><b>055-863-9292</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-sarangchae" data-kind="tel" href="tel:0558635244" aria-label="055-863-5244 바로 전화"><span>📞 바로 전화</span><b>055-863-5244</b></a>
-<a class="btn primary tel-btn" data-link-id="haesong-heukyeomso" data-kind="tel" href="tel:0558633003" aria-label="055-863-3003 바로 전화"><span>📞 바로 전화</span><b>055-863-3003</b></a>
-<a class="btn primary tel-btn" data-link-id="dalbaneul" data-kind="tel" href="tel:0558672970" aria-label="055-867-2970 바로 전화"><span>📞 바로 전화</span><b>055-867-2970</b></a>
-<a class="btn primary tel-btn" data-link-id="buja-dwaeji-gukbap" data-kind="tel" href="tel:0558623902" aria-label="055-862-3902 바로 전화"><span>📞 바로 전화</span><b>055-862-3902</b></a>
+<a class="btn primary tel-btn" data-link-id="kosari-hoegwan" data-kind="tel" href="tel:050713733337" aria-label="0507-1373-3337 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1373-3337</b></a>
+<a class="btn primary tel-btn" data-link-id="byeolaraka-cafe" data-kind="tel" href="tel:0558621510" aria-label="055-862-1510 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1510</b></a>
+<a class="btn primary tel-btn" data-link-id="bokrye-gamasot-gukbap" data-kind="tel" href="tel:0558635939" aria-label="055-863-5939 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5939</b></a>
+<a class="btn primary tel-btn" data-link-id="sigol-yeohaeng-kalguksu" data-kind="tel" href="tel:0558676719" aria-label="055-867-6719 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-6719</b></a>
+<a class="btn primary tel-btn" data-link-id="sanseong-sikdang" data-kind="tel" href="tel:0558622868" aria-label="055-862-2868 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-2868</b></a>
+<a class="btn primary tel-btn" data-link-id="janghangdong-hoetjip" data-kind="tel" href="tel:0558635868" aria-label="055-863-5868 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5868</b></a>
+<a class="btn primary tel-btn" data-link-id="cheolddara-matddara" data-kind="tel" href="tel:01038531888" aria-label="010-3853-1888 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3853-1888</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-hyangchon" data-kind="tel" href="tel:0558677791" aria-label="055-867-7791 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-7791</b></a>
+<a class="btn primary tel-btn" data-link-id="myeongsang-ine" data-kind="tel" href="tel:01049450881" aria-label="010-4945-0881 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-4945-0881</b></a>
+<a class="btn primary tel-btn" data-link-id="myeong-ine" data-kind="tel" href="tel:0558674413" aria-label="055-867-4413 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-4413</b></a>
+<a class="btn primary tel-btn" data-link-id="bap-hagi-silheun-nal" data-kind="tel" href="tel:0558647112" aria-label="055-864-7112 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-7112</b></a>
+<a class="btn primary tel-btn" data-link-id="haeseong-banjeom" data-kind="tel" href="tel:0558625881" aria-label="055-862-5881 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-5881</b></a>
+<a class="btn primary tel-btn" data-link-id="bomulseom-hanwoo-gomtang" data-kind="tel" href="tel:0558620233" aria-label="055-862-0233 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-0233</b></a>
+<a class="btn primary tel-btn" data-link-id="sonamu-jeong" data-kind="tel" href="tel:0558621515" aria-label="055-862-1515 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1515</b></a>
+<a class="btn primary tel-btn" data-link-id="nanhyang" data-kind="tel" href="tel:0558631455" aria-label="055-863-1455 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-1455</b></a>
+<a class="btn primary tel-btn" data-link-id="geumsan-hoetjip" data-kind="tel" href="tel:0558624284" aria-label="055-862-4284 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-4284</b></a>
+<a class="btn primary tel-btn" data-link-id="jijok-banjeom" data-kind="tel" href="tel:0558672220" aria-label="055-867-2220 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-2220</b></a>
+<a class="btn primary tel-btn" data-link-id="uri-sikdang" data-kind="tel" href="tel:0558670074" aria-label="055-867-0074 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-0074</b></a>
+<a class="btn primary tel-btn" data-link-id="baegane-myeolchi-ssambap" data-kind="tel" href="tel:0558677337" aria-label="055-867-7337 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-7337</b></a>
+<a class="btn primary tel-btn" data-link-id="cheongjeong-hoetjip" data-kind="tel" href="tel:0558627888" aria-label="055-862-7888 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-7888</b></a>
+<a class="btn primary tel-btn" data-link-id="gaennaeeum" data-kind="tel" href="tel:0558671656" aria-label="055-867-1656 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-1656</b></a>
+<a class="btn primary tel-btn" data-link-id="daraengi-matjip" data-kind="tel" href="tel:0558633338" aria-label="055-863-3338 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3338</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-jayeon-matjip" data-kind="tel" href="tel:0558630863" aria-label="055-863-0863 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-0863</b></a>
+<a class="btn primary tel-btn" data-link-id="pyeongsan-hoetjip" data-kind="tel" href="tel:0558631047" aria-label="055-863-1047 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-1047</b></a>
+<a class="btn primary tel-btn" data-link-id="hwarang-galbi" data-kind="tel" href="tel:0558642360" aria-label="055-864-2360 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-2360</b></a>
+<a class="btn primary tel-btn" data-link-id="cheongchun" data-kind="tel" href="tel:0558640088" aria-label="055-864-0088 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-0088</b></a>
+<a class="btn primary tel-btn" data-link-id="seonso-sae-hoetjip" data-kind="tel" href="tel:0558642857" aria-label="055-864-2857 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-2857</b></a>
+<a class="btn primary tel-btn" data-link-id="kobi" data-kind="tel" href="tel:07077593427" aria-label="070-7759-3427 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>070-7759-3427</b></a>
+<a class="btn primary tel-btn" data-link-id="heunhan-namhae" data-kind="tel" href="tel:0558675560" aria-label="055-867-5560 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-5560</b></a>
+<a class="btn primary tel-btn" data-link-id="jaedu-sikdang" data-kind="tel" href="tel:0558626022" aria-label="055-862-6022 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-6022</b></a>
+<a class="btn primary tel-btn" data-link-id="mukgo-gaesaeu" data-kind="tel" href="tel:01065113866" aria-label="010-6511-3866 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-6511-3866</b></a>
+<a class="btn primary tel-btn" data-link-id="jjanggu-sikdang" data-kind="tel" href="tel:0558646504" aria-label="055-864-6504 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-6504</b></a>
+<a class="btn primary tel-btn" data-link-id="seonso-207" data-kind="tel" href="tel:0558642000" aria-label="055-864-2000 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-2000</b></a>
+<a class="btn primary tel-btn" data-link-id="chukhang-hoetjip" data-kind="tel" href="tel:0558621718" aria-label="055-862-1718 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1718</b></a>
+<a class="btn primary tel-btn" data-link-id="busan-hoetjip" data-kind="tel" href="tel:0558621709" aria-label="055-862-1709 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1709</b></a>
+<a class="btn primary tel-btn" data-link-id="sinkkangtong-dwitsgogi" data-kind="tel" href="tel:050713022208" aria-label="0507-1302-2208 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1302-2208</b></a>
+<a class="btn primary tel-btn" data-link-id="dow" data-kind="tel" href="tel:0558675001" aria-label="055-867-5001 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-5001</b></a>
+<a class="btn primary tel-btn" data-link-id="shanghai" data-kind="tel" href="tel:0558647679" aria-label="055-864-7679 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-7679</b></a>
+<a class="btn primary tel-btn" data-link-id="arawon" data-kind="tel" href="tel:0558634771" aria-label="055-863-4771 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-4771</b></a>
+<a class="btn primary tel-btn" data-link-id="nawonjeong" data-kind="tel" href="tel:0558631100" aria-label="055-863-1100 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-1100</b></a>
+<a class="btn primary tel-btn" data-link-id="happy-bakery" data-kind="tel" href="tel:0558648249" aria-label="055-864-8249 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-8249</b></a>
+<a class="btn primary tel-btn" data-link-id="yuseobang-hoe" data-kind="tel" href="tel:01099685440" aria-label="010-9968-5440 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-9968-5440</b></a>
+<a class="btn primary tel-btn" data-link-id="hoechun-jangeo" data-kind="tel" href="tel:0558620034" aria-label="055-862-0034 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-0034</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-jjim-nara" data-kind="tel" href="tel:0558635300" aria-label="055-863-5300 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5300</b></a>
+<a class="btn primary tel-btn" data-link-id="hoegwan-88" data-kind="tel" href="tel:0558633588" aria-label="055-863-3588 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3588</b></a>
+<a class="btn primary tel-btn" data-link-id="dotum" data-kind="tel" href="tel:0558645234" aria-label="055-864-5234 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-5234</b></a>
+<a class="btn primary tel-btn" data-link-id="choryangjeong" data-kind="tel" href="tel:0558631672" aria-label="055-863-1672 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-1672</b></a>
+<a class="btn primary tel-btn" data-link-id="wang-galbitang" data-kind="tel" href="tel:0558635533" aria-label="055-863-5533 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5533</b></a>
+<a class="btn primary tel-btn" data-link-id="hanil-sikdang" data-kind="tel" href="tel:0558644237" aria-label="055-864-4237 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-4237</b></a>
+<a class="btn primary tel-btn" data-link-id="jinmi-galbi" data-kind="tel" href="tel:0558623263" aria-label="055-862-3263 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-3263</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-chuksan" data-kind="tel" href="tel:0558672277" aria-label="055-867-2277 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-2277</b></a>
+<a class="btn primary tel-btn" data-link-id="cafe-good-day" data-kind="tel" href="tel:050713393265" aria-label="0507-1339-3265 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1339-3265</b></a>
+<a class="btn primary tel-btn" data-link-id="haesarang-jeonbok-maeul" data-kind="tel" href="tel:050713133910" aria-label="0507-1313-3910 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1313-3910</b></a>
+<a class="btn primary tel-btn" data-link-id="mijo-hang-sikdang" data-kind="tel" href="tel:0558675575" aria-label="055-867-5575 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-5575</b></a>
+<a class="btn primary tel-btn" data-link-id="bomulseong-hoetjip" data-kind="tel" href="tel:0558678566" aria-label="055-867-8566 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-8566</b></a>
+<a class="btn primary tel-btn" data-link-id="mongdoljip" data-kind="tel" href="tel:050713791907" aria-label="0507-1379-1907 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1379-1907</b></a>
+<a class="btn primary tel-btn" data-link-id="jjamppong-house" data-kind="tel" href="tel:0558670655" aria-label="055-867-0655 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-0655</b></a>
+<a class="btn primary tel-btn" data-link-id="sujeong-sutbulgalbi" data-kind="tel" href="tel:0558674416" aria-label="055-867-4416 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-4416</b></a>
+<a class="btn primary tel-btn" data-link-id="yeonanok-sikdang" data-kind="tel" href="tel:0558673233" aria-label="055-867-3233 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-3233</b></a>
+<a class="btn primary tel-btn" data-link-id="yeongok-1991" data-kind="tel" href="tel:050713389657" aria-label="0507-1338-9657 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>0507-1338-9657</b></a>
+<a class="btn primary tel-btn" data-link-id="pung-cafe" data-kind="tel" href="tel:0558674950" aria-label="055-867-4950 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-4950</b></a>
+<a class="btn primary tel-btn" data-link-id="hwangtojip" data-kind="tel" href="tel:0558621004" aria-label="055-862-1004 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1004</b></a>
+<a class="btn primary tel-btn" data-link-id="yangpyeong-haejangguk" data-kind="tel" href="tel:0558640690" aria-label="055-864-0690 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-0690</b></a>
+<a class="btn primary tel-btn" data-link-id="hanchon-seolleongtang" data-kind="tel" href="tel:0558640700" aria-label="055-864-0700 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-0700</b></a>
+<a class="btn primary tel-btn" data-link-id="bomulseom-hanwoo-plaza" data-kind="tel" href="tel:0558639292" aria-label="055-863-9292 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-9292</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-sarangchae" data-kind="tel" href="tel:0558635244" aria-label="055-863-5244 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5244</b></a>
+<a class="btn primary tel-btn" data-link-id="haesong-heukyeomso" data-kind="tel" href="tel:0558633003" aria-label="055-863-3003 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3003</b></a>
+<a class="btn primary tel-btn" data-link-id="dalbaneul" data-kind="tel" href="tel:0558672970" aria-label="055-867-2970 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-2970</b></a>
+<a class="btn primary tel-btn" data-link-id="buja-dwaeji-gukbap" data-kind="tel" href="tel:0558623902" aria-label="055-862-3902 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-3902</b></a>
 </div>
 <div class="static-link-tier" data-tier="site">
-<a class="btn map-btn" data-link-id="dow" data-kind="site" href="https://www.instagram.com/dow_in_namhae">인스타그램</a>
+<a class="btn map-btn" data-link-id="dow" data-kind="site" href="https://www.instagram.com/dow_in_namhae" target="_blank" rel="noopener noreferrer">인스타그램</a>
 </div>
 <div class="static-link-tier" data-tier="event">
-<a class="btn map-btn" data-link-id="dow" data-kind="event" href="https://m.site.naver.com/20M3Y">리뷰이벤트</a>
+<a class="btn map-btn" data-link-id="dow" data-kind="event" href="https://m.site.naver.com/20M3Y" target="_blank" rel="noopener noreferrer">리뷰이벤트</a>
 </div>
 <div class="static-link-tier" data-tier="video">
 <a class="yt-video-btn" data-link-id="janghangdong-hoetjip" data-kind="video" href="https://www.youtube.com/watch?v=VtZz8kopDoA" target="_blank" rel="noopener noreferrer" aria-label="장항동횟집 유튜브 영상 새 창으로 보기">▶️ 영상으로 보기</a>
@@ -1042,13 +1061,27 @@
       <p class="loc-note" id="locNote" hidden></p>
     </div>
     <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
-    <div class="chips" id="catChips" role="group" aria-label="메뉴 종류 · 단체가능"></div>
-    <div class="chips region-chips" id="regionChips" role="group" aria-label="지역"></div>
+    <details class="filter-more" id="filterMore">
+      <summary class="filter-toggle"><span class="ft-ic" aria-hidden="true">🏷️</span><span>메뉴·지역·단체가능 필터</span><span class="ft-state"><span class="ft-open">열기 ▾</span><span class="ft-close">닫기 ▴</span></span></summary>
+      <div class="chips" id="catChips" role="group" aria-label="메뉴 종류 · 단체가능"></div>
+      <div class="chips region-chips" id="regionChips" role="group" aria-label="지역"></div>
+    </details>
   </section>
 
   <main>
     <section class="panel" id="panel-list" aria-label="맛집·카페·베이커리 목록">
-      <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 -->
+      <div class="result-bar">
+        <span class="count-badge" id="listCount">68곳</span>
+        <span class="filter-summary" id="listSummary">남해 맛집 전체</span>
+        <button type="button" class="reset-btn" id="resetFilter" data-reset hidden>초기화</button>
+      </div>
+      <div id="listCards" class="cards"></div>
+      <div id="listEmpty" class="empty" hidden>
+        <h3>조건에 맞는 맛집이 없어요</h3>
+        <p>검색어나 필터를 바꿔 보세요.</p>
+        <button type="button" class="btn primary" data-reset>전체 맛집 보기</button>
+      </div>
+      <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 — 첫 화면 카드 노출을 위해 목록 아래로 이동 (2026-12-28) -->
       <section class="mk-banner" aria-label="먹깨비 공공배달앱 다운로드">
         <div class="mk-head">
           <span class="mk-ico" aria-hidden="true">🛵</span>
@@ -1062,17 +1095,6 @@
           <a class="mk-btn" href="https://apps.apple.com/kr/app/%EB%A8%B9%EA%B9%A8%EB%B9%84-%ED%95%A0%EC%9D%B8%EC%97%90-%EC%A7%80%EC%97%AD%ED%99%94%ED%8F%90%EB%A5%BC-%EB%8D%94%ED%95%98%EB%8B%A4/id1355591390" target="_blank" rel="noopener noreferrer" aria-label="먹깨비 아이폰 앱 — App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.365 12.79c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.17-1.72-1.35-.14-2.63.8-3.31.8-.68 0-1.73-.78-2.85-.76-1.46.02-2.81.85-3.56 2.16-1.52 2.63-.39 6.53 1.09 8.66.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.28-.87-2.3-3.44zM14.2 5.7c.6-.73 1-1.74.89-2.75-.86.03-1.9.57-2.52 1.29-.56.64-1.05 1.68-.92 2.67.96.07 1.94-.49 2.55-1.21z"/></svg><span>App Store</span></a>
         </div>
       </section>
-      <div class="result-bar">
-        <span class="count-badge" id="listCount">68곳</span>
-        <span class="filter-summary" id="listSummary">남해 맛집 전체</span>
-        <button type="button" class="reset-btn" id="resetFilter" data-reset hidden>초기화</button>
-      </div>
-      <div id="listCards" class="cards"></div>
-      <div id="listEmpty" class="empty" hidden>
-        <h3>조건에 맞는 맛집이 없어요</h3>
-        <p>검색어나 필터를 바꿔 보세요.</p>
-        <button type="button" class="btn primary" data-reset>전체 맛집 보기</button>
-      </div>
       <footer class="list-foot" id="listFoot">
         <button type="button" class="report-btn" data-report-open aria-haspopup="dialog">
           <span class="report-btn-t">📸 정보 수정·메뉴판 사진 제보</span>
@@ -1400,6 +1422,43 @@
   }
 
   var state = { tab: 'list', seg: 'all', q: '', cat: '전체', region: '전체', groupOn: false, pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, galleryIdx: 0, lightboxIdx: 0, gallerySwipedAt: 0 };
+
+  /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
+  var LIST_STATE_KEY = 'nh_list_state_eat_v1';
+  function loadListState() {
+    try {
+      var raw = sessionStorage.getItem(LIST_STATE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveListState() {
+    try {
+      sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        order: BASE_ORDER.map(function (r) { return r.id; }),
+        q: state.q, cat: state.cat, region: state.region, seg: state.seg, groupOn: !!state.groupOn, tab: state.tab
+      }));
+    } catch (e) {}
+  }
+  function restoreListState(o) {
+    if (!o) return false;
+    if (Array.isArray(o.order) && o.order.length) {
+      var map = {}; RESTAURANTS.forEach(function (r) { map[r.id] = r; });
+      var seen = {}, ord = [];
+      o.order.forEach(function (id) { var r = map[id]; if (r && !seen[id]) { seen[id] = 1; ord.push(r); } });
+      RESTAURANTS.forEach(function (r) { if (!seen[r.id]) ord.push(r); });
+      BASE_ORDER = ord;
+    }
+    if (typeof o.q === 'string') state.q = o.q;
+    if (typeof o.cat === 'string') state.cat = o.cat;
+    if (typeof o.region === 'string') state.region = o.region;
+    if (o.seg === 'all' || o.seg === 'rest' || o.seg === 'cafe') state.seg = o.seg;
+    if (typeof o.groupOn === 'boolean') state.groupOn = o.groupOn;
+    if (o.tab === 'list' || o.tab === 'map' || o.tab === 'fav' || o.tab === 'bus') state.tab = o.tab;
+    return true;
+  }
 
   /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
   var LOC_KEY = 'eat_my_loc_v1';
@@ -2920,6 +2979,7 @@
     if (!wasList) state.tab = 'list';
     render();
     if (!wasList) window.scrollTo(0, 0);
+    saveListState();
     showToast('순서를 새로 섞었어요 🎲');
   }
 
@@ -3208,12 +3268,40 @@
 
   state.loc = loadSessionLoc();
   state.locOn = !!state.loc;
+  var savedState = loadListState();
+  if (savedState) {
+    restoreListState(savedState);
+    try { byId('searchInput').value = state.q || ''; } catch (e) {}
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+  }
   buildChips();
   computePinPos();
   initMapBase();
   bindEvents();
   setLocUI();
   render();
+  if (savedState) {
+    var pendingY = parseInt(savedState.y, 10) || 0;
+    if (pendingY > 0) {
+      var userMoved = false;
+      var markMoved = function () { userMoved = true; };
+      window.addEventListener('touchstart', markMoved, { passive: true, once: true });
+      window.addEventListener('wheel', markMoved, { passive: true, once: true });
+      window.addEventListener('keydown', markMoved, { once: true });
+      var applyY = function () { if (!userMoved) window.scrollTo(0, pendingY); };
+      applyY();
+      requestAnimationFrame(applyY);
+      setTimeout(applyY, 150);
+      setTimeout(applyY, 450);
+    }
+  }
+  var saveTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (saveTimer) return;
+    saveTimer = setTimeout(function () { saveTimer = 0; saveListState(); }, 180);
+  }, { passive: true });
+  window.addEventListener('pagehide', saveListState);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveListState(); });
 })();
 </script>
 <!-- HP_COUNTER_START pv_eat -->
@@ -3235,6 +3323,6 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="../assets/zoom-helper.js"></script>
+<script src="../assets/zoom-helper.js?v=20261228"></script>
 </body>
 </html>

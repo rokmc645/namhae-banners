@@ -291,7 +291,7 @@
   .rcard-title{flex:1; min-width:0}
   .rcard-name{font-family:'Do Hyeon','Pretendard',sans-serif; font-weight:400; font-size:24px; line-height:1.25; margin:0 0 5px; letter-spacing:-.2px; word-break:keep-all}
   .season-tag{font-family:'Pretendard',sans-serif; font-weight:800; font-size:.64em; line-height:1.3; color:var(--accent-ink); letter-spacing:-.02em; display:inline-block; max-width:100%; vertical-align:middle; word-break:keep-all; margin-left:1px}
-  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:32px}
+  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:44px}
   .badge-row{display:flex; flex-wrap:wrap; gap:5px}
   .badge{display:inline-flex; align-items:center; font-size:13.5px; font-weight:800; padding:2px 8px; border-radius:7px; letter-spacing:-.01em; white-space:nowrap; line-height:1.45}
   .badge.c-sea{background:var(--cat-sea-bg); color:var(--cat-sea-ink)}
@@ -1043,6 +1043,51 @@
   /* ── 토스트 ── */
   .toast{position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); z-index:80; background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:15px; font-weight:800; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; max-width:90vw; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,.25)}
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* ── 2026-12-28 UX TOP5: 헤더 컴팩트 + 접는 안내·필터 + ′크게′ 모드 넘침 해소 ── */
+  .top{padding:2px 2px 0}
+  .update-pill{margin-top:6px}
+  .top-more{margin-top:6px}
+  .top-more>summary{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .top-more>summary::-webkit-details-marker{display:none}
+  .top-more>summary::after{content:"▾"; font-size:12px; margin-left:2px}
+  .top-more[open]>summary::after{content:"▴"}
+  .top-more>summary:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .top-more .guide{margin:6px 2px 0}
+  .hero-gallery{margin-top:8px}
+  .hero-card{height:clamp(84px, 23vw, 100px)}
+  .hero-credit{margin:3px 2px 0}
+  .filter-more{margin-top:10px}
+  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:46px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
+  .filter-toggle::-webkit-details-marker{display:none}
+  .filter-toggle .ft-state{margin-left:auto; color:var(--brand); font-weight:900; white-space:nowrap}
+  .filter-toggle .ft-close{display:none}
+  .filter-more[open] .filter-toggle .ft-open{display:none}
+  .filter-more[open] .filter-toggle .ft-close{display:inline}
+  .filter-toggle:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .filter-more .chips:first-of-type{margin-top:9px}
+  /* ′크게′(nh-large) 모드 */
+  html.nh-large .top-nav-title{font-size:18px !important}
+  html.nh-large .top-row h1{font-size:34px !important}
+  html.nh-large .top-row h1 .brand-sub{font-size:21px !important}
+  html.nh-large .hero-card{height:104px}
+  html.nh-large .hero-label{white-space:normal; overflow:visible; text-overflow:clip; font-size:18px !important; line-height:1.18}
+  html.nh-large .banner-strip .road-banner,
+  html.nh-large .banner-strip .courseb,
+  html.nh-large .banner-strip .busb,
+  html.nh-large .banner-strip .trib,
+  html.nh-large .banner-strip .festb{height:auto; min-height:74px; max-height:none; padding:8px 10px; align-items:center; overflow:visible}
+  html.nh-large .banner-strip .road-kicker,
+  html.nh-large .banner-strip .road-title,
+  html.nh-large .banner-strip .courseb-title,
+  html.nh-large .banner-strip .courseb-sub,
+  html.nh-large .banner-strip .busb-title,
+  html.nh-large .banner-strip .busb-sub,
+  html.nh-large .banner-strip .trib-title,
+  html.nh-large .banner-strip .trib-sub,
+  html.nh-large .banner-strip .festb-date{white-space:normal; overflow:visible; text-overflow:clip; line-height:1.2}
+  html.nh-large .banner-strip .festb-title{-webkit-line-clamp:unset; display:block; overflow:visible}
+  html.nh-large .photo-tip .pt-text{white-space:normal; overflow:visible; text-overflow:clip}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1066,155 +1111,155 @@
 <body data-tab="list">
 <div id="staticLinks" hidden>
 <div class="static-link-tier" data-tier="kakao">
-<a class="btn map-btn" data-link-id="boriam" data-kind="kakao" href="https://place.map.kakao.com/12436645">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-bridge" data-kind="kakao" href="https://place.map.kakao.com/8228630">카카오맵</a>
-<a class="btn map-btn" data-link-id="chungnyeolsa" data-kind="kakao" href="https://place.map.kakao.com/8582810">카카오맵</a>
-<a class="btn map-btn" data-link-id="sangju-eunmorae" data-kind="kakao" href="https://place.map.kakao.com/7931108">카카오맵</a>
-<a class="btn map-btn" data-link-id="jukbangnyeom" data-kind="kakao" href="https://place.map.kakao.com/8070051">카카오맵</a>
-<a class="btn map-btn" data-link-id="gwaneumpo" data-kind="kakao" href="https://place.map.kakao.com/10153041">카카오맵</a>
-<a class="btn map-btn" data-link-id="darangyi" data-kind="kakao" href="https://place.map.kakao.com/9700708">카카오맵</a>
-<a class="btn map-btn" data-link-id="nodo" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%8F%84">카카오맵</a>
-<a class="btn map-btn" data-link-id="songjeong" data-kind="kakao" href="https://place.map.kakao.com/8185092">카카오맵</a>
-<a class="btn map-btn" data-link-id="mangunsan" data-kind="kakao" href="https://place.map.kakao.com/532496543">카카오맵</a>
-<a class="btn map-btn" data-link-id="hwabangsa" data-kind="kakao" href="https://place.map.kakao.com/12889729">카카오맵</a>
-<a class="btn map-btn" data-link-id="mulgeon" data-kind="kakao" href="https://place.map.kakao.com/7873247">카카오맵</a>
-<a class="btn map-btn" data-link-id="hogusan" data-kind="kakao" href="https://place.map.kakao.com/8020432">카카오맵</a>
-<a class="btn map-btn" data-link-id="changseon-samcheonpo" data-kind="kakao" href="https://place.map.kakao.com/1628284435">카카오맵</a>
-<a class="btn map-btn" data-link-id="german-village" data-kind="kakao" href="https://place.map.kakao.com/11086040">카카오맵</a>
-<a class="btn map-btn" data-link-id="horticulture" data-kind="kakao" href="https://place.map.kakao.com/11633684">카카오맵</a>
-<a class="btn map-btn" data-link-id="bomulseom" data-kind="kakao" href="https://place.map.kakao.com/458794182">카카오맵</a>
-<a class="btn map-btn" data-link-id="pyeonbaek-forest" data-kind="kakao" href="https://place.map.kakao.com/10188423">카카오맵</a>
-<a class="btn map-btn" data-link-id="sangsang-sheep" data-kind="kakao" href="https://place.map.kakao.com/27606039">카카오맵</a>
-<a class="btn map-btn" data-link-id="yangmori" data-kind="kakao" href="https://place.map.kakao.com/19632272">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhaegak" data-kind="kakao" href="https://place.map.kakao.com/237204481">카카오맵</a>
-<a class="btn map-btn" data-link-id="noryang-bridge" data-kind="kakao" href="https://place.map.kakao.com/497573431">카카오맵</a>
-<a class="btn map-btn" data-link-id="wangji" data-kind="kakao" href="https://place.map.kakao.com/27578788">카카오맵</a>
-<a class="btn map-btn" data-link-id="munhang" data-kind="kakao" href="https://place.map.kakao.com/8248993">카카오맵</a>
-<a class="btn map-btn" data-link-id="daeguk-fortress" data-kind="kakao" href="https://place.map.kakao.com/11005250">카카오맵</a>
-<a class="btn map-btn" data-link-id="seomi-garden" data-kind="kakao" href="https://place.map.kakao.com/2036248218">카카오맵</a>
-<a class="btn map-btn" data-link-id="bitdamchon" data-kind="kakao" href="https://place.map.kakao.com/21920633">카카오맵</a>
-<a class="btn map-btn" data-link-id="seolheulsan" data-kind="kakao" href="https://place.map.kakao.com/25047665">카카오맵</a>
-<a class="btn map-btn" data-link-id="dugok-wolpo" data-kind="kakao" href="https://place.map.kakao.com/8480135">카카오맵</a>
-<a class="btn map-btn" data-link-id="sachon-beach" data-kind="kakao" href="https://place.map.kakao.com/10437134">카카오맵</a>
-<a class="btn map-btn" data-link-id="aenggang-dasup" data-kind="kakao" href="https://place.map.kakao.com/735749673">카카오맵</a>
-<a class="btn map-btn" data-link-id="tal-museum" data-kind="kakao" href="https://place.map.kakao.com/8884625">카카오맵</a>
-<a class="btn map-btn" data-link-id="baraegil" data-kind="kakao" href="https://place.map.kakao.com/1050605709">카카오맵</a>
-<a class="btn map-btn" data-link-id="jangpyeong-reservoir" data-kind="kakao" href="https://place.map.kakao.com/23182437">카카오맵</a>
-<a class="btn map-btn" data-link-id="sports-park" data-kind="kakao" href="https://place.map.kakao.com/17385114">카카오맵</a>
-<a class="btn map-btn" data-link-id="seosang-port" data-kind="kakao" href="https://place.map.kakao.com/18377093">카카오맵</a>
-<a class="btn map-btn" data-link-id="exile-museum" data-kind="kakao" href="https://place.map.kakao.com/12614813">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-market" data-kind="kakao" href="https://place.map.kakao.com/18525384">카카오맵</a>
-<a class="btn map-btn" data-link-id="namhae-hyanggyo" data-kind="kakao" href="https://place.map.kakao.com/8856483">카카오맵</a>
-<a class="btn map-btn" data-link-id="leesunsin-park" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%9D%B4%EC%88%9C%EC%8B%A0%20%EB%B0%94%EB%8B%A4%EA%B3%B5%EC%9B%90">카카오맵</a>
-<a class="btn map-btn" data-link-id="dumo-village" data-kind="kakao" href="https://place.map.kakao.com/7845513">카카오맵</a>
-<a class="btn map-btn" data-link-id="seolli-skywalk" data-kind="kakao" href="https://place.map.kakao.com/1775522259">카카오맵</a>
-<a class="btn map-btn" data-link-id="mijo-port" data-kind="kakao" href="https://place.map.kakao.com/971491985">카카오맵</a>
-<a class="btn map-btn" data-link-id="space-mijo" data-kind="kakao" href="https://place.map.kakao.com/226801364">카카오맵</a>
-<a class="btn map-btn" data-link-id="mijo-sea-walk" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%AF%B8%EC%A1%B0%ED%95%AD%20%ED%95%B4%EC%83%81%EC%82%B0%EC%B1%85%EB%A1%9C">카카오맵</a>
-<a class="btn map-btn" data-link-id="jodo-hodo" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%A1%B0%EB%8F%84">카카오맵</a>
-<a class="btn map-btn" data-link-id="topialand" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%ED%86%A0%ED%94%BC%EC%95%84%EB%9E%9C%EB%93%9C">카카오맵</a>
-<a class="btn map-btn" data-link-id="jeokryang-haebichi" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%A0%81%EB%9F%89%ED%95%B4%EB%B9%84%EC%B9%98%EB%A7%88%EC%9D%84%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="baram-museum" data-kind="kakao" href="https://place.map.kakao.com/23848446">카카오맵</a>
-<a class="btn map-btn" data-link-id="baraegil-art" data-kind="kakao" href="https://place.map.kakao.com/27101138">카카오맵</a>
-<a class="btn map-btn" data-link-id="eternal-journey" data-kind="kakao" href="https://place.map.kakao.com/589758864">카카오맵</a>
-<a class="btn map-btn" data-link-id="yangmartre" data-kind="kakao" href="https://place.map.kakao.com/487252138">카카오맵</a>
-<a class="btn map-btn" data-link-id="naebi-park" data-kind="kakao" href="https://place.map.kakao.com/8196541">카카오맵</a>
-<a class="btn map-btn" data-link-id="seolli-beach" data-kind="kakao" href="https://place.map.kakao.com/7948603">카카오맵</a>
-<a class="btn map-btn" data-link-id="seongu-mongdol" data-kind="kakao" href="https://place.map.kakao.com/24876727">카카오맵</a>
-<a class="btn map-btn" data-link-id="gumi-dong" data-kind="kakao" href="https://place.map.kakao.com/17806120">카카오맵</a>
-<a class="btn map-btn" data-link-id="gain-ri-fossil" data-kind="kakao" href="https://place.map.kakao.com/12630365">카카오맵</a>
-<a class="btn map-btn" data-link-id="imjin-seong" data-kind="kakao" href="https://place.map.kakao.com/8529820">카카오맵</a>
-<a class="btn map-btn" data-link-id="mangunam" data-kind="kakao" href="https://place.map.kakao.com/532496543">카카오맵</a>
-<a class="btn map-btn" data-link-id="mangunsan-peak" data-kind="kakao" href="https://place.map.kakao.com/241389957">카카오맵</a>
+<a class="btn map-btn" data-link-id="boriam" data-kind="kakao" href="https://place.map.kakao.com/12436645" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-bridge" data-kind="kakao" href="https://place.map.kakao.com/8228630" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="chungnyeolsa" data-kind="kakao" href="https://place.map.kakao.com/8582810" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sangju-eunmorae" data-kind="kakao" href="https://place.map.kakao.com/7931108" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jukbangnyeom" data-kind="kakao" href="https://place.map.kakao.com/8070051" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gwaneumpo" data-kind="kakao" href="https://place.map.kakao.com/10153041" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="darangyi" data-kind="kakao" href="https://place.map.kakao.com/9700708" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="nodo" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%8F%84" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="songjeong" data-kind="kakao" href="https://place.map.kakao.com/8185092" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mangunsan" data-kind="kakao" href="https://place.map.kakao.com/532496543" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hwabangsa" data-kind="kakao" href="https://place.map.kakao.com/12889729" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mulgeon" data-kind="kakao" href="https://place.map.kakao.com/7873247" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="hogusan" data-kind="kakao" href="https://place.map.kakao.com/8020432" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="changseon-samcheonpo" data-kind="kakao" href="https://place.map.kakao.com/1628284435" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="german-village" data-kind="kakao" href="https://place.map.kakao.com/11086040" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="horticulture" data-kind="kakao" href="https://place.map.kakao.com/11633684" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bomulseom" data-kind="kakao" href="https://place.map.kakao.com/458794182" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="pyeonbaek-forest" data-kind="kakao" href="https://place.map.kakao.com/10188423" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sangsang-sheep" data-kind="kakao" href="https://place.map.kakao.com/27606039" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yangmori" data-kind="kakao" href="https://place.map.kakao.com/19632272" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhaegak" data-kind="kakao" href="https://place.map.kakao.com/237204481" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="noryang-bridge" data-kind="kakao" href="https://place.map.kakao.com/497573431" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="wangji" data-kind="kakao" href="https://place.map.kakao.com/27578788" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="munhang" data-kind="kakao" href="https://place.map.kakao.com/8248993" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="daeguk-fortress" data-kind="kakao" href="https://place.map.kakao.com/11005250" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seomi-garden" data-kind="kakao" href="https://place.map.kakao.com/2036248218" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bitdamchon" data-kind="kakao" href="https://place.map.kakao.com/21920633" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seolheulsan" data-kind="kakao" href="https://place.map.kakao.com/25047665" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dugok-wolpo" data-kind="kakao" href="https://place.map.kakao.com/8480135" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sachon-beach" data-kind="kakao" href="https://place.map.kakao.com/10437134" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="aenggang-dasup" data-kind="kakao" href="https://place.map.kakao.com/735749673" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="tal-museum" data-kind="kakao" href="https://place.map.kakao.com/8884625" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="baraegil" data-kind="kakao" href="https://place.map.kakao.com/1050605709" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jangpyeong-reservoir" data-kind="kakao" href="https://place.map.kakao.com/23182437" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sports-park" data-kind="kakao" href="https://place.map.kakao.com/17385114" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seosang-port" data-kind="kakao" href="https://place.map.kakao.com/18377093" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="exile-museum" data-kind="kakao" href="https://place.map.kakao.com/12614813" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-market" data-kind="kakao" href="https://place.map.kakao.com/18525384" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namhae-hyanggyo" data-kind="kakao" href="https://place.map.kakao.com/8856483" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="leesunsin-park" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%9D%B4%EC%88%9C%EC%8B%A0%20%EB%B0%94%EB%8B%A4%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dumo-village" data-kind="kakao" href="https://place.map.kakao.com/7845513" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seolli-skywalk" data-kind="kakao" href="https://place.map.kakao.com/1775522259" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mijo-port" data-kind="kakao" href="https://place.map.kakao.com/971491985" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="space-mijo" data-kind="kakao" href="https://place.map.kakao.com/226801364" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mijo-sea-walk" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%AF%B8%EC%A1%B0%ED%95%AD%20%ED%95%B4%EC%83%81%EC%82%B0%EC%B1%85%EB%A1%9C" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jodo-hodo" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EC%A1%B0%EB%8F%84" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="topialand" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%ED%86%A0%ED%94%BC%EC%95%84%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jeokryang-haebichi" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%A0%81%EB%9F%89%ED%95%B4%EB%B9%84%EC%B9%98%EB%A7%88%EC%9D%84%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="baram-museum" data-kind="kakao" href="https://place.map.kakao.com/23848446" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="baraegil-art" data-kind="kakao" href="https://place.map.kakao.com/27101138" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="eternal-journey" data-kind="kakao" href="https://place.map.kakao.com/589758864" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="yangmartre" data-kind="kakao" href="https://place.map.kakao.com/487252138" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="naebi-park" data-kind="kakao" href="https://place.map.kakao.com/8196541" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seolli-beach" data-kind="kakao" href="https://place.map.kakao.com/7948603" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seongu-mongdol" data-kind="kakao" href="https://place.map.kakao.com/24876727" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gumi-dong" data-kind="kakao" href="https://place.map.kakao.com/17806120" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gain-ri-fossil" data-kind="kakao" href="https://place.map.kakao.com/12630365" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="imjin-seong" data-kind="kakao" href="https://place.map.kakao.com/8529820" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mangunam" data-kind="kakao" href="https://place.map.kakao.com/532496543" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="mangunsan-peak" data-kind="kakao" href="https://place.map.kakao.com/241389957" target="_blank" rel="noopener noreferrer">카카오맵</a>
 </div>
 <div class="static-link-tier" data-tier="tel">
-<a class="btn primary tel-btn" data-link-id="boriam" data-kind="tel" href="tel:0558626500" aria-label="055-862-6500 바로 전화"><span>📞 바로 전화</span><b>055-862-6500</b></a>
-<a class="btn primary tel-btn" data-link-id="chungnyeolsa" data-kind="tel" href="tel:0558622840" aria-label="055-862-2840 바로 전화"><span>📞 바로 전화</span><b>055-862-2840</b></a>
-<a class="btn primary tel-btn" data-link-id="sangju-eunmorae" data-kind="tel" href="tel:0558633573" aria-label="055-863-3573 바로 전화"><span>📞 바로 전화</span><b>055-863-3573</b></a>
-<a class="btn primary tel-btn" data-link-id="jukbangnyeom" data-kind="tel" href="tel:0558672662" aria-label="055-867-2662 (지족어촌관광단지·죽방렴홍보관) 바로 전화"><span>📞 바로 전화</span><b>055-867-2662</b></a>
-<a class="btn primary tel-btn" data-link-id="gwaneumpo" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화"><span>📞 바로 전화</span><b>055-860-8631</b></a>
-<a class="btn primary tel-btn" data-link-id="darangyi" data-kind="tel" href="tel:0558633427" aria-label="055-863-3427 바로 전화"><span>📞 바로 전화</span><b>055-863-3427</b></a>
-<a class="btn primary tel-btn" data-link-id="nodo" data-kind="tel" href="tel:01028081954" aria-label="010-2808-1954 (노도 선착장) 바로 전화"><span>📞 바로 전화</span><b>010-2808-1954</b></a>
-<a class="btn primary tel-btn" data-link-id="songjeong" data-kind="tel" href="tel:0558673414" aria-label="055-867-3414 바로 전화"><span>📞 바로 전화</span><b>055-867-3414</b></a>
-<a class="btn primary tel-btn" data-link-id="mangunsan" data-kind="tel" href="tel:0558633095" aria-label="055-863-3095 바로 전화"><span>📞 바로 전화</span><b>055-863-3095</b></a>
-<a class="btn primary tel-btn" data-link-id="hwabangsa" data-kind="tel" href="tel:0558635011" aria-label="055-863-5011 바로 전화"><span>📞 바로 전화</span><b>055-863-5011</b></a>
-<a class="btn primary tel-btn" data-link-id="mulgeon" data-kind="tel" href="tel:15883415" aria-label="1588-3415 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>1588-3415</b></a>
-<a class="btn primary tel-btn" data-link-id="hogusan" data-kind="tel" href="tel:0558624425" aria-label="055-862-4425 바로 전화"><span>📞 바로 전화</span><b>055-862-4425</b></a>
-<a class="btn primary tel-btn" data-link-id="german-village" data-kind="tel" href="tel:0558678897" aria-label="055-867-8897 (마을) · 055-860-3540 (파독전시관) 바로 전화"><span>📞 바로 전화</span><b>055-867-8897</b></a>
-<a class="btn primary tel-btn" data-link-id="horticulture" data-kind="tel" href="tel:0558674702" aria-label="055-867-4702 바로 전화"><span>📞 바로 전화</span><b>055-867-4702</b></a>
-<a class="btn primary tel-btn" data-link-id="bomulseom" data-kind="tel" href="tel:0558677202" aria-label="055-867-7202 바로 전화"><span>📞 바로 전화</span><b>055-867-7202</b></a>
-<a class="btn primary tel-btn" data-link-id="pyeonbaek-forest" data-kind="tel" href="tel:0558677881" aria-label="055-867-7881 바로 전화"><span>📞 바로 전화</span><b>055-867-7881</b></a>
-<a class="btn primary tel-btn" data-link-id="sangsang-sheep" data-kind="tel" href="tel:0558625300" aria-label="055-862-5300 바로 전화"><span>📞 바로 전화</span><b>055-862-5300</b></a>
-<a class="btn primary tel-btn" data-link-id="yangmori" data-kind="tel" href="tel:0558628933" aria-label="055-862-8933 바로 전화"><span>📞 바로 전화</span><b>055-862-8933</b></a>
-<a class="btn primary tel-btn" data-link-id="namhaegak" data-kind="tel" href="tel:0558629507" aria-label="055-862-9507 (카페 진정성 남해바다편) 바로 전화"><span>📞 바로 전화</span><b>055-862-9507</b></a>
-<a class="btn primary tel-btn" data-link-id="munhang" data-kind="tel" href="tel:0558634787" aria-label="055-863-4787 · 010-2224-4787 바로 전화"><span>📞 바로 전화</span><b>055-863-4787</b></a>
-<a class="btn primary tel-btn" data-link-id="seomi-garden" data-kind="tel" href="tel:01022553577" aria-label="010-2255-3577 바로 전화"><span>📞 바로 전화</span><b>010-2255-3577</b></a>
-<a class="btn primary tel-btn" data-link-id="seolheulsan" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
-<a class="btn primary tel-btn" data-link-id="dugok-wolpo" data-kind="tel" href="tel:0558603371" aria-label="055-860-3371 바로 전화"><span>📞 바로 전화</span><b>055-860-3371</b></a>
-<a class="btn primary tel-btn" data-link-id="sachon-beach" data-kind="tel" href="tel:0558621893" aria-label="055-862-1893 바로 전화"><span>📞 바로 전화</span><b>055-862-1893</b></a>
-<a class="btn primary tel-btn" data-link-id="aenggang-dasup" data-kind="tel" href="tel:0558630964" aria-label="055-863-0964 (앵강다숲마을) 바로 전화"><span>📞 바로 전화</span><b>055-863-0964</b></a>
-<a class="btn primary tel-btn" data-link-id="tal-museum" data-kind="tel" href="tel:0558603790" aria-label="055-860-3790 바로 전화"><span>📞 바로 전화</span><b>055-860-3790</b></a>
-<a class="btn primary tel-btn" data-link-id="baraegil" data-kind="tel" href="tel:0558638778" aria-label="055-863-8778 바로 전화"><span>📞 바로 전화</span><b>055-863-8778</b></a>
-<a class="btn primary tel-btn" data-link-id="jangpyeong-reservoir" data-kind="tel" href="tel:0558603936" aria-label="055-860-3936 바로 전화"><span>📞 바로 전화</span><b>055-860-3936</b></a>
-<a class="btn primary tel-btn" data-link-id="sports-park" data-kind="tel" href="tel:0558608661" aria-label="055-860-8661 바로 전화"><span>📞 바로 전화</span><b>055-860-8661</b></a>
-<a class="btn primary tel-btn" data-link-id="seosang-port" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
-<a class="btn primary tel-btn" data-link-id="exile-museum" data-kind="tel" href="tel:0558608888" aria-label="055-860-8888 바로 전화"><span>📞 바로 전화</span><b>055-860-8888</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-market" data-kind="tel" href="tel:0558643592" aria-label="055-864-3592 바로 전화"><span>📞 바로 전화</span><b>055-864-3592</b></a>
-<a class="btn primary tel-btn" data-link-id="namhae-hyanggyo" data-kind="tel" href="tel:0558643069" aria-label="055-864-3069 바로 전화"><span>📞 바로 전화</span><b>055-864-3069</b></a>
-<a class="btn primary tel-btn" data-link-id="leesunsin-park" data-kind="tel" href="tel:0558634025" aria-label="055-863-4025 바로 전화"><span>📞 바로 전화</span><b>055-863-4025</b></a>
-<a class="btn primary tel-btn" data-link-id="dumo-village" data-kind="tel" href="tel:01085005863" aria-label="010-8500-5863 · 055-862-5865 (체험관) 바로 전화"><span>📞 바로 전화</span><b>010-8500-5863</b></a>
-<a class="btn primary tel-btn" data-link-id="seolli-skywalk" data-kind="tel" href="tel:0558674252" aria-label="055-867-4252 바로 전화"><span>📞 바로 전화</span><b>055-867-4252</b></a>
-<a class="btn primary tel-btn" data-link-id="mijo-port" data-kind="tel" href="tel:01035524413" aria-label="조도호 선장 010-3552-4413 바로 전화"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
-<a class="btn primary tel-btn" data-link-id="space-mijo" data-kind="tel" href="tel:0558678072" aria-label="055-867-8072 바로 전화"><span>📞 바로 전화</span><b>055-867-8072</b></a>
-<a class="btn primary tel-btn" data-link-id="jodo-hodo" data-kind="tel" href="tel:01035524413" aria-label="010-3552-4413 (조도호 선장) 바로 전화"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
-<a class="btn primary tel-btn" data-link-id="topialand" data-kind="tel" href="tel:01053735806" aria-label="010-5373-5806 바로 전화"><span>📞 바로 전화</span><b>010-5373-5806</b></a>
-<a class="btn primary tel-btn" data-link-id="jeokryang-haebichi" data-kind="tel" href="tel:0558670848" aria-label="055-867-0848 바로 전화"><span>📞 바로 전화</span><b>055-867-0848</b></a>
-<a class="btn primary tel-btn" data-link-id="baram-museum" data-kind="tel" href="tel:0558678055" aria-label="055-867-8055 · 010-7542-3034 바로 전화"><span>📞 바로 전화</span><b>055-867-8055</b></a>
-<a class="btn primary tel-btn" data-link-id="baraegil-art" data-kind="tel" href="tel:0558625557" aria-label="055-862-5557 바로 전화"><span>📞 바로 전화</span><b>055-862-5557</b></a>
-<a class="btn primary tel-btn" data-link-id="eternal-journey" data-kind="tel" href="tel:0558600688" aria-label="055-860-0688 · 055-860-0689 바로 전화"><span>📞 바로 전화</span><b>055-860-0688</b></a>
-<a class="btn primary tel-btn" data-link-id="yangmartre" data-kind="tel" href="tel:01085772244" aria-label="010-8577-2244 · 055-867-4488 바로 전화"><span>📞 바로 전화</span><b>010-8577-2244</b></a>
-<a class="btn primary tel-btn" data-link-id="naebi-park" data-kind="tel" href="tel:0558603282" aria-label="055-860-3282 바로 전화"><span>📞 바로 전화</span><b>055-860-3282</b></a>
-<a class="btn primary tel-btn" data-link-id="seolli-beach" data-kind="tel" href="tel:0558677355" aria-label="055-867-7355 · 055-860-3073 바로 전화"><span>📞 바로 전화</span><b>055-867-7355</b></a>
-<a class="btn primary tel-btn" data-link-id="gumi-dong" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
-<a class="btn primary tel-btn" data-link-id="imjin-seong" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화"><span>📞 바로 전화</span><b>055-860-8631</b></a>
-<a class="btn primary tel-btn" data-link-id="mangunam" data-kind="tel" href="tel:0558633095" aria-label="055-863-3095 바로 전화"><span>📞 바로 전화</span><b>055-863-3095</b></a>
-<a class="btn primary tel-btn" data-link-id="mangunsan-peak" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="boriam" data-kind="tel" href="tel:0558626500" aria-label="055-862-6500 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-6500</b></a>
+<a class="btn primary tel-btn" data-link-id="chungnyeolsa" data-kind="tel" href="tel:0558622840" aria-label="055-862-2840 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-2840</b></a>
+<a class="btn primary tel-btn" data-link-id="sangju-eunmorae" data-kind="tel" href="tel:0558633573" aria-label="055-863-3573 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3573</b></a>
+<a class="btn primary tel-btn" data-link-id="jukbangnyeom" data-kind="tel" href="tel:0558672662" aria-label="055-867-2662 (지족어촌관광단지·죽방렴홍보관) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-2662</b></a>
+<a class="btn primary tel-btn" data-link-id="gwaneumpo" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8631</b></a>
+<a class="btn primary tel-btn" data-link-id="darangyi" data-kind="tel" href="tel:0558633427" aria-label="055-863-3427 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3427</b></a>
+<a class="btn primary tel-btn" data-link-id="nodo" data-kind="tel" href="tel:01028081954" aria-label="010-2808-1954 (노도 선착장) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2808-1954</b></a>
+<a class="btn primary tel-btn" data-link-id="songjeong" data-kind="tel" href="tel:0558673414" aria-label="055-867-3414 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-3414</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunsan" data-kind="tel" href="tel:0558633095" aria-label="055-863-3095 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3095</b></a>
+<a class="btn primary tel-btn" data-link-id="hwabangsa" data-kind="tel" href="tel:0558635011" aria-label="055-863-5011 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5011</b></a>
+<a class="btn primary tel-btn" data-link-id="mulgeon" data-kind="tel" href="tel:15883415" aria-label="1588-3415 (남해군 관광안내) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>1588-3415</b></a>
+<a class="btn primary tel-btn" data-link-id="hogusan" data-kind="tel" href="tel:0558624425" aria-label="055-862-4425 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-4425</b></a>
+<a class="btn primary tel-btn" data-link-id="german-village" data-kind="tel" href="tel:0558678897" aria-label="055-867-8897 (마을) · 055-860-3540 (파독전시관) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-8897</b></a>
+<a class="btn primary tel-btn" data-link-id="horticulture" data-kind="tel" href="tel:0558674702" aria-label="055-867-4702 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-4702</b></a>
+<a class="btn primary tel-btn" data-link-id="bomulseom" data-kind="tel" href="tel:0558677202" aria-label="055-867-7202 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-7202</b></a>
+<a class="btn primary tel-btn" data-link-id="pyeonbaek-forest" data-kind="tel" href="tel:0558677881" aria-label="055-867-7881 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-7881</b></a>
+<a class="btn primary tel-btn" data-link-id="sangsang-sheep" data-kind="tel" href="tel:0558625300" aria-label="055-862-5300 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-5300</b></a>
+<a class="btn primary tel-btn" data-link-id="yangmori" data-kind="tel" href="tel:0558628933" aria-label="055-862-8933 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-8933</b></a>
+<a class="btn primary tel-btn" data-link-id="namhaegak" data-kind="tel" href="tel:0558629507" aria-label="055-862-9507 (카페 진정성 남해바다편) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-9507</b></a>
+<a class="btn primary tel-btn" data-link-id="munhang" data-kind="tel" href="tel:0558634787" aria-label="055-863-4787 · 010-2224-4787 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-4787</b></a>
+<a class="btn primary tel-btn" data-link-id="seomi-garden" data-kind="tel" href="tel:01022553577" aria-label="010-2255-3577 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2255-3577</b></a>
+<a class="btn primary tel-btn" data-link-id="seolheulsan" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="dugok-wolpo" data-kind="tel" href="tel:0558603371" aria-label="055-860-3371 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-3371</b></a>
+<a class="btn primary tel-btn" data-link-id="sachon-beach" data-kind="tel" href="tel:0558621893" aria-label="055-862-1893 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-1893</b></a>
+<a class="btn primary tel-btn" data-link-id="aenggang-dasup" data-kind="tel" href="tel:0558630964" aria-label="055-863-0964 (앵강다숲마을) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-0964</b></a>
+<a class="btn primary tel-btn" data-link-id="tal-museum" data-kind="tel" href="tel:0558603790" aria-label="055-860-3790 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-3790</b></a>
+<a class="btn primary tel-btn" data-link-id="baraegil" data-kind="tel" href="tel:0558638778" aria-label="055-863-8778 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-8778</b></a>
+<a class="btn primary tel-btn" data-link-id="jangpyeong-reservoir" data-kind="tel" href="tel:0558603936" aria-label="055-860-3936 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-3936</b></a>
+<a class="btn primary tel-btn" data-link-id="sports-park" data-kind="tel" href="tel:0558608661" aria-label="055-860-8661 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8661</b></a>
+<a class="btn primary tel-btn" data-link-id="seosang-port" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="exile-museum" data-kind="tel" href="tel:0558608888" aria-label="055-860-8888 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8888</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-market" data-kind="tel" href="tel:0558643592" aria-label="055-864-3592 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-3592</b></a>
+<a class="btn primary tel-btn" data-link-id="namhae-hyanggyo" data-kind="tel" href="tel:0558643069" aria-label="055-864-3069 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-3069</b></a>
+<a class="btn primary tel-btn" data-link-id="leesunsin-park" data-kind="tel" href="tel:0558634025" aria-label="055-863-4025 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-4025</b></a>
+<a class="btn primary tel-btn" data-link-id="dumo-village" data-kind="tel" href="tel:01085005863" aria-label="010-8500-5863 · 055-862-5865 (체험관) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-8500-5863</b></a>
+<a class="btn primary tel-btn" data-link-id="seolli-skywalk" data-kind="tel" href="tel:0558674252" aria-label="055-867-4252 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-4252</b></a>
+<a class="btn primary tel-btn" data-link-id="mijo-port" data-kind="tel" href="tel:01035524413" aria-label="조도호 선장 010-3552-4413 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
+<a class="btn primary tel-btn" data-link-id="space-mijo" data-kind="tel" href="tel:0558678072" aria-label="055-867-8072 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-8072</b></a>
+<a class="btn primary tel-btn" data-link-id="jodo-hodo" data-kind="tel" href="tel:01035524413" aria-label="010-3552-4413 (조도호 선장) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3552-4413</b></a>
+<a class="btn primary tel-btn" data-link-id="topialand" data-kind="tel" href="tel:01053735806" aria-label="010-5373-5806 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-5373-5806</b></a>
+<a class="btn primary tel-btn" data-link-id="jeokryang-haebichi" data-kind="tel" href="tel:0558670848" aria-label="055-867-0848 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-0848</b></a>
+<a class="btn primary tel-btn" data-link-id="baram-museum" data-kind="tel" href="tel:0558678055" aria-label="055-867-8055 · 010-7542-3034 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-8055</b></a>
+<a class="btn primary tel-btn" data-link-id="baraegil-art" data-kind="tel" href="tel:0558625557" aria-label="055-862-5557 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-5557</b></a>
+<a class="btn primary tel-btn" data-link-id="eternal-journey" data-kind="tel" href="tel:0558600688" aria-label="055-860-0688 · 055-860-0689 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-0688</b></a>
+<a class="btn primary tel-btn" data-link-id="yangmartre" data-kind="tel" href="tel:01085772244" aria-label="010-8577-2244 · 055-867-4488 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-8577-2244</b></a>
+<a class="btn primary tel-btn" data-link-id="naebi-park" data-kind="tel" href="tel:0558603282" aria-label="055-860-3282 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-3282</b></a>
+<a class="btn primary tel-btn" data-link-id="seolli-beach" data-kind="tel" href="tel:0558677355" aria-label="055-867-7355 · 055-860-3073 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-7355</b></a>
+<a class="btn primary tel-btn" data-link-id="gumi-dong" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8601</b></a>
+<a class="btn primary tel-btn" data-link-id="imjin-seong" data-kind="tel" href="tel:0558608631" aria-label="055-860-8631 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8631</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunam" data-kind="tel" href="tel:0558633095" aria-label="055-863-3095 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-3095</b></a>
+<a class="btn primary tel-btn" data-link-id="mangunsan-peak" data-kind="tel" href="tel:0558608601" aria-label="055-860-8601 (남해군 관광안내) 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-860-8601</b></a>
 </div>
 <div class="static-link-tier" data-tier="naver">
-<a class="btn map-btn" data-link-id="boriam" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%A6%AC%EC%95%94">네이버지도</a>
-<a class="btn map-btn" data-link-id="namhae-bridge" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EB%8C%80%EA%B5%90">네이버지도</a>
-<a class="btn map-btn" data-link-id="chungnyeolsa" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%B6%A9%EB%A0%AC%EC%82%AC">네이버지도</a>
-<a class="btn map-btn" data-link-id="sangju-eunmorae" data-kind="naver" href="https://map.naver.com/p/search/%EC%83%81%EC%A3%BC%EC%9D%80%EB%AA%A8%EB%9E%98%EB%B9%84%EC%B9%98%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="jukbangnyeom" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%A3%BD%EB%B0%A9%EB%A0%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="gwaneumpo" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B4%80%EC%9D%8C%ED%8F%AC%20%EC%9D%B4%EC%B6%A9%EB%AC%B4%EA%B3%B5%20%EC%9C%A0%EC%A0%81">네이버지도</a>
-<a class="btn map-btn" data-link-id="darangyi" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B0%80%EC%B2%9C%20%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%88%EC%9D%84">네이버지도</a>
-<a class="btn map-btn" data-link-id="nodo" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%8F%84">네이버지도</a>
-<a class="btn map-btn" data-link-id="songjeong" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%86%A1%EC%A0%95%EC%86%94%EB%B0%94%EB%9E%8C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">네이버지도</a>
-<a class="btn map-btn" data-link-id="mangunsan" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%A7%9D%EC%9A%B4%EC%82%AC">네이버지도</a>
-<a class="btn map-btn" data-link-id="hwabangsa" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%ED%99%94%EB%B0%A9%EC%82%AC">네이버지도</a>
-<a class="btn map-btn" data-link-id="mulgeon" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%AC%BC%EA%B1%B4%EB%A6%AC%EB%B0%A9%EC%A1%B0%EC%96%B4%EB%B6%80%EB%A6%BC">네이버지도</a>
-<a class="btn map-btn" data-link-id="hogusan" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%9A%A9%EB%AC%B8%EC%82%AC">네이버지도</a>
-<a class="btn map-btn" data-link-id="changseon-samcheonpo" data-kind="naver" href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%9C%ED%8F%AC%EB%8C%80%EA%B5%90">네이버지도</a>
-<a class="btn map-btn" data-link-id="german-village" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%8F%85%EC%9D%BC%EB%A7%88%EC%9D%84">네이버지도</a>
-<a class="btn map-btn" data-link-id="horticulture" data-kind="naver" href="https://map.naver.com/p/search/%EC%9B%90%EC%98%88%EC%98%88%EC%88%A0%EC%B4%8C%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="bomulseom" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%AC%BC%EC%84%AC%EC%A0%84%EB%A7%9D%EB%8C%80">네이버지도</a>
-<a class="btn map-btn" data-link-id="baram-museum" data-kind="naver" href="https://map.naver.com/p/search/%EB%B0%94%EB%9E%8C%ED%9D%94%EC%A0%81%EB%AF%B8%EC%88%A0%EA%B4%80%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="baraegil-art" data-kind="naver" href="https://map.naver.com/p/search/%EB%B0%94%EB%9E%98%EA%B8%B8%EC%9E%91%EC%9D%80%EB%AF%B8%EC%88%A0%EA%B4%80">네이버지도</a>
-<a class="btn map-btn" data-link-id="eternal-journey" data-kind="naver" href="https://map.naver.com/p/search/%EC%9D%B4%ED%84%B0%EB%84%90%EC%A0%80%EB%8B%88%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="yangmartre" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EC%96%91%EB%96%BC%EB%AA%A9%EC%9E%A5%20%EC%96%91%EB%A7%88%EB%A5%B4%EB%9C%A8%EC%96%B8%EB%8D%95">네이버지도</a>
-<a class="btn map-btn" data-link-id="naebi-park" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%ED%9E%90%EB%A7%81%EC%88%B2%ED%83%80%EC%9A%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="seolli-beach" data-kind="naver" href="https://map.naver.com/p/search/%EC%84%A4%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="seongu-mongdol" data-kind="naver" href="https://map.naver.com/p/search/%EC%84%A0%EA%B5%AC%EB%AA%BD%EB%8F%8C%ED%95%B4%EB%B3%80">네이버지도</a>
-<a class="btn map-btn" data-link-id="gumi-dong" data-kind="naver" href="https://map.naver.com/p/search/%EA%B5%AC%EB%AF%B8%EB%8F%99%ED%95%B4%EB%B3%80">네이버지도</a>
-<a class="btn map-btn" data-link-id="gain-ri-fossil" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B0%80%EC%9D%B8%EB%A6%AC%20%ED%99%94%EC%84%9D%EC%82%B0%EC%A7%80">네이버지도</a>
-<a class="btn map-btn" data-link-id="imjin-seong" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%9E%84%EC%A7%84%EC%84%B1">네이버지도</a>
-<a class="btn map-btn" data-link-id="mangunam" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%A7%9D%EC%9A%B4%EC%82%AC">네이버지도</a>
-<a class="btn map-btn" data-link-id="mangunsan-peak" data-kind="naver" href="https://map.naver.com/p/search/%EB%A7%9D%EC%9A%B4%EC%82%B0%20%EC%A0%95%EC%83%81%20%EB%82%A8%ED%95%B4">네이버지도</a>
-<a class="btn map-btn" data-link-id="mijo-sea-walk" data-kind="naver" href="https://map.naver.com/p/search/%EB%AF%B8%EC%A1%B0%ED%95%AD%20%ED%95%B4%EC%83%81%EC%82%B0%EC%B1%85%EB%A1%9C%20%EB%82%A8%ED%95%B4">네이버지도</a>
+<a class="btn map-btn" data-link-id="boriam" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%A6%AC%EC%95%94" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="namhae-bridge" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EB%8C%80%EA%B5%90" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="chungnyeolsa" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%B6%A9%EB%A0%AC%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="sangju-eunmorae" data-kind="naver" href="https://map.naver.com/p/search/%EC%83%81%EC%A3%BC%EC%9D%80%EB%AA%A8%EB%9E%98%EB%B9%84%EC%B9%98%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="jukbangnyeom" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%A3%BD%EB%B0%A9%EB%A0%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="gwaneumpo" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B4%80%EC%9D%8C%ED%8F%AC%20%EC%9D%B4%EC%B6%A9%EB%AC%B4%EA%B3%B5%20%EC%9C%A0%EC%A0%81" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="darangyi" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B0%80%EC%B2%9C%20%EB%8B%A4%EB%9E%AD%EC%9D%B4%EB%A7%88%EC%9D%84" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="nodo" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%8F%84" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="songjeong" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%86%A1%EC%A0%95%EC%86%94%EB%B0%94%EB%9E%8C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="mangunsan" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%A7%9D%EC%9A%B4%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="hwabangsa" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%ED%99%94%EB%B0%A9%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="mulgeon" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%AC%BC%EA%B1%B4%EB%A6%AC%EB%B0%A9%EC%A1%B0%EC%96%B4%EB%B6%80%EB%A6%BC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="hogusan" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%9A%A9%EB%AC%B8%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="changseon-samcheonpo" data-kind="naver" href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%9C%ED%8F%AC%EB%8C%80%EA%B5%90" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="german-village" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%8F%85%EC%9D%BC%EB%A7%88%EC%9D%84" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="horticulture" data-kind="naver" href="https://map.naver.com/p/search/%EC%9B%90%EC%98%88%EC%98%88%EC%88%A0%EC%B4%8C%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="bomulseom" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%B3%B4%EB%AC%BC%EC%84%AC%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="baram-museum" data-kind="naver" href="https://map.naver.com/p/search/%EB%B0%94%EB%9E%8C%ED%9D%94%EC%A0%81%EB%AF%B8%EC%88%A0%EA%B4%80%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="baraegil-art" data-kind="naver" href="https://map.naver.com/p/search/%EB%B0%94%EB%9E%98%EA%B8%B8%EC%9E%91%EC%9D%80%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="eternal-journey" data-kind="naver" href="https://map.naver.com/p/search/%EC%9D%B4%ED%84%B0%EB%84%90%EC%A0%80%EB%8B%88%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="yangmartre" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EC%96%91%EB%96%BC%EB%AA%A9%EC%9E%A5%20%EC%96%91%EB%A7%88%EB%A5%B4%EB%9C%A8%EC%96%B8%EB%8D%95" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="naebi-park" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%ED%9E%90%EB%A7%81%EC%88%B2%ED%83%80%EC%9A%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="seolli-beach" data-kind="naver" href="https://map.naver.com/p/search/%EC%84%A4%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="seongu-mongdol" data-kind="naver" href="https://map.naver.com/p/search/%EC%84%A0%EA%B5%AC%EB%AA%BD%EB%8F%8C%ED%95%B4%EB%B3%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="gumi-dong" data-kind="naver" href="https://map.naver.com/p/search/%EA%B5%AC%EB%AF%B8%EB%8F%99%ED%95%B4%EB%B3%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="gain-ri-fossil" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EA%B0%80%EC%9D%B8%EB%A6%AC%20%ED%99%94%EC%84%9D%EC%82%B0%EC%A7%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="imjin-seong" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EC%9E%84%EC%A7%84%EC%84%B1" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="mangunam" data-kind="naver" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%20%EB%A7%9D%EC%9A%B4%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="mangunsan-peak" data-kind="naver" href="https://map.naver.com/p/search/%EB%A7%9D%EC%9A%B4%EC%82%B0%20%EC%A0%95%EC%83%81%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
+<a class="btn map-btn" data-link-id="mijo-sea-walk" data-kind="naver" href="https://map.naver.com/p/search/%EB%AF%B8%EC%A1%B0%ED%95%AD%20%ED%95%B4%EC%83%81%EC%82%B0%EC%B1%85%EB%A1%9C%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">네이버지도</a>
 </div>
 <div class="static-link-tier" data-tier="video">
-<a class="btn video-btn" data-link-id="mangunsan" data-kind="video" href="https://youtu.be/WJgt9xDXr9E" target="_blank" rel="noopener">▶️ 망운산 철쭉 영상 보기</a>
-<a class="btn video-btn" data-link-id="mangunsan-peak" data-kind="video" href="https://youtu.be/WJgt9xDXr9E" target="_blank" rel="noopener">▶️ 망운산 철쭉 영상 보기</a>
+<a class="btn video-btn" data-link-id="mangunsan" data-kind="video" href="https://youtu.be/WJgt9xDXr9E" target="_blank" rel="noopener noreferrer">▶️ 망운산 철쭉 영상 보기</a>
+<a class="btn video-btn" data-link-id="mangunsan-peak" data-kind="video" href="https://youtu.be/WJgt9xDXr9E" target="_blank" rel="noopener noreferrer">▶️ 망운산 철쭉 영상 보기</a>
 </div>
 </div>
 
@@ -1231,7 +1276,10 @@
       <a class="report-pill" id="headerReportLink" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오류제보방 바로 열기"><svg class="kakao-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9.06 9.06 0 0 0 8 15z"/></svg>오류제보</a>
     </div>
     <div class="update-pill"><span class="live" aria-hidden="true"></span>관광지 61곳 · 남해바래길 24코스</div>
-    <p class="guide">남해 10개 읍·면의 관광지 61곳과 남해바래길 2.0 24코스를 한눈에. 테마와 지역으로 찾아보고, 지도에서 펼쳐 보고, 가보고 싶은 곳은 찜해 두세요. 운영시간·요금은 방문 전 한 번 더 확인해 주세요.</p>
+    <details class="top-more">
+      <summary>ℹ️ 이용 안내 · 보는 법</summary>
+      <p class="guide">남해 10개 읍·면의 관광지 61곳과 남해바래길 2.0 24코스를 한눈에. 테마와 지역으로 찾아보고, 지도에서 펼쳐 보고, 가보고 싶은 곳은 찜해 두세요. 운영시간·요금은 방문 전 한 번 더 확인해 주세요.</p>
+    </details>
   </header>
 
   <section class="hero-gallery" id="heroGallery" aria-label="남해 대표 풍경 사진">
@@ -1322,9 +1370,12 @@
       <p class="loc-note" id="locNote" hidden></p>
     </div>
     <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
-    <div class="chips" id="catChips" role="group" aria-label="테마"></div>
-    <div class="chips region-chips" id="regionChips" role="group" aria-label="지역"></div>
-    <div class="chips" id="bgChips" role="group" aria-label="바래길 구분" hidden></div>
+    <details class="filter-more" id="filterMore">
+      <summary class="filter-toggle"><span class="ft-ic" aria-hidden="true">🏷️</span><span>테마·지역 필터</span><span class="ft-state"><span class="ft-open">열기 ▾</span><span class="ft-close">닫기 ▴</span></span></summary>
+      <div class="chips" id="catChips" role="group" aria-label="테마"></div>
+      <div class="chips region-chips" id="regionChips" role="group" aria-label="지역"></div>
+      <div class="chips" id="bgChips" role="group" aria-label="바래길 구분" hidden></div>
+    </details>
   </section>
 
   <section class="youth-banner" id="youthBanner" aria-label="남해 청춘존 인생샷·핫플·노을 스팟" hidden>
@@ -1872,6 +1923,42 @@
   }
 
   var state = { tab: 'list', q: '', cat: '전체', region: '전체', bg: 'all', pinId: null, sheetId: null, sheetPhotoIdx: 0, festivalId: null, courseTab: 'insta', travelTab: 'air', loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, trainGuideOpen: true, trainOpen: {}, pickOpen: {} };
+
+  /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
+  var LIST_STATE_KEY = 'nh_list_state_tour_v1';
+  function loadListState() {
+    try {
+      var raw = sessionStorage.getItem(LIST_STATE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveListState() {
+    try {
+      sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        order: BASE_ORDER.map(function (p) { return p.id; }),
+        q: state.q, cat: state.cat, region: state.region, bg: state.bg, tab: state.tab
+      }));
+    } catch (e) {}
+  }
+  function restoreListState(o) {
+    if (!o) return false;
+    if (Array.isArray(o.order) && o.order.length) {
+      var map = {}; PLACES.forEach(function (p) { map[p.id] = p; });
+      var seen = {}, ord = [];
+      o.order.forEach(function (id) { var p = map[id]; if (p && !seen[id]) { seen[id] = 1; ord.push(p); } });
+      PLACES.forEach(function (p) { if (!seen[p.id]) ord.push(p); });
+      BASE_ORDER = ord;
+    }
+    if (typeof o.q === 'string') state.q = o.q;
+    if (typeof o.cat === 'string') state.cat = o.cat;
+    if (typeof o.region === 'string') state.region = o.region;
+    if (typeof o.bg === 'string') state.bg = o.bg;
+    if (o.tab === 'list' || o.tab === 'map' || o.tab === 'baraegil' || o.tab === 'fav' || o.tab === 'bus') state.tab = o.tab;
+    return true;
+  }
 
   /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
   var LOC_KEY = 'w2g_my_loc_v1';
@@ -3613,6 +3700,7 @@
     if (!wasList) state.tab = 'list';
     render();
     if (!wasList) window.scrollTo(0, 0);
+    saveListState();
     showToast('순서를 새로 섞었어요 🎲');
   }
 
@@ -3970,6 +4058,17 @@
   })();
   state.loc = loadSessionLoc();
   state.locOn = !!state.loc;
+  var hasExplicitEntry = false;
+  try {
+    var usp = new URLSearchParams(location.search);
+    hasExplicitEntry = !!(usp.get('cat') || usp.get('course') || /^#(cat|course)/.test(location.hash));
+  } catch (e) {}
+  var savedState = hasExplicitEntry ? null : loadListState();
+  if (savedState) {
+    restoreListState(savedState);
+    try { byId('searchInput').value = state.q || ''; } catch (e) {}
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+  }
   buildChips();
   buildBgChips();
   computePinPos();
@@ -3977,6 +4076,28 @@
   bindEvents();
   setLocUI();
   render();
+  if (savedState) {
+    var pendingY = parseInt(savedState.y, 10) || 0;
+    if (pendingY > 0) {
+      var userMoved = false;
+      var markMoved = function () { userMoved = true; };
+      window.addEventListener('touchstart', markMoved, { passive: true, once: true });
+      window.addEventListener('wheel', markMoved, { passive: true, once: true });
+      window.addEventListener('keydown', markMoved, { once: true });
+      var applyY = function () { if (!userMoved) window.scrollTo(0, pendingY); };
+      applyY();
+      requestAnimationFrame(applyY);
+      setTimeout(applyY, 150);
+      setTimeout(applyY, 450);
+    }
+  }
+  var saveTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (saveTimer) return;
+    saveTimer = setTimeout(function () { saveTimer = 0; saveListState(); }, 180);
+  }, { passive: true });
+  window.addEventListener('pagehide', saveListState);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveListState(); });
   /* ?course=insta|sunrise|3day — 남해한판 추천 코스에서 바로 열기 */
   (function () {
     var ck = '';
@@ -4010,7 +4131,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="../assets/zoom-helper.js"></script>
+<script src="../assets/zoom-helper.js?v=20261228"></script>
 <script>
 /* 2026-12-27: sticky ← 첫 페이지 바 — 스크롤 시 그림자 */
 (function () {

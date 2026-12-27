@@ -1314,6 +1314,12 @@
     word-break: keep-all;
   }
   .jobs-form p { margin: 0; font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+
+  /* ── 2026-12-28 UX TOP5: ′크게′ 모드에서 시세 날짜·기준 배지가 화면 밖으로 넘치지 않게 줄바꿈 허용 ── */
+  html.nh-large .price-pill { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+  html.nh-large .price-meta { align-items: flex-start; }
+  html.nh-large .garak-perkg { white-space: normal; }
+  html.nh-large .mart-status { white-space: normal; overflow-wrap: anywhere; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1412,8 +1418,8 @@
     <p class="dui-source">경찰청 · 경남경찰청 · 남해경찰서</p>
     <p class="dui-period">연말연시 특별단속: 2026. 12. 1. ~ 2027. 1. 31.<span class="dui-period-sub">주·야간 불문 · 매주 금 전국 동시 · 숙취/이동식 병행</span></p>
     <div class="dui-actions">
-      <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener">경찰청 안내 ↗</a>
-      <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener">남해경찰서 ↗</a>
+      <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener noreferrer">경찰청 안내 ↗</a>
+      <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener noreferrer">남해경찰서 ↗</a>
     </div>
   </section>
 
@@ -1438,8 +1444,8 @@
         <li><b>일정 참고</b> 2026년 1·2차 모집은 마감됐으며, 예년 패턴상 <b>상반기(4월·7월 무렵)</b> 새 공고 확인 후 갱신</li>
       </ul>
       <div class="ms-actions">
-        <a class="ms-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener">남해군청 공지 확인 ↗</a>
-        <a class="ms-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener">남해군청 보도자료 ↗</a>
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 공지 확인 ↗</a>
+        <a class="ms-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">남해군청 보도자료 ↗</a>
       </div>
     </div>
     <p class="gov-note">📅 매주 월·목 남해군청 보도자료 점검 후 반영</p>
@@ -2306,6 +2312,6 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="./assets/zoom-helper.js"></script>
+<script src="./assets/zoom-helper.js?v=20261228"></script>
 </body>
 </html>
