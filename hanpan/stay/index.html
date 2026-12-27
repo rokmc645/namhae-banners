@@ -296,7 +296,7 @@
   .rcard-head{display:flex; align-items:flex-start; gap:6px}
   .rcard-title{flex:1; min-width:0}
   .rcard-name{font-family:'Do Hyeon','Pretendard',sans-serif; font-weight:400; font-size:24px; line-height:1.25; margin:0 0 4px; letter-spacing:-.2px; word-break:keep-all}
-  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:32px}
+  .name-btn{display:block; width:100%; text-align:left; font:inherit; color:inherit; padding:0; min-height:44px}
   .badge-row{display:flex; flex-wrap:wrap; gap:5px}
   .badge{display:inline-flex; align-items:center; font-size:13.5px; font-weight:800; padding:2px 8px; border-radius:7px; letter-spacing:-.01em; white-space:nowrap; line-height:1.45}
   .badge.f-ocean{background:var(--f-ocean-bg); color:var(--f-ocean-ink)}
@@ -747,6 +747,38 @@
   /* ── 토스트 ── */
   .toast{position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); z-index:80; background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:15px; font-weight:800; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; width:max-content; max-width:90vw; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,.25)}
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* ── 2026-12-28 UX TOP5: 헤더 컴팩트 · 교통 링크 1줄 · 접는 필터 · ′크게′ 모드 넘침 해소 ── */
+  .top-extra{padding:0 2px}
+  .update-pill{margin-top:6px}
+  .top-more{margin-top:6px}
+  .top-more>summary{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .top-more>summary::-webkit-details-marker{display:none}
+  .top-more>summary::after{content:"▾"; font-size:12px; margin-left:2px}
+  .top-more[open]>summary::after{content:"▴"}
+  .top-more>summary:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .top-more .guide{margin:6px 2px 0}
+  .top-more .price-note{margin:8px 0 0}
+  .trip-links{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:8px}
+  .trip-links .busb-wrap, .trip-links .trib-wrap{margin-top:0; min-width:0}
+  .trip-links .busb, .trip-links .trib{display:flex; align-items:center; gap:6px; width:100%; min-width:0; min-height:46px; padding:5px 9px; border-radius:13px; box-shadow:none; text-align:left}
+  .trip-links .busb-ic, .trip-links .trib-ic{flex:none; font-size:18px; line-height:1}
+  .trip-links .busb-title, .trip-links .trib-title{flex:1; min-width:0; font-family:inherit; font-weight:900; font-size:14px; line-height:1.2; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:none; color:#FFFFFF}
+  .trip-links .busb-more, .trip-links .trib-more{flex:none; min-height:0; padding:0; background:transparent; color:#FFFFFF; font-size:12.5px; font-weight:800; white-space:nowrap}
+  .filter-more{margin-top:10px}
+  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:46px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
+  .filter-toggle::-webkit-details-marker{display:none}
+  .filter-toggle .ft-state{margin-left:auto; color:var(--brand); font-weight:900; white-space:nowrap}
+  .filter-toggle .ft-close{display:none}
+  .filter-more[open] .filter-toggle .ft-open{display:none}
+  .filter-more[open] .filter-toggle .ft-close{display:inline}
+  .filter-toggle:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .filter-more .chips:first-of-type{margin-top:9px}
+  /* ′크게′(nh-large) 모드 */
+  html.nh-large .trip-links{grid-template-columns:1fr}
+  html.nh-large .trip-links .busb-title, html.nh-large .trip-links .trib-title{white-space:normal; overflow:visible; text-overflow:clip}
+  html.nh-large .mynote{white-space:normal; overflow:visible; text-overflow:clip}
+  html.nh-large .filter-summary{white-space:normal; overflow:visible; text-overflow:clip}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -770,52 +802,52 @@
 <body data-tab="list">
 <div id="staticLinks" hidden>
 <div class="static-link-tier" data-tier="kakao">
-<a class="btn map-btn" data-link-id="gounjae" data-kind="kakao" href="https://place.map.kakao.com/17445967">카카오맵</a>
-<a class="btn map-btn" data-link-id="bikyeong" data-kind="kakao" href="https://place.map.kakao.com/26992062">카카오맵</a>
-<a class="btn map-btn" data-link-id="binz" data-kind="kakao" href="https://place.map.kakao.com/18603418">카카오맵</a>
-<a class="btn map-btn" data-link-id="blossom" data-kind="kakao" href="https://place.map.kakao.com/1689913979">카카오맵</a>
-<a class="btn map-btn" data-link-id="schwerin" data-kind="kakao" href="https://place.map.kakao.com/26305980">카카오맵</a>
-<a class="btn map-btn" data-link-id="heidelberg" data-kind="kakao" href="https://place.map.kakao.com/1099867414">카카오맵</a>
-<a class="btn map-btn" data-link-id="soulmate" data-kind="kakao" href="https://place.map.kakao.com/13577687">카카오맵</a>
-<a class="btn map-btn" data-link-id="eoneunal" data-kind="kakao" href="https://place.map.kakao.com/221146182">카카오맵</a>
-<a class="btn map-btn" data-link-id="acro" data-kind="kakao" href="https://place.map.kakao.com/13008917">카카오맵</a>
-<a class="btn map-btn" data-link-id="oneuldo" data-kind="kakao" href="https://place.map.kakao.com/2123577793">카카오맵</a>
-<a class="btn map-btn" data-link-id="keunsol" data-kind="kakao" href="https://place.map.kakao.com/8563413">카카오맵</a>
-<a class="btn map-btn" data-link-id="orangefield" data-kind="kakao" href="https://place.map.kakao.com/2049754453">카카오맵</a>
-<a class="btn map-btn" data-link-id="sangjubeach" data-kind="kakao" href="https://place.map.kakao.com/11838623">카카오맵</a>
-<a class="btn map-btn" data-link-id="divein" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%EB%82%A8%ED%95%B4%20%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="pygmalion" data-kind="kakao" href="https://place.map.kakao.com/12692535">카카오맵</a>
-<a class="btn map-btn" data-link-id="dujip" data-kind="kakao" href="https://place.map.kakao.com/616373888">카카오맵</a>
-<a class="btn map-btn" data-link-id="seolri" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%84%A4%EB%A6%AC%EB%A6%AC%EC%A1%B0%ED%8A%B8%ED%8E%9C%EC%85%98%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="ryuanlee" data-kind="kakao" href="https://place.map.kakao.com/27095657">카카오맵</a>
-<a class="btn map-btn" data-link-id="bomnyeoum" data-kind="kakao" href="https://place.map.kakao.com/950299368">카카오맵</a>
-<a class="btn map-btn" data-link-id="noryang" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%9F%89%20%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%82%A8%ED%95%B4">카카오맵</a>
-<a class="btn map-btn" data-link-id="dalbitmaru" data-kind="kakao" href="https://place.map.kakao.com/21630482">카카오맵</a>
-<a class="btn map-btn" data-link-id="santafe" data-kind="kakao" href="https://place.map.kakao.com/17134111">카카오맵</a>
-<a class="btn map-btn" data-link-id="manoa" data-kind="kakao" href="https://place.map.kakao.com/12616713">카카오맵</a>
-<a class="btn map-btn" data-link-id="haru" data-kind="kakao" href="https://place.map.kakao.com/1358344617">카카오맵</a>
-<a class="btn map-btn" data-link-id="camp" data-kind="kakao" href="https://place.map.kakao.com/1069708843">카카오맵</a>
-<a class="btn map-btn" data-link-id="gounmisso" data-kind="kakao" href="https://place.map.kakao.com/8236410">카카오맵</a>
-<a class="btn map-btn" data-link-id="haebyeon" data-kind="kakao" href="https://place.map.kakao.com/8617153">카카오맵</a>
-<a class="btn map-btn" data-link-id="gwanum" data-kind="kakao" href="https://place.map.kakao.com/26272281">카카오맵</a>
-<a class="btn map-btn" data-link-id="namjjok" data-kind="kakao" href="https://place.map.kakao.com/1152874089">카카오맵</a>
-<a class="btn map-btn" data-link-id="eupnae" data-kind="kakao" href="https://place.map.kakao.com/420838076">카카오맵</a>
-<a class="btn map-btn" data-link-id="sandeulhae" data-kind="kakao" href="https://place.map.kakao.com/17317792">카카오맵</a>
-<a class="btn map-btn" data-link-id="jeokjeong" data-kind="kakao" href="https://place.map.kakao.com/932809501">카카오맵</a>
-<a class="btn map-btn" data-link-id="galmaegi" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EA%B0%88%EB%A7%A4%EA%B8%B0%EA%BF%88%ED%8E%9C%EC%85%98%20%EB%82%A8%ED%95%B4">카카오맵</a>
+<a class="btn map-btn" data-link-id="gounjae" data-kind="kakao" href="https://place.map.kakao.com/17445967" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bikyeong" data-kind="kakao" href="https://place.map.kakao.com/26992062" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="binz" data-kind="kakao" href="https://place.map.kakao.com/18603418" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="blossom" data-kind="kakao" href="https://place.map.kakao.com/1689913979" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="schwerin" data-kind="kakao" href="https://place.map.kakao.com/26305980" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="heidelberg" data-kind="kakao" href="https://place.map.kakao.com/1099867414" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="soulmate" data-kind="kakao" href="https://place.map.kakao.com/13577687" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="eoneunal" data-kind="kakao" href="https://place.map.kakao.com/221146182" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="acro" data-kind="kakao" href="https://place.map.kakao.com/13008917" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="oneuldo" data-kind="kakao" href="https://place.map.kakao.com/2123577793" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="keunsol" data-kind="kakao" href="https://place.map.kakao.com/8563413" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="orangefield" data-kind="kakao" href="https://place.map.kakao.com/2049754453" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sangjubeach" data-kind="kakao" href="https://place.map.kakao.com/11838623" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="divein" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%EB%82%A8%ED%95%B4%20%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="pygmalion" data-kind="kakao" href="https://place.map.kakao.com/12692535" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dujip" data-kind="kakao" href="https://place.map.kakao.com/616373888" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="seolri" data-kind="kakao" href="https://map.kakao.com/link/search/%EC%84%A4%EB%A6%AC%EB%A6%AC%EC%A1%B0%ED%8A%B8%ED%8E%9C%EC%85%98%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="ryuanlee" data-kind="kakao" href="https://place.map.kakao.com/27095657" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="bomnyeoum" data-kind="kakao" href="https://place.map.kakao.com/950299368" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="noryang" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EB%85%B8%EB%9F%89%20%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="dalbitmaru" data-kind="kakao" href="https://place.map.kakao.com/21630482" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="santafe" data-kind="kakao" href="https://place.map.kakao.com/17134111" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="manoa" data-kind="kakao" href="https://place.map.kakao.com/12616713" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="haru" data-kind="kakao" href="https://place.map.kakao.com/1358344617" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="camp" data-kind="kakao" href="https://place.map.kakao.com/1069708843" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gounmisso" data-kind="kakao" href="https://place.map.kakao.com/8236410" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="haebyeon" data-kind="kakao" href="https://place.map.kakao.com/8617153" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="gwanum" data-kind="kakao" href="https://place.map.kakao.com/26272281" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="namjjok" data-kind="kakao" href="https://place.map.kakao.com/1152874089" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="eupnae" data-kind="kakao" href="https://place.map.kakao.com/420838076" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="sandeulhae" data-kind="kakao" href="https://place.map.kakao.com/17317792" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="jeokjeong" data-kind="kakao" href="https://place.map.kakao.com/932809501" target="_blank" rel="noopener noreferrer">카카오맵</a>
+<a class="btn map-btn" data-link-id="galmaegi" data-kind="kakao" href="https://map.kakao.com/link/search/%EB%82%A8%ED%95%B4%20%EA%B0%88%EB%A7%A4%EA%B8%B0%EA%BF%88%ED%8E%9C%EC%85%98%20%EB%82%A8%ED%95%B4" target="_blank" rel="noopener noreferrer">카카오맵</a>
 </div>
 <div class="static-link-tier" data-tier="book">
-<a class="btn book-btn" data-link-id="heidelberg" data-kind="book" href="https://www.heidelps.com/"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="soulmate" data-kind="book" href="https://www.soulmatepension.kr/"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="oneuldo" data-kind="book" href="https://oneulnamhae.com/"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="keunsol" data-kind="book" href="https://xn--sk4b9dl07b36c.kr/"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="ryuanlee" data-kind="book" href="https://ryuandlee.kr/"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="bomnyeoum" data-kind="book" href="https://www.xn--o39ammq23anpdzroc9a71a.com/"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="haru" data-kind="book" href="https://namhaeoneday.qshop.ai/"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="camp" data-kind="book" href="https://campvillage.imweb.me/"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="haebyeon" data-kind="book" href="https://pensionbw.net/html/index.html"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="gwanum" data-kind="book" href="https://gwaneumpopensyeon.bizw.kr/"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
-<a class="btn book-btn" data-link-id="jeokjeong" data-kind="book" href="https://www.bestondo.com/"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="heidelberg" data-kind="book" href="https://www.heidelps.com/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="soulmate" data-kind="book" href="https://www.soulmatepension.kr/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="oneuldo" data-kind="book" href="https://oneulnamhae.com/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="keunsol" data-kind="book" href="https://xn--sk4b9dl07b36c.kr/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="ryuanlee" data-kind="book" href="https://ryuandlee.kr/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="bomnyeoum" data-kind="book" href="https://www.xn--o39ammq23anpdzroc9a71a.com/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="haru" data-kind="book" href="https://namhaeoneday.qshop.ai/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="camp" data-kind="book" href="https://campvillage.imweb.me/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="haebyeon" data-kind="book" href="https://pensionbw.net/html/index.html" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="gwanum" data-kind="book" href="https://gwaneumpopensyeon.bizw.kr/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
+<a class="btn book-btn" data-link-id="jeokjeong" data-kind="book" href="https://www.bestondo.com/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지 예약</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
 </div>
 <div class="static-link-tier" data-tier="home">
 <a class="btn home-copy-btn" data-link-id="gounjae" data-kind="home" href="https://rokmc645.github.io/namhae-banners/guj/" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 새 창으로 열기"><span>🌐 홈페이지 열기 (새 창)</span><span class="bk-arrow" aria-hidden="true">↗</span></a>
@@ -824,35 +856,35 @@
 <a class="yt-video-btn" data-link-id="gounjae" data-kind="video" href="https://www.youtube.com/watch?v=abFAqztqkoo" target="_blank" rel="noopener noreferrer" aria-label="고운재 한옥펜션 유튜브 영상 새 창으로 보기">▶️ 영상으로 보기</a>
 </div>
 <div class="static-link-tier" data-tier="tel">
-<a class="btn primary tel-btn" data-link-id="gounjae" data-kind="tel" href="tel:01085804282" aria-label="010-8580-4282 바로 전화"><span>📞 바로 전화</span><b>010-8580-4282</b></a>
-<a class="btn primary tel-btn" data-link-id="bikyeong" data-kind="tel" href="tel:0558623382" aria-label="055-862-3382 바로 전화"><span>📞 바로 전화</span><b>055-862-3382</b></a>
-<a class="btn primary tel-btn" data-link-id="binz" data-kind="tel" href="tel:01021043366" aria-label="010-2104-3366 바로 전화"><span>📞 바로 전화</span><b>010-2104-3366</b></a>
-<a class="btn primary tel-btn" data-link-id="blossom" data-kind="tel" href="tel:01048472325" aria-label="010-4847-2325 바로 전화"><span>📞 바로 전화</span><b>010-4847-2325</b></a>
-<a class="btn primary tel-btn" data-link-id="schwerin" data-kind="tel" href="tel:01079793981" aria-label="010-7979-3981 바로 전화"><span>📞 바로 전화</span><b>010-7979-3981</b></a>
-<a class="btn primary tel-btn" data-link-id="heidelberg" data-kind="tel" href="tel:01075440469" aria-label="010-7544-0469 바로 전화"><span>📞 바로 전화</span><b>010-7544-0469</b></a>
-<a class="btn primary tel-btn" data-link-id="soulmate" data-kind="tel" href="tel:01032177148" aria-label="010-3217-7148 바로 전화"><span>📞 바로 전화</span><b>010-3217-7148</b></a>
-<a class="btn primary tel-btn" data-link-id="eoneunal" data-kind="tel" href="tel:01029557517" aria-label="010-2955-7517 바로 전화"><span>📞 바로 전화</span><b>010-2955-7517</b></a>
-<a class="btn primary tel-btn" data-link-id="acro" data-kind="tel" href="tel:0558620138" aria-label="055-862-0138 바로 전화"><span>📞 바로 전화</span><b>055-862-0138</b></a>
-<a class="btn primary tel-btn" data-link-id="oneuldo" data-kind="tel" href="tel:01031783483" aria-label="010-3178-3483 바로 전화"><span>📞 바로 전화</span><b>010-3178-3483</b></a>
-<a class="btn primary tel-btn" data-link-id="keunsol" data-kind="tel" href="tel:01027193255" aria-label="010-2719-3255 바로 전화"><span>📞 바로 전화</span><b>010-2719-3255</b></a>
-<a class="btn primary tel-btn" data-link-id="orangefield" data-kind="tel" href="tel:01099597293" aria-label="010-9959-7293 바로 전화"><span>📞 바로 전화</span><b>010-9959-7293</b></a>
-<a class="btn primary tel-btn" data-link-id="sangjubeach" data-kind="tel" href="tel:0558636001" aria-label="055-863-6001 바로 전화"><span>📞 바로 전화</span><b>055-863-6001</b></a>
-<a class="btn primary tel-btn" data-link-id="pygmalion" data-kind="tel" href="tel:01031523386" aria-label="010-3152-3386 바로 전화"><span>📞 바로 전화</span><b>010-3152-3386</b></a>
-<a class="btn primary tel-btn" data-link-id="dujip" data-kind="tel" href="tel:01067885891" aria-label="010-6788-5891 바로 전화"><span>📞 바로 전화</span><b>010-6788-5891</b></a>
-<a class="btn primary tel-btn" data-link-id="seolri" data-kind="tel" href="tel:0558678816" aria-label="055-867-8816 바로 전화"><span>📞 바로 전화</span><b>055-867-8816</b></a>
-<a class="btn primary tel-btn" data-link-id="ryuanlee" data-kind="tel" href="tel:07046576335" aria-label="070-4657-6335 바로 전화"><span>📞 바로 전화</span><b>070-4657-6335</b></a>
-<a class="btn primary tel-btn" data-link-id="bomnyeoum" data-kind="tel" href="tel:07043766422" aria-label="070-4376-6422 바로 전화"><span>📞 바로 전화</span><b>070-4376-6422</b></a>
-<a class="btn primary tel-btn" data-link-id="dalbitmaru" data-kind="tel" href="tel:0558635412" aria-label="055-863-5412 바로 전화"><span>📞 바로 전화</span><b>055-863-5412</b></a>
-<a class="btn primary tel-btn" data-link-id="santafe" data-kind="tel" href="tel:01043171109" aria-label="010-4317-1109 바로 전화"><span>📞 바로 전화</span><b>010-4317-1109</b></a>
-<a class="btn primary tel-btn" data-link-id="manoa" data-kind="tel" href="tel:01045594344" aria-label="010-4559-4344 바로 전화"><span>📞 바로 전화</span><b>010-4559-4344</b></a>
-<a class="btn primary tel-btn" data-link-id="haru" data-kind="tel" href="tel:01082034445" aria-label="010-8203-4445 바로 전화"><span>📞 바로 전화</span><b>010-8203-4445</b></a>
-<a class="btn primary tel-btn" data-link-id="camp" data-kind="tel" href="tel:0558631004" aria-label="055-863-1004 바로 전화"><span>📞 바로 전화</span><b>055-863-1004</b></a>
-<a class="btn primary tel-btn" data-link-id="gounmisso" data-kind="tel" href="tel:0558643677" aria-label="055-864-3677 바로 전화"><span>📞 바로 전화</span><b>055-864-3677</b></a>
-<a class="btn primary tel-btn" data-link-id="haebyeon" data-kind="tel" href="tel:01099955698" aria-label="010-9995-5698 바로 전화"><span>📞 바로 전화</span><b>010-9995-5698</b></a>
-<a class="btn primary tel-btn" data-link-id="gwanum" data-kind="tel" href="tel:01023609975" aria-label="010-2360-9975 바로 전화"><span>📞 바로 전화</span><b>010-2360-9975</b></a>
-<a class="btn primary tel-btn" data-link-id="sandeulhae" data-kind="tel" href="tel:01095757885" aria-label="010-9575-7885 바로 전화"><span>📞 바로 전화</span><b>010-9575-7885</b></a>
-<a class="btn primary tel-btn" data-link-id="jeokjeong" data-kind="tel" href="tel:01047255078" aria-label="010-4725-5078 바로 전화"><span>📞 바로 전화</span><b>010-4725-5078</b></a>
-<a class="btn primary tel-btn" data-link-id="galmaegi" data-kind="tel" href="tel:0558625355" aria-label="055-862-5355 바로 전화"><span>📞 바로 전화</span><b>055-862-5355</b></a>
+<a class="btn primary tel-btn" data-link-id="gounjae" data-kind="tel" href="tel:01085804282" aria-label="010-8580-4282 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-8580-4282</b></a>
+<a class="btn primary tel-btn" data-link-id="bikyeong" data-kind="tel" href="tel:0558623382" aria-label="055-862-3382 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-3382</b></a>
+<a class="btn primary tel-btn" data-link-id="binz" data-kind="tel" href="tel:01021043366" aria-label="010-2104-3366 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2104-3366</b></a>
+<a class="btn primary tel-btn" data-link-id="blossom" data-kind="tel" href="tel:01048472325" aria-label="010-4847-2325 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-4847-2325</b></a>
+<a class="btn primary tel-btn" data-link-id="schwerin" data-kind="tel" href="tel:01079793981" aria-label="010-7979-3981 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-7979-3981</b></a>
+<a class="btn primary tel-btn" data-link-id="heidelberg" data-kind="tel" href="tel:01075440469" aria-label="010-7544-0469 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-7544-0469</b></a>
+<a class="btn primary tel-btn" data-link-id="soulmate" data-kind="tel" href="tel:01032177148" aria-label="010-3217-7148 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3217-7148</b></a>
+<a class="btn primary tel-btn" data-link-id="eoneunal" data-kind="tel" href="tel:01029557517" aria-label="010-2955-7517 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2955-7517</b></a>
+<a class="btn primary tel-btn" data-link-id="acro" data-kind="tel" href="tel:0558620138" aria-label="055-862-0138 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-0138</b></a>
+<a class="btn primary tel-btn" data-link-id="oneuldo" data-kind="tel" href="tel:01031783483" aria-label="010-3178-3483 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3178-3483</b></a>
+<a class="btn primary tel-btn" data-link-id="keunsol" data-kind="tel" href="tel:01027193255" aria-label="010-2719-3255 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2719-3255</b></a>
+<a class="btn primary tel-btn" data-link-id="orangefield" data-kind="tel" href="tel:01099597293" aria-label="010-9959-7293 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-9959-7293</b></a>
+<a class="btn primary tel-btn" data-link-id="sangjubeach" data-kind="tel" href="tel:0558636001" aria-label="055-863-6001 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-6001</b></a>
+<a class="btn primary tel-btn" data-link-id="pygmalion" data-kind="tel" href="tel:01031523386" aria-label="010-3152-3386 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-3152-3386</b></a>
+<a class="btn primary tel-btn" data-link-id="dujip" data-kind="tel" href="tel:01067885891" aria-label="010-6788-5891 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-6788-5891</b></a>
+<a class="btn primary tel-btn" data-link-id="seolri" data-kind="tel" href="tel:0558678816" aria-label="055-867-8816 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-867-8816</b></a>
+<a class="btn primary tel-btn" data-link-id="ryuanlee" data-kind="tel" href="tel:07046576335" aria-label="070-4657-6335 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>070-4657-6335</b></a>
+<a class="btn primary tel-btn" data-link-id="bomnyeoum" data-kind="tel" href="tel:07043766422" aria-label="070-4376-6422 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>070-4376-6422</b></a>
+<a class="btn primary tel-btn" data-link-id="dalbitmaru" data-kind="tel" href="tel:0558635412" aria-label="055-863-5412 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-5412</b></a>
+<a class="btn primary tel-btn" data-link-id="santafe" data-kind="tel" href="tel:01043171109" aria-label="010-4317-1109 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-4317-1109</b></a>
+<a class="btn primary tel-btn" data-link-id="manoa" data-kind="tel" href="tel:01045594344" aria-label="010-4559-4344 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-4559-4344</b></a>
+<a class="btn primary tel-btn" data-link-id="haru" data-kind="tel" href="tel:01082034445" aria-label="010-8203-4445 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-8203-4445</b></a>
+<a class="btn primary tel-btn" data-link-id="camp" data-kind="tel" href="tel:0558631004" aria-label="055-863-1004 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-863-1004</b></a>
+<a class="btn primary tel-btn" data-link-id="gounmisso" data-kind="tel" href="tel:0558643677" aria-label="055-864-3677 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-864-3677</b></a>
+<a class="btn primary tel-btn" data-link-id="haebyeon" data-kind="tel" href="tel:01099955698" aria-label="010-9995-5698 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-9995-5698</b></a>
+<a class="btn primary tel-btn" data-link-id="gwanum" data-kind="tel" href="tel:01023609975" aria-label="010-2360-9975 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-2360-9975</b></a>
+<a class="btn primary tel-btn" data-link-id="sandeulhae" data-kind="tel" href="tel:01095757885" aria-label="010-9575-7885 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-9575-7885</b></a>
+<a class="btn primary tel-btn" data-link-id="jeokjeong" data-kind="tel" href="tel:01047255078" aria-label="010-4725-5078 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>010-4725-5078</b></a>
+<a class="btn primary tel-btn" data-link-id="galmaegi" data-kind="tel" href="tel:0558625355" aria-label="055-862-5355 바로 전화" target="_blank" rel="noopener noreferrer"><span>📞 바로 전화</span><b>055-862-5355</b></a>
 </div>
 </div>
 
@@ -869,28 +901,28 @@
   </header>
   <div class="top-extra">
     <div class="update-pill"><span class="live" aria-hidden="true"></span>남해 가성비 숙소 33곳 · 10개 읍·면</div>
-    <p class="guide">남해 가성비 숙소 33곳. 읍·면과 특징으로 찾아보고, 지도에서 한눈에 보고, 마음에 드는 곳은 찜해 두세요. 상세 화면에서 사진을 넘겨 보고 <b>공식 홈페이지</b> 또는 <b>전화 직접 예약</b>으로 바로 이어져요.</p>
-    <p class="price-note">※ 표시 가격은 비수기·평일·2인 기준 참고가이며, 성수기·주말·옵션에 따라 달라집니다. 방문·예약 전 전화로 꼭 확인하세요.</p>
-  <section class="busb-wrap" id="busBannerWrap" aria-label="농어촌·시외버스 시간표 바로가기">
-    <button type="button" class="busb" id="busBanner" data-bus-open="1" aria-haspopup="dialog" aria-label="농어촌·시외버스 시간표 열기">
-      <span class="busb-ic" aria-hidden="true">🚌</span>
-      <span class="busb-main">
-        <span class="busb-title">농어촌 · 시외버스 시간표</span>
-        <span class="busb-sub">농어촌 8개 노선 · 서울·부산·진주 등</span>
-      </span>
-      <span class="busb-more">보기 ›</span>
-    </button>
-  </section>
-
-  <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
-    <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
-      <span class="trib-ic" aria-hidden="true">✈️</span>
-      <span class="trib-title">서울↔KTX↔남해 · 사천·여수공항 시간표</span>
-      <span class="trib-more" aria-hidden="true">시간표 ›</span>
-      <span class="trib-sub">순천·구례구·진주 KTX · 사천·여수 비행기 · 직행버스</span>
-    </button>
-  </section>
-
+    <details class="top-more">
+      <summary>ℹ️ 이용 안내 · 가격 기준</summary>
+      <p class="guide">남해 가성비 숙소 33곳. 읍·면과 특징으로 찾아보고, 지도에서 한눈에 보고, 마음에 드는 곳은 찜해 두세요. 상세 화면에서 사진을 넘겨 보고 <b>공식 홈페이지</b> 또는 <b>전화 직접 예약</b>으로 바로 이어져요.</p>
+      <p class="price-note">※ 표시 가격은 비수기·평일·2인 기준 참고가이며, 성수기·주말·옵션에 따라 달라집니다. 방문·예약 전 전화로 꼭 확인하세요.</p>
+    </details>
+    <!-- 2026-12-28 UX TOP5: 숙소와 무관한 교통 배너 2개 → 1줄 링크 2개로 축소 (첫 화면에 숙소 카드 노출) -->
+    <div class="trip-links">
+      <section class="busb-wrap" id="busBannerWrap" aria-label="농어촌·시외버스 시간표 바로가기">
+        <button type="button" class="busb" id="busBanner" data-bus-open="1" aria-haspopup="dialog" aria-label="농어촌·시외버스 시간표 열기">
+          <span class="busb-ic" aria-hidden="true">🚌</span>
+          <span class="busb-title">시외·농어촌 버스</span>
+          <span class="busb-more" aria-hidden="true">보기 ›</span>
+        </button>
+      </section>
+      <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
+        <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
+          <span class="trib-ic" aria-hidden="true">✈️</span>
+          <span class="trib-title">KTX·공항 시간표</span>
+          <span class="trib-more" aria-hidden="true">보기 ›</span>
+        </button>
+      </section>
+    </div>
   </div>
 
   <section class="filters" id="filters" aria-label="검색과 필터">
@@ -906,8 +938,11 @@
       <p class="loc-note" id="locNote" hidden></p>
     </div>
     <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
-    <div class="chips" id="featChips" role="group" aria-label="특징"></div>
-    <div class="chips region-chips" id="regionChips" role="group" aria-label="읍·면"></div>
+    <details class="filter-more" id="filterMore">
+      <summary class="filter-toggle"><span class="ft-ic" aria-hidden="true">🏷️</span><span>특징·읍면 필터</span><span class="ft-state"><span class="ft-open">열기 ▾</span><span class="ft-close">닫기 ▴</span></span></summary>
+      <div class="chips" id="featChips" role="group" aria-label="특징"></div>
+      <div class="chips region-chips" id="regionChips" role="group" aria-label="읍·면"></div>
+    </details>
   </section>
 
   <main>
@@ -1212,6 +1247,41 @@
   }
 
   var state = { tab: 'list', q: '', feat: '전체', region: '전체', pinId: null, sheetId: null, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', galleryIdx: 0, busMode: 'rural', busQ: '', busRoute: 'all', busOpen: {}, travelTab: 'air', trainOpen: {}, pickOpen: '' };
+
+  /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
+  var LIST_STATE_KEY = 'nh_list_state_stay_v1';
+  function loadListState() {
+    try {
+      var raw = sessionStorage.getItem(LIST_STATE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveListState() {
+    try {
+      sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        order: BASE_ORDER.map(function (s) { return s.id; }),
+        q: state.q, feat: state.feat, region: state.region, tab: state.tab
+      }));
+    } catch (e) {}
+  }
+  function restoreListState(o) {
+    if (!o) return false;
+    if (Array.isArray(o.order) && o.order.length) {
+      var map = {}; STAYS.forEach(function (s) { map[s.id] = s; });
+      var seen = {}, ord = [];
+      o.order.forEach(function (id) { var s = map[id]; if (s && !seen[id]) { seen[id] = 1; ord.push(s); } });
+      STAYS.forEach(function (s) { if (!seen[s.id]) ord.push(s); });
+      BASE_ORDER = ord;
+    }
+    if (typeof o.q === 'string') state.q = o.q;
+    if (typeof o.feat === 'string') state.feat = o.feat;
+    if (typeof o.region === 'string') state.region = o.region;
+    if (o.tab === 'list' || o.tab === 'map' || o.tab === 'fav') state.tab = o.tab;
+    return true;
+  }
   var pickHitTimer = null;
 
   /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
@@ -2510,6 +2580,7 @@
     if (!wasList) state.tab = 'list';
     render();
     if (!wasList) window.scrollTo(0, 0);
+    saveListState();
     showToast('순서를 새로 섞었어요 🎲');
   }
 
@@ -2801,12 +2872,40 @@
 
   state.loc = loadSessionLoc();
   state.locOn = !!state.loc;
+  var savedState = loadListState();
+  if (savedState) {
+    restoreListState(savedState);
+    try { byId('searchInput').value = state.q || ''; } catch (e) {}
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+  }
   buildChips();
   computePinPos();
   initMapBase();
   bindEvents();
   setLocUI();
   render();
+  if (savedState) {
+    var pendingY = parseInt(savedState.y, 10) || 0;
+    if (pendingY > 0) {
+      var userMoved = false;
+      var markMoved = function () { userMoved = true; };
+      window.addEventListener('touchstart', markMoved, { passive: true, once: true });
+      window.addEventListener('wheel', markMoved, { passive: true, once: true });
+      window.addEventListener('keydown', markMoved, { once: true });
+      var applyY = function () { if (!userMoved) window.scrollTo(0, pendingY); };
+      applyY();
+      requestAnimationFrame(applyY);
+      setTimeout(applyY, 150);
+      setTimeout(applyY, 450);
+    }
+  }
+  var saveTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (saveTimer) return;
+    saveTimer = setTimeout(function () { saveTimer = 0; saveListState(); }, 180);
+  }, { passive: true });
+  window.addEventListener('pagehide', saveListState);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveListState(); });
 })();
 </script>
 <!-- HP_COUNTER_START pv_stay -->
@@ -2828,6 +2927,6 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="../assets/zoom-helper.js"></script>
+<script src="../assets/zoom-helper.js?v=20261228"></script>
 </body>
 </html>
