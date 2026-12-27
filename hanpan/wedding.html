@@ -964,9 +964,6 @@
     .garak-cell.g-teuk .garak-price { color: #C6F6D5; }
     .garak-perkg { background: rgba(198, 246, 213, .10); }
     .garak-cell.g-teuk .garak-perkg { color: #C6F6D5; }
-    .dj-cell.dj-top { background: #123322; border-color: #4CAF6A; }
-    .dj-cell.dj-top .dj-price { color: #C6F6D5; }
-    .dj-badge { background: #4CAF6A; color: #06210F; }
   }
 
   /* 대전 경매장(오정·노은) 남해군산 시세 — 2026-12-27: 두 곳 다 보여 주고 1kg 평균 높은 곳을 강조 */
@@ -979,12 +976,17 @@
   .dj-cell.dj-top { background: #EEF8EC; border-color: #2E7D32; border-width: 2px; }
   .dj-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
   .dj-name { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.2; white-space: nowrap; }
-  .dj-badge { display: inline-flex; align-items: center; padding: 1px 6px 2px; border-radius: 999px; background: #1F7A34; color: #FFFFFF; font-size: 11.5px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
   .dj-price { font-size: clamp(23px, 6.2vw, 26px); font-weight: 900; color: var(--ink); line-height: 1.12; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.035em; }
   .dj-cell.dj-top .dj-price { color: #14532D; }
   .dj-unit { display: inline-block; padding: 1px 7px 2px; border-radius: 8px; background: var(--chip-bg); border: 1px solid var(--line); color: var(--chip-ink); font-size: 13px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
   .dj-meta { font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.35; font-variant-numeric: tabular-nums; word-break: keep-all; }
   .dj-spec { font-size: 12.5px; font-weight: 800; color: var(--sub); line-height: 1.35; word-break: keep-all; }
+  /* 2026-12-27 다크모드: 강조 카드를 남해군산 보물초 평균 카드와 같은 어두운 초록으로. .dj-* 기본 규칙 뒤에 둬야 위에서 이긴다 */
+  @media (prefers-color-scheme: dark) {
+    .dj-cell.dj-top { background: #0E2F20; border-color: #24A161; }
+    .dj-cell.dj-top .dj-price { color: #C6F6D5; }
+    .dj-cell.dj-top .dj-meta, .dj-cell.dj-top .dj-spec { color: #C9D8CC; }
+  }
 
   .mart-stores { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .mart-store {
@@ -2194,7 +2196,7 @@
     if (d.sources && d.sources.garak) gBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.garak));
     body.appendChild(gBlock);
 
-    /* 대전 경매장(오정·노은) 남해군산 시세 — 2026-12-27: 두 곳 다 보여 주고 1kg 평균 높은 곳에 배지 */
+    /* 대전 경매장(오정·노은) 남해군산 시세 — 2026-12-27: 두 곳 다 보여 주고 1kg 평균 높은 곳을 강조(배지 문구 없이 카드만) */
     var dj = d.daejeon || {};
     var djList = dj.markets || [];
     if (djList.length) {
@@ -2212,7 +2214,6 @@
         var cell = el('div', 'dj-cell' + (isTop ? ' dj-top' : ''));
         var hd = el('div', 'dj-head');
         hd.appendChild(el('span', 'dj-name', x.market || x.label || ''));
-        if (isTop) hd.appendChild(el('span', 'dj-badge', '오늘 높은 곳'));
         cell.appendChild(hd);
         cell.appendChild(el('span', 'dj-price', fmt(x.avg_per_kg) + '원'));
         cell.appendChild(el('span', 'dj-unit', '1kg 평균'));
