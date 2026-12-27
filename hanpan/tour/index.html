@@ -519,13 +519,13 @@
   .banner-strip{display:flex; align-items:stretch; gap:8px; margin:0; padding:0 16px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-left:16px}
   .banner-strip::-webkit-scrollbar{display:none}
   body:not([data-tab="list"]) .banner-strip{display:none}
-  /* 옆으로 밀기 화살표 안내 — 오른쪽 가장자리 페이드 + 고대비 칩, 밀면 사라짐(2026-12-27) */
+  /* 옆으로 밀기 화살표 안내 — 오른쪽 가장자리 페이드 + 고대비 칩, 밀면 사라짐(2026-12-27, 화살표 왼쪽 반전) */
   .strip-hint{position:absolute; top:0; right:0; height:74px; display:flex; align-items:center; padding:0 7px 0 40px; margin:0; border:0; border-radius:14px; background:linear-gradient(to right, transparent 0%, var(--bg) 46%, var(--bg) 100%); color:inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; z-index:3; opacity:1; visibility:visible; transition:opacity .28s ease, visibility .28s ease; touch-action:manipulation}
   .strip-hint.is-hidden{opacity:0; visibility:hidden; pointer-events:none}
   .strip-hint:focus-visible{outline:3px solid var(--brand); outline-offset:-1px}
   .strip-hint-pill{display:inline-flex; align-items:center; gap:3px; height:34px; padding:0 9px 0 12px; border-radius:999px; background:#0B6EA8; border:2px solid #FFFFFF; color:#FFFFFF; font-size:14px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap; box-shadow:0 3px 10px rgba(0,34,56,.30)}
   .strip-hint-chev{display:inline-block; font-style:normal; font-size:21px; font-weight:900; line-height:1; margin-top:-2px; animation:stripNudge 1.25s ease-in-out infinite}
-  @keyframes stripNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+  @keyframes stripNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
   @media (prefers-reduced-motion: reduce){ .strip-hint-chev{animation:none} }
   @media (max-width: 380px){ .strip-hint{padding-left:30px} .strip-hint-pill{font-size:13px; height:32px; padding:0 8px 0 10px} }
   @media (prefers-color-scheme: dark){ .strip-hint-pill{background:#5EC5F5; border-color:#0C141A; color:#062330} }
@@ -1306,7 +1306,7 @@
     </button>
   </section>
   </div>
-  <button type="button" class="strip-hint" id="stripHint" aria-label="옆으로 밀기 — 다음 안내 보기"><span class="strip-hint-pill">옆으로 밀기<i class="strip-hint-chev" aria-hidden="true">›</i></span></button>
+  <button type="button" class="strip-hint" id="stripHint" aria-label="옆으로 밀기 — 다음 안내 보기"><span class="strip-hint-pill"><i class="strip-hint-chev" aria-hidden="true">‹</i>옆으로 밀기</span></button>
   </div>
 
   <section class="filters" id="filters" aria-label="검색과 필터">
