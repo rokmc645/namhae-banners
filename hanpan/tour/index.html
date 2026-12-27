@@ -172,8 +172,11 @@
   .app{max-width:760px; margin:0 auto; padding:0 16px calc(98px + env(safe-area-inset-bottom))}
 
   /* ── 상단 머리 ── */
-  .top{padding:12px 2px 4px}
-  .top-nav{display:flex; align-items:center; margin:0 0 6px}
+  /* 2026-12-27: ← 첫 페이지 바를 sticky 고정 — 28화면 아래에서도 1탭으로 메인 복귀 */
+  .top-nav{position:sticky; top:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 -16px; padding:8px 18px; background:var(--bg)}
+  .top-nav.stuck{box-shadow:0 1px 0 var(--line), 0 6px 16px rgba(10,35,45,.10)}
+  .top-nav-title{min-width:0; font-size:15px; font-weight:900; letter-spacing:-.02em; color:var(--brand); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2}
+  .top{padding:6px 2px 4px}
   .back-home{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 15px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--brand); font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:background .12s, border-color .12s}
   .back-home:active{background:var(--brand-soft); border-color:var(--brand)}
   .back-home:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
@@ -509,6 +512,50 @@
   .bg-region{font-size:14.5px; font-weight:800; color:var(--muted)}
   .bg-note{margin:16px 2px 0; font-size:14px; font-weight:700; color:var(--muted); line-height:1.55; word-break:keep-all}
   .bg-sheet-metrics{margin-top:12px}
+
+  /* ── 2026-12-27 첫 화면 상단 배너 → 컴팩트 가로 스와이프 1줄 (검색창을 첫 화면으로 끌어올림) ── */
+  .banner-strip{display:flex; align-items:stretch; gap:8px; margin:10px -16px 0; padding:0 16px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity}
+  .banner-strip::-webkit-scrollbar{display:none}
+  body:not([data-tab="list"]) .banner-strip{display:none}
+  .banner-strip > section{flex:0 0 auto; width:232px; margin-top:0 !important; scroll-snap-align:start}
+  .banner-strip .festb-wrap{display:contents}
+  body:not([data-tab="list"]) .banner-strip .festb-wrap{display:none}
+  .banner-strip .festb-wrap .festb{flex:0 0 auto; width:232px; scroll-snap-align:start}
+  .banner-strip .road-banner,
+  .banner-strip .courseb,
+  .banner-strip .busb,
+  .banner-strip .trib,
+  .banner-strip .festb{box-sizing:border-box; width:100%; min-width:0; height:74px; min-height:74px; max-height:74px; padding:7px 11px; border-radius:15px; overflow:hidden; align-items:center}
+  .banner-strip .road-ic,
+  .banner-strip .courseb-ic,
+  .banner-strip .busb-ic,
+  .banner-strip .trib-ic{font-size:22px; line-height:1}
+  .banner-strip .road-banner{display:flex; gap:8px}
+  .banner-strip .road-main{gap:0}
+  .banner-strip .road-kicker{font-size:12.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner-strip .road-title{font-size:16.5px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner-strip .road-sub{display:none}
+  .banner-strip .courseb{gap:8px}
+  .banner-strip .courseb-title{font-size:16.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner-strip .courseb-sub{font-size:12.5px}
+  .banner-strip .busb{gap:8px}
+  .banner-strip .busb-title{font-size:16.5px}
+  .banner-strip .busb-sub{font-size:12.5px}
+  .banner-strip .courseb-more,
+  .banner-strip .busb-more,
+  .banner-strip .trib-more,
+  .banner-strip .festb-more,
+  .banner-strip .road-more{display:none}
+  .banner-strip .trib{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; row-gap:0}
+  .banner-strip .trib-ic{grid-row:1 / span 2}
+  .banner-strip .trib-title{font-size:16.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner-strip .trib-sub{grid-column:2; font-size:12.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner-strip .festb{gap:8px}
+  .banner-strip .festb-tagbox{min-width:0; padding:4px 6px}
+  .banner-strip .festb-tag{display:none}
+  .banner-strip .festb-main{gap:0}
+  .banner-strip .festb-title{font-size:14.5px; line-height:1.2; -webkit-line-clamp:2}
+  .banner-strip .festb-date{font-size:12px}
 
   /* ── 대한민국 관광도로 2호 · 남해 다랭이바닷길 ── */
   .road-wrap{margin-top:10px}
@@ -1164,10 +1211,12 @@
 
 <div class="app">
 
+  <div class="top-nav" id="tourHomeBar">
+    <a class="back-home" href="../" aria-label="남해한판 첫 페이지로">← 첫 페이지</a>
+    <span class="top-nav-title">어디갈래? 남해 관광</span>
+  </div>
+
   <header class="top">
-    <div class="top-nav">
-      <a class="back-home" href="../" aria-label="첫 페이지로 돌아가기">← 첫 페이지</a>
-    </div>
     <div class="top-row">
       <h1>어디갈래<span class="bang">?</span><span class="brand-sub">남해 관광</span></h1>
       <a class="report-pill" id="headerReportLink" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오류제보방 바로 열기"><svg class="kakao-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9.06 9.06 0 0 0 8 15z"/></svg>오류제보</a>
@@ -1192,6 +1241,8 @@
     <p class="hero-credit">사진: Google Maps</p>
   </section>
 
+  <!-- 2026-12-27: 상단 배너 5종을 컴팩트 가로 스와이프 1줄로 압축 -->
+  <div class="banner-strip" id="bannerStrip" role="group" aria-label="빠른 안내 — 옆으로 넘겨 보기">
   <section class="road-wrap" id="roadWrap" aria-label="대한민국 관광도로 2호 남해 다랭이바닷길">
     <button type="button" class="road-banner" data-open="road-daraengi" aria-label="대한민국 관광도로 2호 남해 다랭이바닷길 37km 10대 명소 자세히 보기">
       <span class="road-ic" aria-hidden="true">🛣️</span>
@@ -1208,7 +1259,7 @@
       <span class="courseb-ic" aria-hidden="true">🧭</span>
       <span class="courseb-main">
         <span class="courseb-title">추천 여행 코스 3선</span>
-        <span class="courseb-sub">인스타 · 해맞이 · 섬 한바퀴 3코스</span>
+        <span class="courseb-sub">인스타·해맞이·섬 한바퀴</span>
       </span>
       <span class="courseb-more" aria-hidden="true">코스 ›</span>
     </button>
@@ -1218,8 +1269,8 @@
     <button type="button" class="busb" id="busBanner" data-goto="bus" aria-label="농어촌·시외버스 시간표 바로 보기">
       <span class="busb-ic" aria-hidden="true">🚌</span>
       <span class="busb-main">
-        <span class="busb-title">농어촌 · 시외버스 시간표</span>
-        <span class="busb-sub">농어촌 8개 노선 · 서울·부산·진주 등</span>
+        <span class="busb-title">농어촌·시외버스</span>
+        <span class="busb-sub">8개 노선 · 서울·부산·진주</span>
       </span>
       <span class="busb-more">보기 ›</span>
     </button>
@@ -1228,9 +1279,9 @@
   <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
     <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
       <span class="trib-ic" aria-hidden="true">✈️</span>
-      <span class="trib-title">서울↔KTX↔남해 · 사천·여수공항 시간표</span>
+      <span class="trib-title">서울↔KTX↔남해·공항</span>
       <span class="trib-more" aria-hidden="true">시간표 ›</span>
-      <span class="trib-sub">순천·구례구·진주 KTX · 사천·여수 비행기 · 직행버스</span>
+      <span class="trib-sub">KTX·사천·여수공항 시간표</span>
     </button>
   </section>
 
@@ -1247,11 +1298,12 @@
       <span class="festb-tagbox" aria-hidden="true"><span class="festb-emoji">🥬</span><span class="festb-tag">축제</span></span>
       <span class="festb-main">
         <span class="festb-title">제3회 남해 보물초 시금치축제</span>
-        <span class="festb-date">2026.12.18(금) ~ 12.19(토) · 종료</span>
+        <span class="festb-date">2026.12.18~19 · 종료</span>
       </span>
       <span class="festb-more" aria-hidden="true">일정 ›</span>
     </button>
   </section>
+  </div>
 
   <section class="filters" id="filters" aria-label="검색과 필터">
     <div class="search">
@@ -3967,5 +4019,15 @@
 </script>
 <!-- HP_COUNTER_END -->
 <script src="../assets/zoom-helper.js"></script>
+<script>
+/* 2026-12-27: sticky ← 첫 페이지 바 — 스크롤 시 그림자 */
+(function () {
+  var bar = document.getElementById('tourHomeBar');
+  if (!bar) return;
+  function onScroll() { bar.classList.toggle('stuck', (window.scrollY || window.pageYOffset || 0) > 2); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

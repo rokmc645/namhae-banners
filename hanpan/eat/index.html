@@ -1009,7 +1009,7 @@
 
   <header class="top">
     <div class="home-row">
-      <a class="home-back" href="../">← 첫 페이지</a>
+      <a class="home-back" href="../" aria-label="남해한판 첫 페이지로">← 첫 페이지</a>
     </div>
     <div class="top-row">
       <h1>뭐먹을래<span class="bang">?</span><span class="brand-sub">남해 맛집</span></h1>
@@ -3059,7 +3059,6 @@
       renderBus();
       return;
     }
-    if ((t = e.target.closest('[data-travel-open]'))) { openTravel(); return; }
     if ((t = e.target.closest('#travelX'))) { closeTravel(); return; }
     if ((t = e.target.closest('#travelTabs .tr-tab'))) { setTravelTab(t.getAttribute('data-travel-tab')); return; }
     if ((t = e.target.closest('[data-tt-dir]'))) { setRailTtDir(t); return; }

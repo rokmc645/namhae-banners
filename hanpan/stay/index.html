@@ -174,8 +174,8 @@
   .ic .fill{fill:currentColor; stroke:none}
   .app{max-width:760px; margin:0 auto; padding:0 16px calc(98px + env(safe-area-inset-bottom))}
 
-  /* ── 첫 페이지(남해한판)로 돌아가기 ── */
-  .top-nav{display:flex; align-items:center; padding:12px 2px 0}
+  /* ── 첫 페이지(남해한판)로 돌아가기 — 2026-12-27 sticky 헤더 안으로 통합해 스크롤 시에도 항상 노출 ── */
+  .top-nav{display:flex; align-items:center; padding:0 2px 4px}
   .back-home{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 15px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--brand); font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:background .12s, border-color .12s}
   .back-home:active{background:var(--brand-soft); border-color:var(--brand)}
   .back-home:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
@@ -858,11 +858,10 @@
 
 <div class="app">
 
-  <div class="top-nav">
-    <a class="back-home" href="../" aria-label="남해한판 첫 페이지로">← 첫 페이지</a>
-  </div>
-
   <header class="top">
+    <div class="top-nav">
+      <a class="back-home" href="../" aria-label="남해한판 첫 페이지로">← 첫 페이지</a>
+    </div>
     <div class="top-row">
       <h1>어디서 잘래<span class="bang">?</span><span class="brand-sub">남해 숙소</span></h1>
       <a class="report-pill" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer"><svg class="report-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3A10 7.6 0 1 0 12 18.2 10 7.6 0 1 0 12 3z M8.5 16.3 5.7 20.5c-.2.5.2.8.7.5l3.8-3.7z"/></svg>오류제보</a>
