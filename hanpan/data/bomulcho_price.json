@@ -9,7 +9,8 @@
   "sources": {
     "wholesale": "공공데이터포털 전국 공영도매시장 실시간 경매정보(도우넷 가공) — 경매 결과 찾기",
     "garak": "서울시농수산식품공사 가락시장 경락가격",
-    "marts": "각 판매 사이트에서 직접 확인"
+    "marts": "각 판매 사이트에서 직접 확인",
+    "daejeon": "공공데이터포털 전국 공영도매시장 실시간 경매정보(도우넷 가공) — 대전오정·대전노은"
   },
   "units": {
     "wholesale_price": "원/kg (1kg 평균)",
@@ -70,6 +71,87 @@
     ],
     "teuk_per_kg": 9063,
     "note": "전일 대비 특 +14,107원 (+24.2%)"
+  },
+  "garak_summary": {
+    "market": "서울가락",
+    "label": "서울가락 남해군산 평균",
+    "date": "2026-12-26",
+    "date_text": "12/26(토)",
+    "unit": "원/kg (1kg 평균)",
+    "avg_per_kg": 6986,
+    "transactions": 70,
+    "kg": 11019.5,
+    "amount": 76980100,
+    "max_price": 72500,
+    "spec": "8kg 상자",
+    "grades": [
+      {
+        "grade": "특",
+        "price": 72500
+      },
+      {
+        "grade": "상",
+        "price": 69301
+      }
+    ],
+    "note": "등급별 가격은 서울시농수산식품공사 가락시장 경락가격(8kg 상자) · 평균은 도우넷 전국 공영도매시장 경매정보 기준"
+  },
+  "daejeon": {
+    "label": "대전 경매장(오정·노은) 남해군산 시세",
+    "date": "2026-12-26",
+    "date_text": "12/26(토)",
+    "unit": "원/kg (1kg 평균)",
+    "note": "같은 날 남해군산만 집계 — 산지란에 남해가 표시된 낙찰만 셌습니다(타 지역 제외). 대형마트·가락 등급과 별개인 도매시장 경매 평균입니다.",
+    "markets": [
+      {
+        "key": "daejeon_ojeong",
+        "market": "대전오정",
+        "label": "오정",
+        "transactions": 46,
+        "packages": 4369,
+        "kg": 3828.5,
+        "amount": 19069200,
+        "avg_per_kg": 4981,
+        "min_price": 1900,
+        "max_price": 44400,
+        "spec": "7kg 상자",
+        "spec_stats": {
+          "corp": "농협대전(공)",
+          "spec": "7kg 상자",
+          "transactions": 26,
+          "packages": 288,
+          "kg": 2016.0,
+          "amount": 8730400,
+          "avg_per_kg": 4331,
+          "min_price": 20000,
+          "max_price": 42000
+        }
+      },
+      {
+        "key": "daejeon_noeun",
+        "market": "대전노은",
+        "label": "노은",
+        "transactions": 18,
+        "packages": 2807,
+        "kg": 1305.5,
+        "amount": 8447900,
+        "avg_per_kg": 6471,
+        "min_price": 2060,
+        "max_price": 40200,
+        "spec": "0.3kg 단",
+        "spec_stats": {
+          "corp": "대전원협노은(공)",
+          "spec": "0.3kg 단",
+          "transactions": 5,
+          "packages": 1775,
+          "kg": 532.5,
+          "amount": 4222750,
+          "avg_per_kg": 7930,
+          "min_price": 2150,
+          "max_price": 2520
+        }
+      }
+    ]
   },
   "marts": {
     "unit": "봉지/단",

@@ -544,14 +544,49 @@
   }
   .bc-figs {
     display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     align-items: stretch;
     margin-top: 5px;
   }
   .bc-figs[hidden] { display: none; }
   .bc-fig { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .bc-fig-garak { padding-left: 9px; border-left: 1.5px dashed var(--bc-chip-bd); }
+  .bc-fig-daejeon { padding-left: 9px; border-left: 1.5px dashed var(--bc-chip-bd); }
+  .bc-dj { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .bc-dj-name {
+    font-size: 15.5px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    color: var(--bc-num);
+    white-space: nowrap;
+  }
+  .bc-dj-name em {
+    font-style: normal;
+    display: inline-block;
+    margin-right: 3px;
+    padding: 1px 5px 2px;
+    border-radius: 7px;
+    background: var(--bc-chip);
+    border: 1px solid var(--bc-chip-bd);
+    color: var(--bc-chip-ink);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.2;
+    vertical-align: 1.5px;
+  }
+  .bc-dj-price {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    color: var(--bc-num);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.02;
+    white-space: nowrap;
+  }
+  .bc-dj-price b { font-size: 27px; font-weight: 900; letter-spacing: -.03em; }
+  .bc-dj-price small { font-size: 14.5px; font-weight: 900; }
+  .bc-dj-cap { font-size: 11.5px; font-weight: 800; color: var(--bc-chip-ink); line-height: 1.25; white-space: nowrap; }
   .bc-k {
     font-size: 13px;
     font-weight: 800;
@@ -2739,21 +2774,25 @@
   </header>
 
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
-  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 남해산 1kg 평균과 가락 8kg 특·상 가격. 누르면 보물초 시세로 이동">
+  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 대전 경매장(오정·노은 중 높은 곳) 1kg 평균. 누르면 보물초 시세로 이동">
     <div class="bc-head">
       <h2 class="bc-title">🥬 오늘 보물초(남해 시금치) 시세</h2>
     </div>
     <div class="bc-figs" id="bcFigs">
-      <div class="bc-fig">
-        <span class="bc-k">남해산 1kg 평균</span>
-        <span class="bc-v"><b id="bcNamhae">–</b><small>원</small></span>
-      </div>
       <div class="bc-fig bc-fig-garak">
-        <span class="bc-k">가락 8kg 상자</span>
+        <span class="bc-k">서울 가락동 (8kg 상자)</span>
         <span class="bc-grades">
           <span class="bc-grade bc-teuk"><em>특</em><b id="bcTeuk">–</b><small>원</small></span>
           <span class="bc-grade"><em>상</em><b id="bcSang">–</b><small>원</small></span>
         </span>
+      </div>
+      <div class="bc-fig bc-fig-daejeon">
+        <span class="bc-k">대전 경매장 (1kg 평균)</span>
+        <span class="bc-dj">
+          <span class="bc-dj-name" id="bcDaejeonName">–</span>
+          <span class="bc-dj-price"><b id="bcDaejeonAvg">–</b><small>원</small></span>
+        </span>
+        <span class="bc-dj-cap">오정·노은 중 높은 곳</span>
       </div>
     </div>
     <p class="bc-msg" id="bcMsg" hidden></p>
@@ -4221,9 +4260,10 @@
   var card = document.getElementById('bomulchoCard');
   if (!card) return;
   var figsEl = document.getElementById('bcFigs'),
-      namhaeEl = document.getElementById('bcNamhae'),
       teukEl = document.getElementById('bcTeuk'),
       sangEl = document.getElementById('bcSang'),
+      djNameEl = document.getElementById('bcDaejeonName'),
+      djAvgEl = document.getElementById('bcDaejeonAvg'),
       dateEl = document.getElementById('bcDate'),
       closeEl = document.getElementById('bcClosed'),
       msgEl = document.getElementById('bcMsg');
@@ -4246,21 +4286,40 @@
   fetch('./data/bomulcho_price.json', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) {
-      var rows = (d && d.wholesale && d.wholesale.rows) || [];
       var grades = (d && d.garak_bomulcho && d.garak_bomulcho.grades) || [];
-      var namhae = null, teuk = null, sang = null, i;
-      for (i = 0; i < rows.length; i++) { if (rows[i] && rows[i].key === 'namhae') namhae = rows[i]; }
+      var djMarkets = (d && d.daejeon && d.daejeon.markets) || [];
+      var teuk = null, sang = null, i;
       for (i = 0; i < grades.length; i++) {
         if (grades[i] && grades[i].grade === '특') teuk = grades[i];
         if (grades[i] && grades[i].grade === '상') sang = grades[i];
       }
-      var nv = namhae ? fmt(namhae.avg_per_kg) : null;
+      /* 대전오정·대전노은 중 1kg 평균이 더 높은 한 곳만 고른다 (매일 데이터에 따라 자동 선택) */
+      var djBest = null;
+      for (i = 0; i < djMarkets.length; i++) {
+        var m = djMarkets[i];
+        if (!m || typeof m.avg_per_kg !== 'number' || !isFinite(m.avg_per_kg)) continue;
+        if (djBest === null || m.avg_per_kg > djBest.avg_per_kg) djBest = m;
+      }
       var tv = teuk ? fmt(teuk.price) : null;
       var sv = sang ? fmt(sang.price) : null;
-      if (nv == null && tv == null && sv == null) { fail(); return; }
-      namhaeEl.textContent = nv == null ? '–' : nv;
+      var dv = djBest ? fmt(djBest.avg_per_kg) : null;
+      if (tv == null && sv == null && dv == null) { fail(); return; }
       teukEl.textContent = tv == null ? '–' : tv;
       sangEl.textContent = sv == null ? '–' : sv;
+      if (djNameEl) {
+        var nm = djBest ? String(djBest.market || djBest.label || '') : '';
+        if (nm) {
+          var shortNm = nm.replace(/^대전/, '');
+          var em = document.createElement('em');
+          em.textContent = '대전';
+          djNameEl.textContent = '';
+          if (shortNm) { djNameEl.appendChild(em); djNameEl.appendChild(document.createTextNode(shortNm)); }
+          else { djNameEl.textContent = nm; }
+        } else {
+          djNameEl.textContent = '–';
+        }
+      }
+      if (djAvgEl) djAvgEl.textContent = dv == null ? '–' : dv;
       var sd = shortDate(d.data_date_text, d.data_date);
       if (dateEl) dateEl.textContent = sd ? (sd + ' 정산') : '기준일 확인';
     })
