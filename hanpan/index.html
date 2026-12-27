@@ -639,56 +639,8 @@
   }
   .bc-v b { font-size: 28px; font-weight: 900; letter-spacing: -.03em; }
   .bc-v small { font-size: 15px; font-weight: 900; }
-  .bc-grades { display: flex; flex-direction: column; gap: 3px; }
-  .bc-grade {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: start;
-    align-items: baseline;
-    column-gap: 4px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-  .bc-grade em {
-    font-style: normal;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 21px;
-    height: 21px;
-    border-radius: 7px;
-    background: var(--bc-chip);
-    border: 1px solid var(--bc-chip-bd);
-    color: var(--bc-chip-ink);
-    font-size: 13px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .bc-grade.bc-teuk em { background: #C23500; border-color: #C23500; color: #FFFFFF; }
-  .bc-grade b { font-size: 21px; font-weight: 900; letter-spacing: -.02em; color: var(--bc-num); }
-  .bc-grade small { font-size: 13.5px; font-weight: 800; color: var(--bc-chip-ink); }
-  /* 8kg 상자 가격 바로 아래 1kg 환산값 (2026-12-27 · 위 숫자와 같은 줄에 맞춤) */
-  .bc-kg {
-    grid-column: 2 / 4;
-    justify-self: start;
-    display: inline-flex;
-    align-items: baseline;
-    margin: 2px 0 1px;
-    padding: 1px 7px 2px;
-    border-radius: 8px;
-    background: var(--bc-chip);
-    border: 1px solid var(--bc-chip-bd);
-    color: var(--bc-chip-ink);
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: -.01em;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .bc-kg[hidden] { display: none; }
+  /* 2026-12-28 서울 가락동 — 대전 노은과 대칭: 최고가(골드 배지) + 1kg 환산가 두 줄, 아랫단(골드 배지·1kg 줄)을 오른쪽과 같은 높이에 맞춤 */
+  .bc-gk { margin-top: auto; }
   .bc-foot {
     display: flex;
     align-items: center;
@@ -2794,16 +2746,24 @@
   </header>
 
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
-  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 특·상 가격과 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 누르면 보물초 시세로 이동">
+  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 최고가와 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 누르면 보물초 시세로 이동">
     <div class="bc-head">
       <h2 class="bc-title">🥬 오늘 보물초(남해 시금치) 시세</h2>
     </div>
     <div class="bc-figs" id="bcFigs">
       <div class="bc-fig bc-fig-garak">
-        <span class="bc-k">서울 가락동 (8kg 상자)</span>
-        <span class="bc-grades">
-          <span class="bc-grade bc-teuk"><em>특</em><b id="bcTeuk">–</b><small>원</small><span class="bc-kg" id="bcTeukKg">1kg –</span></span>
-          <span class="bc-grade"><em>상</em><b id="bcSang">–</b><small>원</small><span class="bc-kg" id="bcSangKg">1kg –</span></span>
+        <span class="bc-k" id="bcGarakTitle">서울 가락동 (8kg)</span>
+        <span class="bc-dj bc-gk">
+          <span class="bc-dj-rows">
+            <span class="bc-dj-row bc-dj-max" id="bcGarakMaxRow">
+              <span class="bc-dj-tag">최고</span>
+              <span class="bc-dj-val"><b id="bcGarakMax">–</b><small>원</small></span>
+            </span>
+            <span class="bc-dj-row bc-gk-kg">
+              <span class="bc-dj-tag">1kg</span>
+              <span class="bc-dj-val"><b id="bcGarakKg">–</b><small>원</small></span>
+            </span>
+          </span>
         </span>
       </div>
       <div class="bc-fig bc-fig-daejeon">
@@ -4283,10 +4243,9 @@
   var card = document.getElementById('bomulchoCard');
   if (!card) return;
   var figsEl = document.getElementById('bcFigs'),
-      teukEl = document.getElementById('bcTeuk'),
-      sangEl = document.getElementById('bcSang'),
-      teukKgEl = document.getElementById('bcTeukKg'),
-      sangKgEl = document.getElementById('bcSangKg'),
+      gkTitleEl = document.getElementById('bcGarakTitle'),
+      gkMaxEl = document.getElementById('bcGarakMax'),
+      gkKgEl = document.getElementById('bcGarakKg'),
       djNameEl = document.getElementById('bcDaejeonName'),
       djAvgEl = document.getElementById('bcDaejeonAvg'),
       djMaxEl = document.getElementById('bcDaejeonMax'),
@@ -4315,10 +4274,13 @@
     .then(function (d) {
       var grades = (d && d.garak_bomulcho && d.garak_bomulcho.grades) || [];
       var djMarkets = (d && d.daejeon && d.daejeon.markets) || [];
-      var teuk = null, sang = null, i;
+      var i;
+      /* 서울 가락동 — 등급 중 가장 높은 상자 가격(보통 '특')을 고른다. 등급표(특·상·중·하)는 wedding.html에서만 보여 준다 */
+      var top = null;
       for (i = 0; i < grades.length; i++) {
-        if (grades[i] && grades[i].grade === '특') teuk = grades[i];
-        if (grades[i] && grades[i].grade === '상') sang = grades[i];
+        var gPrice = (grades[i] && grades[i].price != null) ? Number(grades[i].price) : NaN;
+        if (!isFinite(gPrice)) continue;
+        if (top === null || gPrice > top) top = gPrice;
       }
       /* 대전오정·대전노은 중 1kg 평균이 더 높은 한 곳만 고른다 (매일 데이터에 따라 자동 선택) */
       var djBest = null;
@@ -4327,23 +4289,20 @@
         if (!m || typeof m.avg_per_kg !== 'number' || !isFinite(m.avg_per_kg)) continue;
         if (djBest === null || m.avg_per_kg > djBest.avg_per_kg) djBest = m;
       }
-      var tv = teuk ? fmt(teuk.price) : null;
-      var sv = sang ? fmt(sang.price) : null;
+      var gv = top == null ? null : fmt(top);
       var dv = djBest ? fmt(djBest.avg_per_kg) : null;
       /* 1kg 최고가(max_per_kg) — 없으면 최고 줄은 숨기고 평균만 보여 준다 */
       var mv = (djBest && typeof djBest.max_per_kg === 'number' && isFinite(djBest.max_per_kg)) ? fmt(djBest.max_per_kg) : null;
-      if (tv == null && sv == null && dv == null) { fail(); return; }
-      teukEl.textContent = tv == null ? '–' : tv;
-      sangEl.textContent = sv == null ? '–' : sv;
-      /* 8kg 상자 가격 → 1kg 환산값 자동 계산 (상자 중량은 spec에서 읽고, 없으면 8kg) */
+      if (gv == null && dv == null) { fail(); return; }
+      /* 상자 중량은 spec에서 읽고(없으면 8kg), 최고 상자 가격 → 1kg 환산값 자동 계산 · 가락동에는 평균을 넣지 않는다 */
       var gSpec = (d && d.garak_bomulcho && d.garak_bomulcho.spec) || '';
       var boxKgM = /(\d+(?:\.\d+)?)\s*kg/i.exec(gSpec);
       var boxKg = boxKgM ? parseFloat(boxKgM[1]) : 8;
       if (!(boxKg > 0)) boxKg = 8;
-      var tkv = (teuk && typeof teuk.price === 'number' && isFinite(teuk.price)) ? fmt(Math.round(teuk.price / boxKg)) : null;
-      var skv = (sang && typeof sang.price === 'number' && isFinite(sang.price)) ? fmt(Math.round(sang.price / boxKg)) : null;
-      if (teukKgEl) teukKgEl.textContent = tkv == null ? '1kg –' : ('1kg ' + tkv + '원');
-      if (sangKgEl) sangKgEl.textContent = skv == null ? '1kg –' : ('1kg ' + skv + '원');
+      var gkv = top == null ? null : fmt(Math.round(top / boxKg));
+      if (gkTitleEl) gkTitleEl.textContent = '서울 가락동 (' + boxKg + 'kg)';
+      if (gkMaxEl) gkMaxEl.textContent = gv == null ? '–' : gv;
+      if (gkKgEl) gkKgEl.textContent = gkv == null ? '–' : gkv;
       if (djNameEl) {
         var nm = djBest ? String(djBest.market || djBest.label || '') : '';
         if (nm) {
