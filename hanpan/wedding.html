@@ -21,9 +21,9 @@
   document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
 })();
 </script>
-<title>남해 경조사·모임·체육 소식 — 남해한판</title>
-<meta name="description" content="남해 지역 결혼·피로연, 띠별 연합회·체육행사, 조사(부고) 소식을 한눈에 — 남해한판 경조사·모임·체육 소식.">
-<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판">
+<title>남해 우리동네 소식 (경조사·모임·생활) — 남해한판</title>
+<meta name="description" content="남해 우리동네 소식 — 남해 결혼·피로연, 띠별 연합회·체육행사, 조사(부고), 보물초 가락시장 경매시세·대형마트 판매가, 남해군 군정공지, 구인·일손을 한눈에 — 남해한판.">
+<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판, 남해 우리동네 소식, 보물초 시세, 가락시장 보물초, 남해 시금치 가격, 남해 시금치 마트">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/wedding.html">
 <meta name="theme-color" content="#1E3357" media="(prefers-color-scheme: light)">
@@ -33,18 +33,18 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="남해 경조사">
+<meta name="apple-mobile-web-app-title" content="남해 우리동네">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="남해 경조사">
+<meta name="application-name" content="남해 우리동네">
 <meta name="wedding-mode" content="public">
-<meta name="wedding-built-at" content="2026-12-26T19:18:41+09:00">
+<meta name="wedding-built-at" content="2026-12-27T18:30:00+09:00">
 
 <!-- Open Graph (카카오톡 · 밴드 · 문자 링크 미리보기) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="남해한판">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="남해 경조사·모임·체육 소식 — 남해한판">
-<meta property="og:description" content="남해 지역 결혼·피로연 소식, 띠별 연합회·체육행사, 조사(부고) 안내를 한눈에.">
+<meta property="og:title" content="남해 우리동네 소식 — 남해한판">
+<meta property="og:description" content="남해 지역 경조사·모임·체육 소식, 보물초(남해 시금치) 시세, 군정공지, 구인·일손을 한눈에.">
 <meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -54,8 +54,8 @@
 
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="남해 경조사·모임·체육 소식 — 남해한판">
-<meta name="twitter:description" content="남해 지역 결혼·피로연 소식, 띠별 연합회·체육행사, 조사(부고) 안내를 한눈에.">
+<meta name="twitter:title" content="남해 우리동네 소식 — 남해한판">
+<meta name="twitter:description" content="남해 지역 경조사·모임·체육 소식, 보물초(남해 시금치) 시세, 군정공지, 구인·일손을 한눈에.">
 <meta name="twitter:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
 
 <style>
@@ -714,6 +714,355 @@
     .card { padding: 18px 18px 18px; }
     .w-card { padding: 18px 18px 18px; }
   }
+
+  /* ───────── 2026-12-27 남해 우리동네 소식 개편 ─────────
+     ① 경조사·모임·체육  ② 보물초 시세  ③ 군정공지  ④ 구인·일손 */
+  .quick-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+  .qt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 8px 10px;
+    border-radius: 15px;
+    border: 2px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: clamp(13.5px, 3.75vw, 15px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    text-decoration: none;
+    word-break: keep-all;
+    box-shadow: 0 4px 12px rgba(90, 62, 15, .08);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .qt .qt-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .qt:active { filter: brightness(.95); }
+  .qt:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .qt.qt-price {
+    border-color: #2E7D32;
+    background: #EEF8EC;
+    color: #14532D;
+  }
+  .qt.qt-price .qt-num { background: #1F7A34; color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .qt.qt-price { border-color: #4CAF6A; background: #123322; color: #C6F6D5; }
+    .qt.qt-price .qt-num { background: #4CAF6A; color: #08210F; }
+  }
+
+  .news-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  #sec-news, #sec-price, #sec-gov, #sec-jobs { scroll-margin-top: 10px; }
+
+  /* 섹션 머리글 */
+  .sec-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 2px 2px 0; }
+  .sec-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sec-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: clamp(20px, 5.6vw, 24px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .sec-sub { margin: 0; font-size: 15px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+  .sec-empty {
+    margin: 0;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1.5px dashed var(--line-strong);
+    background: var(--bg);
+    color: var(--sub);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    word-break: keep-all;
+    text-align: center;
+  }
+
+  /* ② 보물초 시세 */
+  .price-card { border: 1.5px solid #9CCBAB; }
+  .price-card .sec-num { background: #1F7A34; }
+  .price-meta { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+  .price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .price-pill.big-date { font-size: 16px; }
+  .price-note {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--note-bg);
+    border: 1px solid var(--note-bd);
+    color: var(--note-ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .price-loading { margin: 0; font-size: 15px; font-weight: 800; color: var(--sub); line-height: 1.5; text-align: center; }
+  .price-error { color: var(--note-ink); }
+  .price-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .price-h3 {
+    margin: 0;
+    font-size: clamp(17px, 4.8vw, 19px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .price-unit {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .price-src { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+
+  .ws-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ws-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .ws-row.ws-bomulcho {
+    background: #EEF8EC;
+    border-color: #9CCBAB;
+  }
+  .ws-name { font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
+  .ws-price {
+    font-size: clamp(20px, 5.8vw, 25px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -.02em;
+  }
+  .ws-row.ws-bomulcho .ws-price { color: #14532D; }
+  .ws-meta {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--sub);
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+  }
+
+  .garak-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .garak-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 2px 9px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--line-strong);
+    min-width: 0;
+    text-align: center;
+  }
+  .garak-cell.g-teuk { background: #EEF8EC; border-color: #2E7D32; }
+  .garak-grade { font-size: 15px; font-weight: 900; color: var(--sub); line-height: 1.2; }
+  .garak-price {
+    font-size: clamp(15.5px, 4.3vw, 19px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -.03em;
+  }
+  .garak-cell.g-teuk .garak-price { color: #14532D; }
+  .garak-won { font-size: 12.5px; font-weight: 900; color: var(--sub); line-height: 1.2; }
+  @media (max-width: 480px) {
+    .garak-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .garak-grade { font-size: 16px; }
+    .garak-price { font-size: clamp(20px, 5.8vw, 24px); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .price-card { border-color: #2E6B47; }
+    .ws-row.ws-bomulcho { background: #123322; border-color: #2E6B47; }
+    .ws-row.ws-bomulcho .ws-price { color: #C6F6D5; }
+    .garak-cell.g-teuk { background: #123322; border-color: #4CAF6A; }
+    .garak-cell.g-teuk .garak-price { color: #C6F6D5; }
+  }
+
+  .mart-stores { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mart-store {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .mart-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .mart-name { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.3; word-break: keep-all; }
+  .mart-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .mart-status.ok { background: var(--st-up-bg); border-color: var(--st-up-bd); color: var(--st-up-ink); }
+  .mart-status.warn { background: var(--st-rec-bg); border-color: var(--st-rec-bd); color: var(--st-rec-ink); }
+  .mart-status.none { background: var(--st-past-bg); border-color: var(--st-past-bd); color: var(--st-past-ink); }
+  .mart-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 8px;
+    padding: 8px 0 0;
+    border-top: 1px dashed var(--line);
+    min-width: 0;
+  }
+  .mart-product { font-size: 15.5px; font-weight: 900; color: var(--ink); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .mart-price {
+    font-size: clamp(18px, 5vw, 21px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.15;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .mart-pack { font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.4; word-break: keep-all; }
+  .mart-check { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mart-note { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .mart-recheck { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+
+  /* ③ 군정공지 · ④ 구인·일손 */
+  .link-btns { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    border: 2px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: clamp(16px, 4.4vw, 18px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .link-btn.solid { border-color: var(--inv-bd); background: var(--inv-bg); color: var(--inv-ink); }
+  .link-btn:active { filter: brightness(.95); }
+  .link-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .gov-note {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line-strong);
+    color: var(--chip-ink);
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .jobs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .jobs-form h3 { margin: 0; font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+  .jobs-form ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .jobs-form li {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .jobs-form p { margin: 0; font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+  @media (max-width: 370px) {
+    .ws-price { font-size: 20px; }
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -741,10 +1090,25 @@
       <a class="back" href="./">← 첫 페이지</a>
       <span class="today" id="todayNote">오늘 기준</span>
     </div>
-    <p class="eyebrow">🌺 남해한판 · 경조사 소식</p>
-    <h1>남해 경조사·모임·체육 소식</h1>
-    <p class="tagline">결혼·피로연 · 띠별 연합회·체육행사 · 조사(부고) 한눈에</p>
+    <p class="eyebrow">🌺 남해한판 · 우리동네 소식</p>
+    <h1>남해 우리동네 소식</h1>
+    <p class="tagline">경조사 · 모임 · 체육 · 보물초 시세 · 군정공지 · 구인</p>
   </header>
+
+  <!-- 상단 바로가기 탭: ① 경조사·모임·체육 ② 보물초 시세 ③ 군정공지 ④ 구인·일손 -->
+  <nav class="quick-tabs" aria-label="남해 우리동네 소식 바로가기">
+    <a class="qt" href="#sec-news"><span class="qt-num" aria-hidden="true">1</span><span>경조사·모임·체육</span></a>
+    <a class="qt qt-price" href="#sec-price"><span class="qt-num" aria-hidden="true">2</span><span>보물초 시세</span></a>
+    <a class="qt" href="#sec-gov"><span class="qt-num" aria-hidden="true">3</span><span>군정공지</span></a>
+    <a class="qt" href="#sec-jobs"><span class="qt-num" aria-hidden="true">4</span><span>구인·일손</span></a>
+  </nav>
+
+  <!-- ① 경조사·모임·체육 -->
+  <section class="news-sec" id="sec-news" aria-labelledby="secNewsTitle">
+  <div class="sec-head">
+    <div class="sec-title-row"><span class="sec-num" aria-hidden="true">1</span><h2 class="sec-title" id="secNewsTitle">💍 경조사·모임·체육</h2></div>
+    <p class="sec-sub">결혼·피로연 · 특별행사 · 띠별 연합회·체육행사 · 조사(부고)</p>
+  </div>
 
   <section class="card filters" aria-label="종류 필터 · 검색">
     <div class="chips kind-chips" id="chips" role="group" aria-label="종류 필터"></div>
@@ -773,6 +1137,53 @@
     <p>검색어나 필터를 바꿔 보세요.</p>
     <button type="button" class="reset-btn" id="resetBtn">필터·검색 초기화</button>
   </div>
+  </section>
+
+  <!-- ② 보물초 시세 — ./data/bomulcho_price.json 동적 렌더링 (실제 수치만) -->
+  <section class="card price-card" id="sec-price" aria-labelledby="secPriceTitle">
+    <div class="sec-head">
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">2</span><h2 class="sec-title" id="secPriceTitle">🥬 보물초 시세</h2></div>
+      <p class="sec-sub">남해 시금치(보물초) 가락시장 경매시세 · 대형마트 판매가</p>
+    </div>
+    <div class="price-meta" id="priceMeta"></div>
+    <div id="priceBody" aria-live="polite"></div>
+    <p class="price-loading" id="priceLoading">시세를 불러오고 있습니다…</p>
+  </section>
+
+  <!-- ③ 군정공지 -->
+  <section class="card gov-card" id="sec-gov" aria-labelledby="secGovTitle">
+    <div class="sec-head">
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2></div>
+      <p class="sec-sub">남해군청 주요 공지·고시·지원사업 소식을 정리해 올리는 공간</p>
+    </div>
+    <p class="gov-note">📅 매주 월·목 남해군청 보도자료 점검 후 반영</p>
+    <div class="link-btns">
+      <a class="link-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 홈페이지 바로 보기 ↗</a>
+      <a class="link-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">보도자료 바로 보기 ↗</a>
+    </div>
+    <p class="sec-empty" id="govEmpty">아직 올라온 군정공지가 없습니다.<br>남해군청 보도자료에서 확인한 주요 공지·고시·지원사업 소식을 매주 월·목요일에 정리해 올려 드립니다.</p>
+  </section>
+
+  <!-- ④ 구인·일손 -->
+  <section class="card jobs-card" id="sec-jobs" aria-labelledby="secJobsTitle">
+    <div class="sec-head">
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">4</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2></div>
+      <p class="sec-sub">남해 지역 가게·농가·업체 구인 및 일손 모집 소식을 무료로 올릴 수 있는 공간</p>
+    </div>
+    <div class="jobs-form">
+      <h3>📝 제보방 접수 양식</h3>
+      <ul>
+        <li>업체/농가명</li>
+        <li>업무</li>
+        <li>근무지</li>
+        <li>급여/조건</li>
+        <li>연락처</li>
+      </ul>
+      <p>제보방에 <b>업체/농가명 · 업무 · 근무지 · 급여/조건 · 연락처</b>를 보내 주시면 확인 후 이곳에 올려 드립니다.</p>
+    </div>
+    <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 남해한판 제보방으로 접수하기 ↗</a>
+    <p class="sec-empty" id="jobsEmpty">아직 등록된 구인·일손 글이 없습니다.<br>제보방으로 접수된 구인·일손 소식을 확인한 뒤 이곳에 올려 드립니다.</p>
+  </section>
 
   <section class="card report" aria-label="제보 안내">
     <h2>📣 남해한판! 남해 제보방</h2>
@@ -782,7 +1193,7 @@
 
   <a class="home-btn" href="./">← 남해한판 첫 페이지로</a>
 
-  <footer>남해한판 · 남해 관광·맛집·숙소·교통·경조사 한 번에</footer>
+  <footer>남해한판 · 남해 관광·맛집·숙소·교통·우리동네 소식 한 번에</footer>
 </main>
 
 <script id="weddingData" type="application/json">[{"id":"obit-redacted-01","kind":"obituary","redacted":true,"source":"남해한판","added_at":"2026-12-25"},{"id":"obit-redacted-02","kind":"obituary","redacted":true,"source":"남해한판","added_at":"2026-12-26"},{"id":"event-20261226-morinnae-market","kind":"special","title":"제36회 남해모린내 주말장터","event_date":"2026-12-26","event_time":"10:00~17:00","event_end_at":"2026-12-26T17:00:00+09:00","pinned_top":true,"event_venue":"다천교차로 옆 마을창고 마당","event_address":"남해대로2363번길 5","description":"어묵·손두부·계란빵·제철 농산물·장아찌·벌꿀 · 중고/의류 나눔","note":"오늘(12/26)은 추위로 인해 창고 안에서 진행합니다. · 매월 마지막 토요일 · 쓰지 않는 중고 물품이나 새 물품도 내놓고 사고파실 수 있습니다.","source":"남해한판 제보","added_at":"2026-12-25"},{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 42~44개 팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20261225-park-jinsil","kind":"wedding","side":"신부","region":"이동면 금석","groom_name":"민준","groom_parents":"손영범 · 이원주","bride_name":"진실","bride_parents":"박태용 · 정옥경","ceremony_date":"2026-12-25","ceremony_time":"오후 5시","ceremony_venue":"아펠가모 공덕점 7층 라로브홀","ceremony_address":"서울 마포구 마포대로 92","event_at":"2026-12-25T19:00:00+09:00","reception_date":"2026-12-19","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자 2층","contacts":[{"name":"박태용","tel":"010-8536-0135"},{"name":"정옥경","tel":"010-9316-0136"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20261226-kang-donghak","kind":"wedding","side":"신랑","region":"고현면 잉어마을(소입현)","groom_name":"동학","groom_parents":"강태환 · 서영희","bride_name":"새론","bride_parents":"홍순유 · 김재옥","ceremony_date":"2026-12-26","ceremony_time":"낮 12시 30분","ceremony_venue":"ICT밸리컨벤션","ceremony_address":"경기 용인시 기흥구 기흥로 58-1","event_at":"2026-12-26T14:30:00+09:00","reception_date":"2026-12-12","reception_time":"오전 11시~오후 2시","reception_venue":"남해공용터미널 5층 뷔페청","contacts":[{"name":"강태환","tel":"010-5527-5755"},{"name":"서영희","tel":"010-9371-6017"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_date":"2026-12-13","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"빈종수","tel":"010-3564-4613"},{"name":"차연화","tel":"010-4852-9092"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_date":"2026-12-20","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[{"name":"고원오","tel":"010-3570-3165"},{"name":"하미옥","tel":"010-3067-7165"}],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_date":"2026-12-26","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[{"name":"심수남","tel":"010-3845-6333"},{"name":"강정혜","tel":"010-3870-5281"}],"source":"카톡 제보","added_at":"2026-12-26"}]</script>
@@ -1436,6 +1847,119 @@
     weddingClosing: WEDDING_CLOSING_MAIN,
     eventClosing: EVENT_CLOSING_MAIN
   };
+})();
+</script>
+<script>
+/* ② 보물초 시세 — ./data/bomulcho_price.json 동적 렌더링 (실제 수치만 · 없는 값은 지어내지 않음) */
+(function () {
+  'use strict';
+  var body = document.getElementById('priceBody');
+  var meta = document.getElementById('priceMeta');
+  var loading = document.getElementById('priceLoading');
+  if (!body || !meta) return;
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fmt(n) {
+    return (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('ko-KR') : '–';
+  }
+  function tonsText(v) {
+    return (typeof v === 'number' && isFinite(v)) ? v.toFixed(1) + '톤' : '–';
+  }
+  function render(d) {
+    if (!d || typeof d !== 'object') throw new Error('bad data');
+    meta.innerHTML = '';
+    meta.appendChild(el('span', 'price-pill big-date', '📅 기준일 ' + (d.data_date_text || d.data_date || '–')));
+    meta.appendChild(el('span', 'price-pill', '🕒 조회 ' + (d.checked_at || '–')));
+    if (d.notice) meta.appendChild(el('p', 'price-note', 'ℹ️ ' + d.notice));
+
+    body.innerHTML = '';
+
+    /* 전국 도매시장 경매 — 1kg 평균 */
+    var ws = d.wholesale || {};
+    var wsBlock = el('div', 'price-block');
+    var wsH = el('h3', 'price-h3', ws.label || '전국 도매시장 시금치 경매');
+    wsH.appendChild(el('span', 'price-unit', ws.unit_price || '1kg 평균'));
+    wsBlock.appendChild(wsH);
+    var wsRows = el('div', 'ws-rows');
+    (ws.rows || []).forEach(function (r) {
+      var row = el('div', 'ws-row' + (r.key === 'bomulcho' ? ' ws-bomulcho' : ''));
+      row.appendChild(el('span', 'ws-name', r.label || ''));
+      row.appendChild(el('span', 'ws-price', fmt(r.avg_per_kg) + '원/kg'));
+      row.appendChild(el('span', 'ws-meta', fmt(r.count) + '건 · ' + tonsText(r.volume_tons)));
+      wsRows.appendChild(row);
+    });
+    wsBlock.appendChild(wsRows);
+    if (ws.note) wsBlock.appendChild(el('p', 'price-src', ws.note));
+    if (d.sources && d.sources.wholesale) wsBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.wholesale));
+    body.appendChild(wsBlock);
+
+    /* 가락시장 보물초 등급별 — 8kg 상자 */
+    var g = d.garak_bomulcho || {};
+    var gBlock = el('div', 'price-block');
+    var gH = el('h3', 'price-h3', (g.market || '서울 가락시장') + ' 보물초 등급별');
+    gH.appendChild(el('span', 'price-unit', g.spec || '8kg 상자'));
+    gBlock.appendChild(gH);
+    var grid = el('div', 'garak-grid');
+    (g.grades || []).forEach(function (x) {
+      var cell = el('div', 'garak-cell' + (x.grade === '특' ? ' g-teuk' : ''));
+      cell.appendChild(el('span', 'garak-grade', x.grade || ''));
+      cell.appendChild(el('span', 'garak-price', fmt(x.price) + '원'));
+      grid.appendChild(cell);
+    });
+    gBlock.appendChild(grid);
+    var gFoot = [];
+    if (g.date_text) gFoot.push('기준일 ' + g.date_text);
+    if (typeof g.teuk_per_kg === 'number') gFoot.push('특 1kg 환산 ' + fmt(g.teuk_per_kg) + '원');
+    if (g.note) gFoot.push(g.note);
+    if (gFoot.length) gBlock.appendChild(el('p', 'price-src', gFoot.join(' · ')));
+    if (d.sources && d.sources.garak) gBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.garak));
+    body.appendChild(gBlock);
+
+    /* 대형마트 판매가 — 확인된 가격만, 확인 불가는 미확인/해당 없음 표시 */
+    var m = d.marts || {};
+    var mBlock = el('div', 'price-block');
+    var mH = el('h3', 'price-h3', '대형마트 판매가');
+    mH.appendChild(el('span', 'price-unit', m.unit || '봉지/단'));
+    mBlock.appendChild(mH);
+    if (m.note) mBlock.appendChild(el('p', 'price-src', m.note));
+    var stores = el('div', 'mart-stores');
+    (m.stores || []).forEach(function (s) {
+      var st = el('div', 'mart-store');
+      var head = el('div', 'mart-head');
+      head.appendChild(el('span', 'mart-name', s.store || ''));
+      var kind = s.status_kind === 'ok' ? 'ok' : (s.status_kind === 'warn' ? 'warn' : 'none');
+      head.appendChild(el('span', 'mart-status ' + kind, s.status || ''));
+      st.appendChild(head);
+      (s.items || []).forEach(function (it) {
+        var item = el('div', 'mart-item');
+        item.appendChild(el('span', 'mart-product', it.product || ''));
+        item.appendChild(el('span', 'mart-price', fmt(it.price) + '원'));
+        var packTxt = (it.pack || '') + (typeof it.per_kg === 'number' ? ' · 1kg당 ' + fmt(it.per_kg) + '원' : '');
+        item.appendChild(el('span', 'mart-pack', packTxt));
+        item.appendChild(el('span', 'mart-check', it.checked_at ? '확인 ' + it.checked_at : ''));
+        if (it.note) item.appendChild(el('span', 'mart-note', it.note));
+        st.appendChild(item);
+      });
+      if (s.recheck) st.appendChild(el('p', 'mart-recheck', '↻ ' + s.recheck));
+      stores.appendChild(st);
+    });
+    mBlock.appendChild(stores);
+    body.appendChild(mBlock);
+  }
+  fetch('./data/bomulcho_price.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { render(d); if (loading) loading.hidden = true; })
+    .catch(function () {
+      if (loading) {
+        loading.hidden = false;
+        loading.classList.add('price-error');
+        loading.textContent = '시세를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+      }
+    });
 })();
 </script>
 <!-- HP_COUNTER_START pv_wedding -->
