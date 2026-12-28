@@ -1320,6 +1320,29 @@
   html.nh-large .price-meta { align-items: flex-start; }
   html.nh-large .garak-perkg { white-space: normal; }
   html.nh-large .mart-status { white-space: normal; overflow-wrap: anywhere; }
+
+  /* ── 🥬 잎과 줄기가 보라빛인 이유 (2026-12-28) — 보물초 시세 아래 안내 카드 ── */
+  .pg-block { gap: 9px; }
+  .pg-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .pg-fig {
+    margin: 0; min-width: 0; border-radius: 13px; overflow: hidden;
+    border: 1.5px solid #B79ADB; background: var(--bg);
+  }
+  .pg-fig img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .pg-lead {
+    margin: 0; font-size: clamp(15.5px, 4.3vw, 17px); font-weight: 900;
+    line-height: 1.48; color: var(--ink); word-break: keep-all;
+  }
+  .pg-text {
+    margin: 0; font-size: clamp(15px, 4.15vw, 16.5px); font-weight: 800;
+    line-height: 1.56; color: var(--ink); word-break: keep-all;
+  }
+  .pg-text b { font-weight: 900; color: #5B2E91; }
+  .pg-cap { margin: 0; font-size: 13px; font-weight: 800; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) {
+    .pg-fig { border-color: #6B4B9A; }
+    .pg-text b { color: #D7B8FF; }
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1405,6 +1428,22 @@
     <div class="price-meta" id="priceMeta"></div>
     <div id="priceBody" aria-live="polite"></div>
     <p class="price-loading" id="priceLoading">시세를 불러오고 있습니다…</p>
+
+    <!-- 🥬 잎과 줄기가 보라빛인 이유 — 2026-12-28 회장님 직접 촬영 사진 2장 + 소비자 안내 -->
+    <div class="price-block pg-block" id="purpleGuide" aria-labelledby="purpleGuideTitle">
+      <h3 class="price-h3 pg-title" id="purpleGuideTitle">🥬 잎과 줄기가 보라빛인 이유 — 안심하고 드세요!</h3>
+      <div class="pg-gallery" id="purpleGallery" aria-label="보라빛 잎과 줄기가 선명한 남해 노지 보물초 사진 2장">
+        <figure class="pg-fig">
+          <img src="photos/bomulcho-purple-1.webp" width="1080" height="810" alt="잎맥과 줄기가 보라빛으로 물든 남해 노지 보물초" loading="lazy" decoding="async">
+        </figure>
+        <figure class="pg-fig">
+          <img src="photos/bomulcho-purple-2.webp" width="1080" height="810" alt="보라빛 잎맥이 선명한 남해 노지 보물초" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p class="pg-lead">보라빛이 돌면 상한 게 아닌지 걱정하시는데요, 오히려 반가워하셔도 됩니다.</p>
+      <p class="pg-text">남해 보물초는 추운 겨울 노지에서 얼었다 녹았다를 견디며 스스로 어는 걸 막기 위해 <b>잎 속 녹말을 포도당 같은 당분으로 바꾸고 안토시아닌 색소</b>를 만듭니다. 그래서 잎과 줄기가 보라빛을 띠고, 데쳐 드셔도 단맛이 깊고 아삭합니다.</p>
+      <p class="pg-cap">사진: 남해 노지 보물초 직접 촬영</p>
+    </div>
   </section>
 
   <!-- 🚨 경찰서 공지 — 음주운전 단속 · 교통안전 안내 (군정공지 바깥 위쪽 독립 컴팩트 카드)
