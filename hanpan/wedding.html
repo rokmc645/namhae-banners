@@ -2536,28 +2536,34 @@
     if (d.sources && d.sources.garak) gBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.garak));
     body.appendChild(gBlock);
 
-    /* 대전 경매장(오정·노은) 남해군산 시세 — 2026-12-27: 두 곳 다 보여 주고 1kg 평균 높은 곳을 강조(배지 문구 없이 카드만) */
+    /* 대전 경매장(오정·노은) 남해군산 시세 — 2026-12-29: 메인과 동일하게 1kg 최고가 기준 강조(최고가+평균 함께 표기) */
     var dj = d.daejeon || {};
     var djList = dj.markets || [];
     if (djList.length) {
       var djBlock = el('div', 'price-block');
       var djH = el('h3', 'price-h3', dj.label || '대전 경매장(오정·노은) 남해군산 시세');
-      djH.appendChild(el('span', 'price-unit', dj.unit || '원/kg (1kg 평균)'));
+      djH.appendChild(el('span', 'price-unit', '원/kg (최고가 우선)'));
       djBlock.appendChild(djH);
-      var djTop = null;
+      var djTop = null, djTopVal = -1;
       djList.forEach(function (x) {
-        if (x && typeof x.avg_per_kg === 'number' && isFinite(x.avg_per_kg) && (!djTop || x.avg_per_kg > djTop.avg_per_kg)) djTop = x;
+        if (!x) return;
+        var v = (typeof x.max_per_kg === 'number' && isFinite(x.max_per_kg) && x.max_per_kg > 0)
+          ? x.max_per_kg
+          : (typeof x.avg_per_kg === 'number' && isFinite(x.avg_per_kg) ? x.avg_per_kg : -1);
+        if (v > djTopVal) { djTopVal = v; djTop = x; }
       });
       var djGrid = el('div', 'dj-grid');
       djList.forEach(function (x) {
         var isTop = djTop && x === djTop;
+        var hasMax = (typeof x.max_per_kg === 'number' && isFinite(x.max_per_kg) && x.max_per_kg > 0);
         var cell = el('div', 'dj-cell' + (isTop ? ' dj-top' : ''));
         var hd = el('div', 'dj-head');
         hd.appendChild(el('span', 'dj-name', x.market || x.label || ''));
         cell.appendChild(hd);
-        cell.appendChild(el('span', 'dj-price', fmt(x.avg_per_kg) + '원'));
-        cell.appendChild(el('span', 'dj-unit', '1kg 평균'));
+        cell.appendChild(el('span', 'dj-price', fmt(hasMax ? x.max_per_kg : x.avg_per_kg) + '원'));
+        cell.appendChild(el('span', 'dj-unit', hasMax ? '1kg 최고가' : '1kg 평균'));
         var meta = [];
+        if (hasMax && typeof x.avg_per_kg === 'number') meta.push('평균 ' + fmt(x.avg_per_kg) + '원');
         if (typeof x.transactions === 'number') meta.push(fmt(x.transactions) + '건');
         if (typeof x.kg === 'number') meta.push((x.kg / 1000).toFixed(1) + '톤');
         if (meta.length) cell.appendChild(el('span', 'dj-meta', meta.join(' · ')));
