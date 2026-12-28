@@ -2923,6 +2923,34 @@
     <p class="hero-sub"><span class="hs-stats">관광 61 · 맛집 62 · 카페 6 · 숙소 33</span><span class="hs-transit">KTX·사천·여수공항·버스</span><span class="hs-local">📰 우리동네 소식 · 🥬 보물초 시세</span></p>
   </header>
 
+  <!-- 📲 홈 화면에 앱처럼 추가 — 2026-12-25 회장님 지시: 히어로(‘남해한판’) 바로 아래로 이동 · 고대비 네이비→로열블루 -->
+  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
+    <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
+    <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
+  </button>
+
+  <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
+  <section class="apps" aria-label="남해 3개 앱 바로가기">
+    <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
+      <span class="app-kicker">🗺️ 남해 관광</span>
+      <span class="app-name">어디갈래?</span>
+      <span class="app-desc">관광 61곳</span>
+      <span class="app-cta">바로 열기 ›</span>
+    </a>
+    <a data-hp-clk="clk_eat" class="app-card app-eat" href="./eat/">
+      <span class="app-kicker">🍽️ 남해 맛집</span>
+      <span class="app-name">뭐먹을래?</span>
+      <span class="app-desc">맛집 62·카페 6</span>
+      <span class="app-cta">바로 열기 ›</span>
+    </a>
+    <a data-hp-clk="clk_stay" class="app-card app-stay" href="./stay/">
+      <span class="app-kicker">🛏️ 남해 숙소</span>
+      <span class="app-name">어디서 잘래?</span>
+      <span class="app-desc">숙소 33곳</span>
+      <span class="app-cta">바로 열기 ›</span>
+    </a>
+  </section>
+
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
   <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 최고가와 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 사계절 남해 특산물(겨울 보물초 운영 중, 봄 땅두릅·머위, 여름 마늘·미니단호박, 가을 키위(참다래) 준비 중). 누르면 보물초 시세로 이동">
     <div class="bc-head">
@@ -2989,34 +3017,6 @@
     </div>
   </a>
 
-  <!-- 📲 홈 화면에 앱처럼 추가 — 2026-12-25 회장님 지시: 히어로(‘남해한판’) 바로 아래로 이동 · 고대비 네이비→로열블루 -->
-  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
-    <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
-    <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
-  </button>
-
-  <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
-  <section class="apps" aria-label="남해 3개 앱 바로가기">
-    <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
-      <span class="app-kicker">🗺️ 남해 관광</span>
-      <span class="app-name">어디갈래?</span>
-      <span class="app-desc">관광 61곳</span>
-      <span class="app-cta">바로 열기 ›</span>
-    </a>
-    <a data-hp-clk="clk_eat" class="app-card app-eat" href="./eat/">
-      <span class="app-kicker">🍽️ 남해 맛집</span>
-      <span class="app-name">뭐먹을래?</span>
-      <span class="app-desc">맛집 62·카페 6</span>
-      <span class="app-cta">바로 열기 ›</span>
-    </a>
-    <a data-hp-clk="clk_stay" class="app-card app-stay" href="./stay/">
-      <span class="app-kicker">🛏️ 남해 숙소</span>
-      <span class="app-name">어디서 잘래?</span>
-      <span class="app-desc">숙소 33곳</span>
-      <span class="app-cta">바로 열기 ›</span>
-    </a>
-  </section>
-
   <!-- 🌤️ 오늘 날씨 — 남해 기준 · 기상청 공식 예보(weather.go.kr) · data/weather_kma.json 자동 갱신 -->
   <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 남해">
     <div class="wx-head">
@@ -3079,86 +3079,6 @@
         <a class="wx-tide-link" href="https://sea.kimgoon.kr/station/yeosu" target="_blank" rel="noopener noreferrer">여수 물때표 ↗</a>
       </p>
     </div>
-  </section>
-
-  <!-- 🗺️ 추천 여행 코스 3선 — 2026-12-26 · 누르면 어디갈래?(hanpan/tour/) 해당 코스가 바로 열림 -->
-  <section class="card course-card" id="courseSection" aria-label="추천 여행 코스 3선">
-    <div class="cc-head">
-      <h2 class="cc-title">🗺️ 추천 여행 코스 3선</h2>
-      <span class="cc-sub">일정 고민 끝 · 그대로 따라가면 돼요</span>
-    </div>
-    <div class="cc-list">
-      <a data-hp-clk="clk_course_insta" class="cc-item cc-insta" href="./tour/?course=insta">
-        <span class="cc-top"><span class="cc-badge">1박2일</span><span class="cc-name">📸 인스타·릴스 국룰</span></span>
-        <span class="cc-for">커플·친구 · 핫플·인생샷 명소 중심</span>
-        <span class="cc-days">
-          <span class="cc-day"><b>1일차</b><span>지족해협 죽방렴 → 독일마을·원예예술촌 → 물미해안전망대 → 설리스카이워크 → 미조항(스페이스미조)</span></span>
-          <span class="cc-day"><b>2일차</b><span>금산 보리암(금산산장 컵라면) → 상주은모래비치 → 다랭이마을(노을)</span></span>
-        </span>
-        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
-      </a>
-      <a data-hp-clk="clk_course_sunrise" class="cc-item cc-sunrise" href="./tour/?course=sunrise">
-        <span class="cc-top"><span class="cc-badge">1박2일</span><span class="cc-name">🌅 겨울 해맞이·가족</span></span>
-        <span class="cc-for">연말~1월 부모님·아이 · 실내+일출</span>
-        <span class="cc-days">
-          <span class="cc-day"><b>1일차</b><span>남해대교·남해각 → 남해유배문학관 → 상주은모래비치(해넘이·물메기)</span></span>
-          <span class="cc-day"><b>2일차</b><span>금산 보리암(또는 상주 해돋이) → 남해편백자연휴양림(12~3월 입장 무료) → 독일마을</span></span>
-        </span>
-        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
-      </a>
-      <a data-hp-clk="clk_course_3day" class="cc-item cc-3day" href="./tour/?course=3day">
-        <span class="cc-top"><span class="cc-badge">2박3일</span><span class="cc-name">🏝️ 섬 한 바퀴 정복</span></span>
-        <span class="cc-for">동·남·서 하루 한 권역 · 동선 낭비 0</span>
-        <span class="cc-days">
-          <span class="cc-day"><b>1일차</b><span>지족해협 죽방렴 → 독일마을·원예예술촌 → 물미해안전망대 → 편백자연휴양림</span></span>
-          <span class="cc-day"><b>2일차</b><span>금산 보리암 → 상주은모래비치 → 설리스카이워크 → 스페이스미조</span></span>
-          <span class="cc-day"><b>3일차</b><span>섬이정원 → 다랭이마을 → 이순신순국공원 → 남해대교·남해각</span></span>
-        </span>
-        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
-      </a>
-    </div>
-    <!-- 📸 청춘존 · 인생샷 18곳 직결 — 누르면 어디갈래? 청춘존 필터(?cat=youth)가 바로 선택됨 -->
-    <a data-hp-clk="clk_youth_zone" class="yzone" href="./tour/?cat=youth">
-      <span class="yz-title">📸 남해 청춘존 · 인생샷 <span class="yz-nw">18곳 바로 보기 ›</span></span>
-      <span class="yz-sub">노을·야경 핫플 18곳 · 일출·일몰 시각까지</span>
-    </a>
-    <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>
-    <p class="cc-drive"><span class="cc-drive-ic" aria-hidden="true">🚗</span><span><b>드라이브 꿀팁</b> — 남해 해안도로는 반시계방향으로 바깥차선을 타고 돌면 남해 바다를 가장 탁 트이게 감상할 수 있어요!</span></p>
-  </section>
-
-  <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 -->
-  <section class="mk-banner" aria-label="먹깨비 공공배달앱 다운로드">
-    <div class="mk-head">
-      <span class="mk-ico" aria-hidden="true">🛵</span>
-      <div class="mk-txt">
-        <p class="mk-title">먹깨비 <span class="mk-sep" aria-hidden="true">·</span> <span class="mk-tag">공공배달앱</span></p>
-        <p class="mk-sub">배달·포장 주문 · 지역화폐 결제</p>
-      </div>
-    </div>
-    <div class="mk-btns">
-      <a class="mk-btn" href="https://play.google.com/store/apps/details?hl=ko&amp;id=mukkebi.user.app.android" target="_blank" rel="noopener noreferrer" aria-label="먹깨비 안드로이드 앱 — Google Play에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 2.9v18.2c0 .9 1 1.5 1.8 1L20.6 13c.8-.5.8-1.6 0-2L6.2 1.9c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg><span>Google Play</span></a>
-      <a class="mk-btn" href="https://apps.apple.com/kr/app/%EB%A8%B9%EA%B9%A8%EB%B9%84-%ED%95%A0%EC%9D%B8%EC%97%90-%EC%A7%80%EC%97%AD%ED%99%94%ED%8F%90%EB%A5%BC-%EB%8D%94%ED%95%98%EB%8B%A4/id1355591390" target="_blank" rel="noopener noreferrer" aria-label="먹깨비 아이폰 앱 — App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.365 12.79c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.17-1.72-1.35-.14-2.63.8-3.31.8-.68 0-1.73-.78-2.85-.76-1.46.02-2.81.85-3.56 2.16-1.52 2.63-.39 6.53 1.09 8.66.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.28-.87-2.3-3.44zM14.2 5.7c.6-.73 1-1.74.89-2.75-.86.03-1.9.57-2.52 1.29-.56.64-1.05 1.68-.92 2.67.96.07 1.94-.49 2.55-1.21z"/></svg><span>App Store</span></a>
-    </div>
-  </section>
-
-  <!-- ▶️ 유튜브 채널 배너 — *아아! 이장입니다. (@ROKMC_645) -->
-  <a class="yt-ch-card" href="https://www.youtube.com/@ROKMC_645" target="_blank" rel="noopener noreferrer" aria-label="*아아! 이장입니다. 유튜브 채널 @ROKMC_645 — 새 창으로 열기">
-    <span class="yt-ch-play" aria-hidden="true">▶</span>
-    <span class="yt-ch-txt">
-      <span class="yt-ch-top"><span class="yt-ch-name">*아아! 이장입니다.</span><span class="yt-ch-tag">유튜브 <span aria-hidden="true">↗</span></span></span>
-      <span class="yt-ch-sub">@ROKMC_645 · 남해 노래·현지 영상 160+편</span>
-    </span>
-  </a>
-
-  <section class="card" aria-label="교통 시간표 바로가기">
-    <h2>🚌 교통 시간표 바로가기</h2>
-    <p class="transit-date" id="todayNote">오늘 기준 시간표</p>
-    <div class="transit-badges">
-      <a data-hp-clk="clk_traffic" class="t-badge t-ktx" href="./traffic.html#ktx">🚄 서울↔KTX↔남해</a>
-      <a data-hp-clk="clk_traffic" class="t-badge t-air" href="./traffic.html#airport">✈️ 사천공항·여수공항</a>
-      <a data-hp-clk="clk_traffic" class="t-badge t-bus" href="./traffic.html#bus">🚌 농어촌·시외버스</a>
-    </div>
-    <p class="transit-hint">배지를 누르면 <b>KTX·사천·여수공항·버스 시간표</b> 탭으로 바로 연결됩니다.</p>
   </section>
 
   <!-- 🧭 남해 생활 · 편의 — 남해군민 · 향우 전용 허브 (2026-12-28 강조 개편: 남해 소식 · 향우 소식 · 생활·편의) -->
@@ -3248,6 +3168,62 @@
     </button>
   </section>
 
+  <section class="card" aria-label="교통 시간표 바로가기">
+    <h2>🚌 교통 시간표 바로가기</h2>
+    <p class="transit-date" id="todayNote">오늘 기준 시간표</p>
+    <div class="transit-badges">
+      <a data-hp-clk="clk_traffic" class="t-badge t-ktx" href="./traffic.html#ktx">🚄 서울↔KTX↔남해</a>
+      <a data-hp-clk="clk_traffic" class="t-badge t-air" href="./traffic.html#airport">✈️ 사천공항·여수공항</a>
+      <a data-hp-clk="clk_traffic" class="t-badge t-bus" href="./traffic.html#bus">🚌 농어촌·시외버스</a>
+    </div>
+    <p class="transit-hint">배지를 누르면 <b>KTX·사천·여수공항·버스 시간표</b> 탭으로 바로 연결됩니다.</p>
+  </section>
+
+  <!-- 🗺️ 추천 여행 코스 3선 — 2026-12-26 · 누르면 어디갈래?(hanpan/tour/) 해당 코스가 바로 열림 -->
+  <section class="card course-card" id="courseSection" aria-label="추천 여행 코스 3선">
+    <div class="cc-head">
+      <h2 class="cc-title">🗺️ 추천 여행 코스 3선</h2>
+      <span class="cc-sub">일정 고민 끝 · 그대로 따라가면 돼요</span>
+    </div>
+    <div class="cc-list">
+      <a data-hp-clk="clk_course_insta" class="cc-item cc-insta" href="./tour/?course=insta">
+        <span class="cc-top"><span class="cc-badge">1박2일</span><span class="cc-name">📸 인스타·릴스 국룰</span></span>
+        <span class="cc-for">커플·친구 · 핫플·인생샷 명소 중심</span>
+        <span class="cc-days">
+          <span class="cc-day"><b>1일차</b><span>지족해협 죽방렴 → 독일마을·원예예술촌 → 물미해안전망대 → 설리스카이워크 → 미조항(스페이스미조)</span></span>
+          <span class="cc-day"><b>2일차</b><span>금산 보리암(금산산장 컵라면) → 상주은모래비치 → 다랭이마을(노을)</span></span>
+        </span>
+        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
+      </a>
+      <a data-hp-clk="clk_course_sunrise" class="cc-item cc-sunrise" href="./tour/?course=sunrise">
+        <span class="cc-top"><span class="cc-badge">1박2일</span><span class="cc-name">🌅 겨울 해맞이·가족</span></span>
+        <span class="cc-for">연말~1월 부모님·아이 · 실내+일출</span>
+        <span class="cc-days">
+          <span class="cc-day"><b>1일차</b><span>남해대교·남해각 → 남해유배문학관 → 상주은모래비치(해넘이·물메기)</span></span>
+          <span class="cc-day"><b>2일차</b><span>금산 보리암(또는 상주 해돋이) → 남해편백자연휴양림(12~3월 입장 무료) → 독일마을</span></span>
+        </span>
+        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
+      </a>
+      <a data-hp-clk="clk_course_3day" class="cc-item cc-3day" href="./tour/?course=3day">
+        <span class="cc-top"><span class="cc-badge">2박3일</span><span class="cc-name">🏝️ 섬 한 바퀴 정복</span></span>
+        <span class="cc-for">동·남·서 하루 한 권역 · 동선 낭비 0</span>
+        <span class="cc-days">
+          <span class="cc-day"><b>1일차</b><span>지족해협 죽방렴 → 독일마을·원예예술촌 → 물미해안전망대 → 편백자연휴양림</span></span>
+          <span class="cc-day"><b>2일차</b><span>금산 보리암 → 상주은모래비치 → 설리스카이워크 → 스페이스미조</span></span>
+          <span class="cc-day"><b>3일차</b><span>섬이정원 → 다랭이마을 → 이순신순국공원 → 남해대교·남해각</span></span>
+        </span>
+        <span class="cc-go">어디갈래?에서 코스 보기 ›</span>
+      </a>
+    </div>
+    <!-- 📸 청춘존 · 인생샷 18곳 직결 — 누르면 어디갈래? 청춘존 필터(?cat=youth)가 바로 선택됨 -->
+    <a data-hp-clk="clk_youth_zone" class="yzone" href="./tour/?cat=youth">
+      <span class="yz-title">📸 남해 청춘존 · 인생샷 <span class="yz-nw">18곳 바로 보기 ›</span></span>
+      <span class="yz-sub">노을·야경 핫플 18곳 · 일출·일몰 시각까지</span>
+    </a>
+    <p class="cc-tue"><span class="cc-tue-ic" aria-hidden="true">⚠️</span><span><b>화요일 휴무 주의</b> — 설리스카이워크 · 원예예술촌 · 파독전시관 · 보물섬전망대 · 남해각 · 유배문학관 · 편백휴양림은 매주 화요일 쉬어요.</span></p>
+    <p class="cc-drive"><span class="cc-drive-ic" aria-hidden="true">🚗</span><span><b>드라이브 꿀팁</b> — 남해 해안도로는 반시계방향으로 바깥차선을 타고 돌면 남해 바다를 가장 탁 트이게 감상할 수 있어요!</span></p>
+  </section>
+
   <!-- 🎬 남해 쇼츠·영상 — 영상 카드가 쌓이는 자리.
        · 9:16 쇼츠·릴스: <a class="short-card" …> (기본 카드)
        · 16:9 가로 영상: <a class="short-card short-card-wide" …> (썸네일이 16:9)
@@ -3278,6 +3254,30 @@
       <p class="shorts-sub">원작자 출처와 함께 외부 링크로만 연결합니다. 추천할 영상이 있으면 제보방으로 링크를 보내 주세요! <a class="shorts-report" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">영상 링크 제보하기 <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
+
+  <!-- 🛵 먹깨비 공공배달앱 다운로드 배너 -->
+  <section class="mk-banner" aria-label="먹깨비 공공배달앱 다운로드">
+    <div class="mk-head">
+      <span class="mk-ico" aria-hidden="true">🛵</span>
+      <div class="mk-txt">
+        <p class="mk-title">먹깨비 <span class="mk-sep" aria-hidden="true">·</span> <span class="mk-tag">공공배달앱</span></p>
+        <p class="mk-sub">배달·포장 주문 · 지역화폐 결제</p>
+      </div>
+    </div>
+    <div class="mk-btns">
+      <a class="mk-btn" href="https://play.google.com/store/apps/details?hl=ko&amp;id=mukkebi.user.app.android" target="_blank" rel="noopener noreferrer" aria-label="먹깨비 안드로이드 앱 — Google Play에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 2.9v18.2c0 .9 1 1.5 1.8 1L20.6 13c.8-.5.8-1.6 0-2L6.2 1.9c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg><span>Google Play</span></a>
+      <a class="mk-btn" href="https://apps.apple.com/kr/app/%EB%A8%B9%EA%B9%A8%EB%B9%84-%ED%95%A0%EC%9D%B8%EC%97%90-%EC%A7%80%EC%97%AD%ED%99%94%ED%8F%90%EB%A5%BC-%EB%8D%94%ED%95%98%EB%8B%A4/id1355591390" target="_blank" rel="noopener noreferrer" aria-label="먹깨비 아이폰 앱 — App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.365 12.79c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.17-1.72-1.35-.14-2.63.8-3.31.8-.68 0-1.73-.78-2.85-.76-1.46.02-2.81.85-3.56 2.16-1.52 2.63-.39 6.53 1.09 8.66.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.28-.87-2.3-3.44zM14.2 5.7c.6-.73 1-1.74.89-2.75-.86.03-1.9.57-2.52 1.29-.56.64-1.05 1.68-.92 2.67.96.07 1.94-.49 2.55-1.21z"/></svg><span>App Store</span></a>
+    </div>
+  </section>
+
+  <!-- ▶️ 유튜브 채널 배너 — *아아! 이장입니다. (@ROKMC_645) -->
+  <a class="yt-ch-card" href="https://www.youtube.com/@ROKMC_645" target="_blank" rel="noopener noreferrer" aria-label="*아아! 이장입니다. 유튜브 채널 @ROKMC_645 — 새 창으로 열기">
+    <span class="yt-ch-play" aria-hidden="true">▶</span>
+    <span class="yt-ch-txt">
+      <span class="yt-ch-top"><span class="yt-ch-name">*아아! 이장입니다.</span><span class="yt-ch-tag">유튜브 <span aria-hidden="true">↗</span></span></span>
+      <span class="yt-ch-sub">@ROKMC_645 · 남해 노래·현지 영상 160+편</span>
+    </span>
+  </a>
 
   <section class="card" aria-label="공유 및 제보">
     <h2>📤 친구에게 남해한판 공유하기</h2>
