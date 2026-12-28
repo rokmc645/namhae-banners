@@ -4587,12 +4587,16 @@
         if (!isFinite(gPrice)) continue;
         if (top === null || gPrice > top) top = gPrice;
       }
-      /* 대전오정·대전노은 중 1kg 평균이 더 높은 한 곳만 고른다 (매일 데이터에 따라 자동 선택) */
+      /* 대전오정·대전노은 중 1kg 최고가(max_per_kg)가 더 높은 한 곳을 자동 선택 (최고가가 없으면 평균 기준 폴백) — 2026-12-29 회장님 지시 영구 락 */
       var djBest = null;
       for (i = 0; i < djMarkets.length; i++) {
         var m = djMarkets[i];
-        if (!m || typeof m.avg_per_kg !== 'number' || !isFinite(m.avg_per_kg)) continue;
-        if (djBest === null || m.avg_per_kg > djBest.avg_per_kg) djBest = m;
+        if (!m || (typeof m.max_per_kg !== 'number' && typeof m.avg_per_kg !== 'number')) continue;
+        var mScore = (typeof m.max_per_kg === 'number' && isFinite(m.max_per_kg)) ? m.max_per_kg : (isFinite(m.avg_per_kg) ? m.avg_per_kg : -1);
+        if (mScore < 0) continue;
+        if (djBest === null) { djBest = m; continue; }
+        var bScore = (typeof djBest.max_per_kg === 'number' && isFinite(djBest.max_per_kg)) ? djBest.max_per_kg : (isFinite(djBest.avg_per_kg) ? djBest.avg_per_kg : -1);
+        if (mScore > bScore) djBest = m;
       }
       var gv = top == null ? null : fmt(top);
       var dv = djBest ? fmt(djBest.avg_per_kg) : null;
