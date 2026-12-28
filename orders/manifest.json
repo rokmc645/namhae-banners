@@ -3,7 +3,7 @@
   "short_name": "직거래주문장",
   "description": "남해 농산물 직거래 주문 관리 · 바탕화면 바로가기",
   "lang": "ko",
-  "start_url": "./?v=20261221",
+  "start_url": "./?v=20261228",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#9A4A12",
