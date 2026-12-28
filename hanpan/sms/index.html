@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; manifest-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>원탭 문자 발송기 · 남해한판</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<script id="nh-sec-guard">
+(function () {
+  var framed = false;
+  try { framed = (window.top !== window.self); } catch (e) { framed = true; }
+  if (framed) {
+    try { window.top.location = window.self.location; } catch (e) { /* sandboxed iframe */ }
+    try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+  }
+})();
+</script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --ground:#F2F5F8;
+    --card:#FFFFFF;
+    --field:#FFFFFF;
+    --fill:#EDF2F7;
+    --line:#CBD5E1;
+    --line-strong:#94A3B8;
+    --text:#0D1B2A;
+    --quiet:#475569;
+    --faint:#64707D;
+    --key:#0B3B63;
+    --on-key:#FFFFFF;
+    --accent:#0A5E9E;
+    --accent-soft:#E3F0FB;
+    --ok:#0B6B3A;
+    --ok-soft:#E3F5EB;
+    --warn:#8A5300;
+    --warn-soft:#FBEFD9;
+    --kim:#1F4E9C;
+    --jung:#9A2B63;
+    --dalcom:#A84A00;
+    --shadow:0 6px 20px rgba(13,27,42,.08);
+    --bar-bg:rgba(255,255,255,.96);
+    --toast-bg:#0D1B2A;
+    --toast-ink:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0D1117;
+      --card:#171C23;
+      --field:#10151C;
+      --fill:#20262F;
+      --line:#39424E;
+      --line-strong:#5B6776;
+      --text:#F3F6FA;
+      --quiet:#B8C2CE;
+      --faint:#8E99A7;
+      --key:#F3F6FA;
+      --on-key:#0D1117;
+      --accent:#7FB8EE;
+      --accent-soft:#152A40;
+      --ok:#6FD69B;
+      --ok-soft:#12301F;
+      --warn:#F2BC62;
+      --warn-soft:#33260F;
+      --shadow:0 6px 20px rgba(0,0,0,.45);
+      --bar-bg:rgba(13,17,23,.96);
+      --toast-bg:#F3F6FA;
+      --toast-ink:#0D1117;
+    }
+  }
+  *, *::before, *::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  html, body{ margin:0; padding:0; }
+  body{
+    background:var(--ground);
+    color:var(--text);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.5;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100vh;
+  }
+  [hidden]{ display:none !important; }
+  button, input, textarea, select{ font:inherit; color:inherit; }
+  button{ cursor:pointer; }
+  h1, p{ margin:0; }
+  :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+
+  .wrap{ max-width:560px; margin:0 auto; padding:16px 12px calc(204px + env(safe-area-inset-bottom)); }
+  .top{ padding:2px 4px 12px; }
+  .top h1{ font-size:25px; font-weight:900; letter-spacing:-0.02em; line-height:1.22; }
+  .top .sub{ margin-top:6px; font-size:14.5px; font-weight:700; color:var(--quiet); line-height:1.45; }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    margin-top:10px;
+  }
+  .row-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .cap{ font-size:14px; font-weight:800; color:var(--quiet); letter-spacing:.01em; }
+  .os-auto{
+    display:inline-flex; align-items:center; min-height:28px;
+    padding:0 10px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
+    font-size:14.5px; font-weight:900; letter-spacing:-0.01em;
+  }
+
+  .seg{ display:flex; gap:4px; padding:4px; border-radius:14px; background:var(--fill); border:1px solid var(--line); }
+  .seg-btn{
+    flex:1; min-height:50px; border:0; border-radius:11px;
+    background:transparent; color:var(--text);
+    font-size:16.5px; font-weight:800; letter-spacing:-0.01em;
+    padding:0 8px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    touch-action:manipulation; -webkit-appearance:none; appearance:none;
+  }
+  .seg-btn.on{ background:var(--key); color:var(--on-key); box-shadow:0 2px 6px rgba(0,0,0,.18); }
+  .seg-btn:active{ transform:scale(.98); }
+  .tabs{ margin-top:10px; }
+  .hint{ margin-top:8px; font-size:13.5px; font-weight:700; color:var(--quiet); line-height:1.4; }
+
+  .field{ margin-top:12px; }
+  .field:first-child{ margin-top:0; }
+  .label{ display:block; font-size:14.5px; font-weight:800; color:var(--quiet); margin-bottom:6px; line-height:1.3; }
+  .label .opt{ font-weight:700; font-size:13px; margin-left:4px; }
+  .input, .area{
+    display:block; width:100%;
+    background:var(--field); color:var(--text);
+    border:2px solid var(--line-strong); border-radius:12px;
+    padding:0 12px; min-height:54px;
+    font-size:18px; font-weight:800; letter-spacing:-0.01em;
+    outline:none; -webkit-appearance:none; appearance:none;
+    scroll-margin-bottom:200px; scroll-margin-top:12px;
+  }
+  .input::placeholder, .area::placeholder{ color:var(--faint); font-weight:600; opacity:1; }
+  .input:focus, .area:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .area{ padding:10px 12px; min-height:84px; line-height:1.45; resize:vertical; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .grid2 .field{ margin-top:0; }
+  .grid2:first-child{ margin-top:0; }
+  @media (max-width:379px){
+    .grid2.stack-sm{ grid-template-columns:1fr; }
+  }
+
+  .brands{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  .brand-b{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:68px; padding:8px 4px;
+    border:2px solid var(--line-strong); border-radius:14px;
+    background:var(--field); color:var(--text);
+    touch-action:manipulation; -webkit-appearance:none; appearance:none; text-align:center;
+  }
+  .brand-b .bname{ font-size:15.5px; font-weight:900; letter-spacing:-0.02em; line-height:1.2; word-break:keep-all; }
+  .brand-b .bphone{ font-size:12px; font-weight:800; letter-spacing:-0.01em; opacity:.92; white-space:nowrap; }
+  @media (max-width:379px){
+    .brand-b .bphone{ font-size:11px; }
+  }
+  .brand-b[aria-checked="true"]{ color:#FFFFFF; border-color:transparent; }
+  .brand-b[data-brand="kim"][aria-checked="true"]{ background:var(--kim); }
+  .brand-b[data-brand="bomul"][aria-checked="true"]{ background:var(--jung); }
+  .brand-b[data-brand="dalcom"][aria-checked="true"]{ background:var(--dalcom); }
+  .brand-b:active{ transform:scale(.98); }
+
+  .stepper{ display:flex; align-items:center; gap:4px; }
+  .step-btn{
+    width:48px; min-height:54px; flex:none;
+    border:2px solid var(--line-strong); border-radius:12px;
+    background:var(--fill); color:var(--text);
+    font-size:24px; font-weight:900; line-height:1;
+    display:inline-flex; align-items:center; justify-content:center;
+    touch-action:manipulation; -webkit-appearance:none; appearance:none;
+  }
+  .step-btn:active{ transform:scale(.96); }
+  .stepper .input{ flex:1; min-width:0; text-align:center; padding:0 4px; }
+  .stepper input::-webkit-outer-spin-button,
+  .stepper input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .stepper input[type="number"]{ -moz-appearance:textfield; }
+
+  .paste-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .btn-sm{
+    min-height:50px; border-radius:12px;
+    border:2px solid var(--key); background:var(--card); color:var(--text);
+    font-size:15.5px; font-weight:800; letter-spacing:-0.01em;
+    padding:0 8px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    touch-action:manipulation; -webkit-appearance:none; appearance:none;
+  }
+  .btn-sm:active{ transform:scale(.98); }
+  .parse-result{
+    margin-top:10px; padding:10px 12px; border-radius:12px;
+    font-size:14.5px; font-weight:800; line-height:1.5;
+    white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .parse-result.ok{ background:var(--ok-soft); color:var(--ok); }
+  .parse-result.warn{ background:var(--warn-soft); color:var(--warn); }
+  .link-btn{
+    margin-top:4px; background:none; border:0; padding:8px 0;
+    font-size:14.5px; font-weight:800; color:var(--accent);
+    text-decoration:underline; min-height:44px; touch-action:manipulation;
+  }
+
+  .more{ margin-top:12px; font-size:13.5px; font-weight:700; color:var(--quiet); }
+  .more summary{ min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:800; }
+  .more code{
+    display:block; margin-top:4px; padding:10px 12px; border-radius:10px;
+    background:var(--fill); color:var(--text);
+    font-size:12.5px; font-weight:700; line-height:1.5;
+    white-space:pre-wrap; word-break:break-all;
+  }
+
+  .preview-card{ margin-top:12px; }
+  .badge{
+    display:inline-flex; align-items:center; min-height:28px;
+    padding:0 10px; border-radius:8px;
+    font-size:14px; font-weight:900; letter-spacing:-0.01em;
+    color:#FFFFFF; white-space:nowrap;
+  }
+  .badge.sb-kim{ background:var(--kim); }
+  .badge.sb-bomul{ background:var(--jung); }
+  .badge.sb-dalcom{ background:var(--dalcom); }
+  .preview-to{ font-size:15px; font-weight:800; color:var(--quiet); line-height:1.4; }
+  .preview{
+    margin:10px 0 0; padding:12px;
+    border-radius:12px; background:var(--fill); border:1px solid var(--line);
+    font-family:inherit; font-size:15.5px; font-weight:700; line-height:1.6;
+    color:var(--text); white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+    -webkit-user-select:text; user-select:text;
+  }
+
+  .foot{ margin-top:16px; padding:0 4px; font-size:13px; font-weight:700; color:var(--quiet); text-align:center; line-height:1.5; }
+
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:var(--bar-bg); border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(0,0,0,.10);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .actionbar-in{ max-width:536px; margin:0 auto; }
+  .bar-note{ margin:0 0 8px; text-align:center; font-size:13.5px; font-weight:800; line-height:1.35; }
+  .bar-note.warn{ color:var(--warn); }
+  .bar-note.ok{ color:var(--ok); }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; border:0; border-radius:15px;
+    text-decoration:none; touch-action:manipulation; cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+  }
+  .btn.cta{
+    min-height:58px; font-size:19px; font-weight:900; letter-spacing:-0.01em;
+    background:var(--key); color:var(--on-key);
+    box-shadow:0 4px 14px rgba(11,59,99,.30);
+  }
+  .btn.cta[aria-disabled="true"]{
+    background:var(--fill); color:var(--quiet); box-shadow:inset 0 0 0 2px var(--line-strong);
+  }
+  .actionbar-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .btn.sec{
+    min-height:50px; font-size:16px; font-weight:900; letter-spacing:-0.01em;
+    background:var(--card); color:var(--text); border:2px solid var(--key);
+  }
+  .btn.sec[aria-disabled="true"]{
+    background:var(--fill); color:var(--quiet); border-color:var(--line-strong);
+  }
+  .btn.cta:active, .btn.sec:active{ transform:scale(.985); }
+
+  .copy-sink{
+    position:fixed; left:-9999px; top:0; width:1px; height:1px;
+    opacity:0; border:0; padding:0; margin:0; font-size:16px; pointer-events:none;
+  }
+  .toast{
+    position:fixed; left:50%; bottom:calc(196px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 10px); z-index:70;
+    max-width:calc(100vw - 32px); width:max-content;
+    background:var(--toast-bg); color:var(--toast-ink);
+    padding:11px 16px; border-radius:14px;
+    font-size:15px; font-weight:800; line-height:1.4; text-align:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>📱 원탭 문자 발송기</h1>
+    <p class="sub">번호와 내용이 채워진 채로 문자 앱이 열립니다 · 입력한 내용은 서버로 전송·저장되지 않아요</p>
+  </header>
+
+  <section class="card" aria-label="문자 앱 형식">
+    <div class="row-head">
+      <span class="cap">문자 앱 형식</span>
+      <strong id="osAutoLabel" class="os-auto">자동 감지됨: 안드로이드</strong>
+    </div>
+    <div class="seg" role="group" aria-label="아이폰 · 안드로이드 형식 선택">
+      <button type="button" id="osBtnIos" class="seg-btn" data-os="ios" aria-pressed="false">🍎 아이폰</button>
+      <button type="button" id="osBtnAnd" class="seg-btn" data-os="android" aria-pressed="false">🤖 안드로이드</button>
+    </div>
+    <p class="hint" id="osHint">아이폰 형식 · sms:번호&amp;body=내용</p>
+  </section>
+
+  <div class="seg tabs" role="tablist" aria-label="입력 방식">
+    <button type="button" role="tab" id="tabFast" class="seg-btn on" aria-selected="true" aria-controls="panelFast">✍️ 빠른 입력</button>
+    <button type="button" role="tab" id="tabPaste" class="seg-btn" aria-selected="false" aria-controls="panelPaste">📋 붙여넣기</button>
+  </div>
+
+  <section id="panelFast" role="tabpanel" aria-labelledby="tabFast">
+    <div class="card">
+      <div class="field">
+        <span class="label" id="lblBrand">브랜드 (보내는 분)</span>
+        <div class="brands" role="radiogroup" aria-labelledby="lblBrand">
+          <button type="button" class="brand-b" data-brand="kim" role="radio" aria-checked="false">
+            <span class="bname">김태훈</span><span class="bphone">010-2362-9633</span>
+          </button>
+          <button type="button" class="brand-b" data-brand="bomul" role="radio" aria-checked="false">
+            <span class="bname">보물섬팜</span><span class="bphone">010-7118-5806</span>
+          </button>
+          <button type="button" class="brand-b" data-brand="dalcom" role="radio" aria-checked="false">
+            <span class="bname">달콤 신선한하루</span><span class="bphone">010-5328-9391</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid2 stack-sm">
+        <div class="field">
+          <label class="label" for="fName">받는 분 성함</label>
+          <input id="fName" class="input" type="text" placeholder="성함" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="label" for="fPhone">받는 분 번호</label>
+          <input id="fPhone" class="input" type="tel" inputmode="tel" placeholder="휴대폰 번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="label" for="fWeight">중량</label>
+          <input id="fWeight" class="input" type="text" placeholder="예: 5kg" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="label" for="fBoxes">박스 수</label>
+          <div class="stepper">
+            <button type="button" id="boxMinus" class="step-btn" aria-label="박스 수 하나 줄이기">−</button>
+            <input id="fBoxes" class="input" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" autocomplete="off">
+            <button type="button" id="boxPlus" class="step-btn" aria-label="박스 수 하나 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="fCarrier">택배사</label>
+        <input id="fCarrier" class="input" type="text" value="농협택배(한진택배)" placeholder="농협택배(한진택배)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+      </div>
+
+      <div class="field">
+        <label class="label" for="fTrack">송장번호 <span class="opt">여러 건이면 줄바꿈으로</span></label>
+        <textarea id="fTrack" class="area" rows="2" placeholder="한 줄에 하나씩 · 여러 건이면 줄바꿈" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
+      </div>
+
+      <details class="more">
+        <summary>주소로 자동 채우기 (선택)</summary>
+        <p>주소 뒤에 아래 형식을 붙이면 칸이 자동으로 채워집니다. (서버로 보내지 않고 이 브라우저 안에서만 처리)</p>
+        <code>?b=kim&amp;n=이름&amp;p=번호&amp;w=5kg&amp;x=1&amp;c=택배사&amp;t=송장1,송장2</code>
+      </details>
+    </div>
+  </section>
+
+  <section id="panelPaste" role="tabpanel" aria-labelledby="tabPaste" hidden>
+    <div class="card">
+      <label class="label" for="fPaste">주문 정보 붙여넣기</label>
+      <textarea id="fPaste" class="area" rows="5" placeholder="이름 · 번호 · 중량 · 박스 수 · 택배사 · 송장번호가 들어간 내용을 복사해 붙여넣으세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
+      <div class="paste-actions">
+        <button type="button" id="btnClip" class="btn-sm">📋 클립보드에서 붙여넣기</button>
+        <button type="button" id="btnParse" class="btn-sm">주문 정보 읽기</button>
+      </div>
+      <p id="parseResult" class="parse-result" hidden></p>
+      <button type="button" id="btnToFast" class="link-btn" hidden>✍️ 빠른 입력에서 고치기</button>
+    </div>
+  </section>
+
+  <section class="card preview-card" aria-label="문자 미리보기">
+    <div class="row-head">
+      <span class="cap">문자 미리보기</span>
+      <span id="previewBrand" class="badge sb-kim">김태훈</span>
+    </div>
+    <p class="preview-to" id="previewTo">받는 분: [성함] · [번호]</p>
+    <pre class="preview" id="previewMsg"></pre>
+  </section>
+
+  <footer class="foot">
+    <p>남해한판 전용 도구 · 입력한 내용은 이 기기 안에서만 쓰이며 서버로 전송·저장되지 않습니다</p>
+  </footer>
+</div>
+
+<div class="actionbar" id="actionbar">
+  <div class="actionbar-in">
+    <p id="barNote" class="bar-note warn">비어 있어요: 성함 · 번호 · 중량 · 송장번호</p>
+    <a class="btn cta" id="btnSms" aria-disabled="true">💬 원탭 문자 앱 열기</a>
+    <div class="actionbar-row">
+      <button type="button" class="btn sec" id="btnCopyMsg" aria-disabled="true">문자 내용 복사</button>
+      <button type="button" class="btn sec" id="btnCopyNum" aria-disabled="true">번호 복사</button>
+    </div>
+  </div>
+</div>
+
+<textarea id="copySink" class="copy-sink" tabindex="-1" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true"></textarea>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var BRANDS = {
+    kim:    { key: 'kim',    label: '김태훈',        phone: '010-2362-9633' },
+    bomul:  { key: 'bomul',  label: '보물섬팜',      phone: '010-7118-5806' },
+    dalcom: { key: 'dalcom', label: '달콤 신선한하루', phone: '010-5328-9391' }
+  };
+  var BRAND_ORDER = ['kim', 'bomul', 'dalcom'];
+  var DEFAULT_CARRIER = '농협택배(한진택배)';
+  var BRAND_BY_DIGITS = {};
+  BRAND_ORDER.forEach(function (k) { BRAND_BY_DIGITS[digitsOf(BRANDS[k].phone)] = k; });
+
+  var NAME_BLOCKLIST = ['문의', '송장', '보물초', '택배', '신선한하루', '보물섬팜', '달콤', '받는분', '받는 분', '연락처', '중량', '박스', '택배사', '이름', '성함', '주문자', '번호'];
+  var NAME_EXACT_BLOCK = ['김태훈', '남해', '택배사', '성함', '이름', '번호', '중량', '박스', '연락처', '문의'];
+
+  function $(id) { return document.getElementById(id); }
+  function digitsOf(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
+
+  function detectOS() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) { ua = ''; }
+    var touch = 0;
+    try { touch = navigator.maxTouchPoints || 0; } catch (e) { touch = 0; }
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Macintosh/i.test(ua) && touch > 1) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    return 'android';
+  }
+
+  function formatPhone(v) {
+    var d = digitsOf(v);
+    if (!d) return '';
+    if (d.indexOf('82') === 0 && d.length > 10) d = '0' + d.slice(2);
+    if (d.indexOf('02') === 0) {
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    return String(v).trim();
+  }
+
+  function normalizeWeight(v) {
+    var s = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+    if (!s) return '';
+    var m = s.match(/^(\d+(?:[.,]\d+)?)\s*(?:kg|키로|킬로)?$/i);
+    if (m) return m[1].replace(',', '.') + 'kg';
+    return s;
+  }
+
+  function clampBoxes(n) {
+    var v = parseInt(n, 10);
+    if (!(v >= 1)) return 1;
+    if (v > 99) return 99;
+    return v;
+  }
+
+  function splitTracks(raw) {
+    var out = [];
+    String(raw || '').split(/[\n,;、]+/).forEach(function (line) {
+      var s = line.trim();
+      if (!s) return;
+      var found = s.match(/\d[\d\s-]{6,}\d/g);
+      if (found && found.length) {
+        found.forEach(function (tok) {
+          tok.split(/\s+/).forEach(function (piece) {
+            var t = piece.replace(/[^0-9A-Za-z-]/g, '').replace(/^-+|-+$/g, '');
+            if (!t) return;
+            var d = digitsOf(t);
+            if (/^\d{12}$/.test(d) && t === d) t = d.slice(0, 4) + '-' + d.slice(4, 8) + '-' + d.slice(8);
+            if (out.indexOf(t) < 0) out.push(t);
+          });
+        });
+      } else if (out.indexOf(s) < 0) {
+        out.push(s);
+      }
+    });
+    return out;
+  }
+
+  function buildMessage(b, name, weight, boxes, carrier, tracks) {
+    return [
+      '[' + b.label + '] ' + name + '님, 반갑습니다!',
+      '주문하신 남해 보물초 ' + weight + '(' + boxes + '박스)이 오늘 ' + carrier + '로 싱싱하게 출발했습니다 🥬',
+      '',
+      '남해 해풍과 겨울 찬바람을 맞고 자라',
+      '데쳐 드셔도 설탕 없이 깊고 달달한 맛이 살아 있습니다!',
+      '(가끔 잎이나 줄기에 보라빛이 도는 건 추위를 이기며 당분이 꽉 찼다는 자연스러운 신호니 안심하고 드세요 😊)',
+      '',
+      '📦 송장번호: ' + tracks.join('\n'),
+      '',
+      '맛있게 드시고 또 생각나시면 언제든 편하게 연락 주세요!',
+      '문의: ' + b.phone
+    ].join('\n');
+  }
+
+  var autoOS = detectOS();
+  var state = {
+    brand: 'kim',
+    name: '',
+    phone: '',
+    weight: '',
+    boxes: 1,
+    carrier: DEFAULT_CARRIER,
+    trackRaw: '',
+    osMode: autoOS,
+    osManual: false,
+    tab: 'fast'
+  };
+
+  function compute() {
+    var b = BRANDS[state.brand] || BRANDS.kim;
+    var name = String(state.name || '').replace(/\s+/g, ' ').trim();
+    var phoneDigits = digitsOf(state.phone);
+    var phoneValid = /^0\d{8,10}$/.test(phoneDigits);
+    var phonePretty = phoneDigits ? formatPhone(phoneDigits) : '';
+    var weight = normalizeWeight(state.weight);
+    var boxes = clampBoxes(state.boxes);
+    var carrier = String(state.carrier || '').trim() || DEFAULT_CARRIER;
+    var tracks = splitTracks(state.trackRaw);
+    var missing = [];
+    if (!name) missing.push('성함');
+    if (!phoneDigits) missing.push('번호');
+    else if (!phoneValid) missing.push('번호 확인');
+    if (!weight) missing.push('중량');
+    if (!tracks.length) missing.push('송장번호');
+    var ok = missing.length === 0;
+    var msg = buildMessage(b, name || '[성함]', weight || '[중량]', boxes, carrier, tracks.length ? tracks : ['[송장번호]']);
+    var href = ok ? ('sms:' + phoneDigits + (state.osMode === 'ios' ? '&body=' : '?body=') + encodeURIComponent(msg)) : '';
+    return {
+      brand: b,
+      name: name,
+      phoneDigits: phoneDigits,
+      phoneValid: phoneValid,
+      phonePretty: phonePretty,
+      weight: weight,
+      boxes: boxes,
+      carrier: carrier,
+      tracks: tracks,
+      missing: missing,
+      ok: ok,
+      msg: msg,
+      href: href
+    };
+  }
+
+  function setPressed(btn, on) {
+    btn.classList.toggle('on', !!on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function setDisabled(btn, dis) {
+    btn.setAttribute('aria-disabled', dis ? 'true' : 'false');
+    btn.classList.toggle('is-off', !!dis);
+  }
+
+  function render() {
+    var c = compute();
+
+    var osName = state.osMode === 'ios' ? '아이폰' : '안드로이드';
+    $('osAutoLabel').textContent = (state.osManual ? '수동 선택: ' : '자동 감지됨: ') + osName;
+    setPressed($('osBtnIos'), state.osMode === 'ios');
+    setPressed($('osBtnAnd'), state.osMode === 'android');
+    $('osHint').textContent = state.osMode === 'ios'
+      ? '아이폰 형식 · sms:번호&body=내용'
+      : '안드로이드 형식 · sms:번호?body=내용';
+
+    BRAND_ORDER.forEach(function (k) {
+      var btn = document.querySelector('.brand-b[data-brand="' + k + '"]');
+      if (btn) btn.setAttribute('aria-checked', state.brand === k ? 'true' : 'false');
+    });
+
+    var badge = $('previewBrand');
+    badge.textContent = c.brand.label;
+    badge.className = 'badge sb-' + c.brand.key;
+    $('previewTo').textContent = '받는 분: ' + (c.name || '[성함]') + ' · ' + (c.phoneDigits ? c.phonePretty : '[번호]');
+    $('previewMsg').textContent = c.msg;
+
+    var cta = $('btnSms');
+    if (c.ok) {
+      cta.setAttribute('href', c.href);
+      cta.setAttribute('aria-disabled', 'false');
+      cta.classList.remove('is-off');
+    } else {
+      cta.removeAttribute('href');
+      cta.setAttribute('aria-disabled', 'true');
+      cta.classList.add('is-off');
+    }
+    setDisabled($('btnCopyMsg'), !c.ok);
+    setDisabled($('btnCopyNum'), !c.phoneValid);
+
+    var note = $('barNote');
+    if (c.ok) {
+      note.textContent = '준비 완료 · 번호와 내용이 채워진 채로 문자 앱이 열립니다';
+      note.className = 'bar-note ok';
+    } else {
+      note.textContent = '비어 있어요: ' + c.missing.join(' · ');
+      note.className = 'bar-note warn';
+    }
+    return c;
+  }
+
+  function syncInputs() {
+    $('fName').value = state.name;
+    $('fPhone').value = state.phone;
+    $('fWeight').value = state.weight;
+    $('fBoxes').value = String(state.boxes);
+    $('fCarrier').value = state.carrier;
+    $('fTrack').value = state.trackRaw;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text, okMsg) {
+    var sink = $('copySink');
+    var active = document.activeElement;
+    var syncOk = false;
+    try {
+      sink.value = text;
+      sink.focus({ preventScroll: true });
+      sink.select();
+      try { sink.setSelectionRange(0, text.length); } catch (e) {}
+      syncOk = document.execCommand('copy');
+    } catch (e) { syncOk = false; }
+    try { sink.blur(); } catch (e) {}
+    if (active && active !== sink && typeof active.focus === 'function') {
+      try { active.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    var done = false;
+    function win() { if (!done) { done = true; toast(okMsg); } }
+    function lose() { if (!done) { done = true; toast('복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요.'); } }
+
+    if (syncOk) win();
+    var clip = null;
+    try { clip = navigator.clipboard; } catch (e) { clip = null; }
+    if (clip && typeof clip.writeText === 'function') {
+      try {
+        var p = clip.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(win, function () { if (!syncOk) lose(); });
+        } else if (!syncOk) {
+          win();
+        }
+      } catch (e) { if (!syncOk) lose(); }
+    } else if (!syncOk) {
+      lose();
+    }
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    var fast = tab === 'fast';
+    $('tabFast').classList.toggle('on', fast);
+    $('tabPaste').classList.toggle('on', !fast);
+    $('tabFast').setAttribute('aria-selected', fast ? 'true' : 'false');
+    $('tabPaste').setAttribute('aria-selected', fast ? 'false' : 'true');
+    $('panelFast').hidden = !fast;
+    $('panelPaste').hidden = fast;
+  }
+
+  /* ── 붙여넣기 파서 ── */
+  function cleanName(s) {
+    var v = String(s || '').replace(/^[\s\[\(（"'“”‘’·•,.-]+|[\s\]\)）"'“”‘’,·•.-]+$/g, '');
+    v = v.replace(/\s*님$/, '').trim();
+    if (!v) return '';
+    if (v.length < 2 || v.length > 10) return '';
+    if (/\d/.test(v)) return '';
+    for (var i = 0; i < NAME_BLOCKLIST.length; i++) {
+      if (v.indexOf(NAME_BLOCKLIST[i]) >= 0) return '';
+    }
+    if (NAME_EXACT_BLOCK.indexOf(v) >= 0) return '';
+    return v;
+  }
+
+  function parseOrderText(text) {
+    var src = String(text || '').replace(/\r/g, '').trim();
+    var res = { brand: '', name: '', phone: '', weight: '', boxes: 0, carrier: '', tracks: [] };
+    if (!src) return res;
+
+    // 1) 브랜드
+    var brackets = src.match(/\[\s*([^\]\n]{1,16})\s*\]/g) || [];
+    for (var i = 0; i < brackets.length && !res.brand; i++) {
+      var inner = brackets[i].replace(/[\[\]\s]/g, '');
+      if (inner === '김태훈') res.brand = 'kim';
+      else if (inner === '보물섬팜') res.brand = 'bomul';
+      else if (inner === '달콤신선한하루' || inner === '달콤') res.brand = 'dalcom';
+    }
+    var qm = src.match(/문의\s*[:：]?\s*(0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4})/);
+    if (!res.brand && qm) {
+      var qd = digitsOf(qm[1]);
+      if (BRAND_BY_DIGITS[qd]) res.brand = BRAND_BY_DIGITS[qd];
+    }
+    if (!res.brand) {
+      if (/달콤\s*신선한하루/.test(src)) res.brand = 'dalcom';
+      else if (/보물섬팜/.test(src)) res.brand = 'bomul';
+    }
+
+    // 2) 전화번호 후보
+    var phoneRe = /0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g;
+    var phones = [];
+    var pm;
+    while ((pm = phoneRe.exec(src))) {
+      var pd = digitsOf(pm[0]);
+      if (pd.length < 10) continue;
+      var prevCh = pm.index > 0 ? src.charAt(pm.index - 1) : '';
+      var nextCh = src.charAt(pm.index + pm[0].length);
+      if (/\d/.test(prevCh) || /\d/.test(nextCh)) continue;
+      phones.push({ raw: pm[0], digits: pd, index: pm.index });
+    }
+
+    // 3) 받는 분 번호: 라벨 우선, 아니면 브랜드 번호가 아닌 첫 번호
+    var phone = '';
+    for (var j = 0; j < phones.length; j++) {
+      var before = src.slice(Math.max(0, phones[j].index - 10), phones[j].index);
+      if (/송장\s*번호\s*[:：]?\s*$/.test(before)) continue;
+      if (/(받는\s*분|받는\s*사람|연락처|전화번호|휴대폰|전화|연락|번호)\s*[:：]?\s*$/.test(before)) {
+        if (!BRAND_BY_DIGITS[phones[j].digits]) { phone = phones[j].digits; break; }
+      }
+    }
+    if (!phone) {
+      for (var k = 0; k < phones.length; k++) {
+        if (!BRAND_BY_DIGITS[phones[k].digits]) { phone = phones[k].digits; break; }
+      }
+    }
+    res.phone = phone;
+
+    // 4) 송장번호
+    var tracks = [];
+    function addTrack(tok) {
+      var t = String(tok || '').replace(/\s+/g, '').replace(/^[-\s]+|[-\s]+$/g, '');
+      if (!t) return;
+      var d = digitsOf(t);
+      if (d.length < 9 || d.length > 15) return;
+      if (BRAND_BY_DIGITS[d]) return;
+      if (res.phone && d === res.phone) return;
+      if (/^01[016789]\d{7,9}$/.test(d)) return;
+      if (/^\d{12}$/.test(d) && t === d) t = d.slice(0, 4) + '-' + d.slice(4, 8) + '-' + d.slice(8);
+      for (var x = 0; x < tracks.length; x++) {
+        if (digitsOf(tracks[x]) === d) return;
+      }
+      tracks.push(t);
+    }
+    var trackBlock = '';
+    var tm = src.match(/송장\s*번호\s*[:：]?\s*([\s\S]*?)(?:\n\s*\n|맛있게|문의\s*[:：]|$)/);
+    if (tm) trackBlock = tm[1];
+    var scanSrc = trackBlock || src;
+    var tre = /\d[\d\s-]{6,}\d/g;
+    var tn;
+    while ((tn = tre.exec(scanSrc))) {
+      var pieces = tn[0].trim().split(/\s+/);
+      for (var pi = 0; pi < pieces.length; pi++) addTrack(pieces[pi]);
+    }
+    res.tracks = tracks;
+
+    // 5) 성함
+    var name = '';
+    var nm = src.match(/\]\s*([^\n\[\]]{1,20}?)\s*님\s*[,，]?\s*반갑습니다/);
+    if (nm) name = cleanName(nm[1]);
+    if (!name) {
+      var lm = src.match(/(?:받는\s*분\s*성함|받는\s*분|받는\s*사람|성함|이름|주문자명|주문자)\s*[:：]\s*([^\n\/|,]{1,20})/);
+      if (lm) name = cleanName(lm[1]);
+    }
+    if (!name) {
+      var cm = src.match(/^\s*\[\s*\d{1,2}\s*[-./]\s*\d{1,2}\s*\]\s*([^\/\n]{1,20}?)\s*\//);
+      if (cm) name = cleanName(cm[1]);
+    }
+    if (!name) {
+      var bm2 = src.match(/(?:^|[\n\/·,|]|\s)([가-힣]{2,5})\s*님/);
+      if (bm2) name = cleanName(bm2[1]);
+    }
+    if (!name) {
+      var nphone = src.match(/(?:^|[\n\/·,|]|\s)([가-힣]{2,5})\s*(?:님)?\s*[\/·,|\s-]*(?:0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4})/);
+      if (nphone) name = cleanName(nphone[1]);
+    }
+    res.name = name;
+
+    // 6) 중량 · 박스 수
+    var isCourier = /^\s*\[\s*\d{1,2}\s*[-./]\s*\d{1,2}\s*\]/.test(src) && src.indexOf('/') >= 0;
+    var wm = src.match(/(\d+(?:\.\d+)?)\s*(?:kg|키로|킬로)/i);
+    var bx = src.match(/(\d+)\s*박스/) || src.match(/(?:총\s*)?박스\s*(?:수)?\s*[:：]\s*(\d+)/);
+    if (wm) res.weight = normalizeWeight(wm[1]);
+    if (bx) res.boxes = clampBoxes(parseInt(bx[1], 10));
+    if (isCourier && wm && bx) {
+      var boxN = parseInt(bx[1], 10);
+      if (boxN > 1) {
+        var between = src.slice(wm.index + wm[0].length, bx.index);
+        if (/^[\s×xX*]*$/.test(between)) {
+          res.weight = normalizeWeight(String(parseFloat(wm[1]) * boxN));
+        }
+      }
+    }
+
+    // 7) 택배사
+    var cm2 = src.match(/택배사\s*[:：]\s*([^\n]{1,24})/);
+    if (cm2) {
+      var cv = cm2[1].trim();
+      if (cv) res.carrier = cv;
+    }
+    if (!res.carrier) {
+      var carriers = [
+        [/농협\s*택배\s*[\(\（]?\s*한진\s*택배\s*[\)\）]?/, '농협택배(한진택배)'],
+        [/한진\s*택배/, '농협택배(한진택배)'],
+        [/농협\s*택배/, '농협택배(한진택배)'],
+        [/CJ\s*대한통운|대한통운/, 'CJ대한통운'],
+        [/로젠\s*택배/, '로젠택배'],
+        [/우체국\s*택배/, '우체국택배'],
+        [/롯데\s*택배/, '롯데택배'],
+        [/GS25\s*택배/, 'GS25택배'],
+        [/편의점\s*택배/, '편의점택배']
+      ];
+      for (var ci = 0; ci < carriers.length; ci++) {
+        if (carriers[ci][0].test(src)) { res.carrier = carriers[ci][1]; break; }
+      }
+    }
+    return res;
+  }
+
+  function applyParsed(res) {
+    if (res.brand) state.brand = res.brand;
+    state.name = res.name || '';
+    state.phone = res.phone ? formatPhone(res.phone) : '';
+    state.weight = res.weight || '';
+    state.boxes = res.boxes || 1;
+    state.carrier = res.carrier || DEFAULT_CARRIER;
+    state.trackRaw = (res.tracks || []).join('\n');
+  }
+
+  function setParseResult(msg, kind, showEdit) {
+    var el = $('parseResult');
+    el.textContent = msg;
+    el.className = 'parse-result ' + (kind === 'ok' ? 'ok' : 'warn');
+    el.hidden = false;
+    $('btnToFast').hidden = !showEdit;
+  }
+
+  function hideParseResult() {
+    $('parseResult').hidden = true;
+    $('btnToFast').hidden = true;
+  }
+
+  function parsePaste(userInitiated) {
+    var raw = $('fPaste').value;
+    if (!raw.trim()) {
+      hideParseResult();
+      if (userInitiated) toast('붙여넣은 내용이 없어요');
+      return;
+    }
+    var res = parseOrderText(raw);
+    var foundAny = !!(res.name || res.phone || res.weight || res.tracks.length || res.boxes || res.carrier);
+    if (!foundAny) {
+      setParseResult('주문 정보를 못 찾았어요. 이름 · 번호 · 중량 · 송장번호가 들어간 내용을 붙여넣어 주세요.', 'warn', false);
+      if (userInitiated) toast('주문 정보를 못 찾았어요');
+      return;
+    }
+    applyParsed(res);
+    syncInputs();
+    var c = render();
+
+    var parts = [];
+    if (res.name) parts.push('이름 ' + res.name);
+    if (res.phone) parts.push('번호 ' + formatPhone(res.phone));
+    if (res.weight) parts.push(res.weight);
+    if (res.boxes) parts.push(res.boxes + '박스');
+    if (res.carrier) parts.push(res.carrier);
+    if (res.tracks.length) parts.push('송장 ' + res.tracks.length + '건 (' + res.tracks.join(', ') + ')');
+    if (res.brand) parts.push('브랜드 ' + BRANDS[res.brand].label);
+
+    var msg = '✔ 인식: ' + parts.join(' · ');
+    if (c.missing.length) {
+      msg += '\n⚠ 빠진 항목: ' + c.missing.join(' · ') + ' — 빠른 입력에서 채워 주세요';
+    }
+    setParseResult(msg, c.missing.length ? 'warn' : 'ok', true);
+    if (userInitiated) {
+      toast(c.missing.length ? '읽었어요. 빠진 항목을 확인해 주세요' : '주문 정보를 다 채웠어요!');
+    }
+  }
+
+  /* ── URL 파라미터 (?b=kim|bomul|dalcom&n=이름&p=번호&w=5kg&x=1&c=택배사&t=송장1,송장2) ── */
+  function brandFromParam(v) {
+    var s = String(v || '').trim().toLowerCase();
+    if (s === 'kim' || s === '김태훈' || s === 'taehun') return 'kim';
+    if (s === 'bomul' || s === 'bomulseom' || s === '보물섬팜' || s === '정미화') return 'bomul';
+    if (s === 'dalcom' || s === '달콤' || s === '달콤신선한하루' || s === '달콤 신선한하루' || s === '유지연') return 'dalcom';
+    return '';
+  }
+
+  function applyParams() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var b = q.get('b');
+    if (b != null) { var bk = brandFromParam(b); if (bk) state.brand = bk; }
+    var n = q.get('n');
+    if (n != null) state.name = n.replace(/\s+/g, ' ').trim().slice(0, 30);
+    var p = q.get('p');
+    if (p != null) { var pv = String(p).trim(); state.phone = formatPhone(pv) || pv; }
+    var w = q.get('w');
+    if (w != null) state.weight = normalizeWeight(w);
+    var x = q.get('x');
+    if (x != null) { var xn = parseInt(String(x).replace(/\D/g, ''), 10); if (xn >= 1) state.boxes = clampBoxes(xn); }
+    var c = q.get('c');
+    if (c != null) state.carrier = String(c).trim() || DEFAULT_CARRIER;
+    var t = q.get('t');
+    if (t != null) state.trackRaw = splitTracks(t).join('\n');
+  }
+
+  /* ── 이벤트 ── */
+  $('osBtnIos').addEventListener('click', function () { state.osMode = 'ios'; state.osManual = true; render(); });
+  $('osBtnAnd').addEventListener('click', function () { state.osMode = 'android'; state.osManual = true; render(); });
+
+  $('tabFast').addEventListener('click', function () { setTab('fast'); });
+  $('tabPaste').addEventListener('click', function () { setTab('paste'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.brand-b'), function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-brand');
+      if (BRANDS[k]) { state.brand = k; render(); }
+    });
+  });
+
+  $('fName').addEventListener('input', function () { state.name = this.value; render(); });
+  $('fPhone').addEventListener('input', function () { state.phone = this.value; render(); });
+  $('fPhone').addEventListener('blur', function () {
+    var f = formatPhone(this.value);
+    if (f) this.value = f;
+    state.phone = this.value;
+    render();
+  });
+  $('fWeight').addEventListener('input', function () { state.weight = this.value; render(); });
+  $('fWeight').addEventListener('blur', function () {
+    var w = normalizeWeight(this.value);
+    this.value = w;
+    state.weight = w;
+    render();
+  });
+  $('fBoxes').addEventListener('input', function () {
+    var n = parseInt(String(this.value).replace(/\D/g, ''), 10);
+    if (n >= 1) state.boxes = clampBoxes(n);
+    render();
+  });
+  $('fBoxes').addEventListener('blur', function () {
+    state.boxes = clampBoxes(state.boxes);
+    this.value = String(state.boxes);
+    render();
+  });
+  $('boxMinus').addEventListener('click', function () {
+    state.boxes = clampBoxes(state.boxes - 1);
+    $('fBoxes').value = String(state.boxes);
+    render();
+  });
+  $('boxPlus').addEventListener('click', function () {
+    state.boxes = clampBoxes(state.boxes + 1);
+    $('fBoxes').value = String(state.boxes);
+    render();
+  });
+  $('fCarrier').addEventListener('input', function () { state.carrier = this.value; render(); });
+  $('fCarrier').addEventListener('blur', function () {
+    if (!this.value.trim()) this.value = DEFAULT_CARRIER;
+    state.carrier = this.value;
+    render();
+  });
+  $('fTrack').addEventListener('input', function () { state.trackRaw = this.value; render(); });
+
+  $('btnParse').addEventListener('click', function () { parsePaste(true); });
+  $('fPaste').addEventListener('paste', function () {
+    setTimeout(function () { parsePaste(false); }, 80);
+  });
+  $('fPaste').addEventListener('input', function () {
+    if (!this.value.trim()) hideParseResult();
+  });
+  $('btnToFast').addEventListener('click', function () { setTab('fast'); });
+  $('btnClip').addEventListener('click', function () {
+    var clip = null;
+    try { clip = navigator.clipboard; } catch (e) { clip = null; }
+    if (clip && typeof clip.readText === 'function') {
+      clip.readText().then(function (text) {
+        if (text && text.trim()) {
+          $('fPaste').value = text;
+          parsePaste(true);
+        } else {
+          toast('클립보드가 비어 있어요');
+        }
+      }, function () {
+        try { $('fPaste').focus(); } catch (e) {}
+        toast('입력칸을 길게 눌러 붙여넣어 주세요');
+      });
+    } else {
+      try { $('fPaste').focus(); } catch (e) {}
+      toast('입력칸을 길게 눌러 붙여넣어 주세요');
+    }
+  });
+
+  $('btnSms').addEventListener('click', function (e) {
+    if ($('btnSms').getAttribute('aria-disabled') === 'true') {
+      e.preventDefault();
+      var c = compute();
+      toast('먼저 채워 주세요: ' + c.missing.join(' · '));
+    }
+  });
+
+  $('btnCopyMsg').addEventListener('click', function () {
+    var c = compute();
+    if (!c.ok) { toast('먼저 채워 주세요: ' + c.missing.join(' · ')); return; }
+    copyText(c.msg, '✅ 문자 내용이 복사됐어요!');
+  });
+  $('btnCopyNum').addEventListener('click', function () {
+    var c = compute();
+    if (!c.phoneValid) { toast('받는 분 번호를 먼저 입력해 주세요'); return; }
+    copyText(c.phonePretty, '✅ 번호가 복사됐어요!');
+  });
+
+  applyParams();
+  syncInputs();
+  setTab('fast');
+  render();
+})();
+</script>
+</body>
+</html>
