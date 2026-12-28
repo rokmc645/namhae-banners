@@ -2957,6 +2957,82 @@
   html.nh-large .life-btn { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 62px; padding: 12px 14px; text-align: left; }
   html.nh-large .life-btn .lb-ic { font-size: 24px; }
 
+  /* ── PC 반응형 확장 (1024px 이상) — 2026-12-29 회장님 지시: 화질 저하·깨짐 없이 시원하게 확장 (모바일 원본 그대로 유지) ── */
+  @media (min-width: 1024px) {
+    body { padding-top: 28px; }
+    .wrap {
+      max-width: 980px;
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+    .install-cta {
+      max-width: 980px;
+      padding: 12px 24px;
+      border-radius: 18px;
+    }
+    .hero {
+      padding: 36px 36px 38px;
+      border-radius: 26px;
+    }
+    .hero h1 { font-size: clamp(40px, 3.8vw, 52px); }
+    .sr-gallery-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .sr-gallery-top .sr-pic img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      height: auto;
+    }
+    .sr-gallery-bot {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sr-gallery-bot .sr-pic img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      height: auto;
+    }
+    .apps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .app-card {
+      padding: 20px 22px 20px 26px;
+    }
+    .shorts-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      overflow-x: visible;
+    }
+    .short-card-wide {
+      width: 100%;
+      min-width: 0;
+    }
+    .short-card .short-thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      height: auto;
+    }
+    .life-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wx-chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .bc-dj-grid {
+      gap: 14px;
+    }
+    img {
+      image-rendering: -webkit-optimize-contrast;
+    }
+  }
+
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
