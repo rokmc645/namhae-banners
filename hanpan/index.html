@@ -191,6 +191,14 @@
     --ytc-chip-ink: #A00000;
     --ytc-play-bg: #E60000;
     --ytc-play-ink: #FFFFFF;
+    /* 🧭 남해 생활·편의 카드 색: 진한 앰버·골드 — 군민·향우 전용 허브 강조 (2026-12-28) */
+    --life-bd: #B45309;
+    --life-bd2: #F59E0B;
+    --life-soft: #FFF6DF;
+    --life-shadow: rgba(180, 83, 9, .30);
+    --life-badge-bg: #7C2D12;
+    --life-badge-ink: #FFFFFF;
+    --life-desc: #6B3A06;
     /* 오늘 날씨 카드 색: 하늘 블루 · 에메랄드 포인트 */
     --wx-bd: #0A84C8;
     --wx-bd2: #0FB5A8;
@@ -305,6 +313,13 @@
       --ytc-chip-ink: #FFC4C4;
       --ytc-play-bg: #FF3B3B;
       --ytc-play-ink: #FFFFFF;
+      --life-bd: #FBBF24;
+      --life-bd2: #F59E0B;
+      --life-soft: #3B2A07;
+      --life-shadow: rgba(0, 0, 0, .55);
+      --life-badge-bg: #FBBF24;
+      --life-badge-ink: #2B1A00;
+      --life-desc: #FFE2A0;
       --wx-bd: #38BDF8;
       --wx-bd2: #2DD4BF;
       --wx-soft: #082B3F;
@@ -705,6 +720,75 @@
   }
   .bc-msg[hidden] { display: none; }
   .bc-foot[hidden] { display: none; }
+
+  /* ── 🌱 사계절 남해 특산물 예고 줄 (2026-12-28 · 보물초 카드 하단 · 겨울 보물초 운영 중 / 봄·여름·가을 준비 중) ── */
+  .bc-season {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1.5px dashed var(--bc-chip-bd);
+  }
+  .bc-season-head {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    color: var(--bc-sub);
+  }
+  .bc-season-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 1px 0 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bc-season-row::-webkit-scrollbar { display: none; }
+  .bc-season-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--bc-chip-bd);
+    background: var(--bc-chip);
+    color: var(--bc-chip-ink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .bc-season-chip.bc-season-on {
+    background: linear-gradient(135deg, #FFE08A 0%, #FBBF24 100%);
+    border-color: #D97706;
+    color: #3B2500;
+    font-weight: 900;
+    box-shadow: 0 2px 5px var(--bc-max-shadow);
+  }
+  .bc-season-tag {
+    flex: none;
+    padding: 1px 5px 2px;
+    border-radius: 999px;
+    border: 1px solid var(--bc-chip-bd);
+    background: var(--bc-soft);
+    color: var(--bc-sub);
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.15;
+  }
+  .bc-season-on .bc-season-tag {
+    border-color: #3B2500;
+    background: #3B2500;
+    color: #FFE08A;
+  }
 
   /* ── 3개 앱 카드 (관광=에메랄드 · 맛집=탠저린 · 숙소=로열 블루) — 2026-12-27 첫 화면 3열 컴팩트 타일 ── */
   .apps {
@@ -1385,38 +1469,64 @@
   }
   .transit-hint b { font-weight: 900; color: var(--accent); }
 
-  /* ── 남해 생활 · 편의 (4종 슬림 버튼 + 시트) ── */
-  .life-card {
-    gap: 10px;
-    padding: 18px 16px 18px 18px;
+  /* ── 🧭 남해 생활 · 편의 — 남해군민 · 향우 전용 허브 (2026-12-28 강조 개편: 굵은 2.5px 테두리 + 앰버 배경·그림자 + 큰 제목·안내·버튼 글씨) ── */
+  .card.life-card {
+    position: relative;
+    overflow: hidden;
+    gap: 9px;
+    padding: 17px 15px 18px 21px;
+    border: 2.5px solid var(--life-bd);
+    background: linear-gradient(180deg, var(--life-soft) 0%, var(--card) 76%);
+    box-shadow: 0 10px 26px var(--life-shadow), 0 2px 6px rgba(0, 34, 44, .08);
+  }
+  .card.life-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(180deg, var(--life-bd) 0%, var(--life-bd2) 100%);
+    pointer-events: none;
   }
   .life-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 5px 8px;
     min-width: 0;
   }
   .life-card .life-title {
     margin: 0;
     min-width: 0;
-    font-size: 20.5px;
+    font-size: clamp(23px, 6.1vw, 26px);
     font-weight: 900;
-    letter-spacing: -.02em;
-    line-height: 1.25;
+    letter-spacing: -.035em;
+    line-height: 1.22;
     word-break: keep-all;
   }
   .life-sub {
     flex: none;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--chip-ink);
-    background: var(--chip-bg);
-    border: 1px solid var(--line);
+    font-size: clamp(13px, 3.55vw, 14.5px);
+    font-weight: 900;
+    color: var(--life-badge-ink);
+    background: var(--life-badge-bg);
+    border: 1.5px solid var(--life-badge-bg);
     border-radius: 999px;
-    padding: 3px 9px;
+    padding: 3px 10px 4px;
     line-height: 1.3;
+    letter-spacing: -.01em;
     white-space: nowrap;
+  }
+  .life-desc {
+    margin: 0;
+    font-size: clamp(14px, 3.9vw, 15.5px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.42;
+    color: var(--life-desc);
+    word-break: keep-all;
   }
   .life-grid {
     display: grid;
@@ -1433,20 +1543,21 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 76px;
-    padding: 9px 4px 11px;
+    min-height: 84px;
+    padding: 10px 4px 12px;
     border-radius: 15px;
     border: 1.5px solid rgba(255, 255, 255, .32);
     background: linear-gradient(160deg, #12305A 0%, #1B4472 100%);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: clamp(13.5px, 3.75vw, 15px);
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1.2;
+    font-size: clamp(15px, 4.25vw, 16.5px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.22;
     text-align: center;
     text-decoration: none;
     word-break: keep-all;
+    overflow-wrap: anywhere;
     box-shadow: 0 6px 14px rgba(8, 36, 70, .30), inset 0 1px 0 rgba(255, 255, 255, .18);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -1464,23 +1575,23 @@
     background: var(--lb-accent);
     pointer-events: none;
   }
-  .life-btn .lb-ic { font-size: 19px; line-height: 1.1; }
+  .life-btn .lb-ic { font-size: 20px; line-height: 1.1; }
   /* 맨 위 줄: 🏘️ 남해 우리동네 소식 — 전폭 가로형 (제목 + 부제 2줄) */
   .life-btn.lb-wedding {
     grid-column: 1 / -1;
     flex-direction: row;
     gap: 10px;
-    min-height: 62px;
+    min-height: 68px;
     padding: 10px 14px;
-    font-size: clamp(16px, 4.45vw, 17px);
+    font-size: clamp(17px, 4.7vw, 18.5px);
     font-weight: 900;
     line-height: 1.2;
     white-space: normal;
   }
-  .life-btn.lb-wedding .lb-ic { font-size: 22px; }
+  .life-btn.lb-wedding .lb-ic { font-size: 24px; }
   .lb-wedding-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; text-align: left; }
-  .lb-wedding-title { font-size: clamp(16px, 4.45vw, 17px); font-weight: 900; line-height: 1.2; letter-spacing: -.02em; }
-  .lb-wedding-sub { font-size: clamp(12px, 3.4vw, 13.5px); font-weight: 800; line-height: 1.3; color: #CFE8FF; letter-spacing: -.01em; word-break: keep-all; }
+  .lb-wedding-title { font-size: clamp(17px, 4.7vw, 18.5px); font-weight: 900; line-height: 1.2; letter-spacing: -.025em; }
+  .lb-wedding-sub { font-size: clamp(13px, 3.55vw, 14.5px); font-weight: 800; line-height: 1.32; color: #D9EEFF; letter-spacing: -.01em; word-break: keep-all; }
   .life-btn:active { transform: scale(.98); filter: brightness(1.1); }
   .life-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   /* 4색 밑줄 → 파랑·하늘 1계열로 통일 */
@@ -2772,6 +2883,12 @@
   html.nh-large .wx-tide-link { margin-right: 0; }
   html.nh-large .yzone .yz-nw { white-space: normal; }
   html.nh-large .cc-head { flex-wrap: wrap; }
+  /* 🧭 남해 생활·편의 — '크게' 모드: 1열 가로 배치 · 배지 줄바꿈 허용 (가로 넘침·글자 잘림 0) */
+  html.nh-large .life-head { align-items: flex-start; }
+  html.nh-large .life-sub { white-space: normal; }
+  html.nh-large .life-grid { grid-template-columns: 1fr; gap: 10px; }
+  html.nh-large .life-btn { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 62px; padding: 12px 14px; text-align: left; }
+  html.nh-large .life-btn .lb-ic { font-size: 24px; }
 
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
@@ -2807,7 +2924,7 @@
   </header>
 
   <!-- 🥬 오늘 보물초(남해 시금치) 시세 요약 — ./data/bomulcho_price.json 실시간 · 카드 전체를 누르면 ./wedding.html#sec-price -->
-  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 최고가와 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 누르면 보물초 시세로 이동">
+  <a class="bc-card" id="bomulchoCard" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초(남해 시금치) 시세 — 서울 가락동 8kg 최고가와 1kg 환산값, 대전 경매장 1kg 최고가·평균가. 사계절 남해 특산물(겨울 보물초 운영 중, 봄 땅두릅·머위, 여름 마늘·미니단호박, 가을 키위(참다래) 준비 중). 누르면 보물초 시세로 이동">
     <div class="bc-head">
       <h2 class="bc-title">🥬 오늘 보물초<span class="bc-sub">(남해 시금치)</span> 시세</h2>
       <span class="bc-badge bc-date" id="bcDate">기준일 확인 중</span>
@@ -2859,6 +2976,16 @@
         <span class="bc-badge bc-close" id="bcClosed" hidden>일요일 휴장</span>
       </span>
       <span class="bc-more">자세히 보기 <span aria-hidden="true">›</span></span>
+    </div>
+    <!-- 🌱 사계절 남해 특산물 예고 — 현재는 겨울 보물초(시금치)만 운영 · 봄·여름·가을은 준비 중 -->
+    <div class="bc-season" aria-label="사계절 남해 특산물">
+      <span class="bc-season-head">🌱 사계절 남해 특산물</span>
+      <span class="bc-season-row">
+        <span class="bc-season-chip bc-season-on">겨울 · 보물초(시금치)<span class="bc-season-tag">운영 중</span></span>
+        <span class="bc-season-chip">봄 · 땅두릅·머위<span class="bc-season-tag">준비 중</span></span>
+        <span class="bc-season-chip">여름 · 마늘·미니단호박<span class="bc-season-tag">준비 중</span></span>
+        <span class="bc-season-chip">가을 · 키위(참다래)<span class="bc-season-tag">준비 중</span></span>
+      </span>
     </div>
   </a>
 
@@ -3034,12 +3161,13 @@
     <p class="transit-hint">배지를 누르면 <b>KTX·사천·여수공항·버스 시간표</b> 탭으로 바로 연결됩니다.</p>
   </section>
 
-  <!-- 🧭 남해 생활 · 편의 — 생활전화 · 남해 우리동네 소식(경조사·보물초 시세·군정공지·구인) · 장날·제철 · 주차·화장실 -->
-  <section class="card life-card" aria-label="남해 생활 · 편의">
+  <!-- 🧭 남해 생활 · 편의 — 남해군민 · 향우 전용 허브 (2026-12-28 강조 개편: 남해 소식 · 향우 소식(재경·재부 등) · 생활·편의) -->
+  <section class="card life-card" aria-label="남해 생활 · 편의 — 남해군민 · 향우 전용">
     <div class="life-head">
       <h2 class="life-title">🧭 남해 생활 · 편의</h2>
-      <span class="life-sub">4가지 바로가기</span>
+      <span class="life-sub">남해군민 · 향우 전용</span>
     </div>
+    <p class="life-desc">남해 소식 · 향우 소식(재경·재부 등) · 생활·편의를 한곳에서</p>
     <div class="life-grid">
       <a data-hp-clk="clk_wedding" class="life-btn lb-wedding" href="./wedding.html" title="남해 우리동네 소식"><span class="lb-ic" aria-hidden="true">🏘️</span><span class="lb-wedding-txt"><span class="lb-wedding-title">남해 우리동네 소식</span><span class="lb-wedding-sub">경조사 · 보물초 시세 · 군정공지 · 구인</span></span></a>
       <button type="button" class="life-btn lb-phone" id="lifePhoneBtn" aria-haspopup="dialog" aria-controls="phoneModal"><span class="lb-ic" aria-hidden="true">🚨</span><span>생활·응급 전화</span></button>
@@ -3767,6 +3895,19 @@
   function f1(v) { return num(v) ? Number(v).toFixed(1) : '–'; }
   function deg(v) { return r0(v) == null ? '--' : r0(v) + '°'; }
 
+  /* 주의 배지 목록 — 2026-12-28 회장님 지시: "서리·결빙구간 주의는 최저 기온이 0도가 되면 자동 노출,
+     1도 이상일 때는 자동 숨김으로 관리". 화면에 보이는 최저 기온(deg = Math.round)과 같은 정수값
+     minDisp 기준으로 minDisp <= 0 → 노출 / minDisp >= 1 → 숨김.
+     (예: -0.1℃·0.0℃·0.4℃ → 0° 노출 · 0.5℃(반올림 1°)·1.0℃·3.2℃ → 숨김. -4℃ 이하는 기존처럼 '한파 주의' 함께 표시) */
+  function wxWarnList(todayMin, gust) {
+    var out = [];
+    var minDisp = r0(todayMin);
+    if (minDisp !== null && minDisp <= -4) out.push('한파 주의');
+    if (minDisp !== null && minDisp <= 0) out.push('서리·결빙구간 주의');
+    if (num(gust) && gust >= 10) out.push('강풍 주의');
+    return out;
+  }
+
   /* Open-Meteo WMO 코드 → 문구·아이콘 (비상 폴백 전용) */
   function wmo(code, isDay) {
     if (code === 0) return { t: '맑음', i: isDay === 0 ? '🌙' : '☀️' };
@@ -4168,11 +4309,8 @@
     if (num(nowObj.gust) && nowObj.gust >= 10) windChip.classList.add('wx-strong');
     else windChip.classList.remove('wx-strong');
 
-    /* 주의 배지 (해당할 때만) */
-    var warns = [];
-    if (num(m.todayMin) && m.todayMin <= -4) warns.push('한파 주의');
-    else if (num(m.todayMin) && m.todayMin <= 0) warns.push('서리·결빙구간 주의');
-    if (num(nowObj.gust) && nowObj.gust >= 10) warns.push('강풍 주의');
+    /* 주의 배지 (해당할 때만) — 최저 기온 0° 이하면 '서리·결빙구간 주의' 자동 노출 · 1° 이상이면 자동 숨김 */
+    var warns = wxWarnList(m.todayMin, nowObj.gust);
     if (warns.length) {
       warnChip.textContent = '⚠️ ' + warns.join(' · ');
       warnChip.hidden = false;
