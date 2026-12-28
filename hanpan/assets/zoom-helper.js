@@ -4,7 +4,7 @@
  *  1) 🔍 크게 버튼: 페이지 글자 1.45배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
  *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
  *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(60vh)에 맞게 글자 크기를 자동 조절 (기본 26px·최소 17px)
- * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html
+ * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html · hanpan/shop/ · hanpan/bomulseom/
  */
 (function () {
   'use strict';
@@ -64,10 +64,31 @@
   (doc.head || root).appendChild(styleEl);
 
   /* ───────────────────────── 공통 하단 내비 + 🔍 크게 버튼 ───────────────────────── */
+  /* 2026-12-28: 하단 도크 링크는 '이 스크립트(hanpan/assets/zoom-helper.js)의 위치'를 기준으로
+     현재 페이지 깊이만큼 올라간 상대 경로를 만든다. 이전에는 /(tour|eat|stay)/ 만 상위 폴더로 보고
+     나머지는 './' 로 두어, hanpan/shop/ · hanpan/bomulseom/ 에서 ./tour/ → /hanpan/shop/tour/ 404 가 났다. */
   var path = location.pathname || '';
-  var sub = path.match(/\/(tour|eat|stay)\/(index\.html)?$/);
-  var base = sub ? '../' : './';
-  var activeKey = sub ? sub[1] : (/\/traffic\.html?$/.test(path) ? 'traffic' : (/\/wedding\.html?$/.test(path) ? 'wedding' : 'home'));
+  var me = doc.currentScript;
+  var hubRoot = '';
+  try {
+    if (me && me.src) hubRoot = new URL(me.src, location.href).pathname.replace(/assets\/zoom-helper\.js(?:\?.*)?$/, '');
+  } catch (e) { hubRoot = ''; }
+  if (!hubRoot || hubRoot.charAt(0) !== '/' || hubRoot.slice(-1) !== '/') {
+    hubRoot = path.replace(/\/(?:tour|eat|stay|shop|bomulseom)(?:\/index\.html)?\/?$/i, '/').replace(/\/[^\/]*$/, '/');
+  }
+  var rel = path.indexOf(hubRoot) === 0 ? path.slice(hubRoot.length) : '';
+  var depth = rel ? rel.split('/').filter(function (s) { return s; }).length : 0;
+  if (/\/[^\/]+\.[^\/]+$/.test(path)) depth -= 1;   /* 파일명(index.html 등)은 깊이에 넣지 않음 */
+  if (depth < 0) depth = 0;
+  var base = '';
+  for (var di = 0; di < depth; di++) base += '../';
+  if (!base) base = './';
+  var seg = rel.match(/^(tour|eat|stay|shop|bomulseom)(?:\/|$)/i);
+  var activeKey = seg
+    ? (['tour', 'eat', 'stay'].indexOf(seg[1].toLowerCase()) >= 0 ? seg[1].toLowerCase() : '')
+    : (/^traffic\.html?$/.test(rel) ? 'traffic'
+      : (/^wedding\.html?$/.test(rel) ? 'wedding'
+        : ((rel === '' || /^index\.html?$/.test(rel)) ? 'home' : '')));
   var NAV = [
     { key: 'home', label: '홈', href: base, icon: '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.4 10.2V20h13.2v-9.8"/><path d="M10 20v-5.2h4V20"/>' },
     { key: 'tour', label: '관광', href: base + 'tour/', icon: '<path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/>' },
@@ -75,6 +96,11 @@
     { key: 'stay', label: '숙소', href: base + 'stay/', icon: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.6"/>' },
     { key: 'traffic', label: '교통', href: base + 'traffic.html', icon: '<path d="M5 16V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V16"/><path d="M5 16h14v3.5a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1V18H8.6v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V16z"/><path d="M5 11h14"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>' }
   ];
+
+  /* 2026-12-28 회장님 지시: 판매 페이지(shop·bomulseom)의 하단 도크는 새 창(새 탭)으로 열어
+     고객이 시금치 무게·수량을 고르던 판매 페이지와 주문 상태가 그대로 남게 한다.
+     허브 페이지끼리의 이동은 기존처럼 같은 창에서 연다. */
+  var isSales = !!seg && /^(shop|bomulseom)$/i.test(seg[1]);
 
   var gnav = doc.createElement('nav');
   gnav.id = 'nh-gnav';
@@ -84,7 +110,8 @@
   for (var ni = 0; ni < NAV.length; ni++) {
     var it = NAV[ni];
     var on = it.key === activeKey;
-    navHTML += '<a class="nh-gnav-a' + (on ? ' on' : '') + '" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') + '>' +
+    navHTML += '<a class="nh-gnav-a' + (on ? ' on' : '') + '" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') +
+      (isSales ? ' target="_blank" rel="noopener" aria-label="' + it.label + ' (새 창으로 열림)"' : '') + '>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + it.icon + '</svg><span>' + it.label + '</span></a>';
   }
   gnav.innerHTML = navHTML;
