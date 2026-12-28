@@ -576,27 +576,34 @@
     pointer-events: none;
   }
   .bc-dj { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .bc-dj-name {
-    font-size: 15.5px;
+  /* 2026-12-28 회장님 지시('서울 가락동 대전 노은 폰트 크고 시원하게' · '대전 경매장도') —
+     좌우 시장명 헤더를 같은 크기·같은 2줄 구조로 대칭 개편:
+     좌측 '서울 가락동' + '(8kg)' / 우측 '대전 경매장 노은' + '(1kg)' */
+  .bc-kh { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .bc-kh-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 4px; min-width: 0; }
+  .bc-kh-name {
+    font-size: clamp(17px, 4.5vw, 18px);
     font-weight: 900;
-    letter-spacing: -.02em;
+    letter-spacing: -.04em;
     line-height: 1.2;
     color: var(--bc-num);
     white-space: nowrap;
   }
-  .bc-dj-name em {
-    font-style: normal;
-    display: inline-block;
-    margin-right: 3px;
-    padding: 1px 5px 2px;
-    border-radius: 7px;
-    background: var(--bc-chip);
-    border: 1px solid var(--bc-chip-bd);
-    color: var(--bc-chip-ink);
-    font-size: 12px;
+  .bc-kh-branch {
+    font-size: clamp(17px, 4.5vw, 18px);
     font-weight: 900;
+    letter-spacing: -.04em;
     line-height: 1.2;
-    vertical-align: 1.5px;
+    color: var(--bc-bd);
+    white-space: nowrap;
+  }
+  .bc-kh-unit {
+    font-size: clamp(13px, 3.4vw, 14px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    color: var(--bc-sub);
+    white-space: nowrap;
   }
   /* 2026-12-27 대전 경매장 — 1kg 최고가(골드 배지) + 1kg 평균가 두 줄로 왼쪽 특/상·1kg 칸과 균형 */
   .bc-dj-rows { display: flex; flex-direction: column; gap: 5px; margin-top: 1px; min-width: 0; }
@@ -641,14 +648,6 @@
   .bc-dj-max .bc-dj-val,
   .bc-dj-max .bc-dj-val small { color: #3B2500; }
   .bc-dj-max .bc-dj-val b { font-size: clamp(23px, 6.7vw, 27px); }
-  .bc-k {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: -.01em;
-    color: var(--bc-chip-ink);
-    line-height: 1.3;
-    white-space: nowrap;
-  }
   .bc-v {
     display: flex;
     align-items: baseline;
@@ -2745,8 +2744,10 @@
 
   /* ── 🔍 '크게'(html.nh-large) 모드 넘침·겹침·잘림 해소 — 2026-12-28 UX TOP5 ── */
   html.nh-large .bc-title { white-space: normal; overflow: visible; text-overflow: clip; }
-  html.nh-large .bc-k { white-space: normal; }
-  html.nh-large .bc-dj-name { white-space: normal; }
+  html.nh-large .bc-kh-name,
+  html.nh-large .bc-kh-branch,
+  html.nh-large .bc-kh-unit { white-space: normal; }
+  html.nh-large .bc-kh-row { flex-wrap: wrap; row-gap: 0; }
   html.nh-large .bc-figs { grid-template-columns: 1fr; gap: 10px; }
   html.nh-large .bc-head { align-items: flex-start; }
   html.nh-large .bc-fig-daejeon { padding-left: 0; padding-top: 11px; }
@@ -2813,7 +2814,10 @@
     </div>
     <div class="bc-figs" id="bcFigs">
       <div class="bc-fig bc-fig-garak">
-        <span class="bc-k" id="bcGarakTitle">서울 가락동 (8kg)</span>
+        <span class="bc-kh">
+          <span class="bc-kh-name" id="bcGarakTitle">서울 가락동</span>
+          <span class="bc-kh-unit" id="bcGarakUnit">(8kg)</span>
+        </span>
         <span class="bc-dj bc-gk">
           <span class="bc-dj-rows">
             <span class="bc-dj-row bc-dj-max" id="bcGarakMaxRow">
@@ -2828,9 +2832,14 @@
         </span>
       </div>
       <div class="bc-fig bc-fig-daejeon">
-        <span class="bc-k">대전 경매장 (1kg)</span>
+        <span class="bc-kh">
+          <span class="bc-kh-row">
+            <span class="bc-kh-name">대전 경매장</span>
+            <span class="bc-kh-branch" id="bcDaejeonName">–</span>
+          </span>
+          <span class="bc-kh-unit">(1kg)</span>
+        </span>
         <span class="bc-dj">
-          <span class="bc-dj-name" id="bcDaejeonName">–</span>
           <span class="bc-dj-rows">
             <span class="bc-dj-row bc-dj-max" id="bcDaejeonMaxRow">
               <span class="bc-dj-tag">최고</span>
@@ -4338,6 +4347,7 @@
   if (!card) return;
   var figsEl = document.getElementById('bcFigs'),
       gkTitleEl = document.getElementById('bcGarakTitle'),
+      gkUnitEl = document.getElementById('bcGarakUnit'),
       gkMaxEl = document.getElementById('bcGarakMax'),
       gkKgEl = document.getElementById('bcGarakKg'),
       djNameEl = document.getElementById('bcDaejeonName'),
@@ -4394,18 +4404,16 @@
       var boxKg = boxKgM ? parseFloat(boxKgM[1]) : 8;
       if (!(boxKg > 0)) boxKg = 8;
       var gkv = top == null ? null : fmt(Math.round(top / boxKg));
-      if (gkTitleEl) gkTitleEl.textContent = '서울 가락동 (' + boxKg + 'kg)';
+      if (gkTitleEl) gkTitleEl.textContent = '서울 가락동';
+      if (gkUnitEl) gkUnitEl.textContent = '(' + boxKg + 'kg)';
       if (gkMaxEl) gkMaxEl.textContent = gv == null ? '–' : gv;
       if (gkKgEl) gkKgEl.textContent = gkv == null ? '–' : gkv;
       if (djNameEl) {
         var nm = djBest ? String(djBest.market || djBest.label || '') : '';
         if (nm) {
-          var shortNm = nm.replace(/^대전/, '');
-          var em = document.createElement('em');
-          em.textContent = '대전';
-          djNameEl.textContent = '';
-          if (shortNm) { djNameEl.appendChild(em); djNameEl.appendChild(document.createTextNode(shortNm)); }
-          else { djNameEl.textContent = nm; }
+          /* 헤더는 '대전 경매장'으로 고정 — 뒤에 붙는 동적 시장명만 표시(대전노은→노은, 대전오정→오정) */
+          var shortNm = nm.replace(/^대전\s*/, '');
+          djNameEl.textContent = shortNm || (djBest && djBest.label) || nm;
         } else {
           djNameEl.textContent = '–';
         }
