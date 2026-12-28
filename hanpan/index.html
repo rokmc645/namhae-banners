@@ -2979,6 +2979,12 @@
 </head>
 <body>
 <main class="wrap">
+  <!-- 📲 바탕화면 바로가기 추가 — 2026-12-29 회장님 지시: 메인 맨 앞쪽 상단 배치 -->
+  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal" style="margin:0 0 12px">
+    <span class="install-cta-main">📲 바탕화면 바로가기 추가</span>
+    <span class="install-cta-sub">홈 화면에 아이콘 만들고 앱처럼 바로 열기 · 3단계면 끝</span>
+  </button>
+
   <header class="hero">
     <svg class="hero-wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M0,26 C58,8 108,8 162,26 C216,44 266,44 320,26 C348,16 378,16 400,22 L400,60 L0,60 Z" fill="rgba(255,255,255,.10)"/>
@@ -2989,12 +2995,6 @@
     <p class="tagline">남해 여행, 한 곳에서 한 판에</p>
     <p class="hero-sub"><span class="hs-stats">관광 61 · 맛집 62 · 카페 6 · 숙소 33</span><span class="hs-transit">KTX·사천·여수공항·버스</span><span class="hs-local">📰 우리동네 소식 · 🥬 보물초 시세</span></p>
   </header>
-
-  <!-- 📲 홈 화면에 앱처럼 추가 — 2026-12-25 회장님 지시: 히어로(‘남해한판’) 바로 아래로 이동 · 고대비 네이비→로열블루 -->
-  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal">
-    <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
-    <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
-  </button>
 
   <!-- 🌅 2027 새해 해맞이 특집 (2026-12-29 · 2027-01-02T00:00+09:00 이후 자동 숨김) -->
   <section class="sr-card" id="sunrise2027Card" aria-label="2027 새해 남해 해맞이 특집" data-expire="2027-01-02T00:00:00+09:00">
@@ -3447,7 +3447,7 @@
   <div class="install-backdrop" id="installBackdrop"></div>
   <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
     <div class="install-handle" aria-hidden="true"></div>
-    <h2 class="install-title" id="installTitle">📲 홈 화면에 앱처럼 추가</h2>
+    <h2 class="install-title" id="installTitle">📲 바탕화면 바로가기 추가</h2>
     <p class="install-sub">홈 화면에 아이콘을 만들어 두면 앱처럼 바로 열려요.</p>
 
     <div class="install-warn" id="installKakao" hidden>
@@ -3839,11 +3839,10 @@
   }
 
   if (isStandalone()) {
-    var standaloneVisits = countStandaloneVisit();
+    countStandaloneVisit();
     if (nativeBtn) nativeBtn.hidden = true;
     if (nativeTip) nativeTip.hidden = true;
     deferredPrompt = null;
-    if (standaloneVisits > 5 && installCta) installCta.hidden = true;
   }
 
   function installToast(msg) {
