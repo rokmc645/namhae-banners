@@ -7,7 +7,30 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
 <!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
-<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  /* ── 🍽️ 보물초 맛있게 데치기 · 보관법 (2026-12-29) ── */
+  .bc-tip-box {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: #F0FDF4;
+    border: 1.5px solid #86EFAC;
+    color: #14532D;
+  }
+  .bc-tip-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 900; color: #166534; }
+  .bc-tip-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bc-tip-list li { font-size: 13.5px; line-height: 1.5; color: #1F2937; }
+  .bc-tip-list b { color: #166534; font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .bc-tip-box { background: #052E16; border-color: #166534; color: #DCFCE7; }
+    .bc-tip-title, .bc-tip-list b { color: #86EFAC; }
+    .bc-tip-list li { color: #E2E8F0; }
+  }
+  html[data-theme="dark"] .bc-tip-box { background: #052E16; border-color: #166534; color: #DCFCE7; }
+  html[data-theme="dark"] .bc-tip-title, html[data-theme="dark"] .bc-tip-list b { color: #86EFAC; }
+  html[data-theme="dark"] .bc-tip-list li { color: #E2E8F0; }
+
+</style>
 <script id="nh-sec-guard">
 (function () {
   var framed = false;
@@ -1536,6 +1559,15 @@
       <p class="pg-sweet"><b class="pg-sweet-k">🍯 보라빛 = 당분이 꽉 찬 신호!</b> 데쳐 드셔도 설탕 없이 깊고 진한 단맛과 아삭함이 살아 있습니다.</p>
       <p class="pg-cap">사진: 남해 노지 보물초 직접 촬영</p>
     </div>
+    <div class="bc-tip-box" aria-label="남해 보물초 맛있게 데치기 및 보관법">
+      <h3 class="bc-tip-title">🍽️ 보물초 맛있게 데치기 · 보관법</h3>
+      <ul class="bc-tip-list">
+        <li><b>① 30~40초만 살짝 데치기</b> 끓는 물에 굵은소금 반 스푼 넣고 뿌리부터 30~40초! 바로 찬물에 헹궈야 아삭함과 달달한 맛이 그대로 살아요.</li>
+        <li><b>② 설탕 없이 단맛 가득</b> 참기름·다진 마늘·깨소금만 조물조물 무치면 끝! 된장국·김밥용으로도 최고예요.</li>
+        <li><b>③ 오래 싱싱 보관법</b> 씻지 말고 키친타월에 싸서 지퍼백에 <b>세워 냉장(3~5일)</b>. 데친 뒤 물기 짜서 소분 냉동하면 한 달 넘게 드실 수 있어요.</li>
+      </ul>
+    </div>
+
   </section>
 
   <!-- 🚨 경찰서 공지 — 음주운전 단속 · 교통안전 안내 (군정공지 바깥 위쪽 독립 컴팩트 카드)
