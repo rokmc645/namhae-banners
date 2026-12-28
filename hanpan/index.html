@@ -7,7 +7,45 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
 <!-- 보안 보강(2026-12-26): 외부 프레임 삽입 차단 · 이미지 우클릭·길게 저장·드래그 방지. 본문 선택·복사·입력폼은 그대로 허용 -->
-<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}</style>
+<style id="nh-sec-guard-css">img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  /* ── 🌅 2027 새해 해맞이 특집 카드 (2026-12-29 · 2027-01-02 자동 숨김) ── */
+  .sr-card {
+    display: block;
+    margin: 0 0 12px;
+    padding: 15px 15px 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #7C2D12 0%, #C2410C 48%, #EA580C 100%);
+    color: #FFFFFF;
+    border: 2px solid #FDBA74;
+    box-shadow: 0 6px 18px rgba(194, 65, 12, 0.22);
+    text-decoration: none;
+  }
+  .sr-card[hidden] { display: none; }
+  .sr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .sr-title { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.25; }
+  .sr-time {
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.45);
+    font-size: 13px; font-weight: 900; color: #FEF08A; white-space: nowrap;
+  }
+  .sr-spots {
+    margin: 8px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.5; color: #FFF7ED;
+  }
+  .sr-tip {
+    margin: 7px 0 0; padding: 7px 10px; border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2); font-size: 12.8px; font-weight: 700; line-height: 1.45; color: #FFEDD5;
+  }
+  .sr-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .sr-btn {
+    flex: 1 1 135px; min-height: 44px; padding: 0 12px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 13.5px; font-weight: 900; text-decoration: none; white-space: nowrap;
+  }
+  .sr-btn-solid { background: #FFFFFF; color: #9A3412; }
+  .sr-btn-ghost { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: 1.5px solid rgba(255, 255, 255, 0.55); }
+  .sr-btn:focus-visible { outline: 3px solid #FEF08A; outline-offset: 2px; }
+
+</style>
 <script id="nh-sec-guard">
 (function () {
   var framed = false;
@@ -2928,6 +2966,21 @@
     <span class="install-cta-main">📲 홈 화면에 앱처럼 추가</span>
     <span class="install-cta-sub">아이폰·안드로이드 3단계면 끝 · 앱처럼 바로 열려요</span>
   </button>
+
+  <!-- 🌅 2027 새해 해맞이 특집 (2026-12-29 · 2027-01-02T00:00+09:00 이후 자동 숨김) -->
+  <section class="sr-card" id="sunrise2027Card" aria-label="2027 새해 남해 해맞이 특집" data-expire="2027-01-02T00:00:00+09:00">
+    <div class="sr-top">
+      <h2 class="sr-title">🌅 2027 새해 해맞이 특집</h2>
+      <span class="sr-time">일출 07:36 · 여명 07:08</span>
+    </div>
+    <p class="sr-spots">📍 명소 6곳: 금산 보리암 · 상주은모래비치 · 다랭이마을 · 망운산 정상·망운사 · 선소해안산책로 · 금해정</p>
+    <p class="sr-tip">🧥 인기 명소는 <b>06:30 전 도착</b> 권장 · 새벽 영하·바닷바람 대비 목도리·장갑·핫팩 챙기세요!</p>
+    <div class="sr-actions">
+      <a class="sr-btn sr-btn-solid" href="./tour/">명소·지도 보기 ›</a>
+      <a class="sr-btn sr-btn-ghost" href="https://youtube.com/shorts/zDKrkpTTutU" target="_blank" rel="noopener noreferrer">해맞이 쇼츠 ↗</a>
+    </div>
+  </section>
+  <script>(function(){var e=document.getElementById('sunrise2027Card');if(!e)return;var exp=Date.parse(e.getAttribute('data-expire')||'');if(exp&&Date.now()>=exp)e.hidden=true;})();</script>
 
   <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
   <section class="apps" aria-label="남해 3개 앱 바로가기">
