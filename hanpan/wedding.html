@@ -336,8 +336,7 @@
     touch-action: manipulation;
   }
   .chips.kind-chips .chip { width: 100%; min-width: 0; padding: 0 6px; }
-  /* 종류 필터 5개: 맨 위 1줄 전폭 '전체' + 아래 2×2 (특별행사 | 결혼·피로연 / 연합회·체육행사 | 조사(부고)) */
-  .chips.kind-chips .chip[data-filter="all"] { grid-column: 1 / -1; }
+  /* 종류 필터 6개: 깔끔한 3×2 그리드 (전체 | 향우회 소식 / 특별행사 | 결혼·피로연 / 연합회·체육행사 | 조사(부고)) */
   .chip.active { background: var(--pill-on-bg); border-color: var(--pill-on-bg); color: var(--pill-on-ink); }
   .chip:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
 
@@ -1490,7 +1489,7 @@
   <section class="news-sec" id="sec-news" aria-labelledby="secNewsTitle">
   <div class="sec-head">
     <div class="sec-title-row"><span class="sec-num" aria-hidden="true">1</span><h2 class="sec-title" id="secNewsTitle">💍 경조사·모임·체육</h2></div>
-    <p class="sec-sub">결혼·피로연 · 특별행사 · 띠별 연합회·체육행사 · 조사(부고)</p>
+    <p class="sec-sub">결혼·피로연 · 특별행사 · 띠별 연합회·체육행사 · 향우회 소식 · 조사(부고)</p>
   </div>
 
   <section class="card filters" aria-label="종류 필터 · 검색">
@@ -1660,8 +1659,8 @@
   'use strict';
 
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
-  var KIND_LABEL = { wedding: '결혼·피로연', event: '연합회·체육행사', special: '특별행사', obituary: '조사(부고)' };
-  var KIND_ICON = { wedding: '💍', event: '🎉', special: '🎪', obituary: '🕯️' };
+  var KIND_LABEL = { wedding: '결혼·피로연', event: '연합회·체육행사', hyangwoo: '향우회 소식', special: '특별행사', obituary: '조사(부고)' };
+  var KIND_ICON = { wedding: '💍', event: '🎉', hyangwoo: '🤝', special: '🎪', obituary: '🕯️' };
   /* 2026-12-27 회장님 지시: 마감·발인·본식이 끝난 소식은 '종료 안내 카드'를 남기지 않고 목록에서 완전히 내린다(영구 규칙) */
 
   var RAW = [];
@@ -1673,6 +1672,28 @@
     RAW = [];
   }
   RAW = RAW.filter(function (w) { return w && typeof w === 'object' && KIND_LABEL[w.kind]; });
+
+  /* 🤝 향우 소식(hyangwooData)을 단일 원본으로 연동 — 1번 섹션 '전체'·'향우회 소식' 필터에 함께 노출 */
+  try {
+    var hwDataEl = document.getElementById('hyangwooData');
+    var hwParsed = JSON.parse((hwDataEl && hwDataEl.textContent) || '[]');
+    if (Array.isArray(hwParsed)) {
+      hwParsed.forEach(function (h) {
+        if (!h || typeof h !== 'object') return;
+        RAW.push({
+          id: h.id,
+          kind: 'hyangwoo',
+          title: h.title || h.org || '향우회 소식',
+          event_date: h.event_date,
+          event_end_at: h.event_end_at,
+          event_venue: [h.venue, h.address].filter(Boolean).join(' · '),
+          description: [h.event_time ? (h.event_time + ' 시작') : '', h.scale || ''].filter(Boolean).join(' · '),
+          source: h.source || h.org || '향우회 공식 일정',
+          added_at: h.added_at || ''
+        });
+      });
+    }
+  } catch (e) {}
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function todayISO(d) {
@@ -1794,7 +1815,7 @@
     if (w.redacted === true) {
       return { key: 'closed', label: w.kind === 'obituary' ? '부고 안내 종료' : '안내 종료', dday: '' };
     }
-    if (w.kind === 'event' || w.kind === 'special') {
+    if (w.kind === 'event' || w.kind === 'special' || w.kind === 'hyangwoo') {
       var d = w.event_date || '';
       var endAt = parseKstIsoMs(w.event_end_at);
       var pinnedTop = w.pinned_top === true;
@@ -1876,7 +1897,7 @@
   }
 
   function sortDate(w) {
-    if (w.kind === 'event' || w.kind === 'special') return w.event_date || '';
+    if (w.kind === 'event' || w.kind === 'special' || w.kind === 'hyangwoo') return w.event_date || '';
     if (w.kind === 'obituary') return w.funeral_date || '';
     var ds = [w.ceremony_date || '', w.reception_date || ''].filter(Boolean).sort();
     return ds.length ? ds[ds.length - 1] : '';
@@ -1982,7 +2003,7 @@
 
   function buildCard(w, st, today) {
     if (st.key === 'closed') return null; /* 종료된 항목은 카드 자체를 만들지 않는다 (2026-12-27 회장님 지시) */
-    var kindCls = w.kind === 'event' ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
+    var kindCls = (w.kind === 'event' || w.kind === 'hyangwoo') ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
     var art = el('article', 'w-card ' + kindCls + ' st-' + st.key);
     art.setAttribute('data-id', w.id || '');
     if (w.id) art.setAttribute('id', w.id); /* 바로가기 링크(#id)용 */
@@ -1991,7 +2012,7 @@
     if (w.region) art.setAttribute('data-region', w.region);
     art.appendChild(topRow(w, st));
 
-    if (w.kind === 'event' || w.kind === 'special') {
+    if (w.kind === 'event' || w.kind === 'special' || w.kind === 'hyangwoo') {
       art.appendChild(el('h2', 'w-head', w.title || ''));
       var rowE = rowsOf(art);
       var dWhen = rowE('일시');
@@ -2112,6 +2133,7 @@
     chipsEl.innerHTML = '';
     var base = [
       { key: 'all', label: '전체' },
+      { key: 'hyangwoo', label: '🤝 향우회 소식' },
       { key: 'special', label: '🎪 특별행사' },
       { key: 'wedding', label: '💍 결혼·피로연' },
       { key: 'event', label: '🎉 연합회·체육행사' },
@@ -2221,7 +2243,7 @@
   /* 바로가기: ?tab=special|wedding|event|obituary 로 필터 탭 선택, #<id> 카드로 즉시 스크롤
      · 예) ./wedding.html?tab=special#<행사 id>
      · 해시 대상이 현재 필터에 숨겨져 있으면 전체로 바꾼 뒤 그 카드로 스크롤 */
-  var FILTER_KEYS = ['all', 'special', 'wedding', 'event', 'obituary'];
+  var FILTER_KEYS = ['all', 'hyangwoo', 'special', 'wedding', 'event', 'obituary'];
   function tabFromQuery() {
     var t = '';
     try { t = (new URLSearchParams(location.search).get('tab') || '').trim().toLowerCase(); } catch (e) { t = ''; }
