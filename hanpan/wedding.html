@@ -1521,10 +1521,8 @@
   </div>
   </section>
 
-  <!-- 🤝 향우 소식 — 재경남해군향우회·재부남해군향우회 (2026-12-28 정식 카드 섹션)
-       · hyangwooData(JSON)를 아래 스크립트가 카드로 그린다 · event_end_at(KST)이 지나면 자동 숨김
-       · 두 건 모두 끝나면 섹션 전체 숨김 · 전화·계좌·외부 링크 없음(영구 규칙) -->
-  <section class="card hyangwoo-card" id="sec-hyangwoo" aria-labelledby="secHyangwooTitle">
+  <!-- 🤝 향우 소식 데이터(hyangwooData)는 위 1번 '경조사·모임·체육'의 '전체'·'🤝 향우회 소식' 필터에서 단일 노출 (중복 섹션 숨김 · 2026-12-29 회장님 지시) -->
+  <section class="card hyangwoo-card" id="sec-hyangwoo" aria-labelledby="secHyangwooTitle" hidden>
     <div class="sec-head">
       <div class="sec-title-row"><span class="sec-num hw-num" aria-hidden="true">🤝</span><h2 class="sec-title" id="secHyangwooTitle">🤝 향우 소식</h2></div>
       <p class="sec-sub">재경남해군향우회 · 재부남해군향우회 2027년 신년하례회 확정 일정</p>
@@ -2441,7 +2439,8 @@
         if (wait > 0) timers.push(setTimeout(render, Math.min(wait, 2147483647)));
       }
     });
-    secEl.hidden = active.length === 0;
+    secEl.hidden = true; /* 2026-12-29 중복 제거: hyangwooData는 1번 '경조사·모임·체육'에서 단일 노출 */
+    listEl.innerHTML = '';
   }
 
   function scrollToHash() {
