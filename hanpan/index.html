@@ -3033,6 +3033,85 @@
     }
   }
 
+
+  /* ── 🌾 남해군민 · 🧳 남해여행 상단 빠른 전환 버튼 (2026-12-29) ── */
+  .aud-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+  .aud-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 12px 10px 11px;
+    border-radius: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .aud-btn:active { transform: translateY(2px); }
+  .aud-btn:focus-visible { outline: 3px solid #FFD600; outline-offset: 2px; }
+  .aud-btn-local {
+    background: linear-gradient(135deg, #0B5E3C 0%, #0F8A5F 100%);
+    border: 2px solid #6EE7B7;
+    box-shadow: 0 6px 16px rgba(11, 94, 60, .28), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .aud-btn-travel {
+    background: linear-gradient(135deg, #0A4F8A 0%, #1D6FD6 100%);
+    border: 2px solid #93C5FD;
+    box-shadow: 0 6px 16px rgba(10, 79, 138, .28), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .aud-btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0,0,0,.22);
+    white-space: nowrap;
+  }
+  .aud-btn-sub {
+    font-size: 12.2px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    opacity: .96;
+    white-space: nowrap;
+  }
+  .aud-btn-local .aud-btn-sub { color: #ECFDF5; }
+  .aud-btn-travel .aud-btn-sub { color: #EFF6FF; }
+  .apps.aud-pulse {
+    animation: audPulse 1.1s ease 2;
+    border-radius: 18px;
+  }
+  @keyframes audPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(29, 111, 214, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(29, 111, 214, .32); }
+  }
+  @media (max-width: 360px) {
+    .aud-switch { gap: 8px; }
+    .aud-btn { min-height: 70px; padding: 10px 8px; border-radius: 15px; }
+    .aud-btn-main { font-size: 17px; }
+    .aud-btn-sub { font-size: 11px; }
+  }
+  @media (min-width: 1024px) {
+    .aud-switch { gap: 14px; margin: 0 0 16px; }
+    .aud-btn { min-height: 86px; padding: 15px 18px; border-radius: 20px; }
+    .aud-btn-main { font-size: 22px; gap: 7px; }
+    .aud-btn-sub { font-size: 14px; }
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3071,6 +3150,19 @@
     <p class="tagline">남해 여행, 한 곳에서 한 판에</p>
     <p class="hero-sub"><span class="hs-stats">관광 61 · 맛집 62 · 카페 6 · 숙소 33</span><span class="hs-transit">KTX·사천·여수공항·버스</span><span class="hs-local">📰 우리동네 소식 · 🥬 보물초 시세</span></p>
   </header>
+
+  <!-- 🌾 남해군민 · 🧳 남해여행 빠른 전환 버튼 (2026-12-29) -->
+  <nav class="aud-switch" aria-label="남해군민 · 남해여행 빠른 메뉴">
+    <a data-hp-clk="clk_aud_local" class="aud-btn aud-btn-local" href="./wedding.html">
+      <span class="aud-btn-main">🌾 남해군민</span>
+      <span class="aud-btn-sub">시세 · 소식 · 생활편의 ›</span>
+    </a>
+    <a data-hp-clk="clk_aud_travel" class="aud-btn aud-btn-travel" href="#tourQuickStart" id="audTravelBtn">
+      <span class="aud-btn-main">🧳 남해여행</span>
+      <span class="aud-btn-sub">관광 · 맛집 · 숙소 · 교통 ↓</span>
+    </a>
+  </nav>
+
 
   <!-- 🌅 2027 새해 해맞이 특집 (2026-12-29 · 2027-01-02T00:00+09:00 이후 자동 숨김) -->
   <section class="sr-card" id="sunrise2027Card" aria-label="2027 새해 남해 해맞이 특집" data-expire="2027-01-02T00:00:00+09:00">
@@ -3142,7 +3234,7 @@
   <script>(function(){var e=document.getElementById('sunrise2027Card');if(!e)return;var exp=Date.parse(e.getAttribute('data-expire')||'');if(exp&&Date.now()>=exp)e.hidden=true;})();</script>
 
   <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
-  <section class="apps" aria-label="남해 3개 앱 바로가기">
+  <section class="apps" id="tourQuickStart" style="scroll-margin-top:96px" aria-label="남해 3개 앱 바로가기">
     <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
       <span class="app-kicker">🗺️ 남해 관광</span>
       <span class="app-name">어디갈래?</span>
@@ -4966,5 +5058,20 @@
 </script>
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261228b"></script>
+<script>
+(function(){
+  var btn = document.getElementById('audTravelBtn');
+  var target = document.getElementById('tourQuickStart');
+  if (!btn || !target) return;
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.classList.remove('aud-pulse');
+    void target.offsetWidth;
+    target.classList.add('aud-pulse');
+    setTimeout(function(){ target.classList.remove('aud-pulse'); }, 2400);
+  });
+})();
+</script>
 </body>
 </html>
