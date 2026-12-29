@@ -1463,6 +1463,28 @@
     .pg-sweet { background: #3A2C10; border-color: #8A6A2E; color: #FFE9B8; }
     .pg-sweet-k { color: #FFCF5C; }
   }
+
+  /* ── 4개 박스 메뉴로 돌아가기 (인라인 + 하단 플로팅) ── */
+  .sec-title-row{position:relative;padding-right:88px}
+  .sec-back{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    display:inline-flex;align-items:center;gap:4px;
+    padding:7px 12px;border-radius:999px;
+    border:1.5px solid #C6D6E8;background:#FFFFFF;color:#0F2B46;
+    font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(15,43,70,.08);
+  }
+  .sec-back:active{background:#EEF4FA}
+  .float-back-menu{
+    position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom, 0px) + 74px);z-index:80;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:12px 16px;border-radius:999px;border:2px solid #0F2B46;
+    background:#0F2B46;color:#FFFFFF;font-size:15px;font-weight:900;
+    text-decoration:none;box-shadow:0 8px 22px rgba(15,43,70,.28);
+    cursor:pointer;
+  }
+  .float-back-menu[hidden]{display:none !important}
+  .float-back-menu:active{transform:scale(.97)}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1496,7 +1518,7 @@
   </header>
 
   <!-- 상단 바로가기 탭: ① 경조사·모임·체육 ② 보물초 시세 ③ 군정공지 ④ 구인·일손 -->
-  <nav class="quick-tabs" aria-label="남해 우리동네 소식 바로가기">
+  <nav class="quick-tabs" id="quickTabs" aria-label="남해 우리동네 소식 바로가기">
     <a class="qt qt-price" href="#sec-price"><span class="qt-num" aria-hidden="true">1</span><span>보물초 시세</span></a>
     <a class="qt" href="#sec-news"><span class="qt-num" aria-hidden="true">2</span><span>경조사·모임·체육</span></a>
     <a class="qt" href="#sec-gov"><span class="qt-num" aria-hidden="true">3</span><span>군정공지</span></a>
@@ -1506,7 +1528,7 @@
   <!-- ① 보물초 시세 — ./data/bomulcho_price.json 동적 렌더링 (실제 수치만) -->
   <section class="card price-card" id="sec-price" aria-labelledby="secPriceTitle">
     <div class="sec-head">
-      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">1</span><h2 class="sec-title" id="secPriceTitle">🥬 보물초 시세</h2></div>
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">1</span><h2 class="sec-title" id="secPriceTitle">🥬 보물초 시세</h2><a class="sec-back" href="#quickTabs" data-back-menu="1" aria-label="4개 메뉴로 돌아가기">↑ 메뉴로</a></div>
       <p class="sec-sub">남해 시금치(보물초) 가락시장 경매시세 · 대형마트 판매가</p>
     </div>
     <div class="price-meta" id="priceMeta"></div>
@@ -1560,7 +1582,7 @@
   <!-- ② 경조사·모임·체육 -->
   <section class="news-sec" id="sec-news" aria-labelledby="secNewsTitle">
   <div class="sec-head">
-    <div class="sec-title-row"><span class="sec-num" aria-hidden="true">2</span><h2 class="sec-title" id="secNewsTitle">💍 경조사·모임·체육</h2></div>
+    <div class="sec-title-row"><span class="sec-num" aria-hidden="true">2</span><h2 class="sec-title" id="secNewsTitle">💍 경조사·모임·체육</h2><a class="sec-back" href="#quickTabs" data-back-menu="1" aria-label="4개 메뉴로 돌아가기">↑ 메뉴로</a></div>
     <p class="sec-sub">결혼·피로연 · 특별행사 · 띠별 연합회·체육행사 · 향우회 소식 · 조사(부고)</p>
   </div>
 
@@ -1605,7 +1627,7 @@
   <!-- ③ 군정공지 (남해군청 공식 공지) -->
   <section class="card gov-card" id="sec-gov" aria-labelledby="secGovTitle">
     <div class="sec-head">
-      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2></div>
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2><a class="sec-back" href="#quickTabs" data-back-menu="1" aria-label="4개 메뉴로 돌아가기">↑ 메뉴로</a></div>
       <p class="sec-sub">남해군청 주요 공지·고시·지원사업 소식을 정리해 올리는 공간</p>
     </div>
     <!-- 🏖️ 남해에서 한 달 살기 — 2026-12-27 회장님 지시로 연중 상시 고정(자동 삭제 없음).
@@ -1638,7 +1660,7 @@
   <!-- ④ 구인·일손 -->
   <section class="card jobs-card" id="sec-jobs" aria-labelledby="secJobsTitle">
     <div class="sec-head">
-      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">4</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2></div>
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">4</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2><a class="sec-back" href="#quickTabs" data-back-menu="1" aria-label="4개 메뉴로 돌아가기">↑ 메뉴로</a></div>
       <p class="sec-sub">남해 지역 가게·농가·업체 구인 및 일손 모집 소식을 무료로 올릴 수 있는 공간</p>
     </div>
     <div class="jobs-form">
@@ -2698,5 +2720,32 @@
 </script>
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261228b"></script>
+<button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="4개 메뉴로 돌아가기">← 메뉴로</button>
+<script>
+(function () {
+  'use strict';
+  var nav = document.getElementById('quickTabs');
+  var fbtn = document.getElementById('floatBackMenu');
+  if (!nav) return;
+  function goMenu(e) {
+    if (e) e.preventDefault();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('[data-back-menu]').forEach(function (a) {
+    a.addEventListener('click', goMenu);
+  });
+  if (fbtn) {
+    fbtn.addEventListener('click', goMenu);
+    function toggle() {
+      var rect = nav.getBoundingClientRect();
+      fbtn.hidden = rect.bottom > -20;
+    }
+    window.addEventListener('scroll', toggle, { passive: true });
+    window.addEventListener('resize', toggle, { passive: true });
+    toggle();
+  }
+})();
+</script>
 </body>
 </html>
