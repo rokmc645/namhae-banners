@@ -4171,5 +4171,37 @@
   toggle();
 })();
 </script>
+
+<script id="nhSmartBackV114">
+(function () {
+  var key = 'nh_scroll_' + location.pathname;
+  try {
+    var saved = sessionStorage.getItem(key);
+    if (saved && !location.hash) {
+      var y = parseInt(saved, 10);
+      if (y > 0) {
+        window.addEventListener('pageshow', function () {
+          setTimeout(function () { window.scrollTo(0, y); }, 60);
+        });
+      }
+    }
+  } catch (e) {}
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(key, String(window.scrollY || window.pageYOffset || 0)); } catch (e) {}
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.float-back-menu, a.btn-home, a.back-btn, a[aria-label*="메뉴로"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href && href[0] === '#') return;
+    var ref = document.referrer || '';
+    var sameSite = ref && (ref.indexOf(location.origin) === 0) && (ref.indexOf('/hanpan/') !== -1) && (ref !== location.href);
+    if (sameSite && window.history.length > 1) {
+      e.preventDefault();
+      window.history.back();
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
