@@ -50,6 +50,15 @@
     .hero h1{font-size:28px}
     .card{padding:22px 24px}
   }
+
+  .zoom-btn{display:inline-flex;align-items:center;gap:4px;padding:9px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+  .zoom-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+  body.big-text .hero h1{font-size:30px}
+  body.big-text .hero p{font-size:17px}
+  body.big-text .card h2{font-size:22px}
+  body.big-text .card li, body.big-text .card p, body.big-text .tbl, body.big-text .callout-warn, body.big-text .callout-ok{font-size:18px;line-height:1.75}
+  body.big-text .cta-btn{font-size:17px}
+  body.big-text .meta{font-size:15px}
 </style>
 </head>
 <body>
@@ -57,6 +66,7 @@
   <nav class="top-nav" aria-label="이동">
     <a class="back-btn" href="./">← 남해한판 홈</a>
     <a class="back-btn" href="./wedding.html">우리동네 소식</a>
+    <button type="button" class="zoom-btn" id="zoomBtn" aria-pressed="false" aria-label="글자 크게 보기">🔍 크게</button>
   </nav>
 
   <header class="hero">
@@ -147,5 +157,26 @@
     본 안내의 모든 기준은 「개인정보 보호법」 및 관련 법령·지침 변경에 맞춰 수시로 갱신됩니다.
   </p>
 </main>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('zoomBtn');
+  if (!btn) return;
+  var key = 'hanpan_privacy_big';
+  function apply(on) {
+    document.body.classList.toggle('big-text', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '🔍 보통' : '🔍 크게';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(key) === '1'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function () {
+    var next = !document.body.classList.contains('big-text');
+    apply(next);
+    try { localStorage.setItem(key, next ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
