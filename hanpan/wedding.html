@@ -1915,7 +1915,11 @@
   function sortDate(w) {
     if (w.kind === 'event' || w.kind === 'special' || w.kind === 'hyangwoo') return w.event_date || '';
     if (w.kind === 'obituary') return w.funeral_date || '';
+    /* 2026-12-29 타해병 점검 #8 반영: 피로연/본식 중 다가오는(오늘 이후) 가장 빠른 날짜 우선 정렬 */
     var ds = [w.ceremony_date || '', w.reception_date || ''].filter(Boolean).sort();
+    for (var i = 0; i < ds.length; i++) {
+      if (ds[i] >= TODAY) return ds[i];
+    }
     return ds.length ? ds[ds.length - 1] : '';
   }
   function sortItems(list, today) {
