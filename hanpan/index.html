@@ -859,10 +859,23 @@
   /* ── 3개 앱 카드 (관광=에메랄드 · 맛집=탠저린 · 숙소=로열 블루) — 2026-12-27 첫 화면 3열 컴팩트 타일 ── */
   .apps {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-top: 0;
   }
+  .apps .app-tour {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 10px;
+    padding: 13px 15px;
+  }
+  .apps .app-tour .app-kicker { align-self: auto; font-size: 13px; padding: 3px 9px; }
+  .apps .app-tour .app-name { margin-top: 0; font-size: 20px; }
+  .apps .app-tour .app-desc { font-size: 13.5px; }
+  .apps .app-tour .app-cta { align-self: auto; margin-top: 0; min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 11px; flex: none; }
   .app-card {
     position: relative;
     overflow: hidden;
@@ -3253,9 +3266,13 @@
   <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
   <section class="apps" id="tourQuickStart" style="scroll-margin-top:96px" aria-label="남해 3개 앱 바로가기">
     <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
-      <span class="app-kicker">🗺️ 남해 관광</span>
-      <span class="app-name">어디갈래?</span>
-      <span class="app-desc">관광 61곳</span>
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
+        <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="app-kicker">🗺️ 남해 관광</span>
+          <span class="app-desc">관광 61곳 · 코스·명소</span>
+        </span>
+        <span class="app-name">어디갈래?</span>
+      </span>
       <span class="app-cta">열기 ›</span>
     </a>
     <a data-hp-clk="clk_eat" class="app-card app-eat" href="./eat/">
