@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>남해 동호인 자유 게시판 — 남해한판</title>
+<meta name="description" content="남해 파크골프, 축구(40·50·60대), 족구, 타악(다물) 동호인 실시간 자유 게시판. 친선경기·회원모집·연습 일정·현장 이야기를 바로 올려 보세요.">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/board.html">
+<meta name="theme-color" content="#0F2B46">
+<style>
+  :root {
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --ink: #0F2B46;
+    --sub: #52677D;
+    --line: #D5E0EA;
+    --navy: #0F2B46;
+    --blue: #0369A1;
+    --green: #0F6B4E;
+    --amber-bg: #FEF3C7;
+    --amber-ink: #78350F;
+    --red: #B91C1C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.5; padding-bottom: 92px;
+  }
+  body.big-text { font-size: 18px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 9px 13px;
+    border-radius: 999px; border: 1.5px solid var(--line); background: #fff;
+    color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F2B46 0%, #1E4976 100%);
+    color: #fff; border-radius: 20px; padding: 18px; margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(15,43,70,.18);
+  }
+  .hero h1 { margin: 0 0 5px; font-size: 24px; font-weight: 900; }
+  .hero p { margin: 0 0 12px; font-size: 14.5px; opacity: .94; }
+  .btn-write {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 12px 16px; border-radius: 12px; border: 0;
+    background: #FDE68A; color: #78350F; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .cats {
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cat {
+    flex: none; padding: 8px 13px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--sub);
+    font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .cat.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .notice {
+    background: var(--amber-bg); border: 1.5px solid #FCD34D; color: var(--amber-ink);
+    border-radius: 12px; padding: 10px 13px; font-size: 13px; margin-bottom: 12px; line-height: 1.5;
+  }
+  .list { display: grid; gap: 10px; }
+  .post {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px 15px; box-shadow: 0 3px 10px rgba(15,43,70,.04);
+  }
+  .post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: #E0F2FE; color: #0369A1; }
+  .meta { font-size: 12.5px; color: var(--sub); }
+  .post-title { margin: 0 0 6px; font-size: 17px; font-weight: 900; color: var(--ink); word-break: break-word; }
+  .post-body { margin: 0 0 10px; font-size: 14.5px; color: #334155; white-space: pre-wrap; word-break: break-word; line-height: 1.65; }
+  .post-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .btn-sm {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #F8FAFC; color: var(--sub); font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-sm.danger { color: var(--red); border-color: #FECACA; background: #FEF2F2; }
+  .empty {
+    background: #fff; border: 1.5px dashed var(--line); border-radius: 16px;
+    padding: 28px 16px; text-align: center; color: var(--sub); font-size: 14.5px; line-height: 1.6;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 100;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 680px; background: #fff; border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto;
+  }
+  .modal h2 { margin: 0 0 10px; font-size: 19px; font-weight: 900; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 13px; font-weight: 900; margin-bottom: 4px; color: var(--ink); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    font-size: 15px; font-family: inherit; color: var(--ink); background: #fff;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 12px; }
+  .btn-cancel {
+    padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff;
+    color: var(--sub); font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+  .btn-submit {
+    padding: 12px; border-radius: 12px; border: 0; background: var(--green);
+    color: #fff; font-size: 15.5px; font-weight: 900; cursor: pointer;
+  }
+  .float-back-menu {
+    position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 80;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 11px 10px 11px 14px; border-radius: 999px 0 0 999px;
+    border: 2px solid #FFFFFF; border-right: 0;
+    background: rgba(15,43,70,.92); color: #FFFFFF; font-size: 14px; font-weight: 900;
+    text-decoration: none; box-shadow: -4px 6px 18px rgba(15,43,70,.26);
+  }
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: rgba(255,255,255,.97); border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .dock a { text-align: center; text-decoration: none; color: #475569; font-size: 11.5px; font-weight: 800; line-height: 1.25; padding: 4px 0; }
+  .dock a b { display: block; font-size: 18px; margin-bottom: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="btn-pill" href="./wedding.html#sec-hobby">← 취미 메뉴로</a>
+    <button type="button" class="btn-pill" id="bigToggle" aria-pressed="false">🔍 크게</button>
+  </div>
+
+  <header class="hero">
+    <h1>💬 남해 동호인 자유 게시판</h1>
+    <p>파크골프 · 축구(40·50·60대) · 족구 · 타악(다물) 회원님들이 경기 일정, 회원 모집, 현장 이야기를 바로 올리는 공간입니다.</p>
+    <button type="button" class="btn-write" id="openWrite">✍️ 새 글 쓰기</button>
+  </header>
+
+  <nav class="cats" id="cats" aria-label="종목별 보기">
+    <button type="button" class="cat active" data-cat="all">전체</button>
+    <button type="button" class="cat" data-cat="parkgolf">⛳ 파크골프</button>
+    <button type="button" class="cat" data-cat="football40">⚽ 축구 40대</button>
+    <button type="button" class="cat" data-cat="football50">⚽ 축구 50대</button>
+    <button type="button" class="cat" data-cat="football60">⚽ 축구 60대</button>
+    <button type="button" class="cat" data-cat="jokgu">🏐 족구</button>
+    <button type="button" class="cat" data-cat="taak">🥁 타악(다물)</button>
+    <button type="button" class="cat" data-cat="etc">기타 취미</button>
+  </nav>
+
+  <div class="notice">
+    ⚠️ <b>이용 안내</b> · 개인 <b>주민번호·계좌번호</b> 등 민감한 정보는 올리지 마세요. 욕설·스팸 글은 신고 3회 누적 시 자동 숨김 처리됩니다. 본인 글은 작성 시 넣은 <b>비밀번호</b>로 언제든 삭제할 수 있습니다.
+  </div>
+
+  <div id="statusBox" class="empty" style="display:none"></div>
+  <div class="list" id="postList"></div>
+</div>
+
+<div class="modal-bg" id="writeModal" role="dialog" aria-modal="true" aria-label="새 글 쓰기">
+  <div class="modal">
+    <h2>✍️ 새 글 쓰기</h2>
+    <div class="field">
+      <label for="fCat">종목</label>
+      <select id="fCat">
+        <option value="parkgolf">⛳ 파크골프</option>
+        <option value="football40">⚽ 축구 40대</option>
+        <option value="football50">⚽ 축구 50대</option>
+        <option value="football60">⚽ 축구 60대</option>
+        <option value="jokgu">🏐 족구</option>
+        <option value="taak">🥁 타악(다물)</option>
+        <option value="etc">기타 취미</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="fAuthor">작성자(닉네임·팀명)</label>
+        <input id="fAuthor" maxlength="20" placeholder="예: 남해FC 50대">
+      </div>
+      <div class="field">
+        <label for="fPw">비밀번호 (삭제용 4자+)</label>
+        <input id="fPw" type="password" maxlength="20" placeholder="4자리 이상">
+      </div>
+    </div>
+    <div class="field">
+      <label for="fTitle">제목</label>
+      <input id="fTitle" maxlength="80" placeholder="예: 토요일 오전 친선경기 팀 구합니다">
+    </div>
+    <div class="field">
+      <label for="fContent">내용</label>
+      <textarea id="fContent" maxlength="2000" placeholder="일시, 장소, 인원, 전달 사항 등을 자유롭게 적어 주세요."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-cancel" id="closeWrite">취소</button>
+      <button type="button" class="btn-submit" id="submitWrite">등록하기</button>
+    </div>
+  </div>
+</div>
+
+<a class="float-back-menu" href="./wedding.html#sec-hobby" aria-label="취미 메뉴로 돌아가기">← 메뉴로</a>
+
+<nav class="dock" aria-label="하단 메뉴">
+  <a href="./"><b>🏠</b>홈</a>
+  <a href="./tour/"><b>🗺️</b>관광</a>
+  <a href="./eat/"><b>🍽️</b>맛집</a>
+  <a href="./stay/"><b>🛏️</b>숙소</a>
+  <a href="./traffic.html"><b>🚌</b>교통</a>
+</nav>
+
+<script>
+(function () {
+  // Google Apps Script 웹 앱 URL을 여기에 연결하면 즉시 실시간 저장·조회가 켜집니다.
+  var API_URL = '';
+
+  var CAT_LABELS = {
+    parkgolf: '⛳ 파크골프',
+    football40: '⚽ 축구 40대',
+    football50: '⚽ 축구 50대',
+    football60: '⚽ 축구 60대',
+    jokgu: '🏐 족구',
+    taak: '🥁 타악(다물)',
+    etc: '기타 취미'
+  };
+
+  var curCat = 'all';
+  var postList = document.getElementById('postList');
+  var statusBox = document.getElementById('statusBox');
+  var writeModal = document.getElementById('writeModal');
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function showStatus(html) {
+    statusBox.innerHTML = html;
+    statusBox.style.display = 'block';
+    postList.innerHTML = '';
+  }
+
+  function hideStatus() {
+    statusBox.style.display = 'none';
+  }
+
+  function renderPosts(posts) {
+    if (!posts || !posts.length) {
+      showStatus('아직 이 종목에 올라온 글이 없습니다.<br>위의 <b>✍️ 새 글 쓰기</b> 버튼으로 첫 글을 올려 보세요!');
+      return;
+    }
+    hideStatus();
+    postList.innerHTML = posts.map(function (p) {
+      var label = CAT_LABELS[p.category] || '기타 취미';
+      return '<article class="post" data-id="' + esc(p.id) + '">'
+        + '<div class="post-head"><span class="tag">' + esc(label) + '</span>'
+        + '<span class="meta">' + esc(p.author) + ' · ' + esc(p.created_at) + '</span></div>'
+        + '<h3 class="post-title">' + esc(p.title) + '</h3>'
+        + '<p class="post-body">' + esc(p.content) + '</p>'
+        + '<div class="post-actions">'
+        + '<button type="button" class="btn-sm" data-act="report" data-id="' + esc(p.id) + '">🚨 신고' + (p.reports ? ' (' + p.reports + ')' : '') + '</button>'
+        + '<button type="button" class="btn-sm danger" data-act="delete" data-id="' + esc(p.id) + '">🗑️ 삭제</button>'
+        + '</div></article>';
+    }).join('');
+  }
+
+  function loadPosts() {
+    if (!API_URL) {
+      showStatus('🔧 <b>실시간 게시판 서버 연결 준비 중입니다.</b><br>구글 시트(Apps Script) 연결이 완료되면 누구나 즉시 글을 올릴 수 있습니다.<br><br><a href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer" style="color:#0F6B4E;font-weight:900">💬 지금 제보방으로 글 올리기 ↗</a>');
+      return;
+    }
+    showStatus('불러오는 중입니다...');
+    fetch(API_URL + '?category=' + encodeURIComponent(curCat))
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || '조회 실패');
+        renderPosts(res.posts);
+      })
+      .catch(function (err) {
+        showStatus('불러오기에 실패했습니다: ' + esc(err.message));
+      });
+  }
+
+  document.getElementById('cats').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    curCat = btn.getAttribute('data-cat');
+    document.querySelectorAll('#cats .cat').forEach(function (el) { el.classList.remove('active'); });
+    btn.classList.add('active');
+    loadPosts();
+  });
+
+  document.getElementById('openWrite').addEventListener('click', function () {
+    if (curCat !== 'all') document.getElementById('fCat').value = curCat;
+    writeModal.classList.add('open');
+  });
+  document.getElementById('closeWrite').addEventListener('click', function () {
+    writeModal.classList.remove('open');
+  });
+
+  document.getElementById('submitWrite').addEventListener('click', function () {
+    if (!API_URL) {
+      alert('아직 서버 URL 연결 전입니다. 제보방을 이용해 주세요.');
+      return;
+    }
+    var payload = {
+      action: 'create',
+      category: document.getElementById('fCat').value,
+      author: document.getElementById('fAuthor').value.trim(),
+      password: document.getElementById('fPw').value.trim(),
+      title: document.getElementById('fTitle').value.trim(),
+      content: document.getElementById('fContent').value.trim()
+    };
+    if (!payload.author || !payload.title || !payload.content || payload.password.length < 4) {
+      alert('작성자, 제목, 내용, 비밀번호(4자 이상)를 모두 입력해 주세요.');
+      return;
+    }
+    var btn = document.getElementById('submitWrite');
+    btn.disabled = true;
+    btn.textContent = '등록 중...';
+    fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || '등록 실패');
+        document.getElementById('fTitle').value = '';
+        document.getElementById('fContent').value = '';
+        document.getElementById('fPw').value = '';
+        writeModal.classList.remove('open');
+        curCat = payload.category;
+        document.querySelectorAll('#cats .cat').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-cat') === curCat);
+        });
+        loadPosts();
+      })
+      .catch(function (err) {
+        alert(err.message);
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = '등록하기';
+      });
+  });
+
+  postList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || !API_URL) return;
+    var act = btn.getAttribute('data-act');
+    var id = btn.getAttribute('data-id');
+    if (act === 'delete') {
+      var pw = prompt('작성 시 입력한 비밀번호를 넣어 주세요.');
+      if (!pw) return;
+      fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete', id: id, password: pw }) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.error || '삭제 실패');
+          loadPosts();
+        })
+        .catch(function (err) { alert(err.message); });
+    } else if (act === 'report') {
+      if (!confirm('이 글을 신고하시겠습니까? (3회 누적 시 자동 숨김)')) return;
+      fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'report', id: id }) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.error || '신고 실패');
+          alert(res.hidden ? '신고 3회 누적으로 자동 숨김 처리됐습니다.' : '신고가 접수됐습니다.');
+          loadPosts();
+        })
+        .catch(function (err) { alert(err.message); });
+    }
+  });
+
+  var bigBtn = document.getElementById('bigToggle');
+  function applyBig(on) {
+    document.body.classList.toggle('big-text', on);
+    bigBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bigBtn.textContent = on ? '🔍 보통' : '🔍 크게';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem('hanpan_board_big') === '1'; } catch (e) {}
+  applyBig(saved);
+  bigBtn.addEventListener('click', function () {
+    var next = !document.body.classList.contains('big-text');
+    try { localStorage.setItem('hanpan_board_big', next ? '1' : '0'); } catch (e) {}
+    applyBig(next);
+  });
+
+  // URL 해시/쿼리(?cat=football40) 자동 선택
+  var qs = new URLSearchParams(location.search);
+  var qCat = qs.get('cat');
+  if (qCat && CAT_LABELS[qCat]) {
+    curCat = qCat;
+    document.querySelectorAll('#cats .cat').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-cat') === curCat);
+    });
+  }
+
+  loadPosts();
+})();
+</script>
+</body>
+</html>
