@@ -779,6 +779,18 @@
   html.nh-large .trip-links .busb-title, html.nh-large .trip-links .trib-title{white-space:normal; overflow:visible; text-overflow:clip}
   html.nh-large .mynote{white-space:normal; overflow:visible; text-overflow:clip}
   html.nh-large .filter-summary{white-space:normal; overflow:visible; text-overflow:clip}
+
+  /* ── 하단 플로팅 뒤로가기/맨 위로 버튼 ── */
+  .float-back-stay{
+    position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:80;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:12px 16px;border-radius:999px;border:2px solid #0F2B46;
+    background:#0F2B46;color:#FFFFFF;font-size:15px;font-weight:900;
+    text-decoration:none;box-shadow:0 8px 22px rgba(15,43,70,.28);
+    cursor:pointer;
+  }
+  .float-back-stay[hidden]{display:none !important}
+  .float-back-stay:active{transform:scale(.97)}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -2928,5 +2940,23 @@
 </script>
 <!-- HP_COUNTER_END -->
 <script src="../assets/zoom-helper.js?v=20261228b"></script>
+<button type="button" class="float-back-stay" id="floatBackStay" hidden aria-label="맨 위 메뉴로 돌아가기">↑ 메뉴로</button>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('floatBackStay');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function toggle() {
+    btn.hidden = (window.scrollY || window.pageYOffset || 0) < 280;
+  }
+  window.addEventListener('scroll', toggle, { passive: true });
+  window.addEventListener('resize', toggle, { passive: true });
+  toggle();
+})();
+</script>
 </body>
 </html>
