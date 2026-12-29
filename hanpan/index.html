@@ -717,7 +717,7 @@
   .bc-dj-val b { font-size: clamp(21px, 6vw, 24px); font-weight: 900; letter-spacing: -.03em; }
   .bc-dj-val small { font-size: 13px; font-weight: 900; }
   .bc-dj-max {
-    align-self: flex-start;
+    align-self: center;
     max-width: 100%;
     padding: 2px 7px 3px 5px;
     border-radius: 10px;
@@ -868,29 +868,21 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
     min-width: 0;
-    padding: 7px 6px 6px 10px;
-    border-radius: 18px;
+    padding: 9px 7px 8px;
+    border-radius: 16px;
     background: linear-gradient(180deg, var(--app-soft) 0%, var(--card) 62%);
-    border: 2.5px solid var(--app-bd);
-    box-shadow: 0 8px 18px var(--app-shadow), 0 2px 5px rgba(0, 34, 44, .07);
+    border: 2px solid var(--app-bd);
+    box-shadow: 0 6px 16px var(--app-shadow), 0 2px 4px rgba(0, 34, 44, .07);
     text-decoration: none;
     color: var(--ink);
     -webkit-tap-highlight-color: transparent;
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  .app-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    background: var(--app-bd);
-    pointer-events: none;
-  }
+  .app-card::before { display: none; }
   .app-card:active { transform: scale(.985); }
   .app-tour  { --app: var(--tour); --app-cta: var(--tour-cta); --app-cta-deep: var(--tour-cta-deep); --app-bd: var(--tour-bd); --app-soft: var(--tour-soft); --app-shadow: var(--tour-shadow); }
   .app-eat   { --app: var(--eat);  --app-cta: var(--eat-cta);  --app-cta-deep: var(--eat-cta-deep);  --app-bd: var(--eat-bd);  --app-soft: var(--eat-soft);  --app-shadow: var(--eat-shadow); }
@@ -932,9 +924,10 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 24px;
+    align-self: stretch;
+    min-height: 26px;
     margin-top: 3px;
-    padding: 2px 4px;
+    padding: 3px 6px;
     border-radius: 8px;
     background: linear-gradient(180deg, var(--app-cta) 0%, var(--app-cta-deep) 100%);
     color: #FFFFFF;
