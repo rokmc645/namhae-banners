@@ -1485,6 +1485,17 @@
   }
   .float-back-menu[hidden]{display:none !important}
   .float-back-menu:active{transform:scale(.97)}
+
+  /* ── 해병대 전우회 이·취임식 카드: 해병대 레드 테두리 + 상단 바 ── */
+  .w-card#event-20270107-rokmc-namhae-handover {
+    border: 2.5px solid #C8102E !important;
+    box-shadow: 0 0 0 1px rgba(200, 16, 46, 0.35), 0 8px 24px rgba(200, 16, 46, 0.24) !important;
+  }
+  .w-card#event-20270107-rokmc-namhae-handover::before {
+    content: "" !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, #8B0A1E, #D91E36, #8B0A1E) !important;
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
