@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T17:16:54+09:00",
+ "updatedAt": "2026-12-29T18:16:47+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -9,8 +9,8 @@
   "ny": 68
  },
  "pubDateShort": "2026-12-29 17:00",
- "pubDateMid": "2026-12-28 18:00",
- "midTermNote": "중기예보(01.02~)는 기상청 경남남서부 권역 값",
+ "pubDateMid": "2026-12-29 18:00",
+ "midTermNote": "중기예보(01.03~)는 기상청 경남남서부 권역 값",
  "short": {
   "url": "https://www.weather.go.kr/w/rss/dfs/hr1-forecast.do?zone=4884025000",
   "tm": "202612291700",
@@ -21,40 +21,40 @@
   "stnId": "159",
   "region": "경남남서부",
   "regionGroup": "부산·울산·경상남도",
-  "pubDate": "2026-12-28 18:00",
+  "pubDate": "2026-12-29 18:00",
   "dates": [
-   "2027-01-02",
    "2027-01-03",
    "2027-01-04",
    "2027-01-05",
    "2027-01-06",
-   "2027-01-07"
+   "2027-01-07",
+   "2027-01-08"
   ]
  },
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2026-12-29 17:11",
-  "temp": 4.9,
-  "feelsLike": 4.9,
-  "windSpeed": 1.3,
-  "windDir": "서",
-  "gust": 1.9,
-  "humidity": 46,
+  "time": "2026-12-29 18:11",
+  "temp": 3.9,
+  "feelsLike": 2.7,
+  "windSpeed": 1.5,
+  "windDir": "서북서",
+  "gust": 1.6,
+  "humidity": 47,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
   "rainDay": null,
   "precip": "X"
  },
  "now": {
-  "obsTime": "2026-12-29 17:11",
+  "obsTime": "2026-12-29 18:11",
   "fcstTime": "2026-12-29T19:00",
-  "temp": 4.9,
-  "feelsLike": 4.9,
-  "windSpeed": 1.3,
-  "windDir": "서",
-  "gust": 1.9,
-  "humidity": 46,
+  "temp": 3.9,
+  "feelsLike": 2.7,
+  "windSpeed": 1.5,
+  "windDir": "서북서",
+  "gust": 1.6,
+  "humidity": 47,
   "sky": 1,
   "skyText": "맑음",
   "pty": 0,
@@ -78,7 +78,7 @@
  },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2026-12-29 17:11",
+  "obsTime": "2026-12-29 18:11",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
@@ -1722,8 +1722,8 @@
    "wf": "맑음",
    "pop": null,
    "popText": "거의없음",
-   "min": -1.0,
-   "max": 6.0,
+   "min": 1.0,
+   "max": 7.0,
    "minNote": null,
    "maxNote": null,
    "index": 6
