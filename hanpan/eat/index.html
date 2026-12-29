@@ -1421,7 +1421,7 @@
     return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
   }
 
-  var state = { tab: 'list', seg: 'all', q: '', cat: '전체', region: '전체', groupOn: false, pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, galleryIdx: 0, lightboxIdx: 0, gallerySwipedAt: 0 };
+  var state = { tab: 'list', seg: 'all', q: '', cat: '전체', region: '전체', groupOn: false, openNowOn: false, pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, galleryIdx: 0, lightboxIdx: 0, gallerySwipedAt: 0 };
 
   /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
   var LIST_STATE_KEY = 'nh_list_state_eat_v1';
@@ -1511,8 +1511,43 @@
       .map(function (x) { return x.r; });
   }
 
+  /* ── 실시간(KST) 지금 영업 중 판정 (2026-12-29 #6 반영) ── */
+  function isOpenNowKST(r) {
+    var h = String((r && r.hours) || '');
+    var cl = String((r && r.closed) || '');
+    if (!h) return false;
+    var now = new Date(Date.now() + 9 * 3600 * 1000);
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var today = days[now.getUTCDay()];
+    var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+    if (cl.indexOf(today + '요일') !== -1 || cl.indexOf('매주 ' + today) !== -1) return false;
+    if (h.indexOf(today + '요일 휴무') !== -1 || h.indexOf(today + ' 휴무') !== -1 || h.indexOf(today + '요일 정기휴무') !== -1) return false;
+    var mainPart = h.split('(')[0];
+    var m = mainPart.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (!m) m = h.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (!m) return false;
+    var start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    var end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (end <= start) end += 1440;
+    var cur = mins < start && end > 1440 ? mins + 1440 : mins;
+    if (cur < start || cur >= end) return false;
+    var bm = h.match(/브레이크(?:타임)?\s*(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (bm) {
+      var bs = parseInt(bm[1], 10) * 60 + parseInt(bm[2], 10);
+      var be = parseInt(bm[3], 10) * 60 + parseInt(bm[4], 10);
+      if (mins >= bs && mins < be) return false;
+    }
+    return true;
+  }
+  function openNowCount() {
+    var n = 0;
+    RESTAURANTS.forEach(function (r) { if (!r.groupOnly && isOpenNowKST(r)) n++; });
+    return n;
+  }
+
   /* ── 필터 ── */
   function match(r) {
+    if (state.openNowOn && !isOpenNowKST(r)) return false;
     if (state.groupOn) {
       if (!r.group) return false;
     } else {
@@ -1532,9 +1567,10 @@
     }
     return true;
   }
-  function hasFilter() { return state.groupOn || state.cat !== '전체' || state.region !== '전체' || state.q.trim() !== ''; }
+  function hasFilter() { return state.openNowOn || state.groupOn || state.cat !== '전체' || state.region !== '전체' || state.q.trim() !== ''; }
   function summaryText() {
     var parts = [];
+    if (state.openNowOn) parts.push('🟢 지금 영업 중');
     if (state.groupOn) {
       parts.push('🚌 단체가능');
     } else {
@@ -1547,7 +1583,7 @@
     return parts.join(' · ');
   }
   function resetFilters() {
-    state.q = ''; state.cat = '전체'; state.region = '전체'; state.groupOn = false;
+    state.q = ''; state.cat = '전체'; state.region = '전체'; state.groupOn = false; state.openNowOn = false;
     byId('searchInput').value = '';
     render();
   }
@@ -1564,6 +1600,9 @@
       return RESTAURANTS.some(function (r) { return r.category === '카페' && r.region === c; });
     });
   }
+  function openNowChipHTML() {
+    return '<button type="button" class="chip group-chip" id="openNowChip" aria-pressed="' + (state.openNowOn ? 'true' : 'false') + '" title="한국시간(KST) 기준 현재 영업·휴무·브레이크타임 추정 (방문 전 전화 확인 권장)" style="' + (state.openNowOn ? 'background:#16A34A;border-color:#15803D;color:#fff;' : '') + '">🟢 지금 영업 중 <b class="seg-n" id="openNowN">' + openNowCount() + '</b></button>';
+  }
   function groupChipHTML() {
     return '<button type="button" class="chip group-chip" id="groupChip" aria-pressed="false" title="30~100명 단체 · 관광버스 · 전지훈련 · 체육행사 · 8인 초과 전화 확인 필요 곳 포함">🚌 단체가능 <b class="seg-n" id="groupN">' + groupCount() + '</b></button>';
   }
@@ -1572,8 +1611,9 @@
     var catItems = cats.map(function (c) {
       return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(CAT_LABEL[c] || c) + '</button>';
     });
+    catItems.unshift(openNowChipHTML());
     var cafeAt = cats.indexOf('카페');
-    if (cafeAt === -1) catItems.push(groupChipHTML()); else catItems.splice(cafeAt, 0, groupChipHTML());
+    if (cafeAt === -1) catItems.push(groupChipHTML()); else catItems.splice(cafeAt + 1, 0, groupChipHTML());
     byId('catChips').innerHTML = catItems.join('');
     byId('regionChips').innerHTML = chipRegions().map(function (c) {
       return '<button type="button" class="chip" data-region="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
@@ -3128,6 +3168,13 @@
     if (e.target === byId('travelOverlay')) { closeTravel(); return; }
     if ((t = e.target.closest('#sheetClose, .sheet-x'))) { closeSheet(); return; }
     if ((t = e.target.closest('.tab-btn'))) { switchTab(t.getAttribute('data-tab')); return; }
+    if ((t = e.target.closest('#openNowChip'))) {
+      state.openNowOn = !state.openNowOn;
+      buildChips();
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
     if ((t = e.target.closest('#groupChip'))) {
       toggleGroup();
       return;

@@ -2665,8 +2665,8 @@
     mBlock.appendChild(stores);
     body.appendChild(mBlock);
   }
-  fetch('./data/bomulcho_price.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  fetch('./data/bomulcho_price.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('시세 조회 지연'); return r.json(); })
     .then(function (d) { render(d); if (loading) loading.hidden = true; })
     .catch(function () {
       if (loading) {
