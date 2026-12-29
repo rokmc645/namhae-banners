@@ -336,6 +336,24 @@
     touch-action: manipulation;
   }
   .chips.kind-chips .chip { width: 100%; min-width: 0; padding: 0 6px; }
+  .w-card#event-20270107-rokmc-namhae-handover {
+    position: relative;
+    overflow: hidden;
+  }
+  .w-card#event-20270107-rokmc-namhae-handover > * {
+    position: relative;
+    z-index: 1;
+  }
+  .w-card#event-20270107-rokmc-namhae-handover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("assets/rokmc-anchor-wm.webp") center center / min(240px, 68%) auto no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   /* 종류 필터 6개: 깔끔한 3×2 그리드 (전체 | 향우회 소식 / 특별행사 | 결혼·피로연 / 연합회·체육행사 | 조사(부고)) */
   .chip.active { background: var(--pill-on-bg); border-color: var(--pill-on-bg); color: var(--pill-on-ink); }
   .chip:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
