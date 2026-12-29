@@ -1088,6 +1088,18 @@
   html.nh-large .banner-strip .festb-date{white-space:normal; overflow:visible; text-overflow:clip; line-height:1.2}
   html.nh-large .banner-strip .festb-title{-webkit-line-clamp:unset; display:block; overflow:visible}
   html.nh-large .photo-tip .pt-text{white-space:normal; overflow:visible; text-overflow:clip}
+
+  /* ── 하단 플로팅 뒤로가기/맨 위로 버튼 ── */
+  .float-back-tour{
+    position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:80;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:12px 16px;border-radius:999px;border:2px solid #0F2B46;
+    background:#0F2B46;color:#FFFFFF;font-size:15px;font-weight:900;
+    text-decoration:none;box-shadow:0 8px 22px rgba(15,43,70,.28);
+    cursor:pointer;
+  }
+  .float-back-tour[hidden]{display:none !important}
+  .float-back-tour:active{transform:scale(.97)}
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -4140,6 +4152,23 @@
   function onScroll() { bar.classList.toggle('stuck', (window.scrollY || window.pageYOffset || 0) > 2); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+})();
+</script>
+<button type="button" class="float-back-tour" id="floatBackTour" hidden aria-label="맨 위 메뉴로 돌아가기">↑ 메뉴로</button>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('floatBackTour');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function toggle() {
+    btn.hidden = (window.scrollY || window.pageYOffset || 0) < 280;
+  }
+  window.addEventListener('scroll', toggle, { passive: true });
+  window.addEventListener('resize', toggle, { passive: true });
+  toggle();
 })();
 </script>
 </body>
