@@ -3055,8 +3055,8 @@
 </head>
 <body>
 <main class="wrap">
-  <!-- 📲 바탕화면 바로가기 추가 — 2026-12-29 회장님 지시: 메인 맨 앞쪽 상단 배치 -->
-  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal" style="margin:0 0 12px">
+  <!-- 📲 바탕화면 바로가기 추가 — 2026-12-29 회장님 지시: 메인 상단 고정·스크롤 시에도 상시 노출 -->
+  <button type="button" class="install-cta" id="installCta" aria-haspopup="dialog" aria-controls="installModal" style="position:sticky;top:max(8px,env(safe-area-inset-top));z-index:60;margin:0 0 12px">
     <span class="install-cta-main">📲 바탕화면 바로가기 추가</span>
     <span class="install-cta-sub">홈 화면에 아이콘 만들고 앱처럼 바로 열기 · 3단계면 끝</span>
   </button>
@@ -3581,6 +3581,8 @@
       <button type="button" class="sheet-x" data-sheet-close aria-label="생활·응급 전화 닫기">✕</button>
     </div>
     <p class="sheet-note phone-call-note"><span class="pcn-ico" aria-hidden="true">📞</span>&nbsp;번호를 누르면 <b>바로 전화</b>가 연결됩니다.</p>
+    <input type="search" id="phoneSearch" placeholder="🔍 기관명·읍면·번호 검색 (예: 보건소, 남해읍)" aria-label="생활·응급 전화 검색" style="width:100%;min-height:46px;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid #CBD5E1;font-size:15px;font-weight:700;background:#fff;color:#0F172A;box-sizing:border-box;">
+    <script>(function(){var i=document.getElementById('phoneSearch');if(!i)return;i.addEventListener('input',function(){var q=(i.value||'').trim().toLowerCase();var m=document.getElementById('phoneModal');if(!m)return;m.querySelectorAll('.phone-row,.tel-row,a[href^="tel:"]').forEach(function(el){var row=el.closest('.phone-row,.tel-row,li')||el;var hit=!q||row.textContent.toLowerCase().indexOf(q)!==-1;row.style.display=hit?'':'none';});m.querySelectorAll('.sheet-group').forEach(function(g){var vis=false;g.querySelectorAll('a[href^="tel:"]').forEach(function(a){var r=a.closest('.phone-row,.tel-row,li')||a;if(r.style.display!=='none')vis=true;});g.style.display=(!q||vis)?'':'none';});});})();</script>
     <div class="sheet-group">
       <p class="sheet-group-title">긴급·응급 번호</p>
       <div class="urgent-grid">
