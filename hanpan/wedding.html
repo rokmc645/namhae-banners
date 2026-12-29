@@ -2542,7 +2542,6 @@
     wsBlock.appendChild(el('p', 'price-var-note', "※ 전국 공영도매시장 중 산지가 '남해군'이고 품종이 '보물초'로 등록된 물량만 집계했습니다. (타 지역·일반 시금치·전국 평균 제외)"));
     if (ws.note) wsBlock.appendChild(el('p', 'price-src', ws.note));
     if (d.sources && d.sources.wholesale) wsBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.wholesale));
-    body.appendChild(wsBlock);
 
     /* 가락시장 보물초 등급별 — 8kg 상자 */
     var g = d.garak_bomulcho || {};
@@ -2624,6 +2623,8 @@
       if (d.sources && d.sources.daejeon) djBlock.appendChild(el('p', 'price-src', '출처: ' + d.sources.daejeon));
       body.appendChild(djBlock);
     }
+
+    body.appendChild(wsBlock);
 
     /* 대형마트 판매가 — 확인된 가격만, 확인 불가는 미확인/해당 없음 표시 */
     var m = d.marts || {};
