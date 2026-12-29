@@ -1476,12 +1476,13 @@
   }
   .sec-back:active{background:#EEF4FA}
   .float-back-menu{
-    position:fixed;right:10px;top:54%;bottom:auto;transform:translateY(-50%);z-index:80;
-    display:inline-flex;align-items:center;gap:6px;
-    padding:12px 16px;border-radius:999px;border:2px solid #0F2B46;
-    background:#0F2B46;color:#FFFFFF;font-size:15px;font-weight:900;
-    text-decoration:none;box-shadow:0 8px 22px rgba(15,43,70,.28);
-    cursor:pointer;
+    position:fixed;right:0;top:50%;bottom:auto;transform:translateY(-50%);z-index:80;
+    display:inline-flex;align-items:center;gap:4px;
+    padding:11px 10px 11px 14px;border-radius:999px 0 0 999px;
+    border:2px solid #FFFFFF;border-right:0;
+    background:rgba(15,43,70,.92);color:#FFFFFF;font-size:14px;font-weight:900;
+    text-decoration:none;box-shadow:-4px 6px 18px rgba(15,43,70,.26);
+    backdrop-filter:blur(6px);cursor:pointer;
   }
   .float-back-menu[hidden]{display:none !important}
   .float-back-menu:active{transform:translateY(-50%) scale(.96)}
