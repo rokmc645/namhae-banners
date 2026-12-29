@@ -1511,7 +1511,22 @@
       .map(function (x) { return x.r; });
   }
 
-  /* ── 실시간(KST) 지금 영업 중 판정 (2026-12-29 #6 반영) ── */
+  /* ── 실시간(KST) 지금 영업 중 판정 (2026-12-29 v64: 요일 범위 '월~목'·영업 요일 '금·토·일' 정확 파싱) ── */
+  function expandDaySpec(str) {
+    var order = ['월', '화', '수', '목', '금', '토', '일'];
+    var out = {};
+    var m;
+    var reRange = /([월화수목금토일])\s*~\s*([월화수목금토일])/g;
+    while ((m = reRange.exec(str))) {
+      var s = order.indexOf(m[1]), e = order.indexOf(m[2]);
+      if (s === -1 || e === -1) continue;
+      if (s <= e) { for (var i = s; i <= e; i++) out[order[i]] = true; }
+      else { for (var j = s; j < 7; j++) out[order[j]] = true; for (var k = 0; k <= e; k++) out[order[k]] = true; }
+    }
+    var reOne = /[월화수목금토일]/g;
+    while ((m = reOne.exec(str))) out[m[0]] = true;
+    return out;
+  }
   function isOpenNowKST(r) {
     var h = String((r && r.hours) || '');
     var cl = String((r && r.closed) || '');
@@ -1520,9 +1535,20 @@
     var days = ['일', '월', '화', '수', '목', '금', '토'];
     var today = days[now.getUTCDay()];
     var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
-    if (cl.indexOf(today + '요일') !== -1 || cl.indexOf('매주 ' + today) !== -1) return false;
+    /* 1) 정기휴무 요일 범위(예: '매주 월~목요일 휴무', '매주 화·수 휴무', '화요일 정기휴무') 체크 */
+    var closedLead = cl.split('(')[0];
+    if (closedLead && closedLead.indexOf('연중무휴') === -1 && closedLead.indexOf('휴무') !== -1) {
+      var cd = expandDaySpec(closedLead);
+      if (cd[today]) return false;
+    }
     if (h.indexOf(today + '요일 휴무') !== -1 || h.indexOf(today + ' 휴무') !== -1 || h.indexOf(today + '요일 정기휴무') !== -1) return false;
     var mainPart = h.split('(')[0];
+    /* 2) 영업 요일이 명시된 경우(예: '금·토·일 10:00~19:00', '월~토 11:00~19:00') 오늘이 포함되는지 체크 */
+    var dayPrefix = mainPart.split(/\d/)[0];
+    if (mainPart.indexOf('매일') === -1 && /[월화수목금토일]/.test(dayPrefix)) {
+      var od = expandDaySpec(dayPrefix);
+      if (!od[today]) return false;
+    }
     var m = mainPart.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
     if (!m) m = h.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
     if (!m) return false;
@@ -1585,6 +1611,7 @@
   function resetFilters() {
     state.q = ''; state.cat = '전체'; state.region = '전체'; state.groupOn = false; state.openNowOn = false;
     byId('searchInput').value = '';
+    buildChips();
     render();
   }
 
