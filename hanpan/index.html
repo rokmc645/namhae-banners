@@ -1399,6 +1399,30 @@
     word-break: keep-all;
   }
   .wx-tide-title b { font-weight: 900; color: var(--accent); }
+  .wx-tide-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--wx-chip-bg);
+    border: 1px solid var(--wx-chip-bd);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .wx-tide-tab {
+    border: 0;
+    background: transparent;
+    color: var(--wx-sub);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .wx-tide-tab[aria-pressed="true"] {
+    background: #0F2B46;
+    color: #FFFFFF;
+  }
   .wx-tide-lunar {
     flex: none;
     font-size: 13px;
@@ -3294,9 +3318,13 @@
     </button>
     <div class="wx-hourly" id="wxHourly" hidden></div>
     <p class="wx-foot" id="wxFoot">해안·산지에 따라 체감·바람 차이 <span class="wx-nw" id="wxFootSrc">· 출처: 기상청 기준</span></p>
-    <div class="wx-tide" id="wxTide" aria-label="여수 물때 · 오늘 만조·간조">
+    <div class="wx-tide" id="wxTide" aria-label="여수·삼천포 물때 · 오늘 만조·간조">
       <div class="wx-tide-head">
-        <h3 class="wx-tide-title">🌊 여수 물때<span id="wxTideName"></span></h3>
+        <h3 class="wx-tide-title">🌊 <span id="wxTideStationLabel">여수</span> 물때<span id="wxTideName"></span></h3>
+        <div class="wx-tide-tabs" role="group" aria-label="물때 기준 지점">
+          <button type="button" class="wx-tide-tab" data-station="yeosu" aria-pressed="true">여수</button>
+          <button type="button" class="wx-tide-tab" data-station="samcheonpo" aria-pressed="false">삼천포</button>
+        </div>
         <span class="wx-tide-lunar" id="wxTideLunar" hidden></span>
       </div>
       <div class="wx-tide-rows" id="wxTideRows">
@@ -3313,8 +3341,8 @@
       </div>
       <p class="wx-tide-msg" id="wxTideMsg" hidden></p>
       <p class="wx-tide-foot">
-        <span class="wx-tide-source">여수 기준 · 국립해양조사원 조석예보</span>
-        <a class="wx-tide-link" href="https://sea.kimgoon.kr/station/yeosu" target="_blank" rel="noopener noreferrer">여수 물때표 ↗</a>
+        <span class="wx-tide-source" id="wxTideSource">여수 기준 · 국립해양조사원 조석예보</span>
+        <a class="wx-tide-link" id="wxTideLink" href="https://sea.kimgoon.kr/station/yeosu" target="_blank" rel="noopener noreferrer">여수 물때표 ↗</a>
       </p>
     </div>
   </section>
@@ -4703,13 +4731,31 @@
     '2027-01-10': { lunar: '12.03', mul: '10물', name: '목사리 · 대조기', hi: [['10:49', 310], ['22:45', 264]], lo: [['04:11', 32], ['16:52', 63]] }
   };
   var TIDE_FIRST = '2026-12-28', TIDE_LAST = '2027-01-10';
+  var TIDE_SAMCHEONPO = {
+    '2026-12-29': { lunar: '11.21', mul: '13물', name: '한꺽기', hi: [['00:29', 237], ['12:56', 272]], lo: [['06:25', 27], ['19:01', 50]] },
+    '2026-12-30': { lunar: '11.22', mul: '14물', name: '두꺽기', hi: [['01:22', 221], ['13:38', 240]], lo: [['07:12', 55], ['19:50', 64]] },
+    '2026-12-31': { lunar: '11.23', mul: '조금', name: '선조금 · 소조기', hi: [['02:22', 206], ['14:25', 211]], lo: [['08:07', 82], ['20:47', 75]] },
+    '2027-01-01': { lunar: '11.24', mul: '1물', name: '앉은조금 · 소조기', hi: [['03:36', 198], ['15:26', 189]], lo: [['09:19', 104], ['21:56', 81]] },
+    '2027-01-02': { lunar: '11.25', mul: '2물', name: '한조금 · 소조기', hi: [['05:01', 201], ['16:45', 178]], lo: [['10:53', 112], ['23:08', 79]] },
+    '2027-01-03': { lunar: '11.26', mul: '3물', name: '한매 · 소조기', hi: [['06:17', 213], ['17:59', 180]], lo: [['12:18', 106]] },
+    '2027-01-04': { lunar: '11.27', mul: '4물', name: '두매', hi: [['07:14', 231], ['18:56', 190]], lo: [['00:12', 71], ['13:17', 93]] }
+  };
+  var TIDE_SC_FIRST = '2026-12-29', TIDE_SC_LAST = '2027-01-04';
+  var STATIONS = {
+    yeosu: { label: '여수', data: TIDE, first: TIDE_FIRST, last: TIDE_LAST, url: 'https://sea.kimgoon.kr/station/yeosu' },
+    samcheonpo: { label: '삼천포', data: TIDE_SAMCHEONPO, first: TIDE_SC_FIRST, last: TIDE_SC_LAST, url: 'https://sea.kimgoon.kr/station/samcheonpo' }
+  };
 
   var tideEl = document.getElementById('wxTide');
   if (!tideEl) return;
   var nameEl = document.getElementById('wxTideName'), lunarEl = document.getElementById('wxTideLunar'),
       rowsEl = document.getElementById('wxTideRows'), msgEl = document.getElementById('wxTideMsg'),
       hi1 = document.getElementById('wxTideHi1'), hi2 = document.getElementById('wxTideHi2'),
-      lo1 = document.getElementById('wxTideLo1'), lo2 = document.getElementById('wxTideLo2');
+      lo1 = document.getElementById('wxTideLo1'), lo2 = document.getElementById('wxTideLo2'),
+      stLabelEl = document.getElementById('wxTideStationLabel'),
+      srcEl = document.getElementById('wxTideSource'),
+      linkEl = document.getElementById('wxTideLink');
+  var tabBtns = tideEl.querySelectorAll('.wx-tide-tab');
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function kstKey() {
@@ -4721,13 +4767,22 @@
     /* "09:21" + 351 → 09:21 (351cm) — 음수 조위(예: -6cm)는 그대로 표시 */
     return '<b>' + t[0] + '</b> <small>(' + t[1] + 'cm)</small>';
   }
-  function show(key) {
-    var d = TIDE[key];
+  function renderStation(stKey) {
+    var st = STATIONS[stKey] || STATIONS.yeosu;
+    var activeKey = STATIONS[stKey] ? stKey : 'yeosu';
+    if (stLabelEl) stLabelEl.textContent = st.label;
+    if (srcEl) srcEl.textContent = st.label + ' 기준 · 국립해양조사원 조석예보';
+    if (linkEl) { linkEl.href = st.url; linkEl.textContent = st.label + ' 물때표 ↗'; }
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].setAttribute('aria-pressed', tabBtns[i].getAttribute('data-station') === activeKey ? 'true' : 'false');
+    }
+    var today = kstKey();
+    var d = (today >= st.first && today <= st.last) ? st.data[today] : null;
     if (!d) {
       nameEl.textContent = '';
       lunarEl.hidden = true;
       rowsEl.hidden = true;
-      msgEl.textContent = '오늘 물때 정보는 준비 중이에요. 아래 여수 물때표에서 확인해 주세요.';
+      msgEl.textContent = '오늘 ' + st.label + ' 물때 정보는 준비 중이에요. 아래 ' + st.label + ' 물때표에서 확인해 주세요.';
       msgEl.hidden = false;
       return;
     }
@@ -4743,9 +4798,16 @@
     lo2.innerHTML = d.lo[1] ? cell(d.lo[1]) : '';
   }
 
-  var today = kstKey();
-  /* 내장 범위 안이면 오늘, 범위 밖이면 안내만 — 다른 날짜 데이터를 대신 보여 주지 않음 */
-  show(today >= TIDE_FIRST && today <= TIDE_LAST ? today : '');
+  for (var j = 0; j < tabBtns.length; j++) {
+    tabBtns[j].addEventListener('click', function () {
+      var k = this.getAttribute('data-station');
+      try { localStorage.setItem('hanpan_tide_station', k); } catch (e) {}
+      renderStation(k);
+    });
+  }
+  var saved = 'yeosu';
+  try { saved = localStorage.getItem('hanpan_tide_station') || 'yeosu'; } catch (e) {}
+  renderStation(saved);
 })();
 </script>
 <script>
