@@ -11,7 +11,7 @@
 h1{font-size:28px;margin:0 0 8px}.sub{color:#4c665c;line-height:1.6;margin:0 0 18px}
 h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-.pt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dcebe3;border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;font-family:inherit;color:inherit;cursor:pointer}
+.pt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #0b6e4f;box-shadow:0 2px 8px rgba(11,110,79,.15);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;font-family:inherit;color:inherit;cursor:pointer}
 .pt:active{background:#eaf5ef}.pt small{display:block;color:#6b857a;font-weight:500;margin-top:2px}
 .note{background:#eaf5ef;border-radius:14px;padding:14px 16px;line-height:1.65;color:#33544a;font-size:14px;margin-top:26px}
 #viewer{position:fixed;inset:0;background:rgba(10,25,20,.92);display:none;flex-direction:column;z-index:99}
@@ -50,7 +50,7 @@ document.getElementById('vclose').onclick=closeCam;
 G.forEach(function(g){
  var h=document.createElement('h2');h.innerHTML=g[0]+' <span class="cnt">'+g[2].length+'곳</span>';box.appendChild(h);
  var d=document.createElement('div');d.className='grid';
- g[2].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='pt';b.innerHTML=n+'<small>['+g[0]+'] 남해군 · 눌러서 영상 보기</small>';b.onclick=(function(name,route,id){return function(){openCam(name,route,id);};})(n,g[0],g[1]+i);d.appendChild(b);});
+ g[2].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='pt';b.innerHTML=n+'<small>['+g[0]+'] 남해군 · ▶ 눌러서 바로 영상 보기</small>';b.onclick=(function(name,route,id){return function(){openCam(name,route,id);};})(n,g[0],g[1]+i);d.appendChild(b);});
  box.appendChild(d);
 });
 </script>
