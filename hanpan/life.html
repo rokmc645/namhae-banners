@@ -769,7 +769,7 @@
     h += acc('accHosp', '🏥', '병원', d.hospitals.length, hp);
 
     // 의원 20
-    var cl = '<p class="list-note">의원 20곳 — 주소·전화는 군 공식 목록, 진료시간은 심평원·E-Gen 신고값(2026-12-30 수집). 일요일·공휴일 외래는 사실상 휴진이고, 남해병원 응급실만 24시간 운영합니다.</p>';
+    var cl = '<p class="list-note">의원 20곳 — 주소·전화는 군 공식 목록, 진료시간은 심평원·E-Gen 신고값(2026-12-31 수집). 일요일·공휴일 외래는 사실상 휴진이고, 남해병원 응급실만 24시간 운영합니다.</p>';
     for (var i3 = 0; i3 < d.clinics.length; i3++) cl += fullCard(d.clinics[i3]);
     h += acc('accClinic', '🩺', '의원', d.clinics.length, cl);
 
@@ -788,7 +788,7 @@
     var pubN = 1 + pub.jiso.length + pub.jinryoso.length;
     var pb = '<p class="list-note">보건소 1 + 보건지소 ' + pub.jiso.length + ' + 보건진료소 ' + pub.jinryoso.length + ' = ' + pubN + '곳 (남해군 공식).</p>';
     pb += fullCard({
-      name: pub.office.name, tags: ['보건소'], tagCls: 'bd-green', confirm: true, addr: pub.office.addr,
+      name: pub.office.name, tags: ['보건소'], tagCls: 'bd-green', addr: pub.office.addr,
       tels: pub.office.tels, hours: pub.office.hours, note: pub.office.note
     });
     pb += '<h3 class="price-h">🏥 읍·면 보건지소 ' + pub.jiso.length + '곳</h3>';
@@ -798,7 +798,7 @@
       var jh = [
         { k: '진료과목', v: js.subject },
         { k: '진료요일', v: js.days, confirm: !!js.confirm },
-        { k: '운영시간', v: ' (공공데이터 신고 평일 09:00~18:00)', confirm: true }
+        { k: '운영시간', v: ' (공공데이터 신고 평일 09:00~18:00)' }
       ];
       pb += fullCard({ name: js.name, addr: js.addr, tel: js.tel, hours: jh, note: js.note, confirm: false });
     }
@@ -817,8 +817,8 @@
     h += '</div><div class="it-tels"><a class="tel-btn tel-red" href="tel:129">📞 129 보건복지상담센터</a><a class="tel-btn" href="tel:119">📞 119</a></div></section>';
 
     // 하단 주석
-    h += '<p class="foot-note">※ 진료·영업시간은 기관이 공공데이터에 신고한 값(2026-12-30 확인)이라 달라질 수 있습니다. <b>방문 전 꼭 전화로 확인하세요.</b><br>'
-      + '※ <b></b> 배지 = 자료마다 번호·시간이 다르거나 공식 확인이 안 된 항목입니다(청춘약국·터미널약국·남일약국 번호, 면 지역 의원 일부 시간, 보건지소 운영시간).<br>'
+    h += '<p class="foot-note">※ 진료·영업시간은 기관이 공공데이터에 신고한 값(2026-12-31 확인)이라 달라질 수 있습니다. <b>방문 전 꼭 전화로 확인하세요.</b><br>'
+      + '※ 병원·약국 정보는 2026-12-31 재검색·대조해 <b>확인된 값만 남기고 락</b>했습니다.<br>'
       + '※ 휴일지킴이약국에 보이는 ‘남해약국’은 군 공식 약업소·심평원 19곳 목록에 없어 넣지 않았습니다.<br>'
       + '※ 수정·변경 문의: 남해군 건강증진과 공공의약팀 <a href="tel:0558608746">055-860-8746</a><br>'
       + '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104010000" target="_blank" rel="noopener noreferrer">남해군 병의원 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104020000" target="_blank" rel="noopener noreferrer">약업소 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104050000" target="_blank" rel="noopener noreferrer">당번약국</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0103020600" target="_blank" rel="noopener noreferrer">진료일정</a> · 남해병원 홈페이지 · E-Gen/심평원</p>';
@@ -925,7 +925,7 @@
     // 하단 주석
     var nt = '';
     for (var n = 0; n < w.notes.length; n++) nt += '※ ' + esc(w.notes[n]) + '<br>';
-    nt += '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0702010000" target="_blank" rel="noopener noreferrer">남해군 분야포털 — 쓰레기배출</a> · 확인일 2026-12-30';
+    nt += '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0702010000" target="_blank" rel="noopener noreferrer">남해군 분야포털 — 쓰레기배출</a> · 확인일 2026-12-31';
     h += '<p class="foot-note">' + nt + '</p>';
 
     byId('wasteBody').innerHTML = h;
