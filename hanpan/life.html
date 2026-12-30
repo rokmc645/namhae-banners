@@ -1140,5 +1140,99 @@
   else init();
 })();
 </script>
-</body>
-</html>
+<!-- waste-type-picker -->
+<style>
+.wtp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wtp-title{font-size:17px;margin:0 0 6px}.wtp-hint{margin:0 0 12px;opacity:.75;font-size:14px}
+.wtp-result{margin-top:14px;padding:14px;border-radius:12px;background:rgba(11,90,138,.08);font-size:16px;line-height:1.6}
+.wtp-days{font-size:20px;color:#0b5a8a}
+</style>
+<script>
+(function(){
+'use strict';
+var zones=null,selKey=null,selLabel='';
+var DAY=[['mon','월요일'],['tue','화요일'],['wed','수요일'],['thu','목요일'],['fri','금요일'],['sat','토요일'],['sun','일요일']];
+function typeList(){
+var seen={},out=[];
+function add(key,label){if(!seen[key]){seen[key]=1;out.push({key:key,label:label});}}
+zones.forEach(function(z){DAY.forEach(function(d){var it=(z.days||{})[d[0]]||{};
+if(it.burn)add('burn','가연성 종량제봉투');
+if(it.non)add('non','불연성마대');
+(it.rec||[]).forEach(function(r){add('rec:'+r,r==='general'?'재활용품 (일반)':'재활용 '+r);});
+if(it.food)add('food','음식물류');
+});});
+var order={'burn':1,'non':2,'rec:general':3,'rec:종이류':4,'rec:스티로폼':5,'food':9};
+out.sort(function(a,b){return (order[a.key]||6)-(order[b.key]||6);});
+return out;
+}
+function curZone(){
+var a=document.querySelector('#zoneChips .zchip[aria-pressed="true"]');
+var id=a?a.getAttribute('data-zone'):null;
+for(var i=0;i<zones.length;i++){if(zones[i].id===id)return zones[i];}
+return zones[0];
+}
+function hasType(it,key){
+if(key==='burn')return !!it.burn;
+if(key==='non')return !!it.non;
+if(key==='food')return !!it.food;
+return (it.rec||[]).indexOf(key.slice(4))>=0;
+}
+function show(){
+var box=document.getElementById('wasteTypeResult');
+if(!box||!zones||!zones.length)return;
+var z=curZone();
+var zname=z.label||z.name||z.id;
+if(!selKey){box.textContent=zname+' · 배출 종류를 누르면 요일이 나옵니다.';return;}
+var days=[];
+DAY.forEach(function(d){var it=(z.days||{})[d[0]]||{};if(hasType(it,selKey))days.push(d[1]);});
+box.innerHTML='';
+var head=document.createElement('div');
+head.textContent=zname+' · '+selLabel+' 배출 요일';
+var big=document.createElement('strong');
+big.className='wtp-days';
+big.textContent=days.length?days.join(' · '):'배출 요일 없음';
+box.appendChild(head);box.appendChild(big);
+if(z.time){var t=document.createElement('div');t.textContent='배출시간: '+z.time;box.appendChild(t);}
+}
+function build(){
+if(!zones||document.getElementById('wasteTypeCard'))return;
+var chips=document.getElementById('zoneChips');
+if(!chips)return;
+var card=document.createElement('section');
+card.className='card';card.id='wasteTypeCard';
+var title=document.createElement('h3');title.className='wtp-title';
+title.textContent='② 배출 종류를 눌러 요일 확인';
+var hint=document.createElement('p');hint.className='wtp-hint';
+hint.textContent='위에서 읍·면을 고른 뒤, 배출 종류를 누르면 그 읍·면의 배출 요일이 바로 나옵니다.';
+var row=document.createElement('div');row.className='wtp-chips';
+typeList().forEach(function(t){
+var b=document.createElement('button');
+b.type='button';b.className='zchip';b.textContent=t.label;
+b.setAttribute('aria-pressed','false');
+b.addEventListener('click',function(){
+selKey=t.key;selLabel=t.label;
+row.querySelectorAll('.zchip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+show();
+});
+row.appendChild(b);
+});
+var result=document.createElement('div');
+result.className='wtp-result';result.id='wasteTypeResult';
+result.setAttribute('aria-live','polite');
+card.appendChild(title);card.appendChild(hint);card.appendChild(row);card.appendChild(result);
+var zoneCard=chips.closest?chips.closest('.card'):chips.parentNode;
+zoneCard.parentNode.insertBefore(card,zoneCard.nextSibling);
+show();
+}
+document.addEventListener('click',function(e){
+if(e.target.closest&&e.target.closest('#zoneChips .zchip')){setTimeout(show,0);}
+});
+fetch('./data/life_data.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+zones=(d.waste&&d.waste.zones)||[];
+build();
+new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
+}).catch(function(){});
+})();
+</script>
+</body></html>
