@@ -822,6 +822,54 @@
     .qt .qt-sub { color: #FDE68A; }
   }
 
+  /* ── 🌾 어르신 친화 큰 1줄 메뉴 (2026-12-30 v139) — 헤더 바로 아래 · 56px↑ · 18px/800 · 대비 12:1↑ ── */
+  .senior-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .sm-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 14px 8px 12px;
+    border-radius: 16px;
+    border: 2px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 12px rgba(90, 62, 15, .08);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .sm-item .sm-ic { flex: none; width: 30px; text-align: center; font-size: 21px; line-height: 1; }
+  .sm-item .sm-tx { flex: 1 1 auto; min-width: 0; }
+  .sm-item .sm-arr { flex: none; font-size: 22px; font-weight: 900; line-height: 1; color: var(--muted); }
+  .sm-item:active { transform: scale(.99); filter: brightness(.97); }
+  .sm-item:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .sm-item { box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+  }
+  /* 2026-12-30 v139: 위쪽 빠른 탭 활성 표시 (어르신 메뉴에서 섹션으로 이동하면 해당 탭 강조) */
+  .qt.is-active {
+    border-color: var(--accent-deep);
+    background: var(--chip-bg);
+    box-shadow: 0 0 0 2.5px var(--accent-deep), 0 4px 12px rgba(90, 62, 15, .14);
+  }
+  html.nh-large .sm-item { padding: 8px 12px 8px 10px; gap: 8px; }
+
   .news-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   #sec-news, #sec-price, #sec-gov, #sec-jobs { scroll-margin-top: 10px; }
 
@@ -1554,6 +1602,19 @@
     <h1>남해 우리동네 소식</h1>
     <p class="tagline">보물초 시세 · 경조사 · 모임 · 체육 · 향우 소식 · 군정공지 · 구인</p>
   </header>
+
+  <!-- 🌾 어르신 친화 큰 1줄 메뉴 (2026-12-30 v139) — 헤더 바로 아래 · 경조사·병원·약국·생활전화·장날·쓰레기 요일·버스 시간·시세·구인·일손 -->
+  <nav class="senior-menu" id="seniorMenuList" aria-label="남해군민 큰 메뉴">
+    <a class="sm-item sm-go" href="./index.html"><span class="sm-ic" aria-hidden="true">📌</span><span class="sm-tx">오늘 남해</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-news" data-sm-tab="sec-news"><span class="sm-ic" aria-hidden="true">💍</span><span class="sm-tx">경조사</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./life.html#med"><span class="sm-ic" aria-hidden="true">🏥</span><span class="sm-tx">병원·약국</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./index.html?open=phone"><span class="sm-ic" aria-hidden="true">🚨</span><span class="sm-tx">생활전화</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./index.html?open=market"><span class="sm-ic" aria-hidden="true">🧺</span><span class="sm-tx">장날</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./life.html#waste"><span class="sm-ic" aria-hidden="true">♻️</span><span class="sm-tx">쓰레기 요일</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./traffic.html#bus"><span class="sm-ic" aria-hidden="true">🚌</span><span class="sm-tx">버스 시간</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-price" data-sm-tab="sec-price"><span class="sm-ic" aria-hidden="true">🥬</span><span class="sm-tx">시세</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-jobs" data-sm-tab="sec-jobs"><span class="sm-ic" aria-hidden="true">💼</span><span class="sm-tx">구인·일손</span><span class="sm-arr" aria-hidden="true">›</span></a>
+  </nav>
 
   <!-- 상단 바로가기 탭: ① 경조사·모임·체육 ② 보물초 시세 ③ 군정공지 ④ 구인·일손 -->
   <nav class="quick-tabs" id="quickTabs" aria-label="남해 우리동네 소식 바로가기">
@@ -2880,6 +2941,74 @@
 </script>
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261230"></script>
+<script id="nhSeniorMenuV139">
+/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139) — 페이지 안 섹션 이동 + 위쪽 빠른 탭 활성화 */
+(function () {
+  'use strict';
+  var IDS = ['sec-price', 'sec-news', 'sec-gov', 'sec-jobs', 'sec-hobby'];
+  function setActive(id) {
+    var qts = document.querySelectorAll('#quickTabs .qt');
+    for (var i = 0; i < qts.length; i++) {
+      var on = qts[i].getAttribute('href') === '#' + id;
+      qts[i].classList.toggle('is-active', on);
+      if (on) qts[i].setAttribute('aria-current', 'true'); else qts[i].removeAttribute('aria-current');
+    }
+  }
+  function jump(id) {
+    if (IDS.indexOf(id) < 0) return false;
+    var target = document.getElementById(id);
+    if (!target) return false;
+    setActive(id);
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    var y = target.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 10;
+    try { window.scrollTo(0, Math.max(0, Math.round(y))); }
+    catch (e) { target.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+    return true;
+  }
+  var items = document.querySelectorAll('#seniorMenuList .sm-jump');
+  for (var i = 0; i < items.length; i++) {
+    (function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('data-sm-tab') || (a.getAttribute('href') || '').replace('#', '');
+        if (jump(id)) e.preventDefault();
+      });
+    })(items[i]);
+  }
+  var qts = document.querySelectorAll('#quickTabs .qt');
+  for (var q = 0; q < qts.length; q++) {
+    (function (a) {
+      a.addEventListener('click', function () {
+        var id = (a.getAttribute('href') || '').replace('#', '');
+        if (IDS.indexOf(id) >= 0) setActive(id);
+      });
+    })(qts[q]);
+  }
+  function fromHash() {
+    var h = String(location.hash || '').replace('#', '');
+    if (IDS.indexOf(h) >= 0) setActive(h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('load', fromHash);
+  fromHash();
+  /* 스크롤 위치에 맞춰 빠른 탭 자동 활성화 (가벼운 스크롤 스파이) */
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var cur = '';
+    for (var k = 0; k < IDS.length; k++) {
+      var el = document.getElementById(IDS[k]);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= 150) cur = IDS[k];
+    }
+    if (cur) setActive(cur);
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 90);
+  }, { passive: true });
+})();
+</script>
 <button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="4개 메뉴로 돌아가기">← 메뉴로</button>
 <script>
 (function () {
