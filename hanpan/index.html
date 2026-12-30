@@ -2956,6 +2956,65 @@
   .install-steps li { padding-left: 2px; }
   .install-steps li::marker { font-weight: 900; font-size: 1.1em; color: var(--accent); }
   .install-steps b { font-weight: 900; }
+  /* ── 안드로이드 바로가기 안내: 삼성 인터넷 · Chrome 둘 다 항상 표시 (v141 · 2026-12-30) ── */
+  .android-guide {
+    margin: 0;
+    padding: 12px 13px 13px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .android-guide.is-current {
+    border: 2.5px solid var(--accent);
+    background: var(--chip-bg);
+  }
+  .android-guide-head {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .android-guide-now {
+    padding: 2px 9px 3px;
+    border-radius: 999px;
+    background: #0A4F8A;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .android-guide-now[hidden] { display: none; }
+  .android-guide .install-steps { font-size: 17px; gap: 8px; }
+  .android-guide-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sub);
+  }
+  .android-guide-tip {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sub);
+    word-break: keep-all;
+  }
+  .android-guide-tip b { font-weight: 900; color: var(--ink); }
   .install-close {
     width: 100%;
     min-height: 52px;
@@ -3842,7 +3901,7 @@
 
     <div class="install-tabs" role="tablist" aria-label="기기 선택">
       <button type="button" class="install-tab" id="installTabIphone" role="tab" aria-selected="true" aria-controls="installPanelIphone"><span>📱 아이폰</span><small>Safari</small></button>
-      <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid"><span>🤖 안드로이드</span><small id="androidBrowserLabel">Chrome</small></button>
+      <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid"><span>🤖 안드로이드</span><small id="androidBrowserLabel">삼성·Chrome</small></button>
     </div>
     <div class="install-panel" id="installPanelIphone" role="tabpanel" aria-labelledby="installTabIphone">
       <ol class="install-steps">
@@ -3853,16 +3912,23 @@
       <p class="install-tip">💡 최신 iOS Safari는 아래쪽 <b>⋯</b> → <b>공유</b> → <b>홈 화면에 추가</b> 순서예요.</p>
     </div>
     <div class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid" hidden>
-      <ol class="install-steps" id="stepsAndroidChrome">
-        <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다</li>
-        <li><b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)를 누릅니다</li>
-        <li><b>추가</b> (또는 <b>설치</b>)를 누릅니다</li>
-      </ol>
-      <ol class="install-steps" id="stepsAndroidSamsung" hidden>
-        <li>하단 <b>≡</b> 메뉴를 누릅니다</li>
-        <li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다</li>
-        <li><b>추가</b>를 누릅니다</li>
-      </ol>
+      <section class="android-guide" id="guideAndroidSamsung" aria-label="삼성 인터넷 바로가기 방법">
+        <h3 class="android-guide-head">🌐 삼성 인터넷 (갤럭시 기본) <span class="android-guide-now" id="nowSamsung" hidden>지금 이 브라우저</span></h3>
+        <ol class="install-steps" id="stepsAndroidSamsung">
+          <li>하단 오른쪽 <b>≡</b> 메뉴를 누릅니다</li>
+          <li><b>+ 현재 페이지 추가</b>를 누릅니다<span class="android-guide-note">(메뉴에 '홈 화면에 추가'가 바로 안 보여요)</span></li>
+          <li><b>홈 화면</b>을 누른 뒤 <b>추가</b>를 누릅니다</li>
+        </ol>
+        <p class="android-guide-tip">💡 메뉴가 스크롤 없이 안 보이면 <b>'저장한 페이지'</b> 바로 아래 <b>'+ 현재 페이지 추가'</b>를 찾으세요.</p>
+      </section>
+      <section class="android-guide" id="guideAndroidChrome" aria-label="크롬 바로가기 방법">
+        <h3 class="android-guide-head">🧭 Chrome (크롬) <span class="android-guide-now" id="nowChrome" hidden>지금 이 브라우저</span></h3>
+        <ol class="install-steps" id="stepsAndroidChrome">
+          <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다</li>
+          <li><b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)를 누릅니다</li>
+          <li><b>추가</b> (또는 <b>설치</b>)를 누릅니다</li>
+        </ol>
+      </section>
     </div>
     <p class="share-toast install-sheet-toast" id="installToast" role="status" aria-live="polite"></p>
     <button type="button" class="install-close" id="installClose">닫기</button>
@@ -4168,6 +4234,10 @@
   var panelAndroid = document.getElementById('installPanelAndroid');
   var stepsChrome = document.getElementById('stepsAndroidChrome');
   var stepsSamsung = document.getElementById('stepsAndroidSamsung');
+  var guideSamsung = document.getElementById('guideAndroidSamsung');
+  var guideChrome = document.getElementById('guideAndroidChrome');
+  var nowSamsung = document.getElementById('nowSamsung');
+  var nowChrome = document.getElementById('nowChrome');
   var kakaoBox = document.getElementById('installKakao');
   var kakaoOpenBtn = document.getElementById('kakaoOpenBtn');
   var kakaoCopyBtn = document.getElementById('kakaoCopyBtn');
@@ -4306,9 +4376,15 @@
     if (kakaoBox) kakaoBox.hidden = !isKakao;
     if (inappNote) inappNote.hidden = !(isInApp && !isKakao);
     if (pcNote) pcNote.hidden = !isPC;
-    if (tabAndroidLabel) tabAndroidLabel.textContent = isSamsung ? '삼성인터넷' : 'Chrome';
-    if (stepsChrome) stepsChrome.hidden = isSamsung;
-    if (stepsSamsung) stepsSamsung.hidden = !isSamsung;
+    var isAndroidChrome = isAndroid && !isSamsung && /Chrome/i.test(ua);
+    if (tabAndroidLabel) tabAndroidLabel.textContent = '삼성·Chrome';
+    /* v141: 삼성 인터넷·Chrome 안내를 둘 다 항상 보여 주고, 지금 쓰는 브라우저 칸만 강조 */
+    if (stepsChrome) stepsChrome.hidden = false;
+    if (stepsSamsung) stepsSamsung.hidden = false;
+    if (guideSamsung) guideSamsung.classList.toggle('is-current', isSamsung);
+    if (guideChrome) guideChrome.classList.toggle('is-current', isAndroidChrome);
+    if (nowSamsung) nowSamsung.hidden = !isSamsung;
+    if (nowChrome) nowChrome.hidden = !isAndroidChrome;
     syncNative();
     renderKakaoHref();
     selectTab(isAndroid ? 'android' : 'iphone');
