@@ -33,7 +33,12 @@ jobs:
                   s=s.replace(p,'')
               return s
           def remove_obj(s,marker):
-              i=s.find(marker)
+              i=-1; pos=0
+              while True:
+                  j=s.find(marker,pos)
+                  if j<0: break
+                  if '"name":"' in s[max(0,j-12):j] or "'name':'" in s[max(0,j-12):j]: i=j; break
+                  pos=j+1
               if i<0: return s
               depth=0; j=i
               while j>0:
@@ -63,8 +68,7 @@ jobs:
           jobs=[('맛집: 미확인','hanpan/eat/index.html'),('관광: 중복','hanpan/tour/index.html'),('숙소: 확인 불가','hanpan/stay/index.html')]
           for msg,path in jobs:
               subprocess.check_call(['git','checkout',parent(msg),'--',path])
-              raw=open(path,encoding='utf-8').read()
-              s=raw if 'tour' in path else clean(raw)
+              s=clean(open(path,encoding='utf-8').read())
               if 'eat' in path:
                   s=re.sub(r'(재두식당.{0,800}?)단체가능',r'\1',s,flags=re.S)
                   s=re.sub(r'(재두식당.{0,1200}?"[a-zA-Z]*[Gg]roup[a-zA-Z]*":)true',r'\1false',s,flags=re.S)
