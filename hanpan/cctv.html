@@ -4,35 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>남해 실시간 CCTV · 남해한판</title>
-<meta name="description" content="남해 지역 실시간 교통 CCTV 공식 연결 모음 — ITS 국가교통정보센터, 한국도로공사 ROAD PLUS">
+<meta name="description" content="남해군 지역 CCTV 지점 목록 65곳 — 국도3·19·77, 위임국도77 실시간 교통 카메라">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f4f8f6;color:#17352b}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
-a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}a{color:inherit;text-decoration:none}
 .back{display:inline-block;margin:6px 0 18px;font-weight:700;color:#0b6e4f}
-h1{font-size:28px;margin:0 0 8px}.sub{color:#4c665c;line-height:1.6;margin:0 0 22px}
-.card{display:block;background:#fff;border:1px solid #dcebe3;border-radius:18px;padding:20px;margin:0 0 14px;box-shadow:0 6px 18px rgba(11,110,79,.07)}
-.card b{font-size:19px;display:block;margin-bottom:6px}.card span{color:#4c665c;line-height:1.6;display:block}
-.go{display:inline-block;margin-top:12px;font-weight:800;color:#0b6e4f}
-.note{background:#eaf5ef;border-radius:14px;padding:14px 16px;line-height:1.65;color:#33544a;font-size:14px}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#4c665c;line-height:1.6;margin:0 0 18px}
+h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.pt{display:block;background:#fff;border:1px solid #dcebe3;border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px}
+.pt:active{background:#eaf5ef}.pt small{display:block;color:#6b857a;font-weight:500;margin-top:2px}
+.card{display:block;background:#fff;border:1px solid #dcebe3;border-radius:18px;padding:18px 20px;margin:0 0 12px}
+.card b{font-size:18px;display:block;margin-bottom:5px}.card span{color:#4c665c;line-height:1.6;display:block}
+.go{display:inline-block;margin-top:10px;font-weight:800;color:#0b6e4f}
+.note{background:#eaf5ef;border-radius:14px;padding:14px 16px;line-height:1.65;color:#33544a;font-size:14px;margin-top:26px}
 </style>
 </head>
 <body>
 <main class="wrap">
 <a class="back" href="./index.html">← 남해한판으로</a>
 <h1>📹 남해 실시간 CCTV</h1>
-<p class="sub">공식 기관이 공개한 교통 카메라 연결만 모았습니다. 개별 카메라 주소는 수시로 바뀔 수 있어, 아래 공식 지도·검색에서 남해 지역을 선택해 확인하세요.</p>
-<a class="card" href="https://www.its.go.kr/map/cctv" target="_blank" rel="noopener">
-<b>ITS 국가교통정보센터 CCTV 지도</b>
-<span>고속도로·국도 CCTV를 지도에서 볼 수 있습니다. 고속도로 노선에서 「남해고속도로」를 선택하거나, 「국도」 탭에서 남해 지역으로 이동해 카메라를 누르세요.</span>
-<span class="go">실시간 영상 보기 ›</span>
-</a>
-<a class="card" href="https://www.roadplus.co.kr/main" target="_blank" rel="noopener">
-<b>한국도로공사 ROAD PLUS</b>
-<span>고속도로 교통정보 공식 사이트입니다. 상단의 「CCTV검색」 메뉴에서 남해선(남해고속도로) 구간을 검색해 영상을 확인하세요.</span>
-<span class="go">CCTV 검색하기 ›</span>
-</a>
-<p class="note">안내: 확인되지 않은 개별 카메라 주소는 싣지 않았습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.</p>
+<p class="sub">남해군 내 지역 CCTV <b>65개 지점</b> 목록입니다. 지점 이름을 누르면 실시간 영상을 바로 볼 수 있습니다. 영상은 국토교통부 ITS(국가교통정보센터)가 제공하는 도로 CCTV입니다.</p>
+<div id="list"></div>
+<h2>공식 교통정보</h2>
+<a class="card" href="https://www.its.go.kr/map/cctv" target="_blank" rel="noopener"><b>ITS 국가교통정보센터 CCTV 지도</b><span>고속도로·국도 CCTV 지도. 노선에서 「남해고속도로」를 선택하거나 「국도」 탭에서 남해 지역 카메라를 누르세요.</span><span class="go">실시간 영상 보기 ›</span></a>
+<a class="card" href="https://www.roadplus.co.kr/main" target="_blank" rel="noopener"><b>한국도로공사 ROAD PLUS</b><span>상단 「CCTV검색」 메뉴에서 남해선(남해고속도로) 구간을 검색해 확인하세요.</span><span class="go">CCTV 검색하기 ›</span></a>
+<p class="note">안내: 지점 목록과 영상 연결은 2026-12-30에 확인했습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.</p>
 </main>
+<script>
+var G=[
+['위임국도77',106426,['노구마을회관','노구소류지','솔정교','남해 유포마을 남측']],
+['국도19',101056,['갱문동산 해안도로','고현교차로','고현교차로 북측','금산주차장 서측','남해로컬푸드직매장 남측','남해지하차도 남측','대입현교차로','도마교차로','도으모리들','두모마을 입구','미조공설운동장','미조초등학교','벽련마을 입구','상주공원묘지','상주우체국','상주해수욕장','성산교차로','성현교','소입현교차로','심천교차로','앵강휴게소','앵강휴게소 남측','용두교차로','원앙골소류지','원천항 입구','월곡교차로','이동교차로','이어교차로','입현교차로','차면교차로','천하몽돌해변']],
+['국도19호선',101199,['남해교차로 남측','다천교차로','방월교 남측','월곡교차로']],
+['국도3',102372,['가인포 보건소','곤유마을회관','냉천교회','단풍마루소공원','당저2리마을 입구','당항회관 남측','동천주유소','물건마을 버스정류장','보물섬전망대','산마루휴게소','수산안전기술원','은점방파제','전도마을 입구','지족방파제','창선천교','청소년수련원','초전몽돌해수욕장','항도항']],
+['국도3호선',104021,['창선대교 남측']],
+['국도77',105470,['관음포 연꽃마을','달실 버스정류장','방파제','자활운동장','화전마을']],
+['국도77',105516,['정포리방파제','정포리방파제 북측']]
+];
+var box=document.getElementById('list');
+G.forEach(function(g){
+ var h=document.createElement('h2');h.innerHTML=g[0]+' <span class="cnt">'+g[2].length+'곳</span>';box.appendChild(h);
+ var d=document.createElement('div');d.className='grid';
+ g[2].forEach(function(n,i){var a=document.createElement('a');a.className='pt';a.href='https://allcctv.netlify.app/cctv/cctv-'+(g[1]+i);a.target='_blank';a.rel='noopener';a.innerHTML=n+'<small>['+g[0]+'] 남해군 · 실시간 영상 ›</small>';d.appendChild(a);});
+ box.appendChild(d);
+});
+</script>
 </body>
 </html>
