@@ -5573,5 +5573,16 @@
   });
 })();
 </script>
+<!-- 맨 위로 단추: 스크롤하면 나타나고, 어르신이 누르기 쉽게 크게 만들었습니다 -->
+<button id="backToTopBtn" type="button" aria-label="맨 위로 가기" title="맨 위로">↑ 맨 위로</button>
+<style>
+#backToTopBtn{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;display:none;min-width:132px;min-height:68px;padding:16px 22px;border:3px solid #fff;border-radius:999px;background:#0b5cad;color:#fff;font-size:23px;font-weight:800;line-height:1.1;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#backToTopBtn.show{display:block}
+#backToTopBtn:active{transform:scale(.97)}
+#backToTopBtn:focus-visible{outline:4px solid #ffbf47;outline-offset:3px}
+</style>
+<script>
+(function(){var btn=document.getElementById('backToTopBtn');if(!btn)return;function toggle(){btn.classList.toggle('show',window.scrollY>400);}window.addEventListener('scroll',toggle,{passive:true});toggle();btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+</script>
 </body>
 </html>
