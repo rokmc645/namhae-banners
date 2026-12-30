@@ -23,10 +23,10 @@ jobs:
               return subprocess.check_output(['git','log','-1','--format=%H','--grep='+msg],text=True).strip()+'^'
           KW=r'(미확인|확인 필요|미수집|확인 불가|사진 준비 중|준비 중|상이|권장|문의|전화 확인|매장 확인|자료마다|다른 자료|변동 가능|판매 종료|임시휴업|구글|네이버 기준|방문 전 확인|후기|표기|채널|참고가)'
           def clean(s):
-              s=re.sub(r',\{[^{}]*"price":0[^{}]*\}','',s)
-              s=re.sub(r'\{[^{}]*"price":0[^{}]*\},','',s)
-              s=re.sub(r',\["[^"]*",0\]','',s)
-              s=re.sub(r'\["[^"]*",0\],','',s)
+              s=re.sub(r',\{[^{}]*"(?:price|won|amount)":\s*(?:0|null)[^{}]*\}','',s)
+              s=re.sub(r'\{[^{}]*"(?:price|won|amount)":\s*(?:0|null)[^{}]*\},','',s)
+              s=re.sub(r',\["[^"]*",\s*0\]','',s)
+              s=re.sub(r'\["[^"]*",\s*0\],','',s)
               s=re.sub(r'"(?!(?:name|id|category|area|address|phone|image|img|url|link|type|region|town)\")([a-zA-Z][a-zA-Z0-9]*)":"[^"]*'+KW+r'[^"]*"',r'"\1":""',s)
               s=re.sub(r'\s*\([^()"\n]*'+KW+r'[^()"\n]*\)','',s)
               for p in ['임시휴업 표기 있음 — 방문 전 전화 확인 필수','임시휴업 표기 있음','방문 전 전화 확인 필수','매장 문의','매장 확인','전화 확인']:
