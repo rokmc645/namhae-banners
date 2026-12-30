@@ -1,8 +1,8 @@
 /* 남해한판 서비스워커 — 네트워크 우선(항상 최신본), 오프라인일 때만 캐시 사용
    · Android Chrome '홈 화면에 앱처럼 추가'(beforeinstallprompt) 조건 충족용 최소 SW
    · 설치 즉시 skipWaiting + clients.claim 으로 옛 버전 고정 없음 */
-var VERSION = 'hanpan-v134';
-var CORE = ['./', './wedding.html', './privacy.html', './manifest.json', './banner.png', './icon-180.png', './icon-192.png', './icon-512.png', './icon-192-maskable.png', './icon-512-maskable.png'];
+var VERSION = 'hanpan-v135';
+var CORE = ['./', './wedding.html', './life.html', './privacy.html', './manifest.json', './banner.png', './icon-180.png', './icon-192.png', './icon-512.png', './icon-192-maskable.png', './icon-512-maskable.png'];
 var SCOPE = new URL('./', self.registration.scope).href;
 
 self.addEventListener('install', function (event) {
@@ -36,8 +36,8 @@ self.addEventListener('fetch', function (event) {
   if (url.href.indexOf(SCOPE) !== 0) return;             // hanpan/ 범위 밖은 건드리지 않음
   if (url.pathname.slice(-6) === '/sw.js') return;       // SW 파일 자체는 항상 네트워크
 
-  /* 보물초 시세 JSON · 남해·농사 뉴스 JSON 은 캐시를 건너뛰고 항상 네트워크에서 최신값을 받는다 (network-first · 실패 시에만 캐시) */
-  if (/\/data\/(bomulcho_price|news_links)\.json$/.test(url.pathname)) {
+  /* 보물초 시세 JSON · 남해·농사 뉴스 JSON · 생활정보(병원·약국/쓰레기) JSON 은 캐시를 건너뛰고 항상 네트워크에서 최신값을 받는다 (network-first · 실패 시에만 캐시) */
+  if (/\/data\/(bomulcho_price|news_links|life_data)\.json$/.test(url.pathname)) {
     event.respondWith(
       fetch(new Request(req, { cache: 'no-store' })).then(function (res) {
         if (res && res.ok && res.type === 'basic') {
