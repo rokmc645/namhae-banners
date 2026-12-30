@@ -67,7 +67,7 @@
 </script>
 <title>남해한판 교통 시간표 — 서울↔KTX↔남해 · 사천·여수공항 · 농어촌·시외버스</title>
 <meta name="description" content="남해한판 교통 시간표 — 서울↔KTX↔남해(순천역·구례구역·진주역)와 서울남부 직행버스, 사천공항·여수공항 김포 항공편과 주차, 남해 농어촌버스 8개 노선·시외버스 시간표를 한 번에">
-<meta name="keywords" content="남해한판, 남해 한판, 남해교통, 남해KTX, 순천역, 구례구역, 진주역, 서울남부남해버스, 사천공항, 사천공항시간표, 여수공항, 여수공항시간표, 김포여수항공, 남해버스시간표, 남해농어촌버스, 남해시외버스, 남해여행">
+<meta name="keywords" content="남해한판, 남해 한판, 남해교통, 남해CCTV, 남해실시간CCTV, 남해도로CCTV, 남해KTX, 순천역, 구례구역, 진주역, 서울남부남해버스, 사천공항, 사천공항시간표, 여수공항, 여수공항시간표, 김포여수항공, 남해버스시간표, 남해농어촌버스, 남해시외버스, 남해여행">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/traffic.html">
 <meta name="theme-color" content="#0B6EA8">
@@ -1039,6 +1039,19 @@
   .rt-sub { display: block; max-width: 100%; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; color: var(--accent-deep); word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   @media (hover: hover) { .rt-a:hover { border-color: var(--accent); } }
 
+  /* ── 📹 남해군내 실시간 도로 CCTV — 국가교통정보센터(ITS) 공개 영상 ── */
+  .rt-tag.cc-tag { background: #B91C1C; color: #FFFFFF; letter-spacing: .04em; }
+  .cc-main { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 14px 14px 14px 16px; border-radius: 16px; border: 2px solid var(--seg-on-bg); background: var(--seg-on-bg); color: var(--seg-on-ink); text-decoration: none; box-shadow: 0 6px 16px rgba(0, 34, 56, .14); -webkit-tap-highlight-color: transparent; transition: transform .15s ease, filter .15s ease; }
+  .cc-main:active { transform: scale(.985); filter: brightness(.95); }
+  .cc-main:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+  .cc-main-ic { flex: none; font-size: 26px; line-height: 1; }
+  .cc-main-txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cc-main-t { display: block; font-size: 20px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .cc-main-s { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .cc-main-go { flex: none; font-size: 20px; font-weight: 900; line-height: 1; }
+  @media (hover: hover) { .cc-main:hover { filter: brightness(1.07); } }
+  .cc-grid .rt-a { min-height: 64px; }
+
   /* ── 하단 플로팅 뒤로가기/맨 위로 버튼 ── */
   .float-back-traffic{
     position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:80;
@@ -1598,6 +1611,32 @@
         <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500240" target="_blank" rel="noopener noreferrer" aria-label="고현 대사 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">고현 대사</span><span class="rt-sub">정류장 3930131</span></a></li>
         <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500413" target="_blank" rel="noopener noreferrer" aria-label="남면 홍덕 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">남면 홍덕</span><span class="rt-sub">정류장 3930211</span></a></li>
         <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS558988" target="_blank" rel="noopener noreferrer" aria-label="가천 다랭이마을 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">가천 다랭이마을</span><span class="rt-sub">정류장 3930623</span></a></li>
+      </ul>
+    </section>
+
+    <!-- 📹 남해군내 실시간 도로 CCTV — 국가교통정보센터(ITS) 공개 영상 (2026-12-30 HTTP 200 실제 열림 확인) -->
+    <section class="card cc-cctv" id="rtCctv" aria-labelledby="rtCctvTitle">
+      <h2 class="rt-h" id="rtCctvTitle"><span aria-hidden="true">📹</span> 남해군내 실시간 도로 CCTV <span class="rt-tag cc-tag">LIVE</span></h2>
+      <p class="rt-lead">국가교통정보센터(ITS) 공개 영상으로 연결됩니다. 점검·기상 상황에 따라 일부 영상은 지연되거나 멈출 수 있습니다.</p>
+      <a class="cc-main" href="https://pantaoo.id/ko/cctv/namhae" target="_blank" rel="noopener noreferrer" aria-label="남해군 CCTV 64대 전체 보기 — 새 창으로 열기">
+        <span class="cc-main-ic" aria-hidden="true">📹</span>
+        <span class="cc-main-txt">
+          <span class="cc-main-t">남해군 CCTV 64대 전체 보기</span>
+          <span class="cc-main-s">국도19 · 국도3 · 국도77 · 국가교통정보센터 공개</span>
+        </span>
+        <span class="cc-main-go" aria-hidden="true">↗</span>
+      </a>
+      <ul class="rt-grid cc-grid">
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=370ea2589c61" target="_blank" rel="noopener noreferrer" aria-label="남해 창선대교 남측 실시간 CCTV — 새 창으로 열기"><span class="rt-name">창선대교 남측</span><span class="rt-sub">국도3 · 창선</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=3ea38164791f" target="_blank" rel="noopener noreferrer" aria-label="하동 노량대교 북측 실시간 CCTV — 새 창으로 열기"><span class="rt-name">노량대교 북측</span><span class="rt-sub">국도19 · 하동</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=9a04a8b47167" target="_blank" rel="noopener noreferrer" aria-label="사천 삼천포대교 실시간 CCTV — 새 창으로 열기"><span class="rt-name">삼천포대교</span><span class="rt-sub">국도77 · 사천</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=f052448733e1" target="_blank" rel="noopener noreferrer" aria-label="남해교차로 남측 실시간 CCTV — 새 창으로 열기"><span class="rt-name">남해교차로 남측</span><span class="rt-sub">국도19 · 남해읍</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=cf1796738c8d" target="_blank" rel="noopener noreferrer" aria-label="남해지하차도 남측 실시간 CCTV — 새 창으로 열기"><span class="rt-name">남해지하차도 남측</span><span class="rt-sub">국도19 · 남해읍</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=e8bf83cf1d99" target="_blank" rel="noopener noreferrer" aria-label="입현교차로 실시간 CCTV — 새 창으로 열기"><span class="rt-name">입현교차로</span><span class="rt-sub">국도19 · 남해읍</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=248e3ca5377f" target="_blank" rel="noopener noreferrer" aria-label="남해로컬푸드 직매장 남측 실시간 CCTV — 새 창으로 열기"><span class="rt-name">남해로컬푸드 남측</span><span class="rt-sub">국도19 · 남해</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=b1f6de011056" target="_blank" rel="noopener noreferrer" aria-label="상주해수욕장 실시간 CCTV — 새 창으로 열기"><span class="rt-name">상주해수욕장</span><span class="rt-sub">국도19 · 상주</span></a></li>
+        <li><a class="rt-a" href="https://highway.sbsi.kr/cctv_view.php?id=f96fca59c980" target="_blank" rel="noopener noreferrer" aria-label="미조초등학교 실시간 CCTV — 새 창으로 열기"><span class="rt-name">미조초등학교</span><span class="rt-sub">국도19 · 미조</span></a></li>
+        <li><a class="rt-a" href="https://www.its.go.kr/" target="_blank" rel="noopener noreferrer" aria-label="국가교통정보센터 ITS 교통지도 — 새 창으로 열기"><span class="rt-name">ITS 교통지도</span><span class="rt-sub">국가교통정보센터 공식</span></a></li>
       </ul>
     </section>
 
