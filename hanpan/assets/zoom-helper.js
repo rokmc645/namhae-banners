@@ -4,6 +4,10 @@
  *  1) 🔍 크게 버튼: 페이지 글자 1.45배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
  *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
  *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(60vh)에 맞게 글자 크기를 자동 조절 (기본 26px·최소 17px)
+ *  3) 2026-12-30 v140: 서브 페이지 맨 위 왼쪽 뒤로 버튼을 '바로 앞 메뉴로 가기'로 통일
+ *     — 직전 /hanpan/ 페이지가 있으면 history.back() 으로 그 화면(스크롤 위치 포함)으로 돌아가고,
+ *       버튼 글자도 '← 관광' · '← 맛집' · '← 우리동네' · '← 교통' … 직전 메뉴 이름으로 바꾼다.
+ *       직접 들어왔으면 HTML 에 적힌 기본값(← 우리동네 소식 → wedding.html)을 그대로 둔다.
  * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html · hanpan/shop/ · hanpan/bomulseom/
  */
 (function () {
@@ -139,6 +143,72 @@
 
   root.classList.add('nh-has-gnav');
   if (doc.querySelector('.tabbar')) root.classList.add('nh-has-tabbar');
+
+  /* ───────────── 2026-12-30 v140 상단 뒤로 버튼 통일 (회장님 지시: 모든 메뉴 맨 위 왼쪽) ───────────── */
+  /* 하단 도크에 '홈'이 있으니, 서브 페이지 맨 위 버튼은 '바로 앞 메뉴로 돌아가기'가 된다.
+     · 같은 사이트 /hanpan/ 직전 페이지가 있으면 history.back() (각 페이지의 스크롤 복원 그대로 유지 · nh_dock_home 은 건드리지 않음)
+     · 직전 메뉴 이름을 버튼 글자에 반영: wedding → 우리동네 · tour → 관광 · eat → 맛집 · stay → 숙소 ·
+       traffic → 교통 · life → 병원·생활 · news → 뉴스 · parkgolf → 파크골프 · privacy → 개인정보 · board → 취미 게시판 ·
+       index → 남해한판 · shop/bomulseom → 시금치 판매.  wedding.html 자신은 직전 메뉴 이름 대신 '← 이전 메뉴'.
+     · 직전 페이지가 없거나(직접 진입) 새 탭이면 HTML 의 기본 링크(← 우리동네 소식 → wedding.html)를 그대로 따른다.
+     · zoom-helper.js 를 쓰지 않는 parkgolf.html · privacy.html · board.html 은 assets/nh-back.js 가 같은 일을 한다. */
+  var BACK_SEL = 'a.back-btn, a.back, a.home-back, a.back-home, a.btn-home, .top-nav a.btn-pill:first-child';
+  var backEl = doc.querySelector(BACK_SEL);
+  if (backEl && !backEl.closest('[data-nh-ui]')) {
+    var refRel = null;
+    try {
+      if (doc.referrer) {
+        var refURL = new URL(doc.referrer);
+        if (refURL.origin === location.origin) {
+          var refPath = refURL.pathname || '';
+          if (refPath.indexOf(hubRoot) === 0) refRel = refPath.slice(hubRoot.length);
+          else if (hubRoot.slice(-1) === '/' && refPath + '/' === hubRoot) refRel = '';
+          /* 같은 화면 새로고침은 직전 메뉴가 아니다 */
+          if (refRel !== null && refURL.pathname === location.pathname && (refURL.search || '') === (location.search || '')) refRel = null;
+        }
+      }
+    } catch (e) { refRel = null; }
+    function backNameFor(r) {
+      var k = String(r || '').replace(/index\.html?$/i, '').replace(/\/+$/, '');
+      if (k === '') return '남해한판';
+      switch (k) {
+        case 'wedding.html': return '우리동네';
+        case 'tour': return '관광';
+        case 'eat': return '맛집';
+        case 'stay': return '숙소';
+        case 'traffic.html': return '교통';
+        case 'life.html': return '병원·생활';
+        case 'news.html': return '뉴스';
+        case 'parkgolf.html': return '파크골프';
+        case 'privacy.html': return '개인정보';
+        case 'board.html': return '취미 게시판';
+        case 'shop': case 'bomulseom': return '시금치 판매';
+        default: return '';
+      }
+    }
+    var canUseBack = !!(refRel !== null && window.history && window.history.length > 1);
+    if (canUseBack) {
+      var selfKey = String(rel || '').replace(/index\.html?$/i, '').replace(/^\/+|\/+$/g, '');
+      var backName = /^wedding\.html?$/i.test(selfKey) ? '이전 메뉴' : backNameFor(refRel);
+      if (backName) {
+        backEl.textContent = '← ' + backName;
+        backEl.setAttribute('aria-label', backName + ' 메뉴로 돌아가기');
+      }
+      /* 같은 사이트 직전 페이지로 — 각 페이지의 nhSmartBackV114(다른 capture 리스너)가 두 번 실행되지 않게 즉시 멈춤 */
+      doc.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var t = e.target;
+        var a = t && t.closest ? t.closest(BACK_SEL) : null;
+        if (a !== backEl) return;
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '#') return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.history.back();
+      }, true);
+    }
+  }
 
   function updateBtn() {
     btn.setAttribute('aria-pressed', largeOn ? 'true' : 'false');
