@@ -219,7 +219,7 @@
           "tue": { "burn": false, "non": true, "rec": ["general"], "food": true },
           "wed": { "burn": false, "non": false, "rec": ["스티로폼", "종이류"], "food": true },
           "thu": { "burn": true, "non": true, "rec": [], "food": true },
-          "fri": { "burn": false, "non": false, "rec": [], "food": false },
+          "fri": { "burn": false, "non": false, "rec": [], "food": true },
           "sat": { "burn": false, "non": false, "rec": [], "food": false },
           "sun": { "burn": false, "non": false, "rec": [], "food": false }
         },
