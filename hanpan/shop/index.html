@@ -155,6 +155,20 @@
   .hero-join:active{transform:scale(.97); filter:brightness(.97)}
   .hero-join:focus-visible{outline:3px solid #FFE14D; outline-offset:2px}
   .hero-join .hj-sub{max-width:72px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(11.5px, 3.1vw, 12.5px); font-weight:800; letter-spacing:-.01em; line-height:1.15; color:#0E4D2B}
+  /* 히어로 우측 버튼 묶음: 회원가입 + 🔗 링크 복사(댓글·SNS 붙여넣기용, 2026-12-30) */
+  .hero-actions{flex:none; display:flex; flex-direction:column; align-items:stretch; gap:6px}
+  .hero-copy{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    min-height:44px; min-width:44px; padding:6px 12px; border-radius:16px; border:2px solid #FFE14D;
+    background:#FFE14D; color:#1F2E12;
+    font-family:inherit; font-size:clamp(13px, 3.6vw, 14.5px); font-weight:900; letter-spacing:-.02em; line-height:1.12;
+    white-space:nowrap; cursor:pointer; touch-action:manipulation;
+    box-shadow:0 4px 12px rgba(0,0,0,.24), inset 0 -2px 0 rgba(120,90,0,.22);
+    transition:transform .12s ease, filter .12s ease, background-color .15s ease;
+  }
+  .hero-copy:active{transform:scale(.97); filter:brightness(.95)}
+  .hero-copy:focus-visible{outline:3px solid #FFFFFF; outline-offset:2px}
+  .hero-copy.is-done{background:#FFFFFF; border-color:#FFFFFF; color:#0B4A2A}
 
   /* ── 홈 화면에 앱처럼 추가 (상단 버튼 + 안내 시트) ── */
   .install-cta{
@@ -505,6 +519,17 @@
   .order-guide{margin:14px 0 0; padding:11px 13px; border-radius:14px; background:#FFE9D6; border:1.5px solid #E08A3C; border-left:6px solid #E08A3C; color:#7A3208; font-size:clamp(16px, 4.5vw, 17.5px); font-weight:900; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere}
   .order-guide b{font-weight:900; color:#5A2200}
   .order-guide + .price-field{margin-top:10px}
+  /* ── 🚚 모든 가격은 택배비 포함 가격입니다 — 가격표 바로 위 배지 (2026-12-30) ── */
+  .ship-note{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin:10px 0 0; padding:11px 14px; border-radius:14px;
+    background:var(--brand-solid); color:#FFFFFF; border:2px solid var(--brand-solid);
+    font-size:clamp(17px, 4.8vw, 19px); font-weight:900; letter-spacing:-.02em; line-height:1.35;
+    text-align:center; word-break:keep-all;
+    box-shadow:0 4px 12px rgba(14,77,43,.22);
+  }
+  .ship-note b{font-weight:900}
+  .ship-note + .price-field{margin-top:10px}
   @media (prefers-color-scheme: dark){
     .order-guide{background:#3A2415; border-color:#A35B2A; color:#FFD9BC}
     .order-guide b{color:#FFE7CE}
@@ -545,7 +570,10 @@
     <div class="hero-body">
       <div class="hero-top">
         <p class="hero-brand">파란바람 · 이장님표 남해 농산물</p>
-        <button type="button" class="hero-join" id="joinBtn" aria-haspopup="dialog" aria-controls="joinModal">회원가입</button>
+        <div class="hero-actions">
+          <button type="button" class="hero-join" id="joinBtn" aria-haspopup="dialog" aria-controls="joinModal">회원가입</button>
+          <button type="button" class="hero-copy" id="linkCopyBtn" aria-label="주문 페이지 링크 복사 — 댓글에 붙여넣기용">🔗 링크 복사</button>
+        </div>
       </div>
       <h1 id="heroTitle">남해 겨울 노지시금치</h1>
     </div>
@@ -631,6 +659,9 @@
 
     <!-- 👇 주문 안내 — 무게 선택 버튼 바로 위 (2026-12-28 회장님 지시) -->
     <p class="order-guide" id="orderGuide" role="note">👇 아래에서 필요한 양과 수량을 고른 뒤, 맨 아래 <b>주문 버튼</b>을 눌러 주세요!</p>
+
+    <!-- 🚚 택배비 포함 가격 — 가격표 바로 위 배지 (2026-12-30 회장님 지시) -->
+    <p class="ship-note" id="shipNote" role="note">🚚 <b>모든 가격은 택배비 포함 가격입니다</b></p>
 
     <fieldset class="price-field" aria-label="중량 선택">
       <div class="price-grid">
@@ -1548,6 +1579,64 @@
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
   }
+})();
+</script>
+
+<script>
+/* ── 🔗 링크 복사 (댓글·SNS 붙여넣기용 · 2026-12-30) ── */
+(function () {
+  var SHOP_URL = 'https://rokmc645.github.io/namhae-banners/hanpan/shop/';
+  var LABEL = '🔗 링크 복사';
+  var LABEL_ARIA = '주문 페이지 링크 복사 — 댓글에 붙여넣기용';
+  var btn = document.getElementById('linkCopyBtn');
+  var toastEl = document.getElementById('toast');
+  if (!btn) return;
+  var toastTimer = null, labelTimer = null;
+
+  function toast(msg, ok) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('ok', !!ok);
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ok ? 2600 : 3800);
+  }
+  function done() {
+    btn.textContent = '✅ 복사됨!';
+    btn.classList.add('is-done');
+    btn.setAttribute('aria-label', '링크가 복사됐어요 — 댓글에 붙여넣기 하세요');
+    if (labelTimer) clearTimeout(labelTimer);
+    labelTimer = setTimeout(function () {
+      btn.textContent = LABEL;
+      btn.classList.remove('is-done');
+      btn.setAttribute('aria-label', LABEL_ARIA);
+    }, 2000);
+    toast('댓글에 붙여넣기 하세요!', true);
+    if (typeof window.gtag === 'function') window.gtag('event', 'link_copy_click', {});
+  }
+  function fail() {
+    toast('❌ 복사에 실패했어요. 주소창 주소를 길게 눌러 복사해 주세요');
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = SHOP_URL;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, SHOP_URL.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { done(); } else { fail(); }
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHOP_URL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
 })();
 </script>
 
