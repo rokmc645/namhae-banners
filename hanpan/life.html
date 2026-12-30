@@ -1238,3 +1238,7 @@ new MutationObserver(build).observe(document.body,{childList:true,subtree:true})
 </body></html>
 <!-- 회장님 요청: 쓰레기 배출 요일을 화면에서 가장 눈에 띄게 -->
 <style>.wtp-days{display:block!important;margin-top:10px;padding:16px 10px;border-radius:14px;background:#000!important;color:#ffe600!important;font-size:clamp(38px,10vw,54px)!important;font-weight:900!important;line-height:1.3;text-align:center;word-break:keep-all;box-shadow:0 0 0 4px #ffe600}</style>
+<script>
+/* 음식물 쓰레기 안내 (주부 입장에서 한눈에) */
+(function(){function fix(){document.querySelectorAll('h2').forEach(function(e){if(e.textContent.indexOf('음식물류 배출 요일')>-1)e.textContent=e.textContent.replace('음식물류 배출 요일','음식물류 수거 요일 (전날 저녁에 내놓기)');});var t=document.getElementById('timeCard');if(!t||document.getElementById('foodCard'))return;var s=document.createElement('section');s.className='card';s.id='foodCard';s.innerHTML='<h2>🍚 음식물 쓰레기, 이렇게 내놓으세요</h2><p class="list-note"><b>어느 요일 저녁에 내놓나요?</b><br>남해읍(도심·외곽): <b>일·월·화·수·목 저녁</b> → 월~금 오전 6시 수거<br>상주·미조·삼동·창선: <b>일·화·목 저녁</b> → 월·수·금 오전 6시 수거<br>이동·설천·서·남·고현: <b>월·수·금 저녁</b> → 화·목·토 오전 6시 수거</p><p>수거일 아침에 내놓으면 늦을 수 있어요. <b>전날 저녁</b> 집 앞 지정장소에 내놓으세요.</p><ul><li><b>물기 빼기:</b> 국물은 버리고 싱크대 거름망에서 꼭 짜서, 물기가 뚝뚝 떨어지지 않게 담으세요.</li><li><b>용기·봉투:</b> 음식물 전용용기에 담고 납부필증을 붙이세요. 일반 비닐봉투째 내놓지 마세요. 남해읍 단독주택은 5L 전용용기가 기준이에요.</li><li><b>냄새·벌레 줄이기:</b> 뚜껑을 꼭 닫고 내놓기 전에는 그늘지고 서늘한 곳에 두세요. 물기를 빼고 용기 입구를 닦아 두면 냄새가 훨씬 줄어요.</li><li><b>음식물이 아닌 것:</b> 단단한 뼈·조개껍데기·과일씨 등은 종량제봉투에 넣어 가연성으로 내놓으세요.</li></ul>';t.parentNode.insertBefore(s,t.nextSibling);}setInterval(fix,600);fix();})();
+</script>
