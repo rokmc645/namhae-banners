@@ -2152,7 +2152,7 @@
     var target = ds[0] || c;
     var dU = daysBetween(today, target);
     var upDd = (dU === null) ? '' : (dU === 0 ? '오늘' : (dU === 1 ? '내일' : 'D-' + dU));
-    return { key: 'upcoming', label: '예정 예식', dday: upDd };
+    return { key: 'upcoming', label: (r && target === r && target !== c ? '피로연 예정' : '본식 예정'), dday: upDd };
   }
 
   function sortDate(w) {
@@ -2940,7 +2940,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="./assets/zoom-helper.js?v=20261230c"></script>
+<script src="./assets/zoom-helper.js?v=20261231b"></script>
 <script id="nhSeniorMenuV139">
 /* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139) — 페이지 안 섹션 이동 + 위쪽 빠른 탭 활성화 */
 (function () {
