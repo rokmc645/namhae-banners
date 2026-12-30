@@ -5583,3 +5583,14 @@
 </script>
 </body>
 </html>
+<!-- nh-life-extra-js : 메인 생활·편의에 지원금·마감/동네가게/날씨·물때 추가 (2026-12-30) -->
+<script id="nh-life-extra-js">
+(function(){var g=document.querySelector('.life-grid2');if(!g||document.getElementById('nh-life-support'))return;
+function tile(id,href,title,icon,label,accent){var a=document.createElement('a');a.id=id;a.className='life-tile';a.href=href;a.title=title;a.style.setProperty('--lt-accent',accent);
+[['lt-ic',icon],['lt-tx',label],['lt-arr','›']].forEach(function(p){var s=document.createElement('span');s.className=p[0];if(p[0]!=='lt-tx')s.setAttribute('aria-hidden','true');s.textContent=p[1];a.appendChild(s);});g.appendChild(a);}
+tile('nh-life-support','./support.html','남해 지원금·마감 소식','💰','지원금·마감','linear-gradient(90deg,#EAB308 0%,#FDE047 100%)');
+tile('nh-life-shops','./shops.html','남해 동네가게','🏪','동네가게','linear-gradient(90deg,#EC4899 0%,#F9A8D4 100%)');
+tile('nh-life-weather','#wxCard','남해 날씨·물때','🌦️','날씨·물때','linear-gradient(90deg,#38BDF8 0%,#7DD3FC 100%)');
+var d=document.querySelector('.life-desc');if(d&&d.textContent.indexOf('지원금')<0)d.textContent+=' · 지원금 · 동네가게 · 날씨·물때';
+})();
+</script>
