@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>📰 남해 · 농사 뉴스 — 남해한판</title>
+<meta name="description" content="남해군 · 농사·보물초 · 정부·경상남도 새 소식을 모아 제목·출처·날짜와 짧은 요약, 원문 링크로 안내하는 남해한판 뉴스 링크 모음. 매일 06·12·18·00시 자동 갱신.">
+<meta name="keywords" content="남해한판, 남해 뉴스, 남해군 보도자료, 남해군 소식, 남해 보물초, 남해 시금치, 남해 마늘, 남해 유자, 농림축산식품부, 농촌진흥청, 경상남도 농업, 농사 뉴스, 남해 농사">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/news.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📰 남해 · 농사 뉴스 — 남해한판">
+<meta property="og:description" content="남해군 · 농사·보물초 · 정부·경상남도 새 소식을 6시간마다 모아 원문 링크로 안내합니다.">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/news.html">
+<meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
+<meta name="theme-color" content="#0F2B46">
+<style>
+  :root {
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --ink: #0F2B46;
+    --sub: #44586D;
+    --muted: #44586D;
+    --line: #C7D6E4;
+    --line-strong: #9FB6CA;
+    --brand: #0B5A8A;
+    --accent: #0B5A8A;
+    --tab-on-bg: #0F2B46;
+    --tab-on-ink: #FFFFFF;
+    --tab-off-bg: #FFFFFF;
+    --tab-off-ink: #1E3A54;
+    --b-namhae-bg: #E0F2FE; --b-namhae-ink: #075985; --b-namhae-bd: #7DD3FC;
+    --b-farm-bg: #DCFCE7; --b-farm-ink: #14532D; --b-farm-bd: #86EFAC;
+    --b-gov-bg: #EDE9FE; --b-gov-ink: #4C1D95; --b-gov-bd: #C4B5FD;
+    --go-bg: #0B5A8A; --go-ink: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #06121F;
+      --card: #0C2133;
+      --ink: #EAF5FC;
+      --sub: #BBD3E3;
+      --muted: #BBD3E3;
+      --line: #23445C;
+      --line-strong: #35617F;
+      --brand: #7DD3FC;
+      --accent: #7DD3FC;
+      --tab-on-bg: #7DD3FC;
+      --tab-on-ink: #04222F;
+      --tab-off-bg: #0C2133;
+      --tab-off-ink: #DCEBF5;
+      --b-namhae-bg: #0E3A55; --b-namhae-ink: #B5E6FB; --b-namhae-bd: #2A6E96;
+      --b-farm-bg: #0D3A22; --b-farm-ink: #B9F5CE; --b-farm-bd: #2E7D4E;
+      --b-gov-bg: #2A1F55; --b-gov-ink: #DDD6FE; --b-gov-bd: #6D5BD0;
+      --go-bg: #7DD3FC; --go-ink: #04222F;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.55; padding-bottom: 96px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 8px 14px;
+    border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card);
+    color: var(--ink); font-size: 14.5px; font-weight: 800; text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F2B46 0%, #1E4976 100%);
+    color: #FFFFFF; border-radius: 20px; padding: 18px 16px; margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(15,43,70,.18);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 25px; font-weight: 900; letter-spacing: -.02em; line-height: 1.28; }
+  .hero p { margin: 0; font-size: 15px; line-height: 1.55; color: #E6F1FA; word-break: keep-all; }
+  .hero p b { color: #FFFFFF; font-weight: 900; }
+  .status {
+    margin: 0 0 10px; padding: 10px 13px; border-radius: 12px;
+    background: var(--card); border: 1.5px solid var(--line);
+    font-size: 14px; font-weight: 800; color: var(--sub); line-height: 1.45;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tab {
+    min-height: 46px; padding: 8px 4px; border-radius: 12px;
+    border: 1.5px solid var(--line-strong); background: var(--tab-off-bg); color: var(--tab-off-ink);
+    font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -.02em;
+    line-height: 1.2; cursor: pointer; word-break: keep-all;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .tab.on { background: var(--tab-on-bg); border-color: var(--tab-on-bg); color: var(--tab-on-ink); }
+  .tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .count { margin: 0 2px 8px; font-size: 13.5px; font-weight: 800; color: var(--sub); }
+  .list { display: grid; gap: 10px; }
+  .item {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px 15px; box-shadow: 0 3px 10px rgba(15,43,70,.05); min-width: 0;
+  }
+  .item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 7px; }
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid transparent; font-size: 12.5px; font-weight: 900; line-height: 1.4; white-space: nowrap;
+  }
+  .b-namhae { background: var(--b-namhae-bg); color: var(--b-namhae-ink); border-color: var(--b-namhae-bd); }
+  .b-farm { background: var(--b-farm-bg); color: var(--b-farm-ink); border-color: var(--b-farm-bd); }
+  .b-gov { background: var(--b-gov-bg); color: var(--b-gov-ink); border-color: var(--b-gov-bd); }
+  .b-etc { background: var(--line); color: var(--ink); border-color: var(--line-strong); }
+  .meta { font-size: 13.5px; font-weight: 800; color: var(--sub); }
+  .item-title { margin: 0 0 6px; font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.4; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  .item-sum { margin: 0 0 10px; font-size: 15.5px; font-weight: 500; color: var(--ink); line-height: 1.68; word-break: keep-all; overflow-wrap: anywhere; }
+  .item-foot { display: flex; justify-content: flex-end; }
+  .go {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 8px 16px; border-radius: 12px;
+    background: var(--go-bg); color: var(--go-ink); text-decoration: none;
+    font-size: 15px; font-weight: 900; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .go span { font-size: 18px; line-height: 1; }
+  .go:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .empty {
+    background: var(--card); border: 1.5px dashed var(--line-strong); border-radius: 16px;
+    padding: 28px 16px; text-align: center; color: var(--sub); font-size: 15px; line-height: 1.6;
+  }
+  .foot-note { margin: 14px 4px 0; font-size: 13px; font-weight: 700; color: var(--sub); line-height: 1.55; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) {
+    .hero { box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+  }
+  @media (max-width: 359px) {
+    .tab { font-size: 13.5px; padding: 8px 2px; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="btn-pill" href="./">← 남해한판 홈</a>
+    <a class="btn-pill" href="./wedding.html">🏘️ 우리동네 소식</a>
+  </div>
+
+  <header class="hero">
+    <h1>📰 남해 · 농사 뉴스</h1>
+    <p>남해군 · 농사·보물초 · 정부·경상남도 새 소식을 <b>제목과 짧은 요약</b>으로 먼저 보고, 자세한 내용은 <b>원문 링크</b>에서 확인합니다.</p>
+  </header>
+
+  <p class="status" id="statusLine" role="status">마지막 업데이트: 확인 중 · 매일 06·12·18·00시 자동 갱신</p>
+
+  <nav class="tabs" id="tabs" aria-label="뉴스 분류">
+    <button type="button" class="tab on" data-cat="all" aria-pressed="true">전체</button>
+    <button type="button" class="tab" data-cat="namhae" aria-pressed="false">남해군</button>
+    <button type="button" class="tab" data-cat="farm" aria-pressed="false">농사</button>
+    <button type="button" class="tab" data-cat="gov" aria-pressed="false">정부·경남도</button>
+  </nav>
+
+  <p class="count" id="countLine" aria-live="polite"></p>
+
+  <main class="list" id="newsList"></main>
+
+  <p class="foot-note">※ 각 항목은 제목·출처·날짜와 짧은 요약만 싣고, 기사 전문은 원문 사이트에서 확인합니다.</p>
+</div>
+
+<script>
+(function () {
+  var CATS = {
+    namhae: { label: '남해군', cls: 'b-namhae' },
+    farm: { label: '농사·보물초', cls: 'b-farm' },
+    gov: { label: '정부·경남도', cls: 'b-gov' }
+  };
+  var listEl = document.getElementById('newsList');
+  var statusEl = document.getElementById('statusLine');
+  var countEl = document.getElementById('countLine');
+  var tabsEl = document.getElementById('tabs');
+  var all = [];
+  var cur = 'all';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function fmtDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : String(d || '');
+  }
+  function safeUrl(u) {
+    var s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function render() {
+    var items = all.filter(function (it) { return cur === 'all' || it.cat === cur; });
+    countEl.textContent = cur === 'all'
+      ? ('전체 ' + items.length + '건')
+      : (CATS[cur].label + ' ' + items.length + '건 · 전체 ' + all.length + '건');
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty">표시할 소식이 없습니다.</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(function (it) {
+      var c = CATS[it.cat] || { label: '기타', cls: 'b-etc' };
+      var url = safeUrl(it.url);
+      return '<article class="item" data-cat="' + esc(it.cat) + '">'
+        + '<div class="item-top"><span class="badge ' + c.cls + '">' + esc(c.label) + '</span>'
+        + '<span class="meta">' + esc(it.source) + ' · ' + esc(fmtDate(it.date)) + '</span></div>'
+        + '<h2 class="item-title">' + esc(it.title) + '</h2>'
+        + '<p class="item-sum">' + esc(it.summary) + '</p>'
+        + '<div class="item-foot"><a class="go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(it.title) + ' 원문 보기 (새 창)">원문 보기 <span aria-hidden="true">›</span></a></div>'
+        + '</article>';
+    }).join('');
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-cat]') : null;
+    if (!b) return;
+    cur = b.getAttribute('data-cat');
+    var tabs = tabsEl.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i] === b;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    render();
+  });
+
+  fetch('./data/news_links.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      all = Array.isArray(d.items) ? d.items : [];
+      var up = d.updated ? String(d.updated) : '';
+      var sch = d.schedule ? String(d.schedule) : '매일 06·12·18·00시 자동 갱신';
+      statusEl.textContent = '마지막 업데이트: ' + up + ' · ' + sch;
+      render();
+    })
+    .catch(function () {
+      statusEl.textContent = '마지막 업데이트: 불러오기 실패 · 잠시 후 다시 확인해 주세요';
+      listEl.innerHTML = '<div class="empty">소식을 불러오지 못했습니다.<br>잠시 후 다시 열어 주세요.</div>';
+    });
+})();
+</script>
+
+<script src="./assets/zoom-helper.js?v=20261230"></script>
+</body>
+</html>
