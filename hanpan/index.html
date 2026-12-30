@@ -3149,7 +3149,7 @@
   /* ── 🌾 남해군민 · 🧳 남해여행 상단 빠른 전환 버튼 (2026-12-29) ── */
   .aud-switch {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     margin: 0 0 12px;
   }
@@ -3224,6 +3224,10 @@
     .aud-btn-main { font-size: 22px; gap: 7px; }
     .aud-btn-sub { font-size: 14px; }
   }
+  /* 2026-12-30 v123: ′크게′ 모드에서 남해군민 버튼 글자가 화면 밖으로 넘치지 않게 줄바꿈 허용 (390px 가로 넘침 58px → 0) */
+  html.nh-large .aud-btn { padding: 10px 6px; }
+  html.nh-large .aud-btn-main,
+  html.nh-large .aud-btn-sub { white-space: normal; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3635,15 +3639,6 @@
         <p class="news-summary">12월 2일부터 31일까지 바래길 작은미술관에서 하미경 서양화가의 제16회 개인전이 열립니다. 남해의 풍경과 그 안에서 살아가는 사람들의 이야기를 담은 유화 30여 점을 감상할 수 있습니다.</p>
         <p class="news-src">출처: 남해군 보도자료</p>
       </article>
-      <article class="news-item">
-        <div class="news-meta">
-          <span class="news-tag news-tag-warn">주의</span>
-          <span class="news-date">2026.12.20</span>
-        </div>
-        <h3 class="news-title">남해읍 화전로 일원 '떴다방' 형태 판매장 주의</h3>
-        <p class="news-summary">사은품·경품을 내세운 방문판매장이 12월 19일부터 운영되면서 남해군·보건소·경찰이 합동 점검과 마을방송, 24일까지 예방 캠페인을 진행했습니다. 허위·과장 광고나 고가 구매 유도 피해가 우려될 경우 군청 경제과나 읍·면 행정복지센터 전담 신고 창구로 알리세요.</p>
-        <p class="news-src">출처: 경남일보 (김윤관 기자)</p>
-      </article>
       <article class="news-item" data-event-end="2026-12-19T23:59:59+09:00" data-archive-until="2027-01-18T23:59:59+09:00">
         <div class="news-meta">
           <span class="news-tag">축제</span>
@@ -3656,7 +3651,7 @@
     </div>
     <script>(function(){var now=Date.now();document.querySelectorAll('.news-item[data-archive-until]').forEach(function(el){var t=Date.parse(el.getAttribute('data-archive-until')||'');if(t&&now>t)el.remove();});})();</script>
     <button type="button" class="news-more-btn" id="newsMoreBtn" aria-expanded="false" aria-controls="newsMore">
-      <span id="newsMoreLabel">📰 소식 3건 더 보기</span><span class="news-more-caret" aria-hidden="true">⌄</span>
+      <span id="newsMoreLabel">📰 소식 2건 더 보기</span><span class="news-more-caret" aria-hidden="true">⌄</span>
     </button>
   </section>
 
@@ -5058,17 +5053,31 @@
 })();
 </script>
 <script>
-/* ── 남해 소식: 상위 3건 기본 표시, 나머지 3건 접기/펼치기 ── */
+/* ── 남해 소식: 상위 3건 기본 표시, 나머지는 접기/펼치기 ── */
 (function () {
   var btn = document.getElementById('newsMoreBtn');
   var box = document.getElementById('newsMore');
   var label = document.getElementById('newsMoreLabel');
   if (!btn || !box || !label) return;
+  function moreCount() {
+    var n = 0;
+    for (var i = 0; i < box.children.length; i++) {
+      var c = box.children[i];
+      if (!c.classList || !c.classList.contains('news-item')) continue;
+      n++;
+    }
+    return n;
+  }
+  function labelClosed() {
+    var n = moreCount();
+    return n > 0 ? ('📰 소식 ' + n + '건 더 보기') : '📰 소식 더 보기';
+  }
+  label.textContent = labelClosed();
   btn.addEventListener('click', function () {
     var open = box.hidden;
     box.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    label.textContent = open ? '📰 소식 접기' : '📰 소식 3건 더 보기';
+    label.textContent = open ? '📰 소식 접기' : labelClosed();
   });
 })();
 </script>
@@ -5091,7 +5100,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="./assets/zoom-helper.js?v=20261228b"></script>
+<script src="./assets/zoom-helper.js?v=20261230"></script>
 <script>
 (function(){
   var btn = document.getElementById('audTravelBtn');
@@ -5111,14 +5120,28 @@
 <script id="nhScrollBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
+  var dockHome = false;
   try {
-    var saved = sessionStorage.getItem(key);
-    if (saved && !location.hash) {
-      var y = parseInt(saved, 10);
-      if (y > 0) {
-        window.addEventListener('pageshow', function () {
-          setTimeout(function () { window.scrollTo(0, y); }, 60);
-        });
+    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
+    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+  } catch (e) {}
+  try {
+    if (dockHome) {
+      /* 2026-12-30 v123: 하단 도크 '홈' 탭으로 들어오면 저장된 스크롤을 복원하지 않고 맨 위로 */
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', function () {
+        window.scrollTo(0, 0);
+        setTimeout(function () { window.scrollTo(0, 0); }, 60);
+      });
+    } else {
+      var saved = sessionStorage.getItem(key);
+      if (saved && !location.hash) {
+        var y = parseInt(saved, 10);
+        if (y > 0) {
+          window.addEventListener('pageshow', function () {
+            setTimeout(function () { window.scrollTo(0, y); }, 60);
+          });
+        }
       }
     }
   } catch (e) {}

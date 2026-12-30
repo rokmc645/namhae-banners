@@ -404,14 +404,28 @@
 <script id="nhSmartBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
+  var dockHome = false;
   try {
-    var saved = sessionStorage.getItem(key);
-    if (saved && !location.hash) {
-      var y = parseInt(saved, 10);
-      if (y > 0) {
-        window.addEventListener('pageshow', function () {
-          setTimeout(function () { window.scrollTo(0, y); }, 60);
-        });
+    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
+    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+  } catch (e) {}
+  try {
+    if (dockHome) {
+      /* 2026-12-30 v123: 하단 도크 '홈' 탭으로 들어오면 저장된 스크롤을 복원하지 않고 맨 위로 */
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', function () {
+        window.scrollTo(0, 0);
+        setTimeout(function () { window.scrollTo(0, 0); }, 60);
+      });
+    } else {
+      var saved = sessionStorage.getItem(key);
+      if (saved && !location.hash) {
+        var y = parseInt(saved, 10);
+        if (y > 0) {
+          window.addEventListener('pageshow', function () {
+            setTimeout(function () { window.scrollTo(0, y); }, 60);
+          });
+        }
       }
     }
   } catch (e) {}
