@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
+<title>🏥 남해 병원·약국 · ♻️ 쓰레기 배출요일 (10개 읍·면) — 남해한판</title>
+<meta name="description" content="남해한판 생활 정보 — 119·남해병원 응급실(24시간), 공공심야약국 건강약국, 1~5주차 토·일 당번약국, 병원 2·약국 19·의원 20·치과 10·한의원 9·보건기관 25곳과 10개 읍·면(남해읍 도심·외곽 포함) 쓰레기 배출요일·대형폐기물·요금표를 남해군 공식 자료로 정리.">
+<meta name="keywords" content="남해한판, 남해 병원, 남해 약국, 남해 응급실, 남해병원 응급실, 남해 당번약국, 남해 공공심야약국, 남해 소아 야간진료, 남해 보건소, 남해 쓰레기 배출일정, 남해 쓰레기 배출요일, 남해읍 쓰레기, 남해 대형폐기물, 남해 빼기, bbegi">
+<link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/life.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🏥 남해 병원·약국 · ♻️ 쓰레기 배출요일 — 남해한판">
+<meta property="og:description" content="응급실 24시간·당번약국·약국 19곳·병원·보건기관 25곳과 10개 읍·면 쓰레기 배출요일을 한 번에.">
+<meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/life.html">
+<meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
+<meta name="theme-color" content="#0B5A8A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06121F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="남해한판 생활">
+<style>
+  :root {
+    --bg: #EEF6FA;
+    --card: #FFFFFF;
+    --card2: #F7FBFD;
+    --ink: #07263A;
+    --sub: #2E5468;
+    --muted: #3D5A6B;
+    --line: #B7DBEB;
+    --line-strong: #7FB4D0;
+    --brand: #0A5E9E;
+    --accent: #0A5E9E;
+    --accent-deep: #063B68;
+    --tab-on-bg: #0F2B46;
+    --tab-on-ink: #FFFFFF;
+    --tab-off-bg: #FFFFFF;
+    --tab-off-ink: #12344F;
+    --chip-bg: #FFFFFF;
+    --chip-ink: #0F2B46;
+    --chip-on-bg: #0A5E9E;
+    --chip-on-ink: #FFFFFF;
+    --tel-bg: #0A5E9E;
+    --tel-ink: #FFFFFF;
+    --ghost-bg: #FFFFFF;
+    --ghost-ink: #0F2B46;
+    --red-bg: #B42318;
+    --red-soft: #FEE4E2;
+    --red-ink: #8A1A10;
+    --red-bd: #F0A6A0;
+    --green-soft: #E3F3EC;
+    --green-ink: #0B4E39;
+    --green-bd: #8FD3B6;
+    --amber-soft: #FEF3C7;
+    --amber-ink: #78350F;
+    --amber-bd: #F2C94C;
+    --blue-soft: #E0F2FE;
+    --blue-ink: #075985;
+    --blue-bd: #7DD3FC;
+    --gray-soft: #EEF2F5;
+    --gray-ink: #33495A;
+    --gray-bd: #B7C8D4;
+    --warn-bg: #FFF4E5;
+    --warn-ink: #7A2E00;
+    --warn-bd: #F0B36B;
+    --wb-burn-bg: #FFF1E6; --wb-burn-ink: #8A3B00; --wb-burn-bd: #F5B98A;
+    --wb-non-bg: #F1F5F9; --wb-non-ink: #1E3A5F; --wb-non-bd: #A9BFD3;
+    --wb-rec-bg: #E7F7EE; --wb-rec-ink: #0B5132; --wb-rec-bd: #8FD3B6;
+    --wb-food-bg: #FFF7CC; --wb-food-ink: #5C4300; --wb-food-bd: #E8C84A;
+    --wb-none-bg: #EEF2F5; --wb-none-ink: #3D5566; --wb-none-bd: #B7C8D4;
+    --today-bg: #E8F3FF;
+    --today-bd: #2F7FD1;
+    --next-bg: #E3F7EC;
+    --next-bd: #1F8A5B;
+    --dmk-today-bg: #175C9C;
+    --dmk-today-ink: #FFFFFF;
+    --dmk-next-bg: #146C43;
+    --dmk-next-ink: #FFFFFF;
+    --shadow: 0 4px 14px rgba(10, 70, 110, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #06121F;
+      --card: #0C2133;
+      --card2: #0F2A3F;
+      --ink: #EAF5FC;
+      --sub: #BBD3E3;
+      --muted: #BBD3E3;
+      --line: #23445C;
+      --line-strong: #3A6A8A;
+      --brand: #7DD3FC;
+      --accent: #7DD3FC;
+      --accent-deep: #7DD3FC;
+      --tab-on-bg: #7DD3FC;
+      --tab-on-ink: #04222F;
+      --tab-off-bg: #0C2133;
+      --tab-off-ink: #DCEBF5;
+      --chip-bg: #0C2133;
+      --chip-ink: #DCEBF5;
+      --chip-on-bg: #7DD3FC;
+      --chip-on-ink: #04222F;
+      --tel-bg: #7DD3FC;
+      --tel-ink: #04222F;
+      --ghost-bg: #0C2133;
+      --ghost-ink: #EAF5FC;
+      --red-bg: #8E1C14;
+      --red-soft: #4A1410;
+      --red-ink: #FECACA;
+      --red-bd: #8A2A22;
+      --green-soft: #0D3A22;
+      --green-ink: #B9F5CE;
+      --green-bd: #2E7D4E;
+      --amber-soft: #44300A;
+      --amber-ink: #FDE68A;
+      --amber-bd: #8A6B1F;
+      --blue-soft: #0E3A55;
+      --blue-ink: #B5E6FB;
+      --blue-bd: #2A6E96;
+      --gray-soft: #1A2C3C;
+      --gray-ink: #C9D8E4;
+      --gray-bd: #3A5468;
+      --warn-bg: #40240A;
+      --warn-ink: #FFE0B2;
+      --warn-bd: #8A5A1F;
+      --wb-burn-bg: #4A2606; --wb-burn-ink: #FFD9B0; --wb-burn-bd: #8A4B14;
+      --wb-non-bg: #17324A; --wb-non-ink: #D6E6F5; --wb-non-bd: #3A6486;
+      --wb-rec-bg: #0D3A22; --wb-rec-ink: #B9F5CE; --wb-rec-bd: #2E7D4E;
+      --wb-food-bg: #44380A; --wb-food-ink: #FFE9A3; --wb-food-bd: #8A7220;
+      --wb-none-bg: #1A2C3C; --wb-none-ink: #C9D8E4; --wb-none-bd: #3A5468;
+      --today-bg: #0F2E4D;
+      --today-bd: #5CB3F0;
+      --next-bg: #0D3A26;
+      --next-bd: #4CC48A;
+      --dmk-today-bg: #8FD0FA;
+      --dmk-today-ink: #04222F;
+      --dmk-next-bg: #6FE3A8;
+      --dmk-next-ink: #04222F;
+      --shadow: 0 4px 14px rgba(0, 0, 0, .4);
+    }
+  }
+  html[data-theme="dark"] {
+    --bg: #06121F; --card: #0C2133; --card2: #0F2A3F; --ink: #EAF5FC; --sub: #BBD3E3; --muted: #BBD3E3;
+    --line: #23445C; --line-strong: #3A6A8A; --brand: #7DD3FC; --accent: #7DD3FC; --accent-deep: #7DD3FC;
+    --tab-on-bg: #7DD3FC; --tab-on-ink: #04222F; --tab-off-bg: #0C2133; --tab-off-ink: #DCEBF5;
+    --chip-bg: #0C2133; --chip-ink: #DCEBF5; --chip-on-bg: #7DD3FC; --chip-on-ink: #04222F;
+    --tel-bg: #7DD3FC; --tel-ink: #04222F; --ghost-bg: #0C2133; --ghost-ink: #EAF5FC;
+    --red-bg: #8E1C14; --red-soft: #4A1410; --red-ink: #FECACA; --red-bd: #8A2A22;
+    --green-soft: #0D3A22; --green-ink: #B9F5CE; --green-bd: #2E7D4E;
+    --amber-soft: #44300A; --amber-ink: #FDE68A; --amber-bd: #8A6B1F;
+    --blue-soft: #0E3A55; --blue-ink: #B5E6FB; --blue-bd: #2A6E96;
+    --gray-soft: #1A2C3C; --gray-ink: #C9D8E4; --gray-bd: #3A5468;
+    --warn-bg: #40240A; --warn-ink: #FFE0B2; --warn-bd: #8A5A1F;
+    --wb-burn-bg: #4A2606; --wb-burn-ink: #FFD9B0; --wb-burn-bd: #8A4B14;
+    --wb-non-bg: #17324A; --wb-non-ink: #D6E6F5; --wb-non-bd: #3A6486;
+    --wb-rec-bg: #0D3A22; --wb-rec-ink: #B9F5CE; --wb-rec-bd: #2E7D4E;
+    --wb-food-bg: #44380A; --wb-food-ink: #FFE9A3; --wb-food-bd: #8A7220;
+    --wb-none-bg: #1A2C3C; --wb-none-ink: #C9D8E4; --wb-none-bd: #3A5468;
+    --today-bg: #0F2E4D; --today-bd: #5CB3F0; --next-bg: #0D3A26; --next-bd: #4CC48A;
+    --dmk-today-bg: #8FD0FA; --dmk-today-ink: #04222F; --dmk-next-bg: #6FE3A8; --dmk-next-ink: #04222F;
+    --shadow: 0 4px 14px rgba(0, 0, 0, .4);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.55; padding-bottom: 110px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 12px 14px 28px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 8px 14px;
+    border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card);
+    color: var(--ink); font-size: 14.5px; font-weight: 800; text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .date-pill {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--card2); color: var(--sub);
+    font-size: 14px; font-weight: 800; white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F2B46 0%, #0E5E8C 100%);
+    color: #FFFFFF; border-radius: 20px; padding: 17px 16px 16px; margin-bottom: 10px;
+    box-shadow: 0 10px 24px rgba(15, 43, 70, .2);
+  }
+  .hero-kicker { margin: 0 0 5px; font-size: 13px; font-weight: 900; letter-spacing: .02em; color: #BFE3FA; }
+  .hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #E3F1FB; font-weight: 700; }
+
+  /* 상단 2탭 (스티키) */
+  .tabs {
+    position: sticky; top: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    margin: 0 -4px 12px; padding: 8px 4px;
+    background: var(--bg);
+  }
+  .tab {
+    min-height: 50px; padding: 8px 6px; border-radius: 14px;
+    border: 2px solid var(--line-strong); background: var(--tab-off-bg); color: var(--tab-off-ink);
+    font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .tab.on { background: var(--tab-on-bg); border-color: var(--tab-on-bg); color: var(--tab-on-ink); }
+  .tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+  .card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 15px 14px; margin-bottom: 12px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 19px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+  .sec-sub { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .list-note { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+  .foot-note { margin: 14px 4px 0; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.65; }
+  .foot-note b { color: var(--ink); }
+  .foot-note a { color: var(--brand); font-weight: 800; }
+
+  /* 배지 */
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    border: 1.5px solid transparent; font-size: 12.5px; font-weight: 900; line-height: 1.4; white-space: nowrap;
+    vertical-align: middle;
+  }
+  .bd-red { background: var(--red-soft); color: var(--red-ink); border-color: var(--red-bd); }
+  .bd-green { background: var(--green-soft); color: var(--green-ink); border-color: var(--green-bd); }
+  .bd-amber { background: var(--amber-soft); color: var(--amber-ink); border-color: var(--amber-bd); }
+  .bd-blue { background: var(--blue-soft); color: var(--blue-ink); border-color: var(--blue-bd); }
+  .bd-gray { background: var(--gray-soft); color: var(--gray-ink); border-color: var(--gray-bd); }
+
+  /* 전화 버튼 */
+  .tel-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 9px 15px; border-radius: 12px;
+    background: var(--tel-bg); color: var(--tel-ink); text-decoration: none;
+    font-size: 15.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1.25;
+    -webkit-tap-highlight-color: transparent; text-align: center;
+  }
+  .tel-btn.tel-red { background: var(--red-bg); color: #FFFFFF; }
+  .tel-btn.tel-ghost { background: var(--ghost-bg); color: var(--ghost-ink); border: 1.5px solid var(--line-strong); }
+  .tel-btn.tel-big { min-height: 54px; font-size: 19px; padding: 10px 20px; width: 100%; }
+  .tel-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+  /* 응급 배너 */
+  .emg {
+    background: linear-gradient(135deg, #B42318 0%, #C8241A 100%);
+    color: #FFFFFF; border: 2px solid #F5A9A2; border-radius: 20px;
+    padding: 15px 14px 14px; margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(140, 20, 15, .26);
+  }
+  .emg-kicker { margin: 0 0 8px; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+  .emg-119 {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 60px; padding: 8px 16px; border-radius: 14px;
+    background: #FFFFFF; color: #A3170E; text-decoration: none; margin-bottom: 8px;
+    font-size: 26px; font-weight: 900; letter-spacing: -.01em;
+  }
+  .emg-119-sub { font-size: 14.5px; font-weight: 900; background: #A3170E; color: #FFFFFF; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .emg-hosp {
+    display: flex; flex-direction: column; gap: 2px; min-height: 60px; padding: 10px 14px;
+    border-radius: 14px; background: rgba(0, 0, 0, .22); border: 1.5px solid rgba(255, 255, 255, .6);
+    color: #FFFFFF; text-decoration: none;
+  }
+  .emg-hosp-t { font-size: 18px; font-weight: 900; line-height: 1.3; }
+  .emg-hosp-p { font-size: 20px; font-weight: 900; color: #FFE9A3; letter-spacing: .01em; }
+  .emg-addr { margin: 7px 2px 0; font-size: 13.5px; font-weight: 800; color: #FFE4E0; line-height: 1.5; }
+  .emg-kid { margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(0, 0, 0, .24); border: 1.5px solid rgba(255, 255, 255, .4); }
+  .emg-kid-t { margin: 0 0 4px; font-size: 16px; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .emg-kid-v { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #FFFFFF; line-height: 1.45; }
+  .emg-kid-n { margin: 0; font-size: 13.5px; font-weight: 700; color: #FFE4E0; line-height: 1.55; }
+  .emg-129 { margin: 9px 2px 0; font-size: 14px; font-weight: 800; color: #FFE4E0; }
+  .emg-129 a { color: #FFE9A3; font-weight: 900; }
+  .emg .badge.bd-amber { background: #FFE9A3; color: #6B3A00; border-color: #FFE9A3; }
+
+  /* 공공심야약국 */
+  .night-card { border: 2px solid var(--green-bd); background: linear-gradient(180deg, var(--green-soft) 0%, var(--card) 70%); }
+  .night-name { margin: 0 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -.02em; color: var(--green-ink); }
+  .night-hours { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+  .night-addr { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; color: var(--sub); }
+  .night-tels { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* 당번약국 표 */
+  .duty-week { margin-left: auto; font-size: 13.5px; font-weight: 900; background: var(--amber-soft); color: var(--amber-ink); border: 1.5px solid var(--amber-bd); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+  .duty-today { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--today-bg); border: 1.5px solid var(--today-bd); font-size: 15px; font-weight: 900; color: var(--ink); line-height: 1.45; }
+  .duty-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+  .duty-table th { background: var(--blue-soft); color: var(--blue-ink); border: 1px solid var(--line); padding: 6px 3px; font-size: 12px; font-weight: 900; line-height: 1.3; text-align: center; }
+  .duty-table td { border: 1px solid var(--line); padding: 5px 2px; text-align: center; vertical-align: middle; }
+  .duty-table col.c-week { width: 46px; }
+  .duty-table .wk { display: block; font-size: 13.5px; font-weight: 900; color: var(--ink); }
+  .duty-table .wk-this { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 900; background: var(--amber-soft); color: var(--amber-ink); border: 1px solid var(--amber-bd); border-radius: 999px; padding: 1px 4px; line-height: 1.4; white-space: nowrap; }
+  .duty-table tr.is-week td { background: var(--amber-soft); }
+  .duty-table td.is-cell { box-shadow: inset 0 0 0 2.5px var(--amber-bd); }
+  .duty-now { margin: 0 0 11px; padding: 10px 11px 11px; border-radius: 14px; border: 2px solid var(--amber-bd); background: var(--card2); }
+  .dn-title { margin: 0 0 4px; font-size: 15px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+  .dn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 9px; padding: 7px 9px; border-radius: 12px; margin-top: 6px; background: var(--card); border: 1.5px solid var(--line); }
+  .dn-row.is-now { border: 2px solid var(--amber-bd); background: var(--amber-soft); }
+  .dn-k { flex: 0 0 100%; font-size: 13.5px; font-weight: 900; color: var(--sub); }
+  .dn-p { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 44px; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .dn-p b { font-size: 19px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
+  .dn-p span { font-size: 15px; font-weight: 900; color: var(--brand); }
+  .dn-none { color: var(--sub); font-size: 17px; font-weight: 800; min-height: 32px; }
+  .dcell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .dcell b { font-size: 12px; font-weight: 900; line-height: 1.25; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .dcell .dtel { font-size: 11.5px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+  .dcell.none b { color: var(--sub); font-weight: 800; }
+  .duty-note { margin: 9px 0 0; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+
+  /* 한눈에 개수 */
+  .jump-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  .jump-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 48px; padding: 7px 4px; border-radius: 13px;
+    border: 1.5px solid var(--line-strong); background: var(--card); color: var(--ink);
+    font-family: inherit; font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .jump-btn b { font-size: 15.5px; color: var(--brand); font-weight: 900; }
+  .jump-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+  /* 아코디언 */
+  .acc { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 86px; }
+  .card, details { scroll-margin-top: 86px; }
+  .acc > summary {
+    display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 12px 14px;
+    cursor: pointer; list-style: none; font-size: 17px; font-weight: 900; letter-spacing: -.02em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+  .acc-t { min-width: 0; flex: 1 1 auto; }
+  .acc-n { flex: 0 0 auto; font-size: 14px; font-weight: 900; background: var(--blue-soft); color: var(--blue-ink); border: 1.5px solid var(--blue-bd); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .acc-caret { flex: 0 0 auto; font-size: 18px; color: var(--sub); transition: transform .18s ease; line-height: 1; }
+  details.acc[open] > summary .acc-caret { transform: rotate(180deg); }
+  .acc-body { padding: 0 12px 14px; display: grid; gap: 10px; min-width: 0; }
+
+  /* 항목 카드 */
+  .item { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 13px; background: var(--card2); min-width: 0; }
+  .it-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; margin-bottom: 5px; }
+  .it-name { margin: 0; font-size: 17.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; color: var(--ink); }
+  .it-addr { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.45; }
+  .it-alt { display: inline-block; font-size: 13px; font-weight: 800; color: var(--amber-ink); }
+  .it-hours { display: grid; gap: 4px; margin: 0 0 4px; }
+  .hr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+  .hk { flex: 0 0 auto; color: var(--sub); min-width: 66px; }
+  .hv { color: var(--ink); font-weight: 900; }
+  .hr-none .hv { color: var(--sub); font-weight: 800; }
+  .it-note { margin: 5px 0 0; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+  .it-tels { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+
+  /* 공식 링크 */
+  .link-list { display: grid; gap: 8px; }
+  .big-link {
+    display: flex; flex-direction: column; gap: 2px; min-height: 52px; padding: 10px 14px;
+    border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--card2);
+    color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .big-link .bl-t { font-size: 15.5px; font-weight: 900; line-height: 1.35; color: var(--brand); }
+  .big-link .bl-s { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .big-link.tel-style { background: var(--tel-bg); color: var(--tel-ink); border-color: var(--tel-bg); }
+  .big-link.tel-style .bl-t, .big-link.tel-style .bl-s { color: var(--tel-ink); }
+
+  /* ── 쓰레기 탭 ── */
+  .zchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .zchip {
+    min-height: 44px; padding: 8px 12px; border-radius: 12px;
+    border: 1.5px solid var(--line-strong); background: var(--chip-bg); color: var(--chip-ink);
+    font-family: inherit; font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .zchip[aria-pressed="true"] { background: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-ink); }
+  .zchip:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .zone-info { margin-top: 11px; padding: 11px 12px; border-radius: 14px; background: var(--card2); border: 1.5px solid var(--line); }
+  .zi-title { margin: 0 0 6px; font-size: 19px; font-weight: 900; letter-spacing: -.02em; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .zi-v { margin: 0 0 3px; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .zi-v b { color: var(--ink); font-weight: 900; }
+  .warn-box { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--warn-bg); border: 1.5px solid var(--warn-bd); color: var(--warn-ink); font-size: 14px; font-weight: 800; line-height: 1.55; }
+
+  /* 오늘 저녁 → 내일 수거 */
+  .today-card { border: 2.5px solid var(--next-bd); background: linear-gradient(180deg, var(--next-bg) 0%, var(--card) 78%); }
+  .today-flow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; margin-bottom: 10px; }
+  .tf-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 9px 4px; border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--card); text-align: center; min-width: 0; }
+  .tf-box.tf-next { border-color: var(--next-bd); background: var(--card); }
+  .tf-k { font-size: 12.5px; font-weight: 900; color: var(--sub); }
+  .tf-d { font-size: 17px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.25; }
+  .tf-sub { font-size: 12.5px; font-weight: 800; color: var(--sub); }
+  .tf-arrow { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: var(--next-bd); }
+  .today-lead { margin: 0 0 9px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+  .today-lead b { font-weight: 900; }
+  .today-items { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .today-meta { display: grid; gap: 3px; }
+  .today-meta p { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .today-meta b { color: var(--ink); font-weight: 900; }
+  .today-food { margin: 7px 0 0; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .today-nextbox { padding: 10px 11px; border-radius: 13px; background: var(--card); border: 1.5px solid var(--line); }
+  .today-nx { margin: 0 0 7px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .today-nx b { font-weight: 900; }
+  .today-nx-sub { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+  .today-done { margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line-strong); font-size: 13.5px; font-weight: 800; color: var(--sub); line-height: 1.5; }
+
+  .wbadge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 12px;
+    font-size: 15px; font-weight: 900; line-height: 1.35; border: 1.5px solid transparent;
+  }
+  .wb-burn { background: var(--wb-burn-bg); color: var(--wb-burn-ink); border-color: var(--wb-burn-bd); }
+  .wb-non { background: var(--wb-non-bg); color: var(--wb-non-ink); border-color: var(--wb-non-bd); }
+  .wb-rec { background: var(--wb-rec-bg); color: var(--wb-rec-ink); border-color: var(--wb-rec-bd); }
+  .wb-food { background: var(--wb-food-bg); color: var(--wb-food-ink); border-color: var(--wb-food-bd); }
+  .wb-none { background: var(--wb-none-bg); color: var(--wb-none-ink); border-color: var(--wb-none-bd); }
+
+  /* 요일별 표 */
+  .days-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 9px; font-size: 13px; font-weight: 800; color: var(--sub); }
+  .dayrow { display: flex; align-items: stretch; gap: 8px; padding: 7px; border-radius: 13px; border: 1.5px solid var(--line); margin-bottom: 6px; background: var(--card2); }
+  .dayrow.is-today { border: 2px solid var(--today-bd); background: var(--today-bg); }
+  .dayrow.is-next { border: 2px solid var(--next-bd); background: var(--next-bg); }
+  .dname { flex: 0 0 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  .dmk { display: inline-block; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 1px 5px; line-height: 1.4; white-space: nowrap; }
+  .dmk-today { background: var(--dmk-today-bg); color: var(--dmk-today-ink); }
+  .dmk-next { background: var(--dmk-next-bg); color: var(--dmk-next-ink); }
+  .ditems { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+  /* 시간·장소 */
+  .kv { display: grid; gap: 7px; }
+  .kv-row { display: flex; gap: 9px; align-items: baseline; padding: 8px 11px; border-radius: 12px; background: var(--card2); border: 1.5px solid var(--line); font-size: 14.5px; font-weight: 800; line-height: 1.5; }
+  .kv-k { flex: 0 0 62px; color: var(--sub); font-weight: 900; font-size: 13.5px; }
+  .kv-v { flex: 1 1 auto; min-width: 0; color: var(--ink); }
+
+  /* 대형폐기물 */
+  .brow { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 8px 11px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card2); margin-bottom: 6px; font-size: 14.5px; font-weight: 800; }
+  .brow.is-today { border: 2px solid var(--today-bd); background: var(--today-bg); }
+  .brow.is-mine { border: 2px solid var(--next-bd); }
+  .bday { flex: 0 0 52px; font-size: 16px; font-weight: 900; color: var(--ink); }
+  .bregs { flex: 1 1 auto; min-width: 0; color: var(--ink); font-weight: 800; }
+  .steps { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .steps li { padding: 8px 11px; border-radius: 11px; background: var(--card2); border: 1.5px solid var(--line); font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+
+  /* 요금표 */
+  .price-h { margin: 12px 0 5px; font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .price-h:first-of-type { margin-top: 2px; }
+  .ptable { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  .ptable th { background: var(--blue-soft); color: var(--blue-ink); border: 1px solid var(--line); padding: 6px 6px; font-size: 12.5px; font-weight: 900; text-align: left; }
+  .ptable td { border: 1px solid var(--line); padding: 7px 6px; font-weight: 800; color: var(--ink); vertical-align: middle; }
+  .ptable td.p { text-align: right; font-weight: 900; white-space: nowrap; }
+
+  /* 문의처 */
+  .contact-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 13px; background: var(--card2); border: 1.5px solid var(--line); margin-bottom: 8px; }
+  .cr-who { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .cr-what { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .cr-tel { margin-top: 6px; }
+
+  noscript .ns-box { padding: 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--line-strong); font-size: 15px; line-height: 1.6; }
+
+  @media (max-width: 359px) {
+    .tab { font-size: 14.5px; }
+    .hero h1 { font-size: 21px; }
+    .jump-grid { gap: 5px; }
+    .jump-btn { font-size: 13px; }
+  }
+</style>
+<!-- GA4_START G-MTG8W9KWMS -->
+<!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
+<script>
+(function(){
+  if (location.hostname !== 'rokmc645.github.io') return;
+  if (new URLSearchParams(location.search).get('pv') === '0') return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MTG8W9KWMS';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-MTG8W9KWMS');
+})();
+</script>
+<!-- GA4_END -->
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="btn-pill" href="./">← 남해한판 홈</a>
+    <span class="date-pill" id="todayPill">오늘 기준</span>
+  </div>
+
+  <header class="hero">
+    <p class="hero-kicker">남해한판 · 생활 정보</p>
+    <h1>🏥 병원·약국 · ♻️ 쓰레기 배출요일</h1>
+    <p>응급실 · 당번약국 · 약국 19곳 / 10개 읍·면 쓰레기 배출요일 — 남해군 공식 자료 기준</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="남해 생활 정보 분류">
+    <button type="button" class="tab on" id="tabBtnMed" role="tab" aria-selected="true" aria-controls="panelMed" data-tab="med">🏥 병원 · 약국</button>
+    <button type="button" class="tab" id="tabBtnWaste" role="tab" aria-selected="false" aria-controls="panelWaste" data-tab="waste">♻️ 쓰레기 배출요일</button>
+  </nav>
+
+  <main>
+    <!-- ══════════ 🏥 병원 · 약국 ══════════ -->
+    <section id="panelMed" class="panel" role="tabpanel" aria-labelledby="tabBtnMed">
+      <section class="emg" aria-label="응급 안내">
+        <p class="emg-kicker">🚨 응급 상황이면 망설이지 말고</p>
+        <a class="emg-119" href="tel:119"><span>📞 119</span><span class="emg-119-sub">바로 전화</span></a>
+        <a class="emg-hosp" href="tel:0558606630">
+          <span class="emg-hosp-t">🏥 남해병원 응급실 24시간</span>
+          <span class="emg-hosp-p">📞 055-860-6630</span>
+        </a>
+        <p class="emg-addr">남해읍 화전로 169 · 지역응급의료기관 · 응급실 병상 10 · 남해군에서 응급실을 운영하는 곳은 남해병원 1곳입니다.</p>
+        <div class="emg-kid">
+          <p class="emg-kid-t">👶 소아 야간·휴일 진료 <span class="badge bd-amber">방문 전 확인</span></p>
+          <p class="emg-kid-v">남해병원 · 월·목·금 18:00~23:00</p>
+          <p class="emg-kid-n">화·수·토·일·공휴일은 운영하지 않아요. 남해군에 달빛어린이병원은 없습니다 — 야간 소아는 남해병원 응급실·소아 야간진료를 이용하세요. 요일·시간이 바뀔 수 있으니 전화로 확인하세요 (055-863-2201).</p>
+        </div>
+        <p class="emg-129">☎️ <a href="tel:129">129</a> 보건복지상담센터 — 지금 문 연 병·의원·약국 안내</p>
+      </section>
+
+      <div id="medBody">
+        <div class="card"><p class="list-note" style="margin:0">병원·약국 정보를 불러오는 중…</p></div>
+      </div>
+
+      <noscript>
+        <div class="ns-box">
+          응급: <a href="tel:119">119</a> · 남해병원 응급실(24시간) <a href="tel:0558606630">055-860-6630</a><br>
+          공공심야약국 건강약국 <a href="tel:0558647842">055-864-7842</a> (09:00~24:00)<br>
+          남해군청 환경과 055-860-3261 · 남해보건소 055-860-8701<br>
+          ※ 목록 전체를 보려면 자바스크립트를 켜 주세요.
+        </div>
+      </noscript>
+    </section>
+
+    <!-- ══════════ ♻️ 쓰레기 배출요일 ══════════ -->
+    <section id="panelWaste" class="panel" role="tabpanel" aria-labelledby="tabBtnWaste" hidden>
+      <div id="wasteBody">
+        <div class="card"><p class="list-note" style="margin:0">쓰레기 배출요일 정보를 불러오는 중…</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="./assets/zoom-helper.js?v=20261230"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA_URL = './data/life_data.json';
+  var DAYKEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var DAYKO = { sun: '일', mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토' };
+  var D = null;
+  var curTab = 'med';
+  var curZoneId = 'nh_core';
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function telHref(t) { return 'tel:' + String(t || '').replace(/[^0-9]/g, ''); }
+  function kst() { return new Date(Date.now() + 9 * 3600 * 1000); }
+  function md(d) { return (d.getUTCMonth() + 1) + '.' + d.getUTCDate(); }
+  function mdLong(d) { return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일'; }
+  function addDays(d, n) { return new Date(d.getTime() + n * 86400000); }
+  function badge(text, cls) { return '<span class="badge ' + (cls || 'bd-gray') + '">' + esc(text) + '</span>'; }
+  function telBtn(label, tel, cls) {
+    return '<a class="tel-btn' + (cls ? ' ' + cls : '') + '" href="' + esc(telHref(tel)) + '">📞 ' + esc(label) + '</a>';
+  }
+  function mapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+  function safeUrl(u) { var s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+
+  /* ───────────── 탭 전환 ───────────── */
+  function setTab(tab, fromHash) {
+    curTab = tab === 'waste' ? 'waste' : 'med';
+    var isWaste = curTab === 'waste';
+    var pm = byId('panelMed'), pw = byId('panelWaste');
+    var bm = byId('tabBtnMed'), bw = byId('tabBtnWaste');
+    if (pm) pm.hidden = isWaste;
+    if (pw) pw.hidden = !isWaste;
+    if (bm) { bm.classList.toggle('on', !isWaste); bm.setAttribute('aria-selected', isWaste ? 'false' : 'true'); }
+    if (bw) { bw.classList.toggle('on', isWaste); bw.setAttribute('aria-selected', isWaste ? 'true' : 'false'); }
+    try { localStorage.setItem('nh_life_tab', curTab); } catch (e) {}
+    if (!fromHash) {
+      try { history.replaceState(null, '', isWaste ? '#waste' : '#med'); } catch (e) {}
+    }
+    if (isWaste) renderWasteDynamic();
+  }
+
+  /* ───────────── 병원·약국 ───────────── */
+  function hoursHTML(hours) {
+    if (!hours || !hours.length) return '';
+    var o = '<div class="it-hours">';
+    for (var i = 0; i < hours.length; i++) {
+      var h = hours[i];
+      var has = !!(h.v && String(h.v).length);
+      o += '<div class="hr' + (has ? '' : ' hr-none') + '"><span class="hk">' + esc(h.k) + '</span><span class="hv">' + (has ? esc(h.v) : '–') + '</span>' + (h.confirm ? ' ' + badge('방문 전 확인', 'bd-amber') : '') + '</div>';
+    }
+    o += '</div>';
+    return o;
+  }
+
+  function fullCard(it) {
+    var o = '<article class="item">';
+    o += '<div class="it-head"><h3 class="it-name">' + esc(it.name) + '</h3>';
+    if (it.tags) { for (var i = 0; i < it.tags.length; i++) o += badge(it.tags[i], it.tagCls || 'bd-blue'); }
+    if (it.confirm) o += badge('방문 전 확인', 'bd-amber');
+    o += '</div>';
+    if (it.addr) {
+      o += '<p class="it-addr">📍 ' + esc(it.addr);
+      if (it.addrAlt) o += ' <span class="it-alt">· 다른 자료: ' + esc(it.addrAlt) + '</span>';
+      o += '</p>';
+    }
+    o += hoursHTML(it.hours);
+    if (it.confirmNote) o += '<p class="it-note">⚠️ ' + esc(it.confirmNote) + '</p>';
+    if (it.note) o += '<p class="it-note">' + esc(it.note) + '</p>';
+    o += '<div class="it-tels">';
+    if (it.tels && it.tels.length) {
+      for (var t = 0; t < it.tels.length; t++) o += telBtn(it.tels[t].label, it.tels[t].tel, it.tels[t].cls);
+    } else if (it.tel) {
+      o += telBtn(it.tel, it.tel);
+      if (it.telAlt) o += telBtn(it.telAlt + ' (다른 자료)', it.telAlt, 'tel-ghost');
+    }
+    if (it.map) o += '<a class="tel-btn tel-ghost" href="' + esc(mapUrl(it.map)) + '" target="_blank" rel="noopener noreferrer">🗺️ 지도 ↗</a>';
+    o += '</div></article>';
+    return o;
+  }
+
+  function simpleCard(it) {
+    var o = '<article class="item">';
+    o += '<div class="it-head"><h3 class="it-name">' + esc(it.name) + '</h3></div>';
+    o += '<p class="it-addr">📍 ' + esc(it.addr) + '</p>';
+    o += '<div class="it-tels">' + telBtn(it.tel, it.tel) + '</div>';
+    o += '</article>';
+    return o;
+  }
+
+  function acc(id, icon, title, count, inner) {
+    return '<details class="acc" id="' + id + '"><summary>'
+      + '<span class="acc-t">' + icon + ' ' + esc(title) + '</span>'
+      + '<span class="acc-n">' + count + '곳</span>'
+      + '<span class="acc-caret" aria-hidden="true">⌄</span></summary>'
+      + '<div class="acc-body">' + inner + '</div></details>';
+  }
+
+  function renderMed(d) {
+    var h = '';
+    var np = d.nightPharmacy;
+    h += '<section class="card night-card" aria-label="공공심야약국">'
+      + '<h2>🌙 공공심야약국 <span class="badge bd-red">' + esc(np.label) + '</span></h2>'
+      + '<p class="night-name">' + esc(np.name) + '</p>'
+      + '<p class="night-hours">' + esc(np.hours) + '</p>'
+      + '<p class="night-addr">📍 ' + esc(np.addr) + '</p>'
+      + '<div class="night-tels"><a class="tel-btn tel-big" href="' + esc(telHref(np.tel)) + '">📞 ' + esc(np.tel) + '</a></div>'
+      + '</section>';
+
+    // 당번약국 — 주차 = 그달의 몇 번째 토요일·일요일인지 (1~7일 1주차 … 29~31일 5주차)
+    var now = kst(), dow = now.getUTCDay(), todayKey = DAYKEYS[dow];
+    var satDate, sunDate;
+    if (dow === 6) satDate = now;
+    else if (dow === 0) satDate = addDays(now, -1);
+    else satDate = addDays(now, 6 - dow);
+    sunDate = addDays(satDate, 1);
+    var wkSat = Math.min(5, Math.ceil(satDate.getUTCDate() / 7));
+    var wkSun = Math.min(5, Math.ceil(sunDate.getUTCDate() / 7));
+    var satMonth = satDate.getUTCMonth() + 1, sunMonth = sunDate.getUTCMonth() + 1;
+    var dp = d.duty;
+    var satRow = dp.weeks[wkSat - 1] || dp.weeks[0];
+    var sunRow = dp.weeks[wkSun - 1] || dp.weeks[0];
+    var weekTxt = satMonth + '월 ' + wkSat + '주차';
+    if (satMonth !== sunMonth || wkSat !== wkSun) weekTxt += ' · ' + sunMonth + '월 ' + wkSun + '주차';
+    var todayLine;
+    if (dow === 6) todayLine = '오늘 토요일 — 오늘 토요일 당번약국(' + weekTxt + ', 13:00~17:00)을 확인하세요.';
+    else if (dow === 0) todayLine = '오늘 일요일 — 오늘 일요일 당번약국(' + weekTxt + ', 오전 09:00~13:00 · 오후 13:00~17:00)을 확인하세요.';
+    else todayLine = '오늘 ' + mdLong(now) + ' (' + DAYKO[todayKey] + ') — 이번 주말 토(' + md(satDate) + ')·일(' + md(sunDate) + ') 당번약국은 ' + weekTxt + '입니다. 미리 확인하세요.';
+
+    var dn = '<div class="duty-now"><p class="dn-title">⬇ 이번 주말(' + md(satDate) + ' 토 · ' + md(sunDate) + ' 일) 당번약국</p>';
+    var slots = [
+      { k: '토요일 13:00~17:00', c: satRow.sat, on: dow === 6 },
+      { k: '일요일 오전 09:00~13:00', c: sunRow.sunAm, on: dow === 0 },
+      { k: '일요일 오후 13:00~17:00', c: sunRow.sunPm, on: dow === 0 }
+    ];
+    for (var sl = 0; sl < slots.length; sl++) {
+      var sItem = slots[sl];
+      if (sItem.c && sItem.c.name) {
+        dn += '<div class="dn-row' + (sItem.on ? ' is-now' : '') + '"><span class="dn-k">' + esc(sItem.k) + '</span><a class="dn-p" href="' + esc(telHref(sItem.c.tel)) + '"><b>' + esc(sItem.c.name) + '</b><span>📞 ' + esc(sItem.c.tel) + '</span></a></div>';
+      } else {
+        dn += '<div class="dn-row"><span class="dn-k">' + esc(sItem.k) + '</span><span class="dn-p dn-none">–</span></div>';
+      }
+    }
+    dn += '</div>';
+
+    h += '<section class="card duty-card" id="dutyCard" aria-label="이번 주말 당번약국">'
+      + '<h2>🗓️ 토·일 당번약국 <span class="duty-week">' + esc(weekTxt) + ' · 이번 주말</span></h2>'
+      + '<p class="sec-sub">' + esc(dp.title) + ' · ' + esc(dp.note) + '</p>'
+      + '<p class="duty-today" id="dutyToday">' + esc(todayLine) + '</p>'
+      + dn
+      + '<p class="list-note" style="margin:2px 0 6px">1~5주차 전체 표 · 주차는 그달의 몇 번째 토·일인지로 셉니다(1~7일 1주차, 29~31일 5주차).</p>'
+      + '<table class="duty-table" aria-label="주차별 당번약국 표"><colgroup><col class="c-week"><col><col><col></colgroup>'
+      + '<thead><tr><th>주차</th><th>토<br>13:00~17:00</th><th>일 오전<br>09:00~13:00</th><th>일 오후<br>13:00~17:00</th></tr></thead><tbody>';
+    for (var w = 0; w < dp.weeks.length; w++) {
+      var row = dp.weeks[w];
+      var hitSat = row.week === wkSat;
+      var hitSun = row.week === wkSun;
+      var isW = hitSat || hitSun;
+      h += '<tr' + (isW ? ' class="is-week"' : '') + '><td><span class="wk">' + row.week + '주차</span>' + (isW ? '<span class="wk-this">이번 주</span>' : '') + '</td>';
+      var cols = [row.sat, row.sunAm, row.sunPm];
+      for (var c = 0; c < 3; c++) {
+        var cell = cols[c];
+        var hitCell = (c === 0 && hitSat) || (c > 0 && hitSun);
+        if (cell && cell.name) {
+          h += '<td' + (hitCell ? ' class="is-cell"' : '') + '><a class="dcell" href="' + esc(telHref(cell.tel)) + '" aria-label="' + esc(cell.name + ' ' + cell.tel + ' 전화') + '"><b>' + esc(cell.name) + '</b><span class="dtel">' + esc(cell.tel.replace(/^055-/, '')) + '</span></a></td>';
+        } else {
+          h += '<td' + (hitCell ? ' class="is-cell"' : '') + '><span class="dcell none"><b>–</b></span></td>';
+        }
+      }
+      h += '</tr>';
+    }
+    h += '</tbody></table>'
+      + '<p class="duty-note">' + esc(dp.holidayNote) + '</p>'
+      + '<div class="it-tels">';
+    for (var p = 0; p < dp.phones.length; p++) h += telBtn(dp.phones[p].label + ' ' + dp.phones[p].tel, dp.phones[p].tel, 'tel-ghost');
+    h += '</div></section>';
+
+    // 한눈에 개수
+    var cats = [
+      { id: 'accPharm', ic: '💊', t: '약국', n: d.pharmacies.length },
+      { id: 'accHosp', ic: '🏥', t: '병원', n: d.hospitals.length },
+      { id: 'accClinic', ic: '🩺', t: '의원', n: d.clinics.length },
+      { id: 'accDental', ic: '🦷', t: '치과', n: d.dental.length },
+      { id: 'accOriental', ic: '🌿', t: '한의원', n: d.oriental.length },
+      { id: 'accPub', ic: '🏛️', t: '보건기관', n: 1 + d.publicHealth.jiso.length + d.publicHealth.jinryoso.length }
+    ];
+    h += '<div class="jump-grid" role="group" aria-label="목록 바로 열기">';
+    for (var j = 0; j < cats.length; j++) {
+      h += '<button type="button" class="jump-btn" data-open="' + cats[j].id + '">' + cats[j].ic + ' ' + cats[j].t + ' <b>' + cats[j].n + '</b></button>';
+    }
+    h += '</div>';
+
+    // 약국 19
+    var ph = '<p class="list-note">남해군 공식 약업소 현황(2026-12-02 기준) 19곳. 영업시간은 공공데이터 신고값이에요. <b>‘–’는 신고된 시간이 없는 항목(휴무 확정 아님)</b>. 일요일·공휴일에는 위 <b>이번 주말 당번약국</b>을 먼저 확인하세요.</p>';
+    for (var i = 0; i < d.pharmacies.length; i++) ph += fullCard(d.pharmacies[i]);
+    h += acc('accPharm', '💊', '약국', d.pharmacies.length, ph);
+
+    // 병원 2
+    var hp = '<p class="list-note">남해군 병원 2곳. 응급실을 운영하는 곳은 남해병원 1곳입니다. 소아 야간진료는 변동 가능 → 전화 확인.</p>';
+    for (var i2 = 0; i2 < d.hospitals.length; i2++) hp += fullCard(d.hospitals[i2]);
+    h += acc('accHosp', '🏥', '병원', d.hospitals.length, hp);
+
+    // 의원 20
+    var cl = '<p class="list-note">의원 20곳 — 주소·전화는 군 공식 목록, 진료시간은 심평원·E-Gen 신고값(2026-12-30 수집). 일요일·공휴일 외래는 사실상 휴진이고, 남해병원 응급실만 24시간 운영합니다.</p>';
+    for (var i3 = 0; i3 < d.clinics.length; i3++) cl += fullCard(d.clinics[i3]);
+    h += acc('accClinic', '🩺', '의원', d.clinics.length, cl);
+
+    // 치과 10
+    var dn = '<p class="list-note">치과의원 10곳 — 군 공식 목록(주소·전화). 진료시간·토요일 진료 여부는 각 치과로 전화 확인하세요.</p>';
+    for (var i4 = 0; i4 < d.dental.length; i4++) dn += simpleCard(d.dental[i4]);
+    h += acc('accDental', '🦷', '치과', d.dental.length, dn);
+
+    // 한의원 9
+    var or = '<p class="list-note">한의원 9곳 — 군 공식 목록(주소·전화). 진료시간은 각 한의원으로 전화 확인하세요.</p>';
+    for (var i5 = 0; i5 < d.oriental.length; i5++) or += simpleCard(d.oriental[i5]);
+    h += acc('accOriental', '🌿', '한의원', d.oriental.length, or);
+
+    // 보건기관 25
+    var pub = d.publicHealth;
+    var pubN = 1 + pub.jiso.length + pub.jinryoso.length;
+    var pb = '<p class="list-note">보건소 1 + 보건지소 ' + pub.jiso.length + ' + 보건진료소 ' + pub.jinryoso.length + ' = ' + pubN + '곳 (남해군 공식).</p>';
+    pb += fullCard({
+      name: pub.office.name, tags: ['보건소'], tagCls: 'bd-green', confirm: true, addr: pub.office.addr,
+      tels: pub.office.tels, hours: pub.office.hours, note: pub.office.note
+    });
+    pb += '<h3 class="price-h">🏥 읍·면 보건지소 ' + pub.jiso.length + '곳</h3>';
+    pb += '<p class="list-note">' + esc(pub.jisoNote) + '</p>';
+    for (var i6 = 0; i6 < pub.jiso.length; i6++) {
+      var js = pub.jiso[i6];
+      var jh = [
+        { k: '진료과목', v: js.subject },
+        { k: '진료요일', v: js.days, confirm: !!js.confirm },
+        { k: '운영시간', v: '방문 전 확인 (공공데이터 신고 평일 09:00~18:00)', confirm: true }
+      ];
+      pb += fullCard({ name: js.name, addr: js.addr, tel: js.tel, hours: jh, note: js.note, confirm: false });
+    }
+    pb += '<details class="acc" id="accJinryoso" style="margin-top:4px;box-shadow:none"><summary><span class="acc-t">🏠 보건진료소 ' + pub.jinryoso.length + '곳</span><span class="acc-n">' + pub.jinryoso.length + '곳</span><span class="acc-caret" aria-hidden="true">⌄</span></summary><div class="acc-body">'
+      + '<p class="list-note">' + esc(pub.jinryosoNote) + '</p>';
+    for (var i7 = 0; i7 < pub.jinryoso.length; i7++) pb += simpleCard(pub.jinryoso[i7]);
+    pb += '</div></details>';
+    h += acc('accPub', '🏛️', '보건기관', pubN, pb);
+
+    // 공식 링크
+    h += '<section class="card" aria-label="공식 확인 링크"><h2>🔗 공식 확인 링크</h2><div class="link-list">';
+    for (var l = 0; l < d.links.length; l++) {
+      var lk = d.links[l];
+      h += '<a class="big-link" href="' + esc(safeUrl(lk.url)) + '" target="_blank" rel="noopener noreferrer"><span class="bl-t">' + esc(lk.label) + ' ↗</span><span class="bl-s">' + esc(lk.sub) + '</span></a>';
+    }
+    h += '</div><div class="it-tels"><a class="tel-btn tel-red" href="tel:129">📞 129 보건복지상담센터</a><a class="tel-btn" href="tel:119">📞 119</a></div></section>';
+
+    // 하단 주석
+    h += '<p class="foot-note">※ 진료·영업시간은 기관이 공공데이터에 신고한 값(2026-12-30 확인)이라 달라질 수 있습니다. <b>방문 전 꼭 전화로 확인하세요.</b><br>'
+      + '※ <b>방문 전 확인</b> 배지 = 자료마다 번호·시간이 다르거나 공식 확인이 안 된 항목입니다(청춘약국·터미널약국·남일약국 번호, 면 지역 의원 일부 시간, 보건지소 운영시간).<br>'
+      + '※ 휴일지킴이약국에 보이는 ‘남해약국’은 군 공식 약업소·심평원 19곳 목록에 없어 넣지 않았습니다.<br>'
+      + '※ 수정·변경 문의: 남해군 건강증진과 공공의약팀 <a href="tel:0558608746">055-860-8746</a><br>'
+      + '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104010000" target="_blank" rel="noopener noreferrer">남해군 병의원 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104020000" target="_blank" rel="noopener noreferrer">약업소 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104050000" target="_blank" rel="noopener noreferrer">당번약국</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0103020600" target="_blank" rel="noopener noreferrer">진료일정</a> · 남해병원 홈페이지 · E-Gen/심평원</p>';
+
+    byId('medBody').innerHTML = h;
+
+    // 한눈에 버튼 → 아코디언 열고 이동
+    var btns = document.querySelectorAll('.jump-btn');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].addEventListener('click', function () {
+        var el = byId(this.getAttribute('data-open'));
+        if (!el) return;
+        el.open = true;
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+      });
+    }
+  }
+
+  /* ───────────── 쓰레기 배출요일 ───────────── */
+  function curZone() {
+    var zs = D.waste.zones;
+    for (var i = 0; i < zs.length; i++) if (zs[i].id === curZoneId) return zs[i];
+    return zs[0];
+  }
+  function dayHas(day) { return !!(day && (day.burn || day.non || (day.rec && day.rec.length) || day.food)); }
+
+  function itembadges(day, w) {
+    if (!dayHas(day)) return '<span class="wbadge wb-none">수거 없음</span>';
+    var o = '';
+    if (day.burn) o += '<span class="wbadge wb-burn"><span aria-hidden="true">🔥</span> 가연성 · 종량제봉투</span>';
+    if (day.non) o += '<span class="wbadge wb-non"><span aria-hidden="true">🧱</span> 불연성마대</span>';
+    for (var i = 0; i < day.rec.length; i++) {
+      var r = day.rec[i] === 'general' ? w.recGeneral : day.rec[i];
+      o += '<span class="wbadge wb-rec"><span aria-hidden="true">♻️</span> 재활용 — ' + esc(r) + '</span>';
+    }
+    if (day.food) o += '<span class="wbadge wb-food"><span aria-hidden="true">🍎</span> 음식물류</span>';
+    return o;
+  }
+  function shortItems(day, w) {
+    if (!dayHas(day)) return '없음';
+    var a = [];
+    if (day.burn) a.push('🔥 가연성');
+    if (day.non) a.push('🧱 불연성마대');
+    for (var i = 0; i < day.rec.length; i++) {
+      a.push('♻️ ' + (day.rec[i] === 'general' ? '재활용(캔·병·플라스틱·비닐·종이팩 등)' : day.rec[i]));
+    }
+    if (day.food) a.push('🍎 음식물');
+    return a.join(' · ');
+  }
+
+  function renderWaste(d) {
+    var w = d.waste;
+    var h = '';
+
+    // 읍면 선택
+    h += '<section class="card zone-card" aria-label="내 읍면 선택">'
+      + '<h2>📍 내 읍·면 선택</h2>'
+      + '<p class="list-note">읍·면을 누르면 오늘 저녁에 내놓을 쓰레기와 내일 수거 품목을 바로 알려 드려요. (선택은 이 기기에 기억됩니다)</p>'
+      + '<div class="zchips" id="zoneChips" role="group" aria-label="읍면 선택">';
+    for (var i = 0; i < w.zones.length; i++) {
+      var z = w.zones[i];
+      h += '<button type="button" class="zchip" data-zone="' + esc(z.id) + '" aria-pressed="false">' + esc(z.label) + '</button>';
+    }
+    h += '</div><div id="zoneInfo" aria-live="polite"></div></section>';
+
+    h += '<section class="card today-card" id="todayCard" aria-live="polite"></section>';
+    h += '<section class="card" id="daysCard"></section>';
+    h += '<section class="card" id="timeCard"></section>';
+    h += '<section class="card" id="bulkyCard"></section>';
+
+    // 요금표
+    var pr = w.prices;
+    h += '<section class="card" aria-label="배출 요금표"><h2>💰 배출 요금표</h2>';
+    h += '<h3 class="price-h">종량제봉투 (가연성)</h3><table class="ptable"><colgroup><col style="width:58%"><col></colgroup><thead><tr><th>규격</th><th style="text-align:right">판매가격</th></tr></thead><tbody>';
+    for (var b = 0; b < pr.bag.length; b++) h += '<tr><td>' + esc(pr.bag[b].spec) + '</td><td class="p">' + esc(pr.bag[b].price) + '</td></tr>';
+    h += '</tbody></table>';
+    h += '<h3 class="price-h">불연성마대</h3><table class="ptable"><colgroup><col style="width:58%"><col></colgroup><thead><tr><th>규격</th><th style="text-align:right">판매가격</th></tr></thead><tbody>';
+    for (var nb = 0; nb < pr.nonBag.length; nb++) h += '<tr><td>' + esc(pr.nonBag[nb].spec) + '</td><td class="p">' + esc(pr.nonBag[nb].price) + '</td></tr>';
+    h += '</tbody></table>';
+    h += '<h3 class="price-h">음식물류폐기물 납부필증</h3><table class="ptable"><colgroup><col style="width:42%"><col style="width:32%"><col></colgroup><thead><tr><th>규격</th><th>대상</th><th style="text-align:right">판매가격</th></tr></thead><tbody>';
+    for (var f = 0; f < pr.food.length; f++) {
+      var fd = pr.food[f];
+      h += '<tr><td>' + esc(fd.spec) + '</td><td>' + esc(fd.target || '–') + '</td><td class="p">' + esc(fd.price) + '</td></tr>';
+    }
+    h += '</tbody></table></section>';
+
+    // 품목별 분리배출 (접힘)
+    var sep = '<p class="list-note">재활용 분리배출은 「남해군 폐기물관리조례」 제2조·제8조에 따르고, 이물질이 묻은 것은 재활용이 안 되어 종량제봉투로 버립니다.</p>';
+    for (var s = 0; s < w.separate.length; s++) {
+      sep += '<div class="kv-row"><span class="kv-k" style="flex-basis:78px">' + esc(w.separate[s].k) + '</span><span class="kv-v">' + esc(w.separate[s].v) + '</span></div>';
+    }
+    sep += '<p class="list-note" style="margin:6px 0 0"><b>🍎 음식물로 버리면 안 되는 것</b> ' + esc(w.notFood) + '</p>';
+    sep += '<p class="list-note" style="margin:4px 0 0"><b>🍎 음식물로 버려도 되는 것</b> ' + esc(w.isFood) + '</p>';
+    h += '<details class="acc" id="accSep"><summary><span class="acc-t">🗂️ 품목별 분리배출 방법</span><span class="acc-caret" aria-hidden="true">⌄</span></summary><div class="acc-body">' + sep + '</div></details>';
+
+    // 문의처
+    h += '<section class="card" aria-label="문의처"><h2>☎️ 문의처</h2>';
+    for (var c = 0; c < w.contacts.length; c++) {
+      var ct = w.contacts[c];
+      h += '<div class="contact-row"><span class="cr-who">' + esc(ct.who) + '</span><span class="cr-what">' + esc(ct.what) + '</span><div class="cr-tel">' + telBtn(ct.tel, ct.tel) + '</div></div>';
+    }
+    h += '</section>';
+
+    // 하단 주석
+    var nt = '';
+    for (var n = 0; n < w.notes.length; n++) nt += '※ ' + esc(w.notes[n]) + '<br>';
+    nt += '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0702010000" target="_blank" rel="noopener noreferrer">남해군 분야포털 — 쓰레기배출</a> · 확인일 2026-12-30';
+    h += '<p class="foot-note">' + nt + '</p>';
+
+    byId('wasteBody').innerHTML = h;
+
+    // 칩 이벤트
+    var chips = document.querySelectorAll('#zoneChips .zchip');
+    for (var k = 0; k < chips.length; k++) {
+      chips[k].addEventListener('click', function () {
+        curZoneId = this.getAttribute('data-zone');
+        try { localStorage.setItem('nh_life_zone', curZoneId); } catch (e) {}
+        syncChips();
+        renderWasteDynamic();
+      });
+    }
+    syncChips();
+    renderWasteDynamic();
+  }
+
+  function syncChips() {
+    var chips = document.querySelectorAll('#zoneChips .zchip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-zone') === curZoneId;
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      chips[i].classList.toggle('on', on);
+    }
+  }
+
+  function renderWasteDynamic() {
+    if (!D || !byId('zoneInfo') || curTab !== 'waste') return;
+    var z = curZone(), w = D.waste;
+    var now = kst(), dow = now.getUTCDay(), todayKey = DAYKEYS[dow];
+    var tm = addDays(now, 1), tmKey = DAYKEYS[tm.getUTCDay()];
+
+    /* 읍면 정보 */
+    var zi = '<div class="zone-info"><p class="zi-title">' + esc(z.label) + ' ' + badge(z.sub, 'bd-blue') + '</p>';
+    if (z.villages) zi += '<p class="zi-v"><b>대상</b> ' + esc(z.villages) + '</p>';
+    zi += '<p class="zi-v"><b>배출</b> ' + esc(z.discharge) + ' · ' + esc(z.place) + '</p>';
+    zi += '<p class="zi-v"><b>수거</b> ' + esc(z.collect) + '</p>';
+    if (z.check) zi += '<p class="warn-box"><b>⚠️ 면사무소 확인 권장</b><br>' + esc(z.checkNote) + '</p>';
+    zi += '</div>';
+    byId('zoneInfo').innerHTML = zi;
+
+    /* 오늘 저녁 → 내일 수거 */
+    var tc = '<h2>🌙 오늘 저녁에 내놓기 → 내일 수거</h2>';
+    tc += '<div class="today-flow">'
+      + '<div class="tf-box"><span class="tf-k">오늘</span><span class="tf-d">' + md(now) + ' (' + DAYKO[todayKey] + ')</span><span class="tf-sub">저녁에 내놓기</span></div>'
+      + '<div class="tf-arrow" aria-hidden="true">➜</div>'
+      + '<div class="tf-box tf-next"><span class="tf-k">내일</span><span class="tf-d">' + md(tm) + ' (' + DAYKO[tmKey] + ')</span><span class="tf-sub">' + (dayHas(z.days[tmKey]) ? '수거하는 날' : '수거 없는 날') + '</span></div>'
+      + '</div>';
+    if (dayHas(z.days[tmKey])) {
+      tc += '<p class="today-lead">오늘 <b>' + mdLong(now) + ' (' + DAYKO[todayKey] + ')</b> 저녁에 내놓으면, 내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b> 수거합니다.</p>';
+      tc += '<div class="today-items">' + itembadges(z.days[tmKey], w) + '</div>';
+      tc += '<div class="today-meta"><p>🚚 <b>배출</b> ' + esc(z.discharge) + ' · ' + esc(z.place) + '</p><p>⏰ <b>수거</b> ' + esc(z.collect) + '</p></div>';
+      if (z.days[tmKey].food) tc += '<p class="today-food">🍎 음식물류는 수거 전날 저녁에 내 집 앞에 내놓고, 수거 당일 오전 6시부터 가져갑니다.</p>';
+    } else {
+      tc += '<p class="today-lead">내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b>은 <b>수거가 없습니다.</b></p>';
+      var k = 2, nd = null, nk = null;
+      for (; k <= 7; k++) {
+        var cand = addDays(now, k), ck = DAYKEYS[cand.getUTCDay()];
+        if (dayHas(z.days[ck])) { nd = cand; nk = ck; break; }
+      }
+      if (nd) {
+        var prev = addDays(nd, -1);
+        tc += '<div class="today-nextbox"><p class="today-nx">다음 수거: <b>' + mdLong(nd) + ' (' + DAYKO[nk] + ')</b></p>'
+          + '<div class="today-items">' + itembadges(z.days[nk], w) + '</div>'
+          + '<p class="today-nx-sub">그날 수거분은 전날 저녁(' + md(prev) + ' ' + DAYKO[DAYKEYS[prev.getUTCDay()]] + ')에 내놓으면 돼요 — ' + esc(z.discharge) + ' · ' + esc(z.place) + '</p></div>';
+      }
+    }
+    var tdDay = z.days[todayKey];
+    tc += '<p class="today-done">오늘(' + DAYKO[todayKey] + ') 수거 품목: ' + esc(shortItems(tdDay, w)) + '</p>';
+    byId('todayCard').innerHTML = tc;
+
+    /* 요일별 표 */
+    var order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    var dc = '<h2>📅 ' + esc(z.label) + ' 요일별 배출</h2>'
+      + '<p class="days-legend"><span>🟦 파란 테두리 = 오늘</span><span>🟩 초록 테두리 = 내일 수거</span></p>';
+    for (var i = 0; i < order.length; i++) {
+      var key = order[i], day = z.days[key];
+      var isT = key === todayKey, isN = key === tmKey;
+      dc += '<div class="dayrow' + (isT ? ' is-today' : '') + (isN ? ' is-next' : '') + '">'
+        + '<div class="dname">' + DAYKO[key] + (isT ? '<span class="dmk dmk-today">오늘</span>' : (isN ? '<span class="dmk dmk-next">내일</span>' : '')) + '</div>'
+        + '<div class="ditems">' + itembadges(day, w) + '</div></div>';
+    }
+    if (z.check) dc += '<p class="warn-box"><b>⚠️ 면사무소 확인 권장</b><br>' + esc(z.checkNote) + '</p>';
+    byId('daysCard').innerHTML = dc;
+
+    /* 배출 시간·장소 */
+    var tmh = '<h2>⏰ 배출 시간 · 장소</h2><div class="kv">'
+      + '<div class="kv-row"><span class="kv-k">장소</span><span class="kv-v">' + esc(z.place) + '</span></div>'
+      + '<div class="kv-row"><span class="kv-k">배출</span><span class="kv-v">' + esc(z.discharge) + '</span></div>'
+      + '<div class="kv-row"><span class="kv-k">수거</span><span class="kv-v">' + esc(z.collect) + '</span></div>'
+      + '<div class="kv-row"><span class="kv-k">음식물</span><span class="kv-v">수거 전날 저녁 내 집 앞 · 수거 당일 오전 6시부터 (배출자 위치별 수거일정은 다소 차이 있을 수 있음)</span></div>'
+      + '</div>'
+      + '<p class="list-note" style="margin:9px 0 0">※ 거점(외곽·면) 배출 시간은 남해읍 외곽 안내 기준입니다. 면 지역 거점 위치·시간은 마을별로 다를 수 있어요 — 읍면사무소 확인. 공휴일·명절 수거 일정은 읍면 공지 확인.</p>';
+    byId('timeCard').innerHTML = tmh;
+
+    /* 대형폐기물 */
+    var zTown = z.town;
+    var bk = '<h2>🛋️ 대형폐기물 배출일</h2>'
+      + '<p class="list-note">대형폐기물은 아래 요일의 해당 지역에만 수거합니다. <b>‘내 지역’</b> 표시는 지금 선택한 읍·면 기준이에요.</p>';
+    for (var b = 0; b < w.bulkySchedule.length; b++) {
+      var sch = w.bulkySchedule[b];
+      var regs = sch.regions.split(',');
+      var mine = false;
+      for (var r = 0; r < regs.length; r++) { if (regs[r].replace(/^\s+|\s+$/g, '') === zTown) mine = true; }
+      var isToday = sch.day === todayKey;
+      bk += '<div class="brow' + (isToday ? ' is-today' : '') + (mine ? ' is-mine' : '') + '">'
+        + '<span class="bday">' + esc(sch.dayKo) + '</span>'
+        + '<span class="bregs">' + esc(sch.regions) + '</span>'
+        + (isToday ? badge('오늘', 'bd-blue') : '')
+        + (mine ? badge('내 지역', 'bd-green') : '')
+        + '</div>';
+    }
+    bk += '<a class="big-link tel-style" style="margin-top:9px" href="https://bbegi.com/" target="_blank" rel="noopener noreferrer"><span class="bl-t">🗑️ 빼기(bbegi.com)에서 대형폐기물 신청하기 ↗</span><span class="bl-s">온라인 신청 → 결제 → 예약번호 부착 → 배출</span></a>';
+    bk += '<ol class="steps">';
+    for (var st = 0; st < w.bulkySteps.length; st++) bk += '<li>' + esc(w.bulkySteps[st]) + '</li>';
+    bk += '</ol>';
+    bk += '<p class="list-note" style="margin:9px 0 0">냉장고·세탁기·TV 등 폐가전은 <b>무상방문수거</b>를 먼저 확인하세요. 문의: 남해군 환경과 자원순환팀 <a href="tel:0558603261" style="color:var(--brand);font-weight:900">055-860-3261</a> · 빼기 스케줄 <a href="tel:0558603265" style="color:var(--brand);font-weight:900">055-860-3265</a></p>';
+    byId('bulkyCard').innerHTML = bk;
+  }
+
+  /* ───────────── 시작 ───────────── */
+  function init() {
+    var now = kst();
+    var pill = byId('todayPill');
+    if (pill) pill.textContent = now.getUTCFullYear() + '.' + (now.getUTCMonth() + 1) + '.' + now.getUTCDate() + ' (' + DAYKO[DAYKEYS[now.getUTCDay()]] + ')';
+
+    var bm = byId('tabBtnMed'), bw = byId('tabBtnWaste');
+    if (bm) bm.addEventListener('click', function () { setTab('med'); });
+    if (bw) bw.addEventListener('click', function () { setTab('waste'); });
+
+    try {
+      var sz = localStorage.getItem('nh_life_zone');
+      if (sz) curZoneId = sz;
+    } catch (e) {}
+
+    var hsh = (location.hash || '').replace('#', '');
+    var initTab = 'med';
+    if (hsh === 'waste') initTab = 'waste';
+    else if (hsh !== 'med') {
+      // 주소에 해시가 없으면 마지막으로 보던 탭 (기본: 병원·약국)
+      try { if (localStorage.getItem('nh_life_tab') === 'waste') initTab = 'waste'; } catch (e) {}
+    }
+
+    fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        D = d;
+        renderMed(d);
+        renderWaste(d);
+        setTab(initTab, true);
+      })
+      .catch(function () {
+        var msg = '<div class="card"><p class="list-note" style="margin:0">정보를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.<br>응급: <a href="tel:119">119</a> · 남해병원 응급실 <a href="tel:0558606630">055-860-6630</a></p></div>';
+        var mb = byId('medBody'); if (mb) mb.innerHTML = msg;
+        var wb = byId('wasteBody'); if (wb) wb.innerHTML = msg;
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
