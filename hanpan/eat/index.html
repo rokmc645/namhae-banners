@@ -1370,7 +1370,277 @@
   function byId(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'""button" class="chip group-chip" id="openNowChip" aria-pressed="' + (state.openNowOn ? 'true' : 'false') + '" title="" style="' + (state.openNowOn ? 'background:#16A34A;border-color:#15803D;color:#fff;' : '') + '">🟢 지금 영업 중 <b class="seg-n" id="openNowN">' + openNowCount() + '</b></button>';
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* 전화번호 → tel: 링크용 숫자만 (하이픈 제거) */
+  function telDigits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function money(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+  function menuPrice(m) { return m.priceText ? String(m.priceText) : money(m.price); }
+  function catClass(c) { return CAT_CLASS[c] || 'c-hansik'; }
+
+  var RMAP = {};
+  RESTAURANTS.forEach(function (r) { RMAP[r.id] = r; });
+  function findRestaurant(id) { return RMAP[id] || null; }
+
+  /* ── 기본 순서: 페이지를 열 때마다 1회 Fisher-Yates 셔플, 세션 동안 유지 ── */
+  function shuffleRestaurants(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+  var BASE_ORDER = shuffleRestaurants(RESTAURANTS);
+  function reshuffleBaseOrder() { BASE_ORDER = shuffleRestaurants(RESTAURANTS); }
+
+  /* ── 저장값 (음식점별 개별 키) ── */
+  function isFav(id) { try { return localStorage.getItem('fav_' + id) === '1'; } catch (e) { return false; } }
+  function setFav(id, on) {
+    try { if (on) localStorage.setItem('fav_' + id, '1'); else localStorage.removeItem('fav_' + id); } catch (e) {}
+  }
+  function getRev(id) {
+    try {
+      var raw = localStorage.getItem('rev_' + id);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      return { rating: Number(o.rating) || 0, text: String(o.text || ''), at: o.at || '' };
+    } catch (e) { return null; }
+  }
+  function setRev(id, obj) { try { localStorage.setItem('rev_' + id, JSON.stringify(obj)); } catch (e) {} }
+  function delRev(id) { try { localStorage.removeItem('rev_' + id); } catch (e) {} }
+  function countFavs() {
+    var n = 0;
+    RESTAURANTS.forEach(function (r) { if (isFav(r.id)) n++; });
+    return n;
+  }
+
+  function cautionOf(r) {
+    if (r.caution) return r.caution;
+    var t = (r.note || '') + ' ' + (r.hours || '');
+    if (t.indexOf !== -1) return '
+    if (t.indexOf('전화 확인') !== -1 || t.indexOf('변동 확인') !== -1 || t.indexOf('확인 권장') !== -1) return '방문 전 영업시간 확인 권장';
+    return '';
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+
+  var state = { tab: 'list', seg: 'all', q: '', cat: '전체', region: '전체', groupOn: false, openNowOn: false, pinId: null, sheetId: null, editing: false, confirmingDel: false, formOpen: false, formRating: 0, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', travelTab: 'air', busMode: 'rural', busQ: '', busRoute: 'all', busOpen: { sangju: true, seoul: true }, galleryIdx: 0, lightboxIdx: 0, gallerySwipedAt: 0 };
+
+  /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
+  var LIST_STATE_KEY = 'nh_list_state_eat_v1';
+  function loadListState() {
+    try {
+      var raw = sessionStorage.getItem(LIST_STATE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveListState() {
+    try {
+      sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        order: BASE_ORDER.map(function (r) { return r.id; }),
+        q: state.q, cat: state.cat, region: state.region, seg: state.seg, groupOn: !!state.groupOn, tab: state.tab
+      }));
+    } catch (e) {}
+  }
+  function restoreListState(o) {
+    if (!o) return false;
+    if (Array.isArray(o.order) && o.order.length) {
+      var map = {}; RESTAURANTS.forEach(function (r) { map[r.id] = r; });
+      var seen = {}, ord = [];
+      o.order.forEach(function (id) { var r = map[id]; if (r && !seen[id]) { seen[id] = 1; ord.push(r); } });
+      RESTAURANTS.forEach(function (r) { if (!seen[r.id]) ord.push(r); });
+      BASE_ORDER = ord;
+    }
+    if (typeof o.q === 'string') state.q = o.q;
+    if (typeof o.cat === 'string') state.cat = o.cat;
+    if (typeof o.region === 'string') state.region = o.region;
+    if (o.seg === 'all' || o.seg === 'rest' || o.seg === 'cafe') state.seg = o.seg;
+    if (typeof o.groupOn === 'boolean') state.groupOn = o.groupOn;
+    if (o.tab === 'list' || o.tab === 'map' || o.tab === 'fav' || o.tab === 'bus') state.tab = o.tab;
+    return true;
+  }
+
+  /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
+  var LOC_KEY = 'eat_my_loc_v1';
+  function loadSessionLoc() {
+    try {
+      var raw = sessionStorage.getItem(LOC_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.lat === 'number' && typeof o.lng === 'number' && isFinite(o.lat) && isFinite(o.lng)) return { lat: o.lat, lng: o.lng };
+    } catch (e) {}
+    return null;
+  }
+  function saveSessionLoc(o) {
+    try {
+      if (o) sessionStorage.setItem(LOC_KEY, JSON.stringify({ lat: o.lat, lng: o.lng }));
+      else sessionStorage.removeItem(LOC_KEY);
+    } catch (e) {}
+  }
+  function haversine(lat1, lng1, lat2, lng2) {
+    var R = 6371000;
+    var p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+    var dp = (lat2 - lat1) * Math.PI / 180, dl = (lng2 - lng1) * Math.PI / 180;
+    var a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function locActive() { return !!(state.loc && state.locOn); }
+  function distTo(r) {
+    if (!locActive() || !r) return null;
+    if (typeof r.lat !== 'number' || typeof r.lng !== 'number' || !isFinite(r.lat) || !isFinite(r.lng)) return null;
+    return haversine(state.loc.lat, state.loc.lng, r.lat, r.lng);
+  }
+  function fmtDist(m) {
+    if (m == null || !isFinite(m)) return '';
+    if (m < 1000) {
+      var r = Math.round(m);
+      if (r < 1000) return r + 'm';
+    }
+    return (m / 1000).toFixed(1) + 'km';
+  }
+  function sortByDist(arr) {
+    if (!locActive()) return arr;
+    return arr.map(function (r, i) { return { r: r, d: distTo(r), i: i }; })
+      .sort(function (a, b) {
+        if (a.d == null && b.d == null) return a.i - b.i;
+        if (a.d == null) return 1;
+        if (b.d == null) return -1;
+        if (a.d !== b.d) return a.d - b.d;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.r; });
+  }
+
+  /* ── 실시간(KST) 지금 영업 중 판정 (2026-12-29 v64: 요일 범위 '월~목'·영업 요일 '금·토·일' 정확 파싱) ── */
+  function expandDaySpec(str) {
+    var order = ['월', '화', '수', '목', '금', '토', '일'];
+    var out = {};
+    var m;
+    var reRange = /([월화수목금토일])\s*~\s*([월화수목금토일])/g;
+    while ((m = reRange.exec(str))) {
+      var s = order.indexOf(m[1]), e = order.indexOf(m[2]);
+      if (s === -1 || e === -1) continue;
+      if (s <= e) { for (var i = s; i <= e; i++) out[order[i]] = true; }
+      else { for (var j = s; j < 7; j++) out[order[j]] = true; for (var k = 0; k <= e; k++) out[order[k]] = true; }
+    }
+    var reOne = /[월화수목금토일]/g;
+    while ((m = reOne.exec(str))) out[m[0]] = true;
+    return out;
+  }
+  function isOpenNowKST(r) {
+    var h = String((r && r.hours) || '');
+    var cl = String((r && r.closed) || '');
+    if (!h) return false;
+    var now = new Date(Date.now() + 9 * 3600 * 1000);
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var today = days[now.getUTCDay()];
+    var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+    /* 1) 정기휴무 요일 범위(예: '매주 월~목요일 휴무', '매주 화·수 휴무', '화요일 정기휴무') 체크 */
+    var closedLead = cl.split('(')[0];
+    if (closedLead && closedLead.indexOf('연중무휴') === -1 && closedLead.indexOf('휴무') !== -1) {
+      var cd = expandDaySpec(closedLead);
+      if (cd[today]) return false;
+    }
+    if (h.indexOf(today + '요일 휴무') !== -1 || h.indexOf(today + ' 휴무') !== -1 || h.indexOf(today + '요일 정기휴무') !== -1) return false;
+    var mainPart = h.split('(')[0];
+    /* 2) 영업 요일이 명시된 경우(예: '금·토·일 10:00~19:00', '월~토 11:00~19:00') 오늘이 포함되는지 체크 */
+    var dayPrefix = mainPart.split(/\d/)[0];
+    if (mainPart.indexOf('매일') === -1 && /[월화수목금토일]/.test(dayPrefix)) {
+      var od = expandDaySpec(dayPrefix);
+      if (!od[today]) return false;
+    }
+    var m = mainPart.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (!m) m = h.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (!m) return false;
+    var start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    var end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (end <= start) end += 1440;
+    var cur = mins < start && end > 1440 ? mins + 1440 : mins;
+    if (cur < start || cur >= end) return false;
+    var bm = h.match(/브레이크(?:타임)?\s*(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (bm) {
+      var bs = parseInt(bm[1], 10) * 60 + parseInt(bm[2], 10);
+      var be = parseInt(bm[3], 10) * 60 + parseInt(bm[4], 10);
+      if (mins >= bs && mins < be) return false;
+    }
+    return true;
+  }
+  function openNowCount() {
+    var n = 0;
+    RESTAURANTS.forEach(function (r) { if (!r.groupOnly && isOpenNowKST(r)) n++; });
+    return n;
+  }
+
+  /* ── 필터 ── */
+  function match(r) {
+    if (state.openNowOn && !isOpenNowKST(r)) return false;
+    if (state.groupOn) {
+      if (!r.group) return false;
+    } else {
+      /* 단체 전용(groupOnly) 1곳도 전체·식당 목록에 포함한다 (2026-12-30 · 단체 전용 배지는 카드에 그대로 표시) */
+      if (state.seg === 'rest' && r.category === '카페') return false;
+      if (state.seg === 'cafe' && r.category !== '카페') return false;
+    }
+    if (state.cat !== '전체' && r.category !== state.cat) return false;
+    if (state.region !== '전체' && r.region !== state.region) return false;
+    var q = state.q.trim().toLowerCase();
+    if (q) {
+      var hay = [r.name, r.category, r.region, r.subRegion || '', r.address || '', r.description || '', r.groupMemo || '', (r.group ? '단체가능 단체' : ''), (r.features || []).join(' '), (r.tags || []).join(' '), (r.menus || []).map(function (m) { return m.name; }).join(' '), (r.category === '카페' ? '커피' : '')].join(' ').toLowerCase();
+      var toks = q.split(/\s+/);
+      for (var i = 0; i < toks.length; i++) {
+        if (toks[i] && hay.indexOf(toks[i]) === -1) return false;
+      }
+    }
+    return true;
+  }
+  function hasFilter() { return state.openNowOn || state.groupOn || state.cat !== '전체' || state.region !== '전체' || state.q.trim() !== ''; }
+  function summaryText() {
+    var parts = [];
+    if (state.openNowOn) parts.push('🟢 지금 영업 중');
+    if (state.groupOn) {
+      parts.push('🚌 단체가능');
+    } else {
+      if (state.seg === 'rest') parts.push('식당');
+      if (state.seg === 'cafe') parts.push('카페·베이커리');
+      if (state.cat !== '전체') parts.push(CAT_LABEL[state.cat] || state.cat);
+    }
+    if (state.region !== '전체') parts.push(state.region);
+    if (state.q.trim()) parts.push('“' + state.q.trim() + '”');
+    return parts.join(' · ');
+  }
+  function resetFilters() {
+    state.q = ''; state.cat = '전체'; state.region = '전체'; state.groupOn = false; state.openNowOn = false;
+    byId('searchInput').value = '';
+    buildChips();
+    render();
+  }
+
+  /* ── 칩 ── */
+  function chipCats() {
+    if (state.seg === 'rest') return CATS.filter(function (c) { return c !== '카페'; });
+    return CATS;
+  }
+  function chipRegions() {
+    if (state.groupOn || state.seg !== 'cafe') return REGIONS;
+    return REGIONS.filter(function (c) {
+      if (c === '전체') return true;
+      return RESTAURANTS.some(function (r) { return r.category === '카페' && r.region === c; });
+    });
+  }
+  function openNowChipHTML() {
+    return '<button type="button" class="chip group-chip" id="openNowChip" aria-pressed="' + (state.openNowOn ? 'true' : 'false') + '" title="" style="' + (state.openNowOn ? 'background:#16A34A;border-color:#15803D;color:#fff;' : '') + '">🟢 지금 영업 중 <b class="seg-n" id="openNowN">' + openNowCount() + '</b></button>';
   }
   function groupChipHTML() {
     return '<button type="button" class="chip group-chip" id="groupChip" aria-pressed="false" title="30~100명 단체 · 관광버스 · 전지훈련 · 체육행사">🚌 단체가능 <b class="seg-n" id="groupN">' + groupCount() + '</b></button>';
@@ -1481,7 +1751,13 @@
     var d = distTo(r);
     if (d == null) return '';
     var t = fmtDist(d);
-    return '<span class="badge dist-badge" title="현재 위치에서 직선거리 ' + esc(t) + '" aria-label="직선거리 ' + esc(t) + '""badge group-badge group-warn-badge">' + esc(r.groupBadge) + '</span>'
+    return '<span class="badge dist-badge" title="현재 위치에서 직선거리 ' + esc(t) + '" aria-label="직선거리 ' + esc(t) + '">' + esc(t) + '</span>';
+  }
+  function groupBadgeHTML(r) {
+    if (!r.group) return '';
+    /* groupBadge: 단체가능 배지 대신 강조 안내(예: 재두식당 '☎️ 8인 초과 단체는 전화 확인 필수') */
+    var badge = r.groupBadge
+      ? '<span class="badge group-badge group-warn-badge">' + esc(r.groupBadge) + '</span>'
       : '<span class="badge group-badge">🚌 단체가능 (30~100명)</span>';
     return badge +
       (r.groupOnly ? '<span class="badge grouponly-badge">단체 전용</span>' : '');
@@ -2199,7 +2475,8 @@
         points: ['20량 대형 편성 · 운행 편수 많음', '역방향 좌석이 일부 있음', '콘센트는 주로 창가·특정 열에 있음', '순천역·구례구역·진주역 모두 운행'] },
       { key: 'sancheon', detail: 'trainDetailSancheon', badges: '<span class="tr-kind k-ktx">KTX-산천</span><span class="tr-type-sub">A·B-type 포함</span>',
         desc: '10량 신형 · 수서행 대부분',
-        points: ['10량 신형 편성 (A·B-type 포함)', '수서행 대부분', '전 좌석 전원 콘센트"tr-kind k-itx">ITX-새마을</span><span class="tr-kind k-itx">ITX-마음</span>',
+        points: ['10량 신형 편성 (A·B-type 포함)', '수서행 대부분', '전 좌석 전원 콘센트
+      { key: 'itx', detail: 'trainDetailItx', badges: '<span class="tr-kind k-itx">ITX-새마을</span><span class="tr-kind k-itx">ITX-마음</span>',
         desc: '준고속 일반열차 · KTX보다 저렴',
         points: ['준고속 일반열차', '정차역이 많아 서울까지 약 4시간~5시간 30분', 'KTX보다 저렴 · 좌석 간격 넉넉', '진주역은 ITX-새마을 하루 1편(서울행)'] }
     ];
