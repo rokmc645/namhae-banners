@@ -5594,3 +5594,8 @@ tile('nh-life-weather','#wxCard','남해 날씨·물때','🌦️','날씨·물�
 var d=document.querySelector('.life-desc');if(d&&d.textContent.indexOf('지원금')<0)d.textContent+=' · 지원금 · 동네가게 · 날씨·물때';
 })();
 </script>
+
+<!-- nh-life-cctv-js : 메인 생활·편의에 CCTV 추가 (2026-12-30) -->
+<script id="nh-life-cctv-js">
+(function(){try{if(document.getElementById('nh-life-cctv'))return;var grid=document.querySelector('.life-grid2')||document.querySelector('.life-grid');if(!grid)return;var a=document.createElement('a');a.id='nh-life-cctv';a.className='life-tile lt-bus';a.href='./cctv.html';a.title='남해 실시간 교통 CCTV';a.style.setProperty('--lt-accent','linear-gradient(90deg,#0EA5E9 0%,#22C55E 100%)');a.innerHTML='<span class="lt-ic" aria-hidden="true">📹</span><span class="lt-tx">CCTV</span><span class="lt-arr" aria-hidden="true">›</span>';var bus=grid.querySelector('a[href="./traffic.html"]');if(bus&&bus.nextSibling)grid.insertBefore(a,bus.nextSibling);else grid.appendChild(a);var d=document.querySelector('.life-desc');if(d&&d.textContent.indexOf('CCTV')<0)d.textContent+=' · CCTV';}catch(e){}})();
+</script>
