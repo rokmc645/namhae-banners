@@ -30,7 +30,7 @@ jobs:
               s=re.sub(r'"(?!(?:name|id|category|area|address|phone|image|img|url|link|type|region|town)\")([a-zA-Z][a-zA-Z0-9]*)":"[^"]*'+KW+r'[^"]*"',r'"\1":""',s)
               s=re.sub(r'\s*\([^()"\n]*'+KW+r'[^()"\n]*\)','',s)
               for p in ['임시휴업 표기 있음 — 방문 전 전화 확인 필수','임시휴업 표기 있음','방문 전 전화 확인 필수','매장 문의','매장 확인','전화 확인']:
-                  s=s.replace(p,'')
+                  s=re.sub(r'(?<![0-9,])0원','',s.replace(p,''))
               return s
           def remove_obj(s,marker):
               i=-1; pos=0
@@ -81,7 +81,7 @@ jobs:
                   s=remove_obj(s,'노량 게스트하우스')
               s=s.replace('33곳','31곳').replace('숙소 33','숙소 31')
               for p in ['체크인·체크아웃 시간 미확인','영업시간 미확인','요금 문의','가격 문의','사진 준비 중']:
-                  s=s.replace(p,'')
+                  s=re.sub(r'(?<![0-9,])0원','',s.replace(p,''))
               open(path,'w',encoding='utf-8').write(s)
               print(path,'미확인',s.count('미확인'),'문의',s.count('문의'))
           for path,reps in [
