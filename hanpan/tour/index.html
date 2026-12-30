@@ -173,7 +173,7 @@
 
   /* ── 상단 머리 ── */
   /* 2026-12-27: ← 첫 페이지 바를 sticky 고정 — 28화면 아래에서도 1탭으로 메인 복귀 */
-  .top-nav{position:sticky; top:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 -16px; padding:8px 18px; background:var(--bg)}
+  .top-nav{position:sticky; top:0; z-index:45; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 -16px; padding:2px 18px; background:var(--bg)}
   .top-nav.stuck{box-shadow:0 1px 0 var(--line), 0 6px 16px rgba(10,35,45,.10)}
   .top-nav-title{min-width:0; font-size:15px; font-weight:900; letter-spacing:-.02em; color:var(--brand); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2}
   .top{padding:6px 2px 4px}
@@ -183,7 +183,7 @@
   h1{font-family:'Do Hyeon','Pretendard',sans-serif; font-weight:400; font-size:37px; line-height:1.1; margin:0; letter-spacing:-.5px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
   h1 .bang{color:var(--accent)}
   h1 .brand-sub{font-size:21px; color:var(--brand); letter-spacing:-.2px}
-  .update-pill{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--line); border-radius:999px; padding:4px 12px; letter-spacing:-.01em}
+  .update-pill{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--line); border-radius:999px; padding:2px 12px; letter-spacing:-.01em}
   .update-pill .live{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block}
   .guide{margin:8px 0 0; font-size:15px; color:var(--muted); line-height:1.5; word-break:keep-all}
   .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
@@ -209,8 +209,8 @@
   .hero-credit{margin:6px 2px 0; font-size:13.5px; font-weight:600; color:var(--muted); line-height:1.4; text-align:right}
 
   /* ── 검색·필터 ── */
-  .filters{margin-top:14px}
-  .search{position:relative; display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line-strong); border-radius:14px; height:50px; padding:0 6px 0 14px; box-shadow:var(--shadow)}
+  .filters{margin-top:8px}
+  .search{position:relative; display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line-strong); border-radius:14px; height:46px; padding:0 6px 0 14px; box-shadow:var(--shadow)}
   .search > .ic{width:22px; height:22px; color:var(--muted)}
   .search input{flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent; color:var(--ink); font-family:inherit; font-size:16px; font-weight:600; padding:0}
   .search input::placeholder{color:var(--muted); font-weight:500}
@@ -231,12 +231,12 @@
   body[data-tab="map"] .guide{display:none}
 
   /* ── 내 위치 가까운순 ── */
-  .loc-row{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; min-width:0}
-  .loc-btn{min-height:48px; padding:0 16px; border-radius:999px; border:2px solid var(--brand); background:var(--card); color:var(--brand); font-size:16px; font-weight:900; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
+  .loc-row{display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; min-width:0}
+  .loc-btn{min-height:44px; padding:0 16px; border-radius:999px; border:2px solid var(--brand); background:var(--card); color:var(--brand); font-size:16px; font-weight:900; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
   .loc-btn:active{transform:scale(.97)}
   .loc-btn.on{background:var(--brand); border-color:var(--brand); color:var(--on-brand)}
   .loc-btn[disabled]{opacity:.75}
-  .shuffle-btn{min-height:48px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
+  .shuffle-btn{min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
   .shuffle-btn:active{transform:scale(.97); background:var(--brand-soft); color:var(--brand); border-color:var(--brand)}
   .shuffle-btn:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
   @media (hover: hover){ .shuffle-btn:hover{background:var(--brand-soft); color:var(--brand); border-color:var(--brand)} }
@@ -275,8 +275,8 @@
   @media (max-width: 359px){ .lg-tab{font-size:14.5px} .lg-btn{font-size:16.5px} }
 
   /* ── 결과·카드 ── */
-  .panel{padding-top:14px}
-  .result-bar{display:flex; align-items:center; gap:8px; margin:0 2px 12px; min-height:32px}
+  .panel{padding-top:6px}
+  .result-bar{display:flex; align-items:center; gap:8px; margin:0 2px 6px; min-height:32px}
   .count-badge{display:inline-flex; align-items:center; font-size:15px; font-weight:800; color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:3px 11px; white-space:nowrap}
   .filter-summary{font-size:15px; font-weight:700; color:var(--ink-2); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .reset-btn{min-height:36px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-size:14px; font-weight:800; color:var(--ink-2); white-space:nowrap}
@@ -514,13 +514,13 @@
   .bg-sheet-metrics{margin-top:12px}
 
   /* ── 2026-12-27 첫 화면 상단 배너 → 컴팩트 가로 스와이프 1줄 (검색창을 첫 화면으로 끌어올림) ── */
-  .banner-strip-wrap{position:relative; margin:10px -16px 0}
+  .banner-strip-wrap{position:relative; margin:6px -16px 0}
   body:not([data-tab="list"]) .banner-strip-wrap{display:none}
-  .banner-strip{display:flex; align-items:stretch; gap:8px; margin:0; padding:0 16px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-left:16px}
+  .banner-strip{display:flex; align-items:stretch; gap:8px; margin:0; padding:0 16px 2px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-left:16px}
   .banner-strip::-webkit-scrollbar{display:none}
   body:not([data-tab="list"]) .banner-strip{display:none}
   /* 옆으로 밀기 화살표 안내 — 오른쪽 가장자리 페이드 + 고대비 칩, 밀면 사라짐(2026-12-27, 화살표 왼쪽 반전) */
-  .strip-hint{position:absolute; top:0; right:0; height:74px; display:flex; align-items:center; padding:0 7px 0 40px; margin:0; border:0; border-radius:14px; background:linear-gradient(to right, transparent 0%, var(--bg) 46%, var(--bg) 100%); color:inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; z-index:3; opacity:1; visibility:visible; transition:opacity .28s ease, visibility .28s ease; touch-action:manipulation}
+  .strip-hint{position:absolute; top:0; right:0; height:50px; display:flex; align-items:center; padding:0 7px 0 40px; margin:0; border:0; border-radius:14px; background:linear-gradient(to right, transparent 0%, var(--bg) 46%, var(--bg) 100%); color:inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; z-index:3; opacity:1; visibility:visible; transition:opacity .28s ease, visibility .28s ease; touch-action:manipulation}
   .strip-hint.is-hidden{opacity:0; visibility:hidden; pointer-events:none}
   .strip-hint:focus-visible{outline:3px solid var(--brand); outline-offset:-1px}
   .strip-hint-pill{display:inline-flex; align-items:center; gap:3px; height:34px; padding:0 9px 0 12px; border-radius:999px; background:#0B6EA8; border:2px solid #FFFFFF; color:#FFFFFF; font-size:14px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap; box-shadow:0 3px 10px rgba(0,34,56,.30)}
@@ -537,7 +537,7 @@
   .banner-strip .courseb,
   .banner-strip .busb,
   .banner-strip .trib,
-  .banner-strip .festb{box-sizing:border-box; width:100%; min-width:0; height:74px; min-height:74px; max-height:74px; padding:7px 11px; border-radius:15px; overflow:hidden; align-items:center}
+  .banner-strip .festb{box-sizing:border-box; width:100%; min-width:0; height:50px; min-height:50px; max-height:50px; padding:4px 11px; border-radius:15px; overflow:hidden; align-items:center}
   .banner-strip .road-ic,
   .banner-strip .courseb-ic,
   .banner-strip .busb-ic,
@@ -1046,19 +1046,20 @@
 
   /* ── 2026-12-28 UX TOP5: 헤더 컴팩트 + 접는 안내·필터 + ′크게′ 모드 넘침 해소 ── */
   .top{padding:2px 2px 0}
-  .update-pill{margin-top:6px}
+  .update-pill{margin-top:4px}
   .top-more{margin-top:6px}
+  .top-more.list-guide-more{margin-top:16px; margin-bottom:6px}
   .top-more>summary{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
   .top-more>summary::-webkit-details-marker{display:none}
   .top-more>summary::after{content:"▾"; font-size:12px; margin-left:2px}
   .top-more[open]>summary::after{content:"▴"}
   .top-more>summary:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
   .top-more .guide{margin:6px 2px 0}
-  .hero-gallery{margin-top:8px}
-  .hero-card{height:clamp(84px, 23vw, 100px)}
-  .hero-credit{margin:3px 2px 0}
-  .filter-more{margin-top:10px}
-  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:46px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
+  .hero-gallery{margin-top:6px}
+  .hero-card{height:clamp(48px, 12vw, 56px)}
+  .hero-credit{margin:2px 2px 0}
+  .filter-more{margin-top:6px}
+  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
   .filter-toggle::-webkit-details-marker{display:none}
   .filter-toggle .ft-state{margin-left:auto; color:var(--brand); font-weight:900; white-space:nowrap}
   .filter-toggle .ft-close{display:none}
@@ -1288,10 +1289,6 @@
       <a class="report-pill" id="headerReportLink" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오류제보방 바로 열기"><svg class="kakao-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9.06 9.06 0 0 0 8 15z"/></svg>오류제보</a>
     </div>
     <div class="update-pill"><span class="live" aria-hidden="true"></span>관광지 61곳 · 남해바래길 24코스</div>
-    <details class="top-more">
-      <summary>ℹ️ 이용 안내 · 보는 법</summary>
-      <p class="guide">남해 10개 읍·면의 관광지 61곳과 남해바래길 2.0 24코스를 한눈에. 테마와 지역으로 찾아보고, 지도에서 펼쳐 보고, 가보고 싶은 곳은 찜해 두세요. 운영시간·요금은 방문 전 한 번 더 확인해 주세요.</p>
-    </details>
   </header>
 
   <section class="hero-gallery" id="heroGallery" aria-label="남해 대표 풍경 사진">
@@ -1408,6 +1405,11 @@
         <p>검색어나 필터를 바꿔 보세요.</p>
         <button type="button" class="btn primary" data-reset>전체 관광지 보기</button>
       </div>
+      <!-- 2026-12-30 v123: 첫 화면에 첫 관광지 카드가 온전히 보이도록 '이용 안내 · 보는 법'을 목록 아래로 이동 -->
+      <details class="top-more list-guide-more">
+        <summary>ℹ️ 이용 안내 · 보는 법</summary>
+        <p class="guide">남해 10개 읍·면의 관광지 61곳과 남해바래길 2.0 24코스를 한눈에. 테마와 지역으로 찾아보고, 지도에서 펼쳐 보고, 가보고 싶은 곳은 찜해 두세요. 운영시간·요금은 방문 전 한 번 더 확인해 주세요.</p>
+      </details>
     </section>
 
     <section class="panel" id="panel-map" aria-label="관광지 지도" hidden>
@@ -4143,7 +4145,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="../assets/zoom-helper.js?v=20261228b"></script>
+<script src="../assets/zoom-helper.js?v=20261230"></script>
 <script>
 /* 2026-12-27: sticky ← 첫 페이지 바 — 스크롤 시 그림자 */
 (function () {
@@ -4175,14 +4177,28 @@
 <script id="nhSmartBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
+  var dockHome = false;
   try {
-    var saved = sessionStorage.getItem(key);
-    if (saved && !location.hash) {
-      var y = parseInt(saved, 10);
-      if (y > 0) {
-        window.addEventListener('pageshow', function () {
-          setTimeout(function () { window.scrollTo(0, y); }, 60);
-        });
+    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
+    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+  } catch (e) {}
+  try {
+    if (dockHome) {
+      /* 2026-12-30 v123: 하단 도크 '홈' 탭으로 들어오면 저장된 스크롤을 복원하지 않고 맨 위로 */
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', function () {
+        window.scrollTo(0, 0);
+        setTimeout(function () { window.scrollTo(0, 0); }, 60);
+      });
+    } else {
+      var saved = sessionStorage.getItem(key);
+      if (saved && !location.hash) {
+        var y = parseInt(saved, 10);
+        if (y > 0) {
+          window.addEventListener('pageshow', function () {
+            setTimeout(function () { window.scrollTo(0, y); }, 60);
+          });
+        }
       }
     }
   } catch (e) {}

@@ -1435,6 +1435,11 @@
   html.nh-large .price-meta { align-items: flex-start; }
   html.nh-large .garak-perkg { white-space: normal; }
   html.nh-large .mart-status { white-space: normal; overflow-wrap: anywhere; }
+  /* ── 2026-12-30 v123: ′크게′ 모드에서 가락시장 시세 숫자가 등급 칸 경계를 넘거나 맞닿지 않게 ── */
+  html.nh-large .garak-cell { padding: 9px 2px 10px; }
+  html.nh-large .garak-price { font-size: clamp(26px, 8vw, 32px) !important; max-width: 100%; }
+  html.nh-large .garak-perkg { display: flex; flex-direction: column; align-items: center; gap: 0; font-size: clamp(20px, 7vw, 28px) !important; max-width: 100%; overflow-wrap: anywhere; }
+  html.nh-large .garak-perkg-label { font-size: 1em !important; }
 
   /* ── 🥬 잎과 줄기가 보라빛인 이유 (2026-12-28) — 보물초 시세 아래 안내 카드 ── */
   .pg-block { gap: 9px; }
@@ -1481,16 +1486,18 @@
   }
   .sec-back:active{background:#EEF4FA}
   .float-back-menu{
-    position:fixed;right:0;top:50%;bottom:auto;transform:translateY(-50%);z-index:80;
-    display:inline-flex;align-items:center;gap:4px;
-    padding:11px 10px 11px 14px;border-radius:999px 0 0 999px;
-    border:2px solid #FFFFFF;border-right:0;
-    background:rgba(15,43,70,.92);color:#FFFFFF;font-size:14px;font-weight:900;
-    text-decoration:none;box-shadow:-4px 6px 18px rgba(15,43,70,.26);
+    position:fixed;right:12px;bottom:calc(57px + env(safe-area-inset-bottom, 0px) + 12px);top:auto;transform:none;z-index:80;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:44px;padding:10px 16px;border-radius:999px;
+    border:2px solid #FFFFFF;
+    background:rgba(15,43,70,.92);color:#FFFFFF;font-size:15px;font-weight:900;letter-spacing:-.01em;
+    text-decoration:none;box-shadow:0 6px 18px rgba(15,43,70,.30);
     backdrop-filter:blur(6px);cursor:pointer;
   }
   .float-back-menu[hidden]{display:none !important}
-  .float-back-menu:active{transform:translateY(-50%) scale(.96)}
+  .float-back-menu:active{transform:scale(.96)}
+  /* 2026-12-30 v123: 하단 도크 바로 위 우측 하단으로 옮긴 '← 메뉴로' 버튼이 본문 최하단과 겹치지 않도록 아래 여백 확보 */
+  html.nh-has-gnav body{padding-bottom:calc(57px + 28px + 56px + env(safe-area-inset-bottom, 0px)) !important}
 
   /* ── 해병대 전우회 이·취임식 카드: 해병대 레드 테두리 + 상단 바 ── */
   .w-card#event-20270107-rokmc-namhae-handover {
@@ -2835,7 +2842,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="./assets/zoom-helper.js?v=20261228b"></script>
+<script src="./assets/zoom-helper.js?v=20261230"></script>
 <button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="4개 메뉴로 돌아가기">← 메뉴로</button>
 <script>
 (function () {
@@ -2867,14 +2874,28 @@
 <script id="nhSmartBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
+  var dockHome = false;
   try {
-    var saved = sessionStorage.getItem(key);
-    if (saved && !location.hash) {
-      var y = parseInt(saved, 10);
-      if (y > 0) {
-        window.addEventListener('pageshow', function () {
-          setTimeout(function () { window.scrollTo(0, y); }, 60);
-        });
+    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
+    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+  } catch (e) {}
+  try {
+    if (dockHome) {
+      /* 2026-12-30 v123: 하단 도크 '홈' 탭으로 들어오면 저장된 스크롤을 복원하지 않고 맨 위로 */
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', function () {
+        window.scrollTo(0, 0);
+        setTimeout(function () { window.scrollTo(0, 0); }, 60);
+      });
+    } else {
+      var saved = sessionStorage.getItem(key);
+      if (saved && !location.hash) {
+        var y = parseInt(saved, 10);
+        if (y > 0) {
+          window.addEventListener('pageshow', function () {
+            setTimeout(function () { window.scrollTo(0, y); }, 60);
+          });
+        }
       }
     }
   } catch (e) {}

@@ -112,7 +112,7 @@
   for (var ni = 0; ni < NAV.length; ni++) {
     var it = NAV[ni];
     var on = it.key === activeKey;
-    navHTML += '<a class="nh-gnav-a' + (on ? ' on' : '') + '" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') +
+    navHTML += '<a class="nh-gnav-a' + (on ? ' on' : '') + '" data-nhk="' + it.key + '" href="' + it.href + '"' + (on ? ' aria-current="page"' : '') +
       (isSales ? ' target="_blank" rel="noopener" aria-label="' + it.label + ' (새 창으로 열림)"' : '') + '>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + it.icon + '</svg><span>' + it.label + '</span></a>';
   }
@@ -126,6 +126,14 @@
   btn.innerHTML = '<span class="nh-zb-ic" aria-hidden="true">🔍</span><span class="nh-zb-tx">크게</span>';
   gnav.appendChild(btn);
   doc.body.appendChild(gnav);
+
+  /* 2026-12-30 v123 회장님 지시: 하단 도크의 '홈' 탭을 누르면 저장된 스크롤 위치를 복원하지 않고 메인 맨 위로 간다
+     (다른 페이지의 페이지쇼 스크롤 복원 스크립트가 참고하도록 sessionStorage 에 표시만 남긴다) */
+  doc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('#nh-gnav a.nh-gnav-a[data-nhk="home"]') : null;
+    if (!a) return;
+    try { sessionStorage.setItem('nh_dock_home', '1'); } catch (err) {}
+  }, true);
 
   root.classList.add('nh-has-gnav');
   if (doc.querySelector('.tabbar')) root.classList.add('nh-has-tabbar');

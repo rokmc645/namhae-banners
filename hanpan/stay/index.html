@@ -175,19 +175,19 @@
   .app{max-width:760px; margin:0 auto; padding:0 16px calc(98px + env(safe-area-inset-bottom))}
 
   /* ── 첫 페이지(남해한판)로 돌아가기 — 2026-12-27 sticky 헤더 안으로 통합해 스크롤 시에도 항상 노출 ── */
-  .top-nav{display:flex; align-items:center; padding:0 2px 4px}
+  .top-nav{display:flex; align-items:center; padding:0 2px 0}
   .back-home{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 15px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--brand); font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent; transition:background .12s, border-color .12s}
   .back-home:active{background:var(--brand-soft); border-color:var(--brand)}
   .back-home:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
 
   /* ── 상단 머리 ── */
-  .top{position:sticky; top:0; z-index:35; background:var(--bg); padding:8px 2px 6px}
+  .top{position:sticky; top:0; z-index:35; background:var(--bg); padding:4px 2px 2px}
   .top.stuck{box-shadow:0 1px 0 var(--line), 0 6px 16px rgba(10,35,45,.08)}
   .top-extra{padding:2px 2px 0}
   h1{font-family:'Do Hyeon','Pretendard',sans-serif; font-weight:400; font-size:37px; line-height:1.1; margin:0; letter-spacing:-.5px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
   h1 .bang{color:var(--accent)}
   h1 .brand-sub{font-size:21px; color:var(--brand); letter-spacing:-.2px}
-  .update-pill{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--line); border-radius:999px; padding:4px 12px; letter-spacing:-.01em}
+  .update-pill{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--line); border-radius:999px; padding:2px 12px; letter-spacing:-.01em}
   .update-pill .live{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block}
   .guide{margin:8px 0 0; font-size:15px; color:var(--muted); line-height:1.5; word-break:keep-all}
   .price-note{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--warn-bg); color:var(--warn-ink); font-size:14.5px; font-weight:700; line-height:1.5; word-break:keep-all; border:1px solid var(--line)}
@@ -220,8 +220,8 @@
   }
 
   /* ── 검색·필터 ── */
-  .filters{margin-top:14px}
-  .search{position:relative; display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line-strong); border-radius:14px; height:50px; padding:0 6px 0 14px; box-shadow:var(--shadow)}
+  .filters{margin-top:8px}
+  .search{position:relative; display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line-strong); border-radius:14px; height:46px; padding:0 6px 0 14px; box-shadow:var(--shadow)}
   .search > .ic{width:22px; height:22px; color:var(--muted)}
   .search input{flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent; color:var(--ink); font-family:inherit; font-size:16px; font-weight:600; padding:0}
   .search input::placeholder{color:var(--muted); font-weight:500}
@@ -238,12 +238,12 @@
   body[data-tab="map"] .guide{display:none}
 
   /* ── 내 위치 가까운순 ── */
-  .loc-row{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; min-width:0}
-  .loc-btn{min-height:48px; padding:0 16px; border-radius:999px; border:2px solid var(--brand); background:var(--card); color:var(--brand); font-size:16px; font-weight:900; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
+  .loc-row{display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; min-width:0}
+  .loc-btn{min-height:44px; padding:0 16px; border-radius:999px; border:2px solid var(--brand); background:var(--card); color:var(--brand); font-size:16px; font-weight:900; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
   .loc-btn:active{transform:scale(.97)}
   .loc-btn.on{background:var(--brand); border-color:var(--brand); color:var(--on-brand)}
   .loc-btn[disabled]{opacity:.75}
-  .shuffle-btn{min-height:48px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
+  .shuffle-btn{min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink-2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:background .12s, color .12s, border-color .12s}
   .shuffle-btn:active{transform:scale(.97); background:var(--brand-soft); color:var(--brand); border-color:var(--brand)}
   .shuffle-btn:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
   @media (hover: hover){ .shuffle-btn:hover{background:var(--brand-soft); color:var(--brand); border-color:var(--brand)} }
@@ -281,8 +281,8 @@
   @media (max-width: 359px){ .lg-tab{font-size:14.5px} .lg-btn{font-size:16.5px} }
 
   /* ── 결과·카드 ── */
-  .panel{padding-top:14px}
-  .result-bar{display:flex; align-items:center; gap:8px; margin:0 2px 12px; min-height:32px}
+  .panel{padding-top:6px}
+  .result-bar{display:flex; align-items:center; gap:8px; margin:0 2px 6px; min-height:32px}
   .count-badge{display:inline-flex; align-items:center; font-size:15px; font-weight:800; color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:3px 11px; white-space:nowrap}
   .filter-summary{font-size:15px; font-weight:700; color:var(--ink-2); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .reset-btn{min-height:36px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line-strong); background:var(--card); font-size:14px; font-weight:800; color:var(--ink-2); white-space:nowrap}
@@ -750,8 +750,9 @@
 
   /* ── 2026-12-28 UX TOP5: 헤더 컴팩트 · 교통 링크 1줄 · 접는 필터 · ′크게′ 모드 넘침 해소 ── */
   .top-extra{padding:0 2px}
-  .update-pill{margin-top:6px}
-  .top-more{margin-top:6px}
+  .update-pill{margin-top:4px}
+  .top-more{margin-top:4px}
+  .trip-links.trip-links-bottom{margin-top:18px}
   .top-more>summary{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
   .top-more>summary::-webkit-details-marker{display:none}
   .top-more>summary::after{content:"▾"; font-size:12px; margin-left:2px}
@@ -765,8 +766,8 @@
   .trip-links .busb-ic, .trip-links .trib-ic{flex:none; font-size:18px; line-height:1}
   .trip-links .busb-title, .trip-links .trib-title{flex:1; min-width:0; font-family:inherit; font-weight:900; font-size:14px; line-height:1.2; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:none; color:#FFFFFF}
   .trip-links .busb-more, .trip-links .trib-more{flex:none; min-height:0; padding:0; background:transparent; color:#FFFFFF; font-size:12.5px; font-weight:800; white-space:nowrap}
-  .filter-more{margin-top:10px}
-  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:46px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
+  .filter-more{margin-top:6px}
+  .filter-toggle{display:flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.25; list-style:none; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent}
   .filter-toggle::-webkit-details-marker{display:none}
   .filter-toggle .ft-state{margin-left:auto; color:var(--brand); font-weight:900; white-space:nowrap}
   .filter-toggle .ft-close{display:none}
@@ -918,23 +919,6 @@
       <p class="guide">남해 가성비 숙소 33곳. 읍·면과 특징으로 찾아보고, 지도에서 한눈에 보고, 마음에 드는 곳은 찜해 두세요. 상세 화면에서 사진을 넘겨 보고 <b>공식 홈페이지</b> 또는 <b>전화 직접 예약</b>으로 바로 이어져요.</p>
       <p class="price-note">※ 표시 가격은 비수기·평일·2인 기준 참고가이며, 성수기·주말·옵션에 따라 달라집니다. 방문·예약 전 전화로 꼭 확인하세요.</p>
     </details>
-    <!-- 2026-12-28 UX TOP5: 숙소와 무관한 교통 배너 2개 → 1줄 링크 2개로 축소 (첫 화면에 숙소 카드 노출) -->
-    <div class="trip-links">
-      <section class="busb-wrap" id="busBannerWrap" aria-label="농어촌·시외버스 시간표 바로가기">
-        <button type="button" class="busb" id="busBanner" data-bus-open="1" aria-haspopup="dialog" aria-label="농어촌·시외버스 시간표 열기">
-          <span class="busb-ic" aria-hidden="true">🚌</span>
-          <span class="busb-title">시외·농어촌 버스</span>
-          <span class="busb-more" aria-hidden="true">보기 ›</span>
-        </button>
-      </section>
-      <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
-        <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
-          <span class="trib-ic" aria-hidden="true">✈️</span>
-          <span class="trib-title">KTX·공항 시간표</span>
-          <span class="trib-more" aria-hidden="true">보기 ›</span>
-        </button>
-      </section>
-    </div>
   </div>
 
   <section class="filters" id="filters" aria-label="검색과 필터">
@@ -970,6 +954,24 @@
         <p>검색어나 필터를 바꿔 보세요.</p>
         <button type="button" class="btn primary" data-reset>전체 숙소 보기</button>
       </div>
+    <!-- 2026-12-30 v123: 첫 화면에 첫 숙소 카드가 온전히 보이도록 교통 링크 2개를 목록 아래로 이동 -->
+    <div class="trip-links trip-links-bottom">
+      <section class="busb-wrap" id="busBannerWrap" aria-label="농어촌·시외버스 시간표 바로가기">
+        <button type="button" class="busb" id="busBanner" data-bus-open="1" aria-haspopup="dialog" aria-label="농어촌·시외버스 시간표 열기">
+          <span class="busb-ic" aria-hidden="true">🚌</span>
+          <span class="busb-title">시외·농어촌 버스</span>
+          <span class="busb-more" aria-hidden="true">보기 ›</span>
+        </button>
+      </section>
+      <section class="trib-wrap" id="travelBannerWrap" aria-label="서울↔KTX↔남해·사천·여수공항 시간표">
+        <button type="button" class="trib" id="travelBanner" data-travel-open="1" aria-haspopup="dialog" aria-label="서울↔KTX↔남해·버스와 사천·여수공항 비행기 시간표 보기">
+          <span class="trib-ic" aria-hidden="true">✈️</span>
+          <span class="trib-title">KTX·공항 시간표</span>
+          <span class="trib-more" aria-hidden="true">보기 ›</span>
+        </button>
+      </section>
+    </div>
+
       <footer class="list-foot" id="listFoot">
         <button type="button" class="report-btn" data-report-open aria-haspopup="dialog">
           <span class="report-btn-t">📸 정보 수정·사진 제보</span>
@@ -2939,7 +2941,7 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="../assets/zoom-helper.js?v=20261228b"></script>
+<script src="../assets/zoom-helper.js?v=20261230"></script>
 <button type="button" class="float-back-stay" id="floatBackStay" hidden aria-label="맨 위 메뉴로 돌아가기">↑ 메뉴로</button>
 <script>
 (function () {
@@ -2962,14 +2964,28 @@
 <script id="nhSmartBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
+  var dockHome = false;
   try {
-    var saved = sessionStorage.getItem(key);
-    if (saved && !location.hash) {
-      var y = parseInt(saved, 10);
-      if (y > 0) {
-        window.addEventListener('pageshow', function () {
-          setTimeout(function () { window.scrollTo(0, y); }, 60);
-        });
+    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
+    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+  } catch (e) {}
+  try {
+    if (dockHome) {
+      /* 2026-12-30 v123: 하단 도크 '홈' 탭으로 들어오면 저장된 스크롤을 복원하지 않고 맨 위로 */
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', function () {
+        window.scrollTo(0, 0);
+        setTimeout(function () { window.scrollTo(0, 0); }, 60);
+      });
+    } else {
+      var saved = sessionStorage.getItem(key);
+      if (saved && !location.hash) {
+        var y = parseInt(saved, 10);
+        if (y > 0) {
+          window.addEventListener('pageshow', function () {
+            setTimeout(function () { window.scrollTo(0, y); }, 60);
+          });
+        }
       }
     }
   } catch (e) {}
