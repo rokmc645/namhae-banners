@@ -1025,6 +1025,20 @@
   @media (max-width: 420px) { .tt-dir { padding: 6px 6px; } }
   html.nh-large .tt-dir { white-space: normal; }
 
+  /* ── 🚌 주요 마을·읍면 실시간 버스 위치 (카카오맵) — 정류장별 바로가기 ── */
+  .rt-bus { gap: 10px; }
+  .rt-h { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: clamp(18px, 5vw, 21px); font-weight: 900; letter-spacing: -.02em; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+  .rt-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FEE500; color: #191600; font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1.4; white-space: nowrap; }
+  .rt-lead { margin: 0; font-size: 15px; font-weight: 800; color: var(--sub); line-height: 1.5; word-break: keep-all; }
+  .rt-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rt-grid li { min-width: 0; display: flex; }
+  .rt-a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; width: 100%; min-width: 0; min-height: 60px; padding: 10px 12px 10px 14px; border-radius: 14px; border: 2px solid var(--line-strong); background: var(--chip-bg); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, filter .15s ease; }
+  .rt-a:active { transform: scale(.985); filter: brightness(.96); }
+  .rt-a:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .rt-name { display: block; max-width: 100%; font-size: 17px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .rt-sub { display: block; max-width: 100%; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; color: var(--accent-deep); word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .rt-a:hover { border-color: var(--accent); } }
+
   /* ── 하단 플로팅 뒤로가기/맨 위로 버튼 ── */
   .float-back-traffic{
     position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom, 0px) + 76px);z-index:80;
@@ -1563,6 +1577,30 @@
 
   <!-- ══════════ 3. 농어촌·시외버스 ══════════ -->
   <section class="panel" id="panel-bus" role="tabpanel" aria-labelledby="tabBus" hidden>
+    <!-- 🚌 주요 마을·읍면 실시간 버스 위치 보기 (카카오맵) — 정류장별 m.map.kakao.com busStationInfo 링크 (2026-12-30 실제 열림 확인) -->
+    <section class="card rt-bus" id="rtBus" aria-labelledby="rtBusTitle">
+      <h2 class="rt-h" id="rtBusTitle"><span aria-hidden="true">🚌</span> 주요 마을·읍면 실시간 버스 위치 보기 <span class="rt-tag">(카카오맵)</span></h2>
+      <p class="rt-lead">정류장을 누르면 카카오맵에서 실시간 버스 위치·도착 예정 시간을 바로 확인할 수 있습니다. (GPS 미수신 노선은 기존 시간표와 함께 확인)</p>
+      <ul class="rt-grid">
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS499984" target="_blank" rel="noopener noreferrer" aria-label="남해공용터미널 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">남해공용터미널</span><span class="rt-sub">정류장 3930542</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS499985" target="_blank" rel="noopener noreferrer" aria-label="남해읍 유림오거리 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">남해읍 유림오거리</span><span class="rt-sub">정류장 3930001</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS499996" target="_blank" rel="noopener noreferrer" aria-label="이동면 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">이동면</span><span class="rt-sub">정류장 3930377</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500324" target="_blank" rel="noopener noreferrer" aria-label="상주은모래비치 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">상주은모래비치</span><span class="rt-sub">정류장 3930251</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500332" target="_blank" rel="noopener noreferrer" aria-label="미조항 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">미조항</span><span class="rt-sub">정류장 3930052</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500330" target="_blank" rel="noopener noreferrer" aria-label="미조 초전 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">미조 초전</span><span class="rt-sub">정류장 3930272</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500007" target="_blank" rel="noopener noreferrer" aria-label="삼동면 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">삼동면</span><span class="rt-sub">정류장 3930509</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS558990" target="_blank" rel="noopener noreferrer" aria-label="독일마을 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">독일마을</span><span class="rt-sub">정류장 3930625</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500392" target="_blank" rel="noopener noreferrer" aria-label="물건마을 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">물건마을</span><span class="rt-sub">정류장 3930048</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500082" target="_blank" rel="noopener noreferrer" aria-label="창선 수산 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">창선 수산</span><span class="rt-sub">정류장 3930465</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500160" target="_blank" rel="noopener noreferrer" aria-label="창선 단항 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">창선 단항</span><span class="rt-sub">정류장 3930327</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500442" target="_blank" rel="noopener noreferrer" aria-label="설천 남양 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">설천 남양</span><span class="rt-sub">정류장 3930527</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500227" target="_blank" rel="noopener noreferrer" aria-label="서면 서상 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">서면 서상</span><span class="rt-sub">정류장 3930163</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500240" target="_blank" rel="noopener noreferrer" aria-label="고현 대사 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">고현 대사</span><span class="rt-sub">정류장 3930131</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS500413" target="_blank" rel="noopener noreferrer" aria-label="남면 홍덕 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">남면 홍덕</span><span class="rt-sub">정류장 3930211</span></a></li>
+        <li><a class="rt-a" href="https://m.map.kakao.com/actions/busStationInfo?busStopId=BS558988" target="_blank" rel="noopener noreferrer" aria-label="가천 다랭이마을 정류장 — 카카오맵 실시간 버스 보기"><span class="rt-name">가천 다랭이마을</span><span class="rt-sub">정류장 3930623</span></a></li>
+      </ul>
+    </section>
+
     <div class="card bus-top">
       <div class="bus-seg" id="busSeg" role="tablist" aria-label="버스 종류 선택">
         <button type="button" class="seg-btn on" data-bus-mode="rural" role="tab" aria-selected="true">🚌 농어촌 버스</button>
