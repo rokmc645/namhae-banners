@@ -986,7 +986,8 @@
           <span class="count-badge" id="mapCount">31곳 표시</span>
           <div class="legend" aria-label="지도 핀 안내">
             <span class="c-stay"><i></i>숙소</span>
-            <span class="c-warn""myLocLegend" hidden><i class="c-loc"></i>내 위치</span>
+            <span class="c-warn"><i></i>정보 확인 필요</span>
+            <span id="myLocLegend" hidden><i class="c-loc"></i>내 위치</span>
           </div>
         </div>
         <div class="map-box">
@@ -1216,7 +1217,175 @@
   function byId(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'""button" class="chip" data-feat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* 전화번호 → tel: 링크용 숫자만 (하이픈 제거) */
+  function telDigits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function featClass(f) { return FEAT_CLASS[f] || 'region-badge'; }
+  function fmtPrice(n) {
+    if (n == null || !isFinite(n)) return '요금 문의';
+    if (n < 10000) return Number(n).toLocaleString('ko-KR') + '원~';
+    var man = n / 10000;
+    var s = (man < 10 && Math.round(man * 10) % 10 !== 0) ? man.toFixed(1) : String(Math.round(man));
+    return s + '만 원~';
+  }
+
+  var SMAP = {};
+  STAYS.forEach(function (s) { SMAP[s.id] = s; });
+  function findStay(id) { return SMAP[id] || null; }
+
+  /* ── 기본 순서: 페이지를 열 때마다 1회 Fisher-Yates 셔플, 세션 동안 유지 ── */
+  function shuffleStays(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+  var BASE_ORDER = shuffleStays(STAYS);
+  function reshuffleBaseOrder() { BASE_ORDER = shuffleStays(STAYS); }
+
+  /* ── 저장값 (숙소별 개별 키) ── */
+  function isFav(id) { try { return localStorage.getItem('stay_fav_' + id) === '1'; } catch (e) { return false; } }
+  function setFav(id, on) {
+    try { if (on) localStorage.setItem('stay_fav_' + id, '1'); else localStorage.removeItem('stay_fav_' + id); } catch (e) {}
+  }
+  function countFavs() {
+    var n = 0;
+    STAYS.forEach(function (s) { if (isFav(s.id)) n++; });
+    return n;
+  }
+
+  var state = { tab: 'list', q: '', feat: '전체', region: '전체', pinId: null, sheetId: null, loc: null, locOn: false, locBusy: false, locErr: '', locGuideDevice: '', locGuideKind: '', galleryIdx: 0, busMode: 'rural', busQ: '', busRoute: 'all', busOpen: {}, travelTab: 'air', trainOpen: {}, pickOpen: '' };
+
+  /* ── 2026-12-28 UX TOP5: 다른 페이지에 갔다 돌아오면 스크롤 위치·필터·랜덤 순서 그대로 복원 (sessionStorage) ── */
+  var LIST_STATE_KEY = 'nh_list_state_stay_v1';
+  function loadListState() {
+    try {
+      var raw = sessionStorage.getItem(LIST_STATE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveListState() {
+    try {
+      sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        order: BASE_ORDER.map(function (s) { return s.id; }),
+        q: state.q, feat: state.feat, region: state.region, tab: state.tab
+      }));
+    } catch (e) {}
+  }
+  function restoreListState(o) {
+    if (!o) return false;
+    if (Array.isArray(o.order) && o.order.length) {
+      var map = {}; STAYS.forEach(function (s) { map[s.id] = s; });
+      var seen = {}, ord = [];
+      o.order.forEach(function (id) { var s = map[id]; if (s && !seen[id]) { seen[id] = 1; ord.push(s); } });
+      STAYS.forEach(function (s) { if (!seen[s.id]) ord.push(s); });
+      BASE_ORDER = ord;
+    }
+    if (typeof o.q === 'string') state.q = o.q;
+    if (typeof o.feat === 'string') state.feat = o.feat;
+    if (typeof o.region === 'string') state.region = o.region;
+    if (o.tab === 'list' || o.tab === 'map' || o.tab === 'fav') state.tab = o.tab;
+    return true;
+  }
+  var pickHitTimer = null;
+
+  /* ── 내 위치 (기기 세션 전용 — localStorage에는 저장하지 않음) ── */
+  var LOC_KEY = 'stay_my_loc_v1';
+  function loadSessionLoc() {
+    try {
+      var raw = sessionStorage.getItem(LOC_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.lat === 'number' && typeof o.lng === 'number' && isFinite(o.lat) && isFinite(o.lng)) return { lat: o.lat, lng: o.lng };
+    } catch (e) {}
+    return null;
+  }
+  function saveSessionLoc(o) {
+    try {
+      if (o) sessionStorage.setItem(LOC_KEY, JSON.stringify({ lat: o.lat, lng: o.lng }));
+      else sessionStorage.removeItem(LOC_KEY);
+    } catch (e) {}
+  }
+  function haversine(lat1, lng1, lat2, lng2) {
+    var R = 6371000;
+    var p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+    var dp = (lat2 - lat1) * Math.PI / 180, dl = (lng2 - lng1) * Math.PI / 180;
+    var a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function locActive() { return !!(state.loc && state.locOn); }
+  function distTo(s) {
+    if (!locActive() || !s) return null;
+    if (typeof s.lat !== 'number' || typeof s.lng !== 'number' || !isFinite(s.lat) || !isFinite(s.lng)) return null;
+    return haversine(state.loc.lat, state.loc.lng, s.lat, s.lng);
+  }
+  function fmtDist(m) {
+    if (m == null || !isFinite(m)) return '';
+    if (m < 1000) {
+      var r = Math.round(m);
+      if (r < 1000) return r + 'm';
+    }
+    return (m / 1000).toFixed(1) + 'km';
+  }
+  function sortByDist(arr) {
+    if (!locActive()) return arr;
+    return arr.map(function (s, i) { return { s: s, d: distTo(s), i: i }; })
+      .sort(function (a, b) {
+        if (a.d == null && b.d == null) return a.i - b.i;
+        if (a.d == null) return 1;
+        if (b.d == null) return -1;
+        if (a.d !== b.d) return a.d - b.d;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.s; });
+  }
+
+  /* ── 필터 ── */
+  function matchFeat(s, f) {
+    if (f === '전체') return true;
+    if (f === '10만 원 이하') return typeof s.priceFrom === 'number' && s.priceFrom <= 100000;
+    return (s.features || []).indexOf(f) !== -1;
+  }
+  function match(s) {
+    if (!matchFeat(s, state.feat)) return false;
+    if (state.region !== '전체' && s.region !== state.region) return false;
+    var q = state.q.trim().toLowerCase();
+    if (q) {
+      var hay = [s.name, s.region, s.subRegion || '', s.address || '', (s.features || []).join(' '), (s.extras || []).join(' '), (s.tags || []).join(' '), s.description || ''].join(' ').toLowerCase();
+      var toks = q.split(/\s+/);
+      for (var i = 0; i < toks.length; i++) {
+        if (toks[i] && hay.indexOf(toks[i]) === -1) return false;
+      }
+    }
+    return true;
+  }
+  function hasFilter() { return state.feat !== '전체' || state.region !== '전체' || state.q.trim() !== ''; }
+  function summaryText() {
+    var parts = [];
+    if (state.feat !== '전체') parts.push(state.feat);
+    if (state.region !== '전체') parts.push(state.region);
+    if (state.q.trim()) parts.push('“' + state.q.trim() + '”');
+    return parts.join(' · ');
+  }
+  function resetFilters() {
+    state.q = ''; state.feat = '전체'; state.region = '전체';
+    byId('searchInput').value = '';
+    render();
+  }
+
+  /* ── 칩 ── */
+  function buildChips() {
+    byId('featChips').innerHTML = FEATS.map(function (c) {
+      return '<button type="button" class="chip" data-feat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
     }).join('');
     byId('regionChips').innerHTML = REGIONS.map(function (c) {
       return '<button type="button" class="chip" data-region="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>';
@@ -1288,7 +1457,31 @@
     if (s.photo) {
       return '<figure class="sheet-photo"><img src="' + esc(s.photo) + '" alt="' + esc(s.name) + ' 대표 사진" decoding="async"><figcaption>사진: ' + credit + '</figcaption></figure>';
     }
-    return '<div class="sheet-photo sheet-photo-ph""meta warn">' + ICON.warn + '<span class="mv">' + esc + '</span></p>' : '';
+    return '<div class="sheet-photo sheet-photo-ph"><span>사진 준비 중</span></div>';
+  }
+  function galleryGo(i) {
+    var g = byId('sheetGallery');
+    if (!g) return;
+    var n = Number(g.getAttribute('data-count')) || 1;
+    if (i < 0) i = 0;
+    if (i > n - 1) i = n - 1;
+    state.galleryIdx = i;
+    var tr = byId('sgTrack');
+    if (tr) tr.style.transform = 'translateX(' + (-i * 100) + '%)';
+    Array.prototype.forEach.call(g.querySelectorAll('.sg-dot'), function (d) {
+      var on = Number(d.getAttribute('data-sg')) === i;
+      d.classList.toggle('on', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    var c = byId('sgCount');
+    if (c) c.textContent = (i + 1) + ' / ' + n;
+  }
+  function stayTimeText(s) {
+    if (s.checkin && s.checkout) return '체크인 ' + s.checkin + ' · 체크아웃 ' + s.checkout;
+    return '체크인·체크아웃 시간 미확인';
+  }
+  function cardHTML(s) {
+    var warn = s.uncertain ? '<p class="meta warn">' + ICON.warn + '<span class="mv">' + esc + '</span></p>' : '';
     var time = '<p class="meta">' + ICON.clock + '<span class="ml">입·퇴실</span><span class="mv">' + esc(stayTimeText(s)) + '</span></p>';
     return '<article class="rcard" data-open="' + esc(s.id) + '">' +
       cardThumbHTML(s) +
@@ -1536,7 +1729,8 @@
         '<p class="home-copy-fallback" id="homeCopyFallback" hidden></p>' +
       '</div>' : '') +
       (s.phoneExtra ? '<p class="tel-extra-text">추가 번호 <a class="tel-extra-link" href="tel:' + telDigits(s.phoneExtra) + '">' + esc(s.phoneExtra) + '</a></p>' : '') +
-      (s.phone ? '' : '<p class="tel-missing""tel-direct-note"><b>📞 전화 직접 예약</b> — 숙소에 바로 전화해 예약할 수 있어요.</p>' : '') +
+      (s.phone ? '' : '<p class="tel-missing">전화번호 미확인 — 아래 카카오맵에서 숙소를 검색해 확인하세요.</p>') +
+      ((!s.official && s.phone) ? '<p class="tel-direct-note"><b>📞 전화 직접 예약</b> — 숙소에 바로 전화해 예약할 수 있어요.</p>' : '') +
       '<div class="maplinks" id="sheetMapBox"></div><p class="tel-fallback" id="telFallback" hidden></p></div>';
     h += '<section class="sect"><h3 class="sect-title">숙소 정보</h3><dl class="info-list">';
     h += '<div class="info-row"><dt>주소</dt><dd>' + esc(s.address) + (s.jibun ? '<span class="sub">지번 ' + esc(s.jibun) + '</span>' : '') + '</dd></div>';
@@ -1875,7 +2069,9 @@
       { key: 'ktx', kinds: [['k-ktx', 'KTX']], sub: '일반형',
         detail: '20량 대형 편성 · 편수 많음 · 역방향 좌석 일부 있음 · 콘센트는 주로 창가/특정 열 · 순천/구례구/진주 모두 운행' },
       { key: 'ktx-sancheon', kinds: [['k-ktx', 'KTX-산천']], sub: 'A·B-type 포함',
-        detail: '10량 신형 편성 · 수서행 대부분 · 전 좌석 전원 콘센트·회전 좌석 편리· 정차역 많아 서울까지 약 4시간~5시간 30분 · KTX보다 저렴, 좌석 간격 넉넉 · 진주역은 ITX-새마을 하루 1편(서울행)' }
+        detail: '10량 신형 편성 · 수서행 대부분 · 전 좌석 전원 콘센트·회전 좌석 편리
+      { key: 'itx', kinds: [['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']], sub: '',
+        detail: '준고속 일반열차 · 정차역 많아 서울까지 약 4시간~5시간 30분 · KTX보다 저렴, 좌석 간격 넉넉 · 진주역은 ITX-새마을 하루 1편(서울행)' }
     ];
     h += '<section class="tr-pick tr-train-guide" aria-label="열차 종류 한눈에 보기"><p class="tr-pick-h">💡 열차 종류 한눈에 보기</p><p class="tr-type-hint">누르면 상세 설명 열림</p><ul class="tr-type-list">';
     trainTypes.forEach(function (tt) {
