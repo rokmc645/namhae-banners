@@ -229,7 +229,7 @@
   fetch('./data/news_links.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) {
-      all = Array.isArray(d.items) ? d.items : [];
+      all = (Array.isArray(d.items) ? d.items : []).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
       var up = d.updated ? String(d.updated) : '';
       var sch = d.schedule ? String(d.schedule) : '매일 06·12·18·00시 자동 갱신';
       statusEl.textContent = '마지막 업데이트: ' + up + ' · ' + sch;
