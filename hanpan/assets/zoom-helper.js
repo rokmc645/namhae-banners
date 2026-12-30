@@ -1,6 +1,6 @@
 /*!
  * 남해한판 — 읽기 도우미 (zoom-helper.js)
- *  0) 공통 하단 내비(홈·관광·맛집·숙소·교통 5탭) + 오른쪽 '🔍 크게' 슬롯을 모든 페이지에 붙인다 (2026-12-28)
+ *  0) 공통 하단 내비(홈·우리동네·관광·맛집·숙소 5탭) + 오른쪽 '🔍 크게' 슬롯을 모든 페이지에 붙인다 (2026-12-28 · 2026-12-30 v133: 교통 → 우리동네 진입)
  *  1) 🔍 크게 버튼: 페이지 글자 1.45배 확대 ↔ 원래 크기 (localStorage 'nh_font_large' 로 유지)
  *  2) 한 손가락 260ms 꾹 누르기: 손가락 아래 '카드·탭·항목 전체'를 크게 보여 주는 돋보기 창 (#nh-lens)
  *     — 줄바꿈·항목을 살린 선명한 DOM 글자로 최대 900자까지 한꺼번에, 창(60vh)에 맞게 글자 크기를 자동 조절 (기본 26px·최소 17px)
@@ -28,7 +28,7 @@
 
   /* ───────────────────────── 스타일 ───────────────────────── */
   var CSS = [
-    /* 공통 하단 내비(홈·관광·맛집·숙소·교통) + 오른쪽 '크게' 슬롯 — 2026-12-28 UX TOP5 */
+    /* 공통 하단 내비(홈·우리동네·관광·맛집·숙소) + 오른쪽 '크게' 슬롯 — 2026-12-28 UX TOP5 · 2026-12-30 v133 군민 진입(우리동네) 추가 */
     '#nh-gnav{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;align-items:stretch;background:var(--tabbar-bg,var(--card,#FFFFFF));border-top:1px solid var(--line,#C9D6DF);padding-bottom:env(safe-area-inset-bottom);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -2px 12px rgba(0,0,0,.10)}',
     '.nh-gnav-a{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;border-top:3px solid transparent;color:var(--muted,#5B6B76);font:800 12px/1.15 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
     '.nh-gnav-a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
@@ -89,14 +89,16 @@
   var activeKey = seg
     ? (['tour', 'eat', 'stay'].indexOf(seg[1].toLowerCase()) >= 0 ? seg[1].toLowerCase() : '')
     : (/^traffic\.html?$/.test(rel) ? 'traffic'
-      : (/^wedding\.html?$/.test(rel) ? 'wedding'
+      : (/^wedding\.html?$/.test(rel) ? 'local'
         : ((rel === '' || /^index\.html?$/.test(rel)) ? 'home' : '')));
+  /* 2026-12-30 v133 회장님 지시(1단계 · 군민 진입 축): 하단 도크 6슬롯 = 홈 · 우리동네(wedding.html) · 관광 · 맛집 · 숙소 · 크게
+     교통 시간표는 메인 상단 '교통 시간표 바로가기' 카드와 오늘 남해 요약 바에서 그대로 연결된다. */
   var NAV = [
     { key: 'home', label: '홈', href: base, icon: '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.4 10.2V20h13.2v-9.8"/><path d="M10 20v-5.2h4V20"/>' },
+    { key: 'local', label: '우리동네', href: base + 'wedding.html', icon: '<path d="M4 5.5h13.5v13.2H5.8A1.8 1.8 0 0 1 4 16.9z"/><path d="M17.5 9.2H20v8a1.5 1.5 0 0 1-1.5 1.5"/><path d="M7.4 9.2h6.8"/><path d="M7.4 12.4h6.8"/><path d="M7.4 15.6h4.2"/>' },
     { key: 'tour', label: '관광', href: base + 'tour/', icon: '<path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/>' },
     { key: 'eat', label: '맛집', href: base + 'eat/', icon: '<path d="M7 3v6a2.2 2.2 0 0 0 4.4 0V3"/><path d="M9.2 11.2V21"/><path d="M16.4 3c2 2.6 3 5.6 3 9h-3v9"/>' },
-    { key: 'stay', label: '숙소', href: base + 'stay/', icon: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.6"/>' },
-    { key: 'traffic', label: '교통', href: base + 'traffic.html', icon: '<path d="M5 16V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V16"/><path d="M5 16h14v3.5a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1V18H8.6v1.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V16z"/><path d="M5 11h14"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>' }
+    { key: 'stay', label: '숙소', href: base + 'stay/', icon: '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.6"/>' }
   ];
 
   /* 2026-12-28 회장님 지시: 판매 페이지(shop·bomulseom)의 하단 도크는 새 창(새 탭)으로 열어

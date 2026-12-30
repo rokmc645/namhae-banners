@@ -3237,6 +3237,54 @@
   html.nh-large .aud-btn { padding: 10px 6px; }
   html.nh-large .aud-btn-main,
   html.nh-large .aud-btn-sub { white-space: normal; }
+
+  /* ── 📌 오늘 남해 요약 바 (2026-12-30 v133 · 기존 데이터만: 날씨·물때·장날·경조사·소식·보물초 시세·교통) ── */
+  :root {
+    --tb-bd: #0A5E9E;
+    --tb-soft: #E4F2FB;
+    --tb-cell: #F4F9FD;
+    --tb-cell-bd: #A9D2EA;
+    --tb-ink: #062437;
+    --tb-sub: #234A61;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --tb-bd: #38BDF8;
+      --tb-soft: #082E44;
+      --tb-cell: #0E3248;
+      --tb-cell-bd: #2A6484;
+      --tb-ink: #EAF7FC;
+      --tb-sub: #BEDCE9;
+    }
+  }
+  #wxCard, #wxTide { scroll-margin-top: 96px; }
+  .card.today-bar {
+    gap: 5px;
+    padding: 7px 8px 8px;
+    border: 2px solid var(--tb-bd);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--tb-soft) 0%, var(--card) 78%);
+    box-shadow: 0 6px 16px rgba(10, 94, 158, .14);
+  }
+  .today-bar .tb-head { display: flex; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 0 4px; flex-wrap: wrap; }
+  .today-bar .tb-title { margin: 0; font-size: 14.5px; font-weight: 900; line-height: 1.2; letter-spacing: -.03em; color: var(--tb-ink); word-break: keep-all; }
+  .today-bar .tb-date { font-size: 12.5px; font-weight: 800; line-height: 1.2; color: var(--tb-sub); letter-spacing: -.01em; }
+  .today-bar .tb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .today-bar .tb-cell {
+    min-width: 0; min-height: 44px;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+    padding: 4px 6px 4px 7px;
+    border: 1.5px solid var(--tb-cell-bd); border-radius: 12px;
+    background: var(--tb-cell); color: var(--tb-ink);
+    font-family: inherit; text-align: left; text-decoration: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: transform .1s ease;
+  }
+  .today-bar .tb-cell:active { transform: scale(.975); }
+  .today-bar .tb-cell:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .today-bar .tb-k { max-width: 100%; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--tb-sub); }
+  .today-bar .tb-v { max-width: 100%; font-size: 15.5px; font-weight: 900; line-height: 1.2; letter-spacing: -.03em; color: var(--tb-ink); overflow-wrap: anywhere; }
+  html.nh-large .today-bar .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3288,6 +3336,39 @@
     </a>
   </nav>
 
+  <!-- 📌 오늘 남해 요약 바 (2026-12-30 v133 · 기존 데이터만: 날씨·물때·장날·경조사·소식·보물초 시세·교통) -->
+  <section class="card today-bar" id="todayBar" aria-label="오늘 남해 요약">
+    <div class="tb-head">
+      <h2 class="tb-title">📌 오늘 남해</h2>
+      <span class="tb-date" id="tbDate">오늘</span>
+    </div>
+    <div class="tb-grid">
+      <a class="tb-cell" id="tbWx" href="#wxCard" aria-label="오늘 남해 날씨 카드로 이동">
+        <span class="tb-k">오늘 날씨</span>
+        <span class="tb-v" id="tbWxVal">–°/–°</span>
+      </a>
+      <a class="tb-cell" id="tbTide" href="#wxTide" aria-label="오늘 물때 카드로 이동">
+        <span class="tb-k" id="tbTideK">여수 물때</span>
+        <span class="tb-v" id="tbTideVal">–</span>
+      </a>
+      <button type="button" class="tb-cell" id="tbMarket" aria-label="장날·제철 특산물 열기">
+        <span class="tb-k">장날</span>
+        <span class="tb-v" id="tbMarketVal">–</span>
+      </button>
+      <a class="tb-cell" id="tbNews" href="./wedding.html" data-hp-clk="clk_wedding" aria-label="오늘 경조사·소식 보기 — 남해 우리동네 소식">
+        <span class="tb-k">경조사·소식</span>
+        <span class="tb-v" id="tbNewsVal">보기 ›</span>
+      </a>
+      <a class="tb-cell" id="tbPrice" href="./wedding.html#sec-price" data-hp-clk="clk_bomulcho_price" aria-label="오늘 보물초 시세 보기">
+        <span class="tb-k">보물초 시세</span>
+        <span class="tb-v" id="tbPriceVal">–</span>
+      </a>
+      <a class="tb-cell" id="tbTraffic" href="./traffic.html#bus" data-hp-clk="clk_traffic" aria-label="교통 시간표 — 버스·KTX 바로가기">
+        <span class="tb-k">교통 시간표</span>
+        <span class="tb-v">버스·KTX ›</span>
+      </a>
+    </div>
+  </section>
 
   <!-- 🌅 2027 새해 해맞이 특집 (2026-12-29 · 2027-01-02T00:00+09:00 이후 자동 숨김) -->
   <section class="sr-card" id="sunrise2027Card" aria-label="2027 새해 남해 해맞이 특집" data-expire="2027-01-02T00:00:00+09:00">
@@ -4908,6 +4989,9 @@
     }
     var today = kstKey();
     var d = (today >= st.first && today <= st.last) ? st.data[today] : null;
+    /* 2026-12-30 v133: 메인 '오늘 남해' 요약 바(물때 한 칸)가 같은 데이터를 읽도록 공개 */
+    window.__nhTide = { key: activeKey, label: st.label, date: today, d: d || null };
+    try { document.dispatchEvent(new CustomEvent('nh-tide')); } catch (e) {}
     if (!d) {
       nameEl.textContent = '';
       lunarEl.hidden = true;
@@ -5116,7 +5200,204 @@
 })();
 </script>
 <!-- HP_COUNTER_END -->
-<script src="./assets/zoom-helper.js?v=20261230"></script>
+<script>
+/* ── 📌 오늘 남해 요약 바 (2026-12-30 v133) — 기존 데이터만 사용, 지어낸 값 0 ──
+   ① 날씨 data/weather_kma.json ② 물때(여수/삼천포 기존 물때 스크립트) ③ 장날(#marketModal .mk-item data-days)
+   ④ 경조사·소식(wedding.html 의 weddingData·hyangwooData 중 예정 건수) ⑤ 보물초 시세(data/bomulcho_price.json) ⑥ 교통 시간표 링크 */
+(function () {
+  'use strict';
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function kstNow() { return new Date(Date.now() + 9 * 3600 * 1000); }
+  function kstDayStr(d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+  function fmtInt(n) { return num(n) ? Math.round(n).toLocaleString('ko-KR') : null; }
+  function parseMs(s) { var t = Date.parse(String(s || '')); return isNaN(t) ? null : t; }
+
+  /* 날짜 머리 '12.30 (수)' */
+  var kd = kstNow();
+  var dateEl = $('tbDate');
+  if (dateEl) dateEl.textContent = (kd.getUTCMonth() + 1) + '.' + kd.getUTCDate() + ' (' + WEEK[kd.getUTCDay()] + ')';
+
+  /* ① 오늘 날씨 — weather_kma.json 의 todayMin·todayMax (자정 넘김 대비 daily[오늘] 행 보완) */
+  function paintWeather(k) {
+    var val = $('tbWxVal');
+    if (!val || !k) return;
+    var today = kstDayStr(kstNow());
+    var same = !k.todayDate || k.todayDate === today;
+    var lo = (same && num(k.todayMin)) ? k.todayMin : null;
+    var hi = (same && num(k.todayMax)) ? k.todayMax : null;
+    var days = k.daily || [];
+    for (var i = 0; i < days.length; i++) {
+      if (days[i] && days[i].date === today) {
+        if (lo == null && num(days[i].min)) lo = days[i].min;
+        if (hi == null && num(days[i].max)) hi = days[i].max;
+        break;
+      }
+    }
+    if (lo == null && hi == null) { val.textContent = '날씨 보기 ›'; return; }
+    val.textContent = (lo == null ? '–' : Math.round(lo)) + '° / ' + (hi == null ? '–' : Math.round(hi)) + '°';
+    var n = k.now || {};
+    var parts = ['오늘 남해 날씨'];
+    if (n.wf) parts.push(n.wf);
+    if (num(n.temp)) parts.push('현재 ' + Math.round(n.temp) + '도');
+    if (lo != null) parts.push('최저 ' + Math.round(lo) + '도');
+    if (hi != null) parts.push('최고 ' + Math.round(hi) + '도');
+    var a = $('tbWx');
+    if (a) a.setAttribute('aria-label', parts.join(', ') + '. 날씨 카드로 이동');
+  }
+  fetch('./data/weather_kma.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(paintWeather)
+    .catch(function () {});
+
+  /* ② 물때 — 기존 물때 스크립트가 채운 window.__nhTide 를 그대로 표시 */
+  function paintTide() {
+    var t = window.__nhTide, val = $('tbTideVal'), k = $('tbTideK'), a = $('tbTide');
+    if (!val) return;
+    if (!t || !t.d) { val.textContent = '물때 보기 ›'; return; }
+    var d = t.d;
+    if (k) k.textContent = t.label + ' 물때';
+    val.textContent = d.mul;
+    if (a) {
+      var hi = [], lo = [];
+      for (var i = 0; d.hi && i < d.hi.length; i++) hi.push(d.hi[i][0]);
+      for (var j = 0; d.lo && j < d.lo.length; j++) lo.push(d.lo[j][0]);
+      a.setAttribute('aria-label', '오늘 ' + t.label + ' 물때 ' + d.mul + ' (' + d.name + ')' +
+        (hi.length ? ', 만조 ' + hi.join(' ') : '') + (lo.length ? ', 간조 ' + lo.join(' ') : '') + '. 물때표로 이동');
+    }
+  }
+  document.addEventListener('nh-tide', paintTide);
+  paintTide();
+
+  /* ③ 장날 — #marketModal 의 기존 data-days 규칙(끝자리 5일장) 그대로 계산 */
+  function paintMarket() {
+    var val = $('tbMarketVal'), btn = $('tbMarket');
+    if (!val || !btn) return;
+    var nodes = document.querySelectorAll('#marketModal .mk-item[data-days]');
+    var now = kstNow();
+    var y = now.getUTCFullYear(), mo = now.getUTCMonth(), da = now.getUTCDate();
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var parts = (nodes[i].getAttribute('data-days') || '').split(',');
+      var days = [];
+      for (var j = 0; j < parts.length; j++) { var v = parseInt(parts[j], 10); if (v) days.push(v); }
+      if (!days.length) continue;
+      var nm = nodes[i].querySelector('.mk-name');
+      var full = nm ? nm.textContent.trim() : '';
+      var short = full.replace('전통시장', '장').replace('공설시장', '장');
+      list.push({ days: days, full: full, short: short });
+    }
+    if (!list.length) { val.textContent = '장날 보기 ›'; return; }
+    var core = window.__lifeCore;
+    var out = null;
+    for (var a = 0; a < list.length; a++) {
+      var hit = false;
+      if (core && core.dayMatches) hit = core.dayMatches(new Date(y, mo, da), list[a].days);
+      else { for (var q = 0; q < list[a].days.length; q++) if ((list[a].days[q] % 5) === (da % 5)) hit = true; }
+      if (hit) { out = { offset: 0, short: list[a].short, full: list[a].full, days: list[a].days }; break; }
+    }
+    if (!out) {
+      for (var off = 1; off <= 6 && !out; off++) {
+        var d2 = new Date(y, mo, da + off);
+        var m5 = d2.getDate() % 5;
+        for (var b = 0; b < list.length; b++) {
+          var ok = false;
+          for (var w = 0; w < list[b].days.length; w++) if ((list[b].days[w] % 5) === m5) ok = true;
+          if (ok) { out = { offset: off, date: d2, short: list[b].short, full: list[b].full, days: list[b].days }; break; }
+        }
+      }
+    }
+    if (!out) { val.textContent = '확인 ›'; return; }
+    var rule = out.days.join('·') + '일';
+    if (out.offset === 0) {
+      val.textContent = '오늘 ' + out.short;
+      btn.setAttribute('aria-label', '오늘 장날 — ' + out.full + ' (' + rule + '). 장날·제철 특산물 열기');
+    } else {
+      var dd = out.date;
+      val.textContent = (dd.getMonth() + 1) + '/' + dd.getDate() + ' ' + out.short;
+      btn.setAttribute('aria-label', '다음 장날 ' + (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일 ' + out.full + ' (' + rule + '). 장날·제철 특산물 열기');
+    }
+  }
+  paintMarket();
+  var mBtn = $('tbMarket'), lifeBtn = $('lifeMarketBtn');
+  if (mBtn && lifeBtn) mBtn.addEventListener('click', function () { lifeBtn.click(); });
+
+  /* ④ 경조사·소식 — wedding.html 의 기존 데이터(weddingData·hyangwooData)에서 아직 안 끝난 항목 수만 센다 */
+  function countNews(html) {
+    function jsonOf(id) {
+      var m = new RegExp('<script[^>]*id=["\']' + id + '["\'][^>]*>([\\s\\S]*?)<\\/script>', 'i').exec(html);
+      if (!m) return null;
+      try { return JSON.parse(m[1]); } catch (e) { return null; }
+    }
+    var nowMs = Date.now();
+    var today = kstDayStr(kstNow());
+    var wd = jsonOf('weddingData') || [];
+    var hw = jsonOf('hyangwooData') || [];
+    var c = { wedding: 0, event: 0, hyangwoo: 0, obituary: 0 };
+    function alive(x) {
+      if (!x || x.redacted === true) return false;
+      if (x.kind === 'wedding') {
+        var ea = parseMs(x.event_at);
+        if (ea != null) return ea > nowMs;
+        var bd = x.ceremony_date || x.reception_date || '';
+        return !!bd && bd >= today;
+      }
+      if (x.kind === 'obituary') return !!x.funeral_date && x.funeral_date >= today;
+      var end = parseMs(x.event_end_at);
+      if (end != null) return end > nowMs;
+      return !!x.event_date && x.event_date >= today;
+    }
+    for (var i = 0; i < wd.length; i++) if (alive(wd[i]) && c[wd[i].kind] != null) c[wd[i].kind]++;
+    for (var j = 0; j < hw.length; j++) if (alive(hw[j])) c.hyangwoo++;
+    return c;
+  }
+  function paintNews(c) {
+    var val = $('tbNewsVal'), a = $('tbNews');
+    if (!val || !c) return;
+    var total = c.wedding + c.event + c.hyangwoo + c.obituary;
+    val.textContent = total > 0 ? (total + '건 ›') : '소식 보기 ›';
+    if (a) {
+      var parts = [];
+      if (c.wedding) parts.push('결혼 ' + c.wedding);
+      if (c.event) parts.push('행사 ' + c.event);
+      if (c.hyangwoo) parts.push('향우회 ' + c.hyangwoo);
+      if (c.obituary) parts.push('부고 ' + c.obituary);
+      a.setAttribute('aria-label', '오늘 우리동네 소식 — 예정 ' + total + '건' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + '. 소식 바로보기');
+    }
+  }
+  fetch('./wedding.html', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (html) { paintNews(countNews(html)); })
+    .catch(function () {});
+
+  /* ⑤ 보물초 시세 한 줄 — bomulcho_price.json (남해군산 보물초 1kg 평균) */
+  fetch('./data/bomulcho_price.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      var val = $('tbPriceVal'), a = $('tbPrice');
+      if (!val) return;
+      var rows = (d && d.wholesale && d.wholesale.rows) || [];
+      var row = null;
+      for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].key === 'bomulcho') row = rows[i];
+      if (!row && rows.length) row = rows[0];
+      if (!row || !num(row.avg_per_kg)) { val.textContent = '보기 ›'; return; }
+      val.textContent = fmtInt(row.avg_per_kg) + '원/kg';
+      if (a) {
+        var msg = ['보물초 시세'];
+        var sd = /(\d{4})-(\d{2})-(\d{2})/.exec(String(d.data_date || ''));
+        if (sd) msg.push((+sd[2]) + '/' + (+sd[3]) + ' 정산일');
+        msg.push('남해군산 보물초 1kg당 평균 ' + fmtInt(row.avg_per_kg) + '원');
+        var g = (d.garak_bomulcho && d.garak_bomulcho.grades) || [];
+        for (var j = 0; j < g.length; j++) if (g[j] && g[j].grade === '특' && num(g[j].price)) msg.push('가락 특 ' + fmtInt(g[j].price) + '원(8kg)');
+        a.setAttribute('aria-label', msg.join(', ') + '. 눌러서 보물초 시세 보기');
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+<script src="./assets/zoom-helper.js?v=20261230b"></script>
 <script>
 (function(){
   var btn = document.getElementById('audTravelBtn');
