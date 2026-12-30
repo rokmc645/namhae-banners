@@ -113,9 +113,9 @@
           "corp": "농협대전(공)",
           "spec": "7kg 상자",
           "transactions": 34,
-          "packages": 0,
+          "packages": null,
           "kg": 2898.0,
-          "amount": 0,
+          "amount": null,
           "avg_per_kg": 5786,
           "min_price": 25000,
           "max_price": 55000
@@ -138,9 +138,9 @@
           "corp": "대전원협노은(공)",
           "spec": "0.3kg 단",
           "transactions": 5,
-          "packages": 0,
+          "packages": null,
           "kg": 682.5,
-          "amount": 0,
+          "amount": null,
           "avg_per_kg": 10308,
           "min_price": 2480,
           "max_price": 3300
@@ -150,135 +150,7 @@
   },
   "marts": {
     "unit": "봉지/단",
-    "note": "규격·판매가는 각 사이트에서 직접 확인한 값이며 확인 시점을 함께 적었습니다. 일부 마트 접속 지연으로 직전 확인가를 유지하고 있습니다.",
-    "stores": [
-      {
-        "store": "SSG.COM (이마트몰)",
-        "status": "확인가 있음",
-        "status_kind": "ok",
-        "recheck": "직전 확인가 유지 (실시간 접속 지연으로 변동 미확인)",
-        "items": [
-          {
-            "product": "남해 시금치 250g 봉",
-            "pack": "250g 봉지",
-            "price": 4680,
-            "per_kg": 18720,
-            "checked_at": "2026-12-17 07:05",
-            "note": "최고판매가 4,980원 → 4,680원(300원 인하)"
-          },
-          {
-            "product": "남해군농협 시금치 남해 보물초",
-            "pack": "500g 봉지",
-            "price": 9400,
-            "per_kg": 18800,
-            "checked_at": "2026-12-14 15:05",
-            "note": ""
-          },
-          {
-            "product": "남해군농협 보물초",
-            "pack": "1kg 봉지",
-            "price": 12400,
-            "per_kg": 12400,
-            "checked_at": "2026-12-14 15:05",
-            "note": ""
-          },
-          {
-            "product": "철따라농산물 남해 노지 시금치 보물초 1단 300g",
-            "pack": "300g 1단",
-            "price": 4360,
-            "per_kg": 14533,
-            "checked_at": "2026-12-14 15:05",
-            "note": "정상가 4,590원 → 5% 할인 4,360원"
-          },
-          {
-            "product": "철따라농산물 남해 노지 시금치 보물초 특품",
-            "pack": "1kg 봉지",
-            "price": 9500,
-            "per_kg": 9500,
-            "checked_at": "2026-12-14 15:10",
-            "note": ""
-          },
-          {
-            "product": "철따라농산물 남해 노지 시금치 보물초 중품",
-            "pack": "1kg 봉지",
-            "price": 7900,
-            "per_kg": 7900,
-            "checked_at": "2026-12-14 15:10",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "store": "농협몰 (NH싱싱몰)",
-        "status": "확인가 있음",
-        "status_kind": "ok",
-        "recheck": "직전 확인가 유지 (실시간 접속 지연으로 변동 미확인)",
-        "items": [
-          {
-            "product": "남해 시금치 노지 보물초 1단",
-            "pack": "300g 1단",
-            "price": 4590,
-            "per_kg": 15300,
-            "checked_at": "2026-12-14 15:09",
-            "note": ""
-          },
-          {
-            "product": "델푸릇 남해 해풍맞은 보물초 겨울철 노지 시금치",
-            "pack": "500g 봉지",
-            "price": 8900,
-            "per_kg": 17800,
-            "checked_at": "2026-12-14 15:09",
-            "note": ""
-          },
-          {
-            "product": "신북농협 Pick! 해풍의 맛! 남해 보물초 시금치",
-            "pack": "500g 봉지",
-            "price": 9900,
-            "per_kg": 19800,
-            "checked_at": "2026-12-14 15:09",
-            "note": "중량 옵션형(500g~)"
-          },
-          {
-            "product": "국산 남해 시금치",
-            "pack": "1kg 봉지",
-            "price": 12900,
-            "per_kg": 12900,
-            "checked_at": "2026-12-14 15:09",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "store": "롯데마트 제타",
-        "status": "미확인 (상품 판매 페이지 접속 불가)",
-        "status_kind": "warn",
-        "recheck": "판매 종료 또는 품절 가능성 있음 (직전 확인가)",
-        "items": [
-          {
-            "product": "남해 보물초",
-            "pack": "400g 팩",
-            "price": 5990,
-            "per_kg": 14975,
-            "checked_at": "2026-12-17 07:05",
-            "note": "마지막 확인가 · 12-28 재확인 시 판매 페이지 접속 불가",
-            "last_known": true
-          }
-        ]
-      },
-      {
-        "store": "홈플러스",
-        "status": "해당 없음 (가격 미표시)",
-        "status_kind": "none",
-        "recheck": "2026-12-14 15:09 확인: 남해 시금치 '판매종료'로 가격 미표시 · 12-28 재확인 접속 지연",
-        "items": []
-      },
-      {
-        "store": "탑마트",
-        "status": "해당 없음 (전단에 시금치 없음)",
-        "status_kind": "none",
-        "recheck": "2026-12-28 13:05 확인: 최신 전단 2종(12/23~12/27, 12/21~1/28)에 시금치 항목 없음",
-        "items": []
-      }
-    ]
+    "note": "",
+    "stores": []
   }
 }
