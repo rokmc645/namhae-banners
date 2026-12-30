@@ -531,7 +531,7 @@
         </a>
         <p class="emg-addr">남해읍 화전로 169 · 지역응급의료기관 · 응급실 병상 10 · 남해군에서 응급실을 운영하는 곳은 남해병원 1곳입니다.</p>
         <div class="emg-kid">
-          <p class="emg-kid-t">👶 소아 야간·휴일 진료 <span class="badge bd-amber">방문 전 확인</span></p>
+          <p class="emg-kid-t">👶 소아 야간·휴일 진료 <span class="badge bd-amber"></span></p>
           <p class="emg-kid-v">남해병원 · 월·목·금 18:00~23:00</p>
           <p class="emg-kid-n">화·수·토·일·공휴일은 운영하지 않아요. 남해군에 달빛어린이병원은 없습니다 — 야간 소아는 남해병원 응급실·소아 야간진료를 이용하세요. 요일·시간이 바뀔 수 있으니 전화로 확인하세요 (055-863-2201).</p>
         </div>
@@ -615,7 +615,7 @@
     for (var i = 0; i < hours.length; i++) {
       var h = hours[i];
       var has = !!(h.v && String(h.v).length);
-      o += '<div class="hr' + (has ? '' : ' hr-none') + '"><span class="hk">' + esc(h.k) + '</span><span class="hv">' + (has ? esc(h.v) : '–') + '</span>' + (h.confirm ? ' ' + badge('방문 전 확인', 'bd-amber') : '') + '</div>';
+      o += '<div class="hr' + (has ? '' : ' hr-none') + '"><span class="hk">' + esc(h.k) + '</span><span class="hv">' + (has ? esc(h.v) : '–') + '</span>' + (h.confirm ? ' ' + badge('', 'bd-amber') : '') + '</div>';
     }
     o += '</div>';
     return o;
@@ -625,7 +625,7 @@
     var o = '<article class="item">';
     o += '<div class="it-head"><h3 class="it-name">' + esc(it.name) + '</h3>';
     if (it.tags) { for (var i = 0; i < it.tags.length; i++) o += badge(it.tags[i], it.tagCls || 'bd-blue'); }
-    if (it.confirm) o += badge('방문 전 확인', 'bd-amber');
+    if (it.confirm) o += badge('', 'bd-amber');
     o += '</div>';
     if (it.addr) {
       o += '<p class="it-addr">📍 ' + esc(it.addr);
@@ -798,7 +798,7 @@
       var jh = [
         { k: '진료과목', v: js.subject },
         { k: '진료요일', v: js.days, confirm: !!js.confirm },
-        { k: '운영시간', v: '방문 전 확인 (공공데이터 신고 평일 09:00~18:00)', confirm: true }
+        { k: '운영시간', v: ' (공공데이터 신고 평일 09:00~18:00)', confirm: true }
       ];
       pb += fullCard({ name: js.name, addr: js.addr, tel: js.tel, hours: jh, note: js.note, confirm: false });
     }
@@ -818,7 +818,7 @@
 
     // 하단 주석
     h += '<p class="foot-note">※ 진료·영업시간은 기관이 공공데이터에 신고한 값(2026-12-30 확인)이라 달라질 수 있습니다. <b>방문 전 꼭 전화로 확인하세요.</b><br>'
-      + '※ <b>방문 전 확인</b> 배지 = 자료마다 번호·시간이 다르거나 공식 확인이 안 된 항목입니다(청춘약국·터미널약국·남일약국 번호, 면 지역 의원 일부 시간, 보건지소 운영시간).<br>'
+      + '※ <b></b> 배지 = 자료마다 번호·시간이 다르거나 공식 확인이 안 된 항목입니다(청춘약국·터미널약국·남일약국 번호, 면 지역 의원 일부 시간, 보건지소 운영시간).<br>'
       + '※ 휴일지킴이약국에 보이는 ‘남해약국’은 군 공식 약업소·심평원 19곳 목록에 없어 넣지 않았습니다.<br>'
       + '※ 수정·변경 문의: 남해군 건강증진과 공공의약팀 <a href="tel:0558608746">055-860-8746</a><br>'
       + '출처: <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104010000" target="_blank" rel="noopener noreferrer">남해군 병의원 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104020000" target="_blank" rel="noopener noreferrer">약업소 현황</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0104050000" target="_blank" rel="noopener noreferrer">당번약국</a> · <a href="https://www.namhae.go.kr/depart/Index.do?c=DE0103020600" target="_blank" rel="noopener noreferrer">진료일정</a> · 남해병원 홈페이지 · E-Gen/심평원</p>';
