@@ -1153,7 +1153,7 @@
           <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선·행선지 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
           <button id="busSearchClear" type="button" aria-label="버스 검색어 지우기" hidden>✕</button>
         </div>
-        <p class="bus-rule" id="busRule">남해군 농어촌 버스</p>
+        <p class="bus-rule" id="busRule">남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)</p>
       </div>
 
       <div id="busRural">
@@ -1481,7 +1481,7 @@
     return '체크인·체크아웃 시간 미확인';
   }
   function cardHTML(s) {
-    var warn = s.uncertain ? '<p class="meta warn">' + ICON.warn + '<span class="mv">' + esc + '</span></p>' : '';
+    var warn = s.uncertain ? '<p class="meta warn">' + ICON.warn + '<span class="mv">' + esc(s.caution || '위치·연락처 확인 필요') + '</span></p>' : '';
     var time = '<p class="meta">' + ICON.clock + '<span class="ml">입·퇴실</span><span class="mv">' + esc(stayTimeText(s)) + '</span></p>';
     return '<article class="rcard" data-open="' + esc(s.id) + '">' +
       cardThumbHTML(s) +
@@ -1648,7 +1648,7 @@
       '<div class="pv-head"><div class="pv-title"><div class="badge-row">' + badgesHTML(s) + '</div>' +
       '<h3 class="pv-name">' + esc(s.name) + '</h3></div>' + favBtnHTML(s.id, false) + '</div>' +
       '<p class="pv-price">' + esc(fmtPrice(s.priceFrom)) + (s.priceText ? ' · ' + esc(s.priceText) : '') + '</p>' +
-      (s.uncertain ? '<p class="meta warn" style="margin-top:8px">' + ICON.warn + '<span class="mv">' + esc + '</span></p>' : '') +
+      (s.uncertain ? '<p class="meta warn" style="margin-top:8px">' + ICON.warn + '<span class="mv">' + esc(s.caution || '위치·연락처 확인 필요') + '</span></p>' : '') +
       '<div class="pv-actions" id="pinActions">' +
         '<button type="button" class="btn primary" data-open="' + esc(s.id) + '">상세 보기</button>' +
       '</div></div>';
@@ -1736,8 +1736,8 @@
     h += '<div class="info-row"><dt>주소</dt><dd>' + esc(s.address) + (s.jibun ? '<span class="sub">지번 ' + esc(s.jibun) + '</span>' : '') + '</dd></div>';
     var dist = distTo(s);
     if (dist != null) h += '<div class="info-row dist-row"><dt>거리</dt><dd>' + esc(fmtDist(dist)) + '<span class="sub">현재 위치에서 직선거리</span></dd></div>';
-    h += '<div class="info-row"><dt>체크인</dt><dd>' + esc + '</dd></div>';
-    h += '<div class="info-row"><dt>체크아웃</dt><dd>' + esc + '</dd></div>';
+    h += '<div class="info-row"><dt>체크인</dt><dd>' + esc(s.checkin || '미확인') + '</dd></div>';
+    h += '<div class="info-row"><dt>체크아웃</dt><dd>' + esc(s.checkout || '미확인') + '</dd></div>';
     h += '<div class="info-row"><dt>가격대</dt><dd>' + esc(fmtPrice(s.priceFrom)) + (s.priceText ? '<span class="sub">' + esc(s.priceText) + '</span>' : '') + '</dd></div>';
     if (s.ratingText) h += '<div class="info-row"><dt>평점</dt><dd>' + esc(s.ratingText) + '</dd></div>';
     if (s.phone) h += '<div class="info-row"><dt>전화</dt><dd><a class="tel-inline" href="tel:' + telDigits(s.phone) + '">' + esc(s.phone) + '</a>' + (s.phoneExtra ? ' / <a class="tel-inline" href="tel:' + telDigits(s.phoneExtra) + '">' + esc(s.phoneExtra) + '</a>' : '') + '</dd></div>';
@@ -2069,7 +2069,7 @@
       { key: 'ktx', kinds: [['k-ktx', 'KTX']], sub: '일반형',
         detail: '20량 대형 편성 · 편수 많음 · 역방향 좌석 일부 있음 · 콘센트는 주로 창가/특정 열 · 순천/구례구/진주 모두 운행' },
       { key: 'ktx-sancheon', kinds: [['k-ktx', 'KTX-산천']], sub: 'A·B-type 포함',
-        detail: '10량 신형 편성 · 수서행 대부분 · 전 좌석 전원 콘센트·회전 좌석 편리
+        detail: '10량 신형 편성 · 수서행 대부분 · 전 좌석 전원 콘센트·회전 좌석 편리 · 중련 연결 시 호차 확인 필요' },
       { key: 'itx', kinds: [['k-itx', 'ITX-새마을'], ['k-itx', 'ITX-마음']], sub: '',
         detail: '준고속 일반열차 · 정차역 많아 서울까지 약 4시간~5시간 30분 · KTX보다 저렴, 좌석 간격 넉넉 · 진주역은 ITX-새마을 하루 1편(서울행)' }
     ];
@@ -2124,7 +2124,7 @@
   }
 
   /* ── 버스 시간표 (농어촌 8개 노선 78회 · 미조→남해읍 표 · 시외버스) ── */
-  var BUS_RULE_RURAL = '남해군 농어촌 버스';
+  var BUS_RULE_RURAL = '남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)';
   var KO_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
   function todayKoDate() {
     var d = new Date();

@@ -1170,7 +1170,7 @@
           <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선·행선지 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
           <button id="busSearchClear" type="button" aria-label="버스 검색어 지우기" hidden>✕</button>
         </div>
-        <p class="bus-rule" id="busRule">남해군 농어촌 버스</p>
+        <p class="bus-rule" id="busRule">남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)</p>
       </div>
 
       <div id="busRural">
@@ -1422,7 +1422,7 @@
   function cautionOf(r) {
     if (r.caution) return r.caution;
     var t = (r.note || '') + ' ' + (r.hours || '');
-    if (t.indexOf !== -1) return '
+    if (t.indexOf('임시휴업') !== -1) return '임시휴업 표기 있음 — 방문 전 전화 확인 필수';
     if (t.indexOf('전화 확인') !== -1 || t.indexOf('변동 확인') !== -1 || t.indexOf('확인 권장') !== -1) return '방문 전 영업시간 확인 권장';
     return '';
   }
@@ -1640,10 +1640,10 @@
     });
   }
   function openNowChipHTML() {
-    return '<button type="button" class="chip group-chip" id="openNowChip" aria-pressed="' + (state.openNowOn ? 'true' : 'false') + '" title="" style="' + (state.openNowOn ? 'background:#16A34A;border-color:#15803D;color:#fff;' : '') + '">🟢 지금 영업 중 <b class="seg-n" id="openNowN">' + openNowCount() + '</b></button>';
+    return '<button type="button" class="chip group-chip" id="openNowChip" aria-pressed="' + (state.openNowOn ? 'true' : 'false') + '" title="한국시간(KST) 기준 현재 영업·휴무·브레이크타임 추정 (방문 전 전화 확인 권장)" style="' + (state.openNowOn ? 'background:#16A34A;border-color:#15803D;color:#fff;' : '') + '">🟢 지금 영업 중 <b class="seg-n" id="openNowN">' + openNowCount() + '</b></button>';
   }
   function groupChipHTML() {
-    return '<button type="button" class="chip group-chip" id="groupChip" aria-pressed="false" title="30~100명 단체 · 관광버스 · 전지훈련 · 체육행사">🚌 단체가능 <b class="seg-n" id="groupN">' + groupCount() + '</b></button>';
+    return '<button type="button" class="chip group-chip" id="groupChip" aria-pressed="false" title="30~100명 단체 · 관광버스 · 전지훈련 · 체육행사 · 8인 초과 전화 확인 필요 곳 포함">🚌 단체가능 <b class="seg-n" id="groupN">' + groupCount() + '</b></button>';
   }
   function buildChips() {
     var cats = chipCats();
@@ -2475,7 +2475,7 @@
         points: ['20량 대형 편성 · 운행 편수 많음', '역방향 좌석이 일부 있음', '콘센트는 주로 창가·특정 열에 있음', '순천역·구례구역·진주역 모두 운행'] },
       { key: 'sancheon', detail: 'trainDetailSancheon', badges: '<span class="tr-kind k-ktx">KTX-산천</span><span class="tr-type-sub">A·B-type 포함</span>',
         desc: '10량 신형 · 수서행 대부분',
-        points: ['10량 신형 편성 (A·B-type 포함)', '수서행 대부분', '전 좌석 전원 콘센트
+        points: ['10량 신형 편성 (A·B-type 포함)', '수서행 대부분', '전 좌석 전원 콘센트 · 회전 좌석 편리', '중련 연결 시 호차 확인 필요'] },
       { key: 'itx', detail: 'trainDetailItx', badges: '<span class="tr-kind k-itx">ITX-새마을</span><span class="tr-kind k-itx">ITX-마음</span>',
         desc: '준고속 일반열차 · KTX보다 저렴',
         points: ['준고속 일반열차', '정차역이 많아 서울까지 약 4시간~5시간 30분', 'KTX보다 저렴 · 좌석 간격 넉넉', '진주역은 ITX-새마을 하루 1편(서울행)'] }
@@ -2569,7 +2569,7 @@
     var d = now || new Date();
     return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
   }
-  var BUS_RULE_RURAL = '남해군 농어촌 버스';
+  var BUS_RULE_RURAL = '남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)';
   function busRuleInter() { return '남해 출발·도착 시외버스 (오늘(' + todayKo() + ') 기준 · 성인 1명 편도 요금) · 남해 출발 시외버스는 모두 진교 경유 · 진교 요금 4,200원'; }
   function busInterFootText() { return '오늘(' + todayKo() + ') 기준 · 출처: 남해군청 시외버스 시간표·버스타고 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인'; }
   var RURAL = [

@@ -1494,7 +1494,7 @@
           <input id="busSearchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="마을·노선·행선지 검색 (예: 미조, 602)" aria-label="버스 검색" autocomplete="off">
           <button id="busSearchClear" type="button" aria-label="버스 검색어 지우기" hidden>✕</button>
         </div>
-        <p class="bus-rule" id="busRule">남해군 농어촌 버스</p>
+        <p class="bus-rule" id="busRule">남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)</p>
       </div>
 
       <div id="busRural">
@@ -3259,7 +3259,7 @@
     var d = now || new Date();
     return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
   }
-  var BUS_RULE_RURAL = '남해군 농어촌 버스';
+  var BUS_RULE_RURAL = '남해군 농어촌 버스 (2024.04.01 시행 기준 · 성인 1,000원 단일요금 참고 · 변동 가능)';
   function busRuleInter() { return '남해 출발·도착 시외버스 (오늘(' + todayKo() + ') 기준 · 성인 1명 편도 요금) · 남해 출발 시외버스는 모두 진교 경유 · 진교 요금 4,200원'; }
   function busInterFootText() { return '오늘(' + todayKo() + ') 기준 · 출처: 남해군청 시외버스 시간표·버스타고 · 실제 배차·요금은 변동 가능, 예매 전 버스타고·티머니GO 확인'; }
   var RURAL = [
