@@ -979,7 +979,7 @@
       tc += '<p class="today-lead">오늘 <b>' + mdLong(now) + ' (' + DAYKO[todayKey] + ')</b> 저녁에 내놓으면, 내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b> 수거합니다.</p>';
       tc += '<div class="today-items">' + itembadges(z.days[tmKey], w) + '</div>';
       tc += '<div class="today-meta"><p>🚚 <b>배출</b> ' + esc(z.discharge) + ' · ' + esc(z.place) + '</p><p>⏰ <b>수거</b> ' + esc(z.collect) + '</p></div>';
-      if (z.days[tmKey].food) tc += '<p class="today-food">🍎 음식물류는 수거 전날 저녁에 내 집 앞에 내놓고, 수거 당일 오전 6시부터 가져갑니다.</p>';
+      if (z.days[tmKey].food) tc += '<p class="today-food">🍎 음식물류 배출 장소: ' + esc(z.place) + ' · 배출 시간: ' + esc(z.discharge) + '</p>';
     } else {
       tc += '<p class="today-lead">내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b>은 <b>수거가 없습니다.</b></p>';
       var k = 2, nd = null, nk = null;
@@ -1017,7 +1017,7 @@
       + '<div class="kv-row"><span class="kv-k">장소</span><span class="kv-v">' + esc(z.place) + '</span></div>'
       + '<div class="kv-row"><span class="kv-k">배출</span><span class="kv-v">' + esc(z.discharge) + '</span></div>'
       + '<div class="kv-row"><span class="kv-k">수거</span><span class="kv-v">' + esc(z.collect) + '</span></div>'
-      + '<div class="kv-row"><span class="kv-k">음식물</span><span class="kv-v">수거 전날 저녁 내 집 앞 · 수거 당일 오전 6시부터 (배출자 위치별 수거일정은 다소 차이 있을 수 있음)</span></div>'
+      + '<div class="kv-row"><span class="kv-k">음식물</span><span class="kv-v">수거 전날 저녁 ' + esc(z.place) + ' 배출 (배출자 위치별 수거일정은 다소 차이 있을 수 있음)</span></div>'
       + '</div>'
       + '<p class="list-note" style="margin:9px 0 0">※ 거점(외곽·면) 배출 시간은 남해읍 외곽 안내 기준입니다. 면 지역 거점 위치·시간은 마을별로 다를 수 있어요 — 읍면사무소 확인. 공휴일·명절 수거 일정은 읍면 공지 확인.</p>';
     byId('timeCard').innerHTML = tmh;
