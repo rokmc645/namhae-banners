@@ -23,27 +23,16 @@ jobs:
               return subprocess.check_output(['git','log','-1','--format=%H','--grep='+msg],text=True).strip()+'^'
           KW=r'(미확인|확인 필요|미수집|확인 불가|사진 준비 중|준비 중|상이|권장|문의|전화 확인|매장 확인|자료마다|다른 자료|변동 가능|판매 종료|임시휴업|구글 기준|방문 전 확인|후기|표기|채널|참고가)'
           def clean(s):
-              names=[]
-              def keep(m):
-                  names.append(m.group(0)); return '@@NAME%d@@'%(len(names)-1)
-              s=re.sub(r'"?name"?\s*:\s*"[^"\n]*"',keep,s)
-              s=re.sub(r',\s*"?note"?\s*:\s*"[^"\n]*"','',s)
+              s=re.sub(r',\{"name":"[^"]*","price":0\}','',s)
+              s=re.sub(r'\{"name":"[^"]*","price":0\},','',s)
+              s=re.sub(r',"(note|groupBadge)":"[^"]*'+KW+r'[^"]*"','',s)
+              s=re.sub(r'"(hours|closed|desc|info|priceRange|checkin|checkout|stayNote|priceNote)":"[^"]*'+KW+r'[^"]*"',r'"\1":""',s)
               s=re.sub(r'\s*\([^()"\n]*'+KW+r'[^()"\n]*\)','',s)
-              s=re.sub(r' · [^"·\n]*'+KW+r'[^"·\n]*','',s)
-              s=re.sub(r'"[^"\n]*'+KW+r'[^"\n]*"','""',s)
-              s=re.sub(r'임시휴업[^"·\n]*','',s)
-              s=re.sub(r'"?price"?\s*:\s*0\b','price:null',s)
-              s=re.sub(r'"?priceFrom"?\s*:\s*0\b','priceFrom:null',s)
-              s=s.replace(' 0원','').replace('0원~','')
-              for i,n in enumerate(names): s=s.replace('@@NAME%d@@'%i,n)
               return s
           jobs=[('맛집: 미확인','hanpan/eat/index.html'),('관광: 중복','hanpan/tour/index.html'),('숙소: 확인 불가','hanpan/stay/index.html')]
           for msg,path in jobs:
               subprocess.check_call(['git','checkout',parent(msg),'--',path])
-              lines=open(path,encoding='utf-8').read().splitlines(True)
-              for x in lines:
-                  if '재두식당' in x or '선소라떼' in x: print('DIAG',path,x.strip()[:500])
-              s=''.join(clean(x) if 'id:' in x or '"id":' in x else x for x in lines)
+              s=clean(open(path,encoding='utf-8').read())
               if 'eat' in path:
                   s=re.sub(r'(재두식당.{0,800}?)단체가능',r'\1',s,flags=re.S)
                   s=s.replace('단체가능 8곳','단체가능 7곳')
@@ -57,7 +46,7 @@ jobs:
               for p in ['체크인·체크아웃 시간 미확인','영업시간 미확인','요금 문의','가격 문의','사진 준비 중']:
                   s=s.replace(p,'')
               open(path,'w',encoding='utf-8').write(s)
-              print(path,'0원',s.count('0원'),'미확인',s.count('미확인'),'문의',s.count('문의'))
+              print(path,'price0',s.count('"price":0'),'미확인',s.count('미확인'),'문의',s.count('문의'),'권장',s.count('권장'))
           for path,reps in [
             ('hanpan/wedding.html',[('대형마트 판매가 · ',''),('대형마트 판매가',''),('직거래 안내','')]),
             ('hanpan/parkgolf.html',[(' · 에피소드',''),('에피소드 · ',''),('에피소드','')]),
@@ -71,5 +60,5 @@ jobs:
           git config user.name rokmc645
           git config user.email rokmc645@users.noreply.github.com
           git add hanpan/eat/index.html hanpan/tour/index.html hanpan/stay/index.html hanpan/wedding.html hanpan/parkgolf.html hanpan/data/bomulcho_price.json
-          git commit -m '남해한판 맛집·관광·숙소: 목록 복원 및 미확인 정보 제거' || true
+          git commit -m '남해한판 맛집·관광·숙소: 0원 메뉴·미확인 정보 제거' || true
           git push origin HEAD:${{ inputs.branch }}
