@@ -25,30 +25,61 @@ jobs:
           def clean(s):
               s=re.sub(r',\{[^{}]*"price":0[^{}]*\}','',s)
               s=re.sub(r'\{[^{}]*"price":0[^{}]*\},','',s)
+              s=re.sub(r',\["[^"]*",0\]','',s)
+              s=re.sub(r'\["[^"]*",0\],','',s)
               s=re.sub(r'"(?!(?:name|id|category|area|address|phone|image|img|url|link|type|region|town)\")([a-zA-Z][a-zA-Z0-9]*)":"[^"]*'+KW+r'[^"]*"',r'"\1":""',s)
               s=re.sub(r'\s*\([^()"\n]*'+KW+r'[^()"\n]*\)','',s)
               for p in ['임시휴업 표기 있음 — 방문 전 전화 확인 필수','임시휴업 표기 있음','방문 전 전화 확인 필수','매장 문의','매장 확인','전화 확인']:
                   s=s.replace(p,'')
               return s
+          def remove_obj(s,marker):
+              i=s.find(marker)
+              if i<0: return s
+              depth=0; j=i
+              while j>0:
+                  j-=1
+                  if s[j]=='}': depth+=1
+                  elif s[j]=='{':
+                      if depth==0: break
+                      depth-=1
+              start=j; depth=0; k=start; instr=False; esc=False
+              while k<len(s):
+                  c=s[k]
+                  if instr:
+                      if esc: esc=False
+                      elif c=='\\': esc=True
+                      elif c=='"': instr=False
+                  elif c=='"': instr=True
+                  elif c=='{': depth+=1
+                  elif c=='}':
+                      depth-=1
+                      if depth==0: break
+                  k+=1
+              end=k+1
+              if start>0 and s[start-1]==',': start-=1
+              elif end<len(s) and s[end]==',': end+=1
+              print('REMOVE',marker,s[start:start+80])
+              return s[:start]+s[end:]
           jobs=[('맛집: 미확인','hanpan/eat/index.html'),('관광: 중복','hanpan/tour/index.html'),('숙소: 확인 불가','hanpan/stay/index.html')]
           for msg,path in jobs:
               subprocess.check_call(['git','checkout',parent(msg),'--',path])
-              s=clean(open(path,encoding='utf-8').read())
+              raw=open(path,encoding='utf-8').read()
+              s=raw if 'tour' in path else clean(raw)
               if 'eat' in path:
                   s=re.sub(r'(재두식당.{0,800}?)단체가능',r'\1',s,flags=re.S)
                   s=re.sub(r'(재두식당.{0,1200}?"[a-zA-Z]*[Gg]roup[a-zA-Z]*":)true',r'\1false',s,flags=re.S)
                   s=s.replace('단체가능 8곳','단체가능 7곳')
               if 'tour' in path:
-                  s=re.sub(r',\{[^}\n]*망운산·망운사[^}\n]*\}','',s)
+                  s=remove_obj(s,'망운산·망운사')
                   s=s.replace('61곳','60곳').replace('관광 61','관광 60')
               if 'stay' in path:
-                  s=re.sub(r',\{[^}\n]*"?uncertain"?\s*:\s*true[^}\n]*\}','',s)
-                  s=re.sub(r'\{[^}\n]*"?uncertain"?\s*:\s*true[^}\n]*\},','',s)
+                  s=remove_obj(s,'다이브인남해')
+                  s=remove_obj(s,'노량 게스트하우스')
               s=s.replace('33곳','31곳').replace('숙소 33','숙소 31')
               for p in ['체크인·체크아웃 시간 미확인','영업시간 미확인','요금 문의','가격 문의','사진 준비 중']:
                   s=s.replace(p,'')
               open(path,'w',encoding='utf-8').write(s)
-              print(path,'price0',s.count('"price":0'),'미확인',s.count('미확인'),'문의',s.count('문의'))
+              print(path,'미확인',s.count('미확인'),'문의',s.count('문의'))
           for path,reps in [
             ('hanpan/wedding.html',[('대형마트 판매가 · ',''),('대형마트 판매가',''),('직거래 안내','')]),
             ('hanpan/parkgolf.html',[(' · 에피소드',''),('에피소드 · ',''),('에피소드','')]),
