@@ -18,39 +18,57 @@ jobs:
       - name: Restore and clean
         run: |
           python3 - <<'PY'
-          import subprocess, re
+          import subprocess, re, os
           def parent(msg):
               return subprocess.check_output(['git','log','-1','--format=%H','--grep='+msg],text=True).strip()+'^'
+          KW=r'(미확인|확인 필요|미수집|확인 불가|사진 준비 중|상이|권장|매장 문의|전화 확인|매장 확인|가격 문의|요금 문의|문의 바람|자료마다|다른 자료|변동 가능|판매 종료|임시휴업|구글 기준|방문 전 확인|후기)'
           def clean(s):
-              s=re.sub(r',"note":"[^"\n]*"','',s)
-              s=re.sub(r'\s*\([^()"\n]*(미확인|확인 필요|자료마다|다른 자료|변동 가능|판매 종료|임시휴업|미수집|구글 기준|방문 전 확인|확인 불가|사진 준비 중|표기|상이|권장)[^()"\n]*\)','',s)
+              names=[]
+              def keep(m):
+                  names.append(m.group(0)); return '@@NAME%d@@'%(len(names)-1)
+              s=re.sub(r'"?name"?\s*:\s*"[^"\n]*"',keep,s)
+              s=re.sub(r',\s*"?note"?\s*:\s*"[^"\n]*"','',s)
+              s=re.sub(r'\s*\([^()"\n]*'+KW+r'[^()"\n]*\)','',s)
               if '재두식당' in s:
-                  s=re.sub(r'"group":"[^"\n]*"','"group":""',s)
-              s=re.sub(r' · [^"·\n]*(미확인|확인 필요|미수집|자료마다 달라|전화 확인|확인 불가|사진 준비 중|후기|상이|권장)[^"·\n]*','',s)
-              s=re.sub(r'"[^"\n]*(미확인|확인 필요|미수집|확인 불가|사진 준비 중|상이|권장)[^"\n]*"','""',s)
-              s=re.sub(r'"[^"\n]*(매장 문의|전화 확인|매장 확인|가격 문의|요금 문의|문의 바람)[^"\n]*"','""',s)
+                  s=re.sub(r'"?group\w*"?\s*:\s*(true|"[^"\n]*")',r'group:false',s)
+                  s=s.replace('단체가능','').replace('단체 가능','')
+              s=re.sub(r' · [^"·\n]*'+KW+r'[^"·\n]*','',s)
+              s=re.sub(r'"[^"\n]*'+KW+r'[^"\n]*"','""',s)
               s=re.sub(r'임시휴업[^"·\n]*','',s)
-              s=s.replace('"price":0','"price":null').replace('"price": 0','"price": null')
-              s=s.replace('"priceFrom":0','"priceFrom":null').replace('"priceFrom": 0','"priceFrom": null')
+              s=re.sub(r'"?price"?\s*:\s*0\b','price:null',s)
+              s=re.sub(r'"?priceFrom"?\s*:\s*0\b','priceFrom:null',s)
+              s=re.sub(r',\s*0\s*\]',',null]',s)
+              s=s.replace(' 0원','').replace('0원~','').replace('"0원"','""')
+              for i,n in enumerate(names): s=s.replace('@@NAME%d@@'%i,n)
               return s
           jobs=[('맛집: 미확인','hanpan/eat/index.html'),('관광: 중복','hanpan/tour/index.html'),('숙소: 확인 불가','hanpan/stay/index.html')]
           for msg,path in jobs:
               subprocess.check_call(['git','checkout',parent(msg),'--',path])
               lines=open(path,encoding='utf-8').read().splitlines(True)
-              s=''.join(clean(x) if '"id":' in x else x for x in lines)
+              s=''.join(clean(x) if 'id:' in x or '"id":' in x else x for x in lines)
               if 'tour' in path:
-                  s=re.sub(r',\{"id":"[^"\n]*","name":"망운산·망운사"[^}\n]*\}','',s)
+                  s=re.sub(r',\{[^}\n]*망운산·망운사[^}\n]*\}','',s)
                   s=s.replace('61곳','60곳').replace('관광 61','관광 60')
               if 'stay' in path:
-                  s=re.sub(r',\{"id":"[^"\n]*"[^}\n]*"uncertain":true[^}\n]*\}','',s)
-                  s=re.sub(r'\{"id":"[^"\n]*"[^}\n]*"uncertain":true[^}\n]*\},','',s)
+                  s=re.sub(r',\{[^}\n]*"?uncertain"?\s*:\s*true[^}\n]*\}','',s)
+                  s=re.sub(r'\{[^}\n]*"?uncertain"?\s*:\s*true[^}\n]*\},','',s)
                   s=s.replace('33곳','31곳').replace('숙소 33','숙소 31')
               if 'tour' in path or 'eat' in path:
                   s=s.replace('33곳','31곳').replace('숙소 33','숙소 31')
               open(path,'w',encoding='utf-8').write(s)
+              print(path, '재두단체', ('재두식당' in s and '단체' in s.split('재두식당')[1][:400]), '0원', s.count('0원'))
+          for path,reps in [
+            ('hanpan/wedding.html',[('대형마트 판매가 · ',''),('대형마트 판매가',''),('직거래 안내','')]),
+            ('hanpan/parkgolf.html',[(' · 에피소드',''),('에피소드 · ',''),('에피소드','')]),
+            ('hanpan/data/bomulcho_price.json',[(' · 대형마트 판매가',''),('대형마트 판매가 · ',''),('대형마트 판매가','')]),
+          ]:
+              if os.path.exists(path):
+                  s=open(path,encoding='utf-8').read()
+                  for a,b in reps: s=s.replace(a,b)
+                  open(path,'w',encoding='utf-8').write(s)
           PY
           git config user.name rokmc645
           git config user.email rokmc645@users.noreply.github.com
-          git add hanpan/eat/index.html hanpan/tour/index.html hanpan/stay/index.html
-          git commit -m '남해한판 맛집·관광·숙소: 0원·단체 수·채널별 상이 정보 정정'
+          git add hanpan/eat/index.html hanpan/tour/index.html hanpan/stay/index.html hanpan/wedding.html hanpan/parkgolf.html hanpan/data/bomulcho_price.json
+          git commit -m '남해한판 맛집·관광·숙소: 0원·단체 수·미확인 정보 정정' || true
           git push origin HEAD:${{ inputs.branch }}
