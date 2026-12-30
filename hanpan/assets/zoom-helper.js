@@ -48,7 +48,7 @@
     '#nh-zoom-btn:focus-visible{outline:3px solid var(--brand,var(--accent,#0A5E9E));outline-offset:-3px}',
     'html.nh-large .nh-gnav-a,html.nh-large #nh-zoom-btn{font-size:14px}',
     'html.nh-large .nh-gnav-a svg{width:24px;height:24px}',
-    'body{padding-bottom:var(--nh-bottom-pad,96px)}',
+    'body{padding-bottom:var(--nh-bottom-pad,96px)}','html{scroll-padding-top:16px}','#toTop,.to-top,.top-btn,.btn-top{bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:47!important}',
     'html.nh-has-gnav body{padding-bottom:calc(57px + 28px + env(safe-area-inset-bottom))}',
     'html.nh-has-gnav.nh-has-tabbar body{padding-bottom:calc(57px + 60px + 26px + env(safe-area-inset-bottom))}',
     'html.nh-has-tabbar .app{padding-bottom:0}',
