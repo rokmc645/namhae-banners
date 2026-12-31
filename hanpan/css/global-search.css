@@ -112,6 +112,8 @@ html.gs-lock, html.gs-lock body { overflow: hidden !important; }
   display: flex;
   align-items: stretch;
   justify-content: center;
+  box-sizing: border-box;
+  padding-top: max(24px, env(safe-area-inset-top));
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
   color: #0F172A;
   -webkit-tap-highlight-color: transparent;
@@ -130,6 +132,7 @@ html.gs-lock, html.gs-lock body { overflow: hidden !important; }
   max-width: 680px;
   height: 100%;
   max-height: 100%;
+  border-radius: 20px 20px 0 0;
   background: #F2F8FC;
   color: #0F172A;
   box-shadow: 0 14px 44px rgba(0, 0, 0, .4);
