@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v173"
+VERSION = "hanpan-v174"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -182,8 +182,8 @@ for e in json_script(wed, "weddingData"):
     if "해맞이" in title or "해넘이" in title:
         kw += " 해맞이 해넘이 일출 새해"
     if "로컬푸드" in title or "수요특가" in title:
-        # v173: 공식 온라인몰 남해몰(enamhae.co.kr) · 연중무휴 표기 반영
-        kw += " 로컬푸드 수요특가 로컬프레시 로컬데이 직매장 먹깨비 당일배송 농어촌 기본소득 남해사랑상품권 남해몰 enamhae.co.kr 온라인몰 연중무휴"
+        # v174: 외부 버튼 3개(남해몰·공식 인스타그램·실시간 CCTV) 제외에 맞춰 남해몰·enamhae.co.kr·온라인몰 키워드 뺌 · 연중무휴 유지
+        kw += " 로컬푸드 수요특가 로컬프레시 로컬데이 직매장 먹깨비 당일배송 농어촌 기본소득 남해사랑상품권 연중무휴"
     sub = " · ".join([x for x in [date, kind, clean(venue, 34)] if x])
     url = "wedding.html#event-namhae-localfood-wed" if e.get("id") == "event-namhae-localfood-wed" else "wedding.html#sec-news"
     add("local", title, sub, kw, url)
