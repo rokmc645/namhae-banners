@@ -528,6 +528,65 @@
   @media (max-width: 370px) {
     .w-sub { font-size: 19px; }
   }
+  /* ── 2026-12-31 v155: 남해 김치문화 나눔축제 — 자원봉사 참여 독려 배너 + 포스터(누르면 크게 보기) ── */
+  .w-vol-call {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--note-bg);
+    border: 1.5px solid var(--note-bd);
+    color: var(--note-ink);
+    font-size: 15.5px;
+    font-weight: 900;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .w-poster-btn {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: none;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 12px rgba(32, 24, 8, .14);
+  }
+  .w-poster-btn img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .w-poster-cap { margin: -4px 2px 0; font-size: 13px; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.4; }
+  .w-poster-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 14px 10px 24px;
+    background: rgba(6, 12, 20, .95);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .w-poster-zoom[hidden] { display: none; }
+  .w-poster-zoom img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: 10px; }
+  .w-poster-zoom-close {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 131;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    background: rgba(15, 23, 42, .88);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+  }
   .w-rows { margin: 0; padding: 0; display: flex; flex-direction: column; }
   .w-row {
     display: grid;
@@ -1515,6 +1574,31 @@
   .ap-to { color: var(--ms-ink); font-weight: 900; }
   .ap-foot { margin: 5px 0 0; color: var(--ms-sub); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
   .ap-foot b { color: var(--ms-ink); font-weight: 900; }
+  /* ── 2026-12-31 v155: 구인·일손 — 김치문화 나눔축제 자원봉사자 모집 안내 ── */
+  .job-vol {
+    display: block;
+    margin: 0;
+    padding: 13px 14px;
+    border-radius: 15px;
+    border: 1.5px solid var(--note-bd);
+    background: var(--note-bg);
+    color: var(--note-ink);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .job-vol-k {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #B3261E;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .job-vol-t { display: block; margin-top: 7px; font-size: 18px; font-weight: 900; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .job-vol-s { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .job-vol-go { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
   .jobs-form {
     display: flex;
     flex-direction: column;
@@ -2309,6 +2393,13 @@
       <div class="sec-title-row"><span class="sec-num" aria-hidden="true">4</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2></div>
       <p class="sec-sub">남해 지역 가게·농가·업체 구인 및 일손 모집 소식을 무료로 올릴 수 있는 공간</p>
     </div>
+    <!-- 🤲 2027-01-05 남해 김치문화 나눔축제 자원봉사자 모집 (2026-12-31 v155) — 행사 종료(2027-01-05 15:00 KST) 뒤 자동 숨김 -->
+    <a class="job-vol" id="jobVolKimchi" href="#event-20270105-kimchi-festival">
+      <span class="job-vol-k">🙋 자원봉사자 모집</span>
+      <span class="job-vol-t">남해 김치문화 나눔축제 — 자원봉사자가 많이 필요합니다</span>
+      <span class="job-vol-s">2027.1.5(화) 09:30~15:00 · 창원대학교 남해캠퍼스 정문 집결<br>김장하기 · 포장 · 나눔 — 군민 여러분의 많은 참여 바랍니다.</span>
+      <span class="job-vol-go">👉 행사 카드·포스터 보기 ›</span>
+    </a>
     <div class="jobs-form">
       <h3>📝 제보방 접수 양식</h3>
       <ul>
@@ -2415,7 +2506,22 @@
   <footer>남해한판 · 남해 관광·맛집·숙소·교통·우리동네 소식 한 번에<div style="margin-top:10px"><a href="./privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보·게시 기준</a></div></footer>
 </main>
 
-<script id="weddingData" type="application/json">[{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[],"source":"카톡 제보","added_at":"2026-12-26"},{"id":"wedding-20270117-kim-hyeongseok","kind":"wedding","side":"신랑","title":"유림1동 · 前 남해신협 전무","groom_name":"형석","groom_parents":"김영표 · 윤정아","bride_name":"시윤","bride_parents":"박순영 · 김재란","ceremony_date":"2027-01-17","ceremony_time":"오후 12시 20분","ceremony_venue":"라비니움 4층 블룸홀","ceremony_address":"서울 송파구 천호대로 996","event_at":"2027-01-17T14:20:00+09:00","reception_date":"2027-01-09","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"사진 제보","added_at":"2026-12-28"},{"id":"event-20270107-rokmc-namhae-handover","kind":"event","title":"해병대남해군전우회 제31·32대 회장 이·취임식","event_date":"2027-01-07","event_end_at":"2027-01-07T22:00:00+09:00","event_venue":"남해한우프라자 2층 (남해읍 스포츠로 34)","description":"오후 6시 30분 · 이임회장 김태훈(645기) · 취임회장 이영동(650기) · 32대 임원진(수석부회장 김무식 660기, 부회장 최원근 682기, 방범대장 박성호 699기, 인명구조대장 박진평 704기, 사무국장 최주현 721기) · 회원 모집(해병대 전역 해병: 방범순찰·교통봉사·수중정화·인명구조, 스쿠버·조종면허 취득지원)","source":"해병대 남해군전우회","added_at":"2026-12-29"}]</script>
+<script>
+/* 🤲 구인·일손 — 2027-01-05 남해 김치문화 나눔축제 자원봉사자 모집 안내 (2026-12-31 v155)
+   · 행사 종료(2027-01-05 15:00 KST) 뒤에는 행사 카드와 함께 이 안내도 내린다 */
+(function () {
+  var box = document.getElementById('jobVolKimchi');
+  if (!box) return;
+  var endAt = Date.parse('2027-01-05T15:00:00+09:00');
+  if (isNaN(endAt) || Date.now() > endAt) {
+    if (box.parentNode) box.parentNode.removeChild(box);
+    return;
+  }
+  var empty = document.getElementById('jobsEmpty');
+  if (empty) empty.hidden = true;
+})();
+</script>
+<script id="weddingData" type="application/json">[{"id":"event-20270107-elementary-football","kind":"event","title":"2027년 동계 초등부 축구 스토브리그","event_date":"2027-01-07","event_end_at":"2027-01-23T23:59:59+09:00","event_venue":"남해군 일원 (상주면 등 경기장)","description":"전국 44개 팀 · 선수단 1,134명 참가 (연인원 약 9,000명 방문 예정)","source":"남해군 보도자료 (2026.12.22)","added_at":"2026-12-24"},{"id":"event-20270215-kfa-highschool-football","kind":"event","title":"제58회 KFA 전국고등학교 축구대회","event_date":"2027-02-15","event_end_at":"2027-03-01T23:59:59+09:00","event_venue":"남해스포츠파크 · 남해읍공설운동장 · 이동공설운동장 등 총 6개 구장","description":"전국 고등학교 축구팀 참가 · 대한축구협회 주최 · 경상남도축구협회 주관 · 전 경기 천연잔디 구장 진행","source":"남해군 보도자료 (2026.12.03)","added_at":"2026-12-24"},{"id":"wedding-20270103-bin-myeonguk","kind":"wedding","side":"신랑","title":"남해전문장례식장 대표 · 前 미조면장","groom_name":"명욱","groom_parents":"빈종수 · 차연화","bride_name":"지원","bride_parents":"김윤일 · 김미순","ceremony_date":"2027-01-03","ceremony_time":"오후 2시 20분","ceremony_venue":"여의도 웨딩 컨벤션 3층 그랜드볼룸 홀","ceremony_address":"서울 영등포구 여의대로 14","event_at":"2027-01-03T16:20:00+09:00","reception_time":"오전 10시~오후 3시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270116-go-donggeun","kind":"wedding","side":"신랑","title":"前 농협 남해군지부장","groom_name":"동근","groom_parents":"고원오 · 하미옥","bride_name":"성옥","bride_parents":"김재환 · 이연주","ceremony_date":"2027-01-16","ceremony_time":"오전 11시 30분","ceremony_venue":"빌라드지디 논현","ceremony_address":"서울 강남구 언주로126길 23","event_at":"2027-01-16T13:30:00+09:00","reception_time":"오전 11시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"신문광고 제보","added_at":"2026-12-25"},{"id":"wedding-20270102-shim-jiyeon","kind":"wedding","side":"신부","region":"남해읍 양지","title":"남해군청 · 신랑 측 경기도 용인시","groom_name":"광명","groom_parents":"이장근 · 홍용주","bride_name":"지연","bride_parents":"심수남 · 강정혜","ceremony_date":"2027-01-02","ceremony_time":"오후 4시","ceremony_venue":"국방컨벤션 1층 에메랄드홀","ceremony_address":"서울 용산구 이태원로 22","event_at":"2027-01-02T18:00:00+09:00","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬남해한우프라자 2층","contacts":[],"source":"카톡 제보","added_at":"2026-12-26"},{"id":"wedding-20270117-kim-hyeongseok","kind":"wedding","side":"신랑","title":"유림1동 · 前 남해신협 전무","groom_name":"형석","groom_parents":"김영표 · 윤정아","bride_name":"시윤","bride_parents":"박순영 · 김재란","ceremony_date":"2027-01-17","ceremony_time":"오후 12시 20분","ceremony_venue":"라비니움 4층 블룸홀","ceremony_address":"서울 송파구 천호대로 996","event_at":"2027-01-17T14:20:00+09:00","reception_date":"2027-01-09","reception_time":"오전 11시~오후 2시","reception_venue":"보물섬 남해 한우프라자","contacts":[],"source":"사진 제보","added_at":"2026-12-28"},{"id":"event-20270107-rokmc-namhae-handover","kind":"event","title":"해병대남해군전우회 제31·32대 회장 이·취임식","event_date":"2027-01-07","event_end_at":"2027-01-07T22:00:00+09:00","event_venue":"남해한우프라자 2층 (남해읍 스포츠로 34)","description":"오후 6시 30분 · 이임회장 김태훈(645기) · 취임회장 이영동(650기) · 32대 임원진(수석부회장 김무식 660기, 부회장 최원근 682기, 방범대장 박성호 699기, 인명구조대장 박진평 704기, 사무국장 최주현 721기) · 회원 모집(해병대 전역 해병: 방범순찰·교통봉사·수중정화·인명구조, 스쿠버·조종면허 취득지원)","source":"해병대 남해군전우회","added_at":"2026-12-29"},{"id":"event-20270105-kimchi-festival","kind":"special","title":"남해, 김치로 하나 되다! — 남해 김치문화 나눔축제","event_date":"2027-01-05","event_time":"09:30~15:00","event_end_at":"2027-01-05T15:00:00+09:00","event_venue":"창원대학교 남해캠퍼스 정문","volunteer_call":"자원봉사자가 많이 필요합니다. 군민 여러분의 많은 참여 바랍니다.","description":"김장하기 · 포장 · 나눔 / 프로그램: 100인의 김장 나눔 · 남해 10색 김치 전시관 · 김치 요리 경연대회 · 김치단기대학 · 김치 푸드페스타 · 사랑의 김치 나눔 행사 / 남해 특산물 김치: 남해 마늘김치 · 보물초 시금치김치 · 유자백김치 · 죽방멸치젓 김치 · 해초물김치 등","host":"창원대학교 남해캠퍼스 · 주관 호텔조리제빵경영과 · 협력 남해군, 지역 농업인 단체 등","poster":"photos/kimchi-festival-2027.jpg","poster_w":720,"poster_h":1080,"poster_alt":"남해, 김치로 하나 되다! — 남해 김치문화 나눔축제 포스터 (2027.1.5 화 09:30~15:00 · 창원대학교 남해캠퍼스)","source":"남해 김치문화 나눔축제 포스터","added_at":"2026-12-31"}]</script>
 <!-- 🤝 향우 소식 데이터 — 재경남해군향우회·재부남해군향우회 (수정 시 hanpan/sw.js VERSION 도 함께 올린다) -->
 <script id="hyangwooData" type="application/json">[{"id":"hyangwoo-20270106-jaegyeong","org":"재경남해군향우회","badges":["재경향우회","신년하례회"],"title":"재경남해군향우회 2027년 신년하례회 및 정기총회","event_date":"2027-01-06","event_time":"18:00","event_end_at":"2027-01-06T22:00:00+09:00","venue":"디노체컨벤션웨딩","address":"서울 성동구 왕십리역 인근","scale":"약 350명 참석 예정","source":"재경남해군향우회 공식 일정","added_at":"2026-12-28"},{"id":"hyangwoo-20270107-jaebu","org":"재부남해군향우회","badges":["재부향우회","신년하례회"],"title":"재부남해군향우회 2027년 신년하례회","event_date":"2027-01-07","event_time":"18:00","event_end_at":"2027-01-07T22:00:00+09:00","venue":"롯데호텔 부산 3층 크리스탈볼룸","address":"부산 서면","scale":"약 600명 참석 규모","source":"재부남해군향우회 공식 일정","added_at":"2026-12-28"}]</script>
 <script>
@@ -2769,6 +2875,57 @@
     dd.appendChild(nb);
   }
 
+  /* 2026-12-31 v155: 행사 포스터 — 카드 안에 반응형으로 깔고, 누르면 전체 화면으로 크게 본다 */
+  var posterZoom = null;
+  function closePosterZoom() {
+    if (!posterZoom) return;
+    posterZoom.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  function openPosterZoom(src, alt) {
+    if (!posterZoom) {
+      posterZoom = el('div', 'w-poster-zoom');
+      posterZoom.id = 'posterZoom';
+      posterZoom.hidden = true;
+      posterZoom.setAttribute('role', 'dialog');
+      posterZoom.setAttribute('aria-modal', 'true');
+      posterZoom.setAttribute('aria-label', '행사 포스터 크게 보기');
+      var cbtn = el('button', 'w-poster-zoom-close', '✕ 닫기');
+      cbtn.type = 'button';
+      cbtn.addEventListener('click', closePosterZoom);
+      posterZoom.appendChild(cbtn);
+      posterZoom.appendChild(document.createElement('img'));
+      posterZoom.addEventListener('click', function (e) { if (e.target === posterZoom) closePosterZoom(); });
+      document.body.appendChild(posterZoom);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && posterZoom && !posterZoom.hidden) closePosterZoom(); });
+    }
+    var zimg = posterZoom.querySelector('img');
+    zimg.src = src;
+    zimg.alt = alt || '행사 포스터';
+    posterZoom.scrollTop = 0;
+    posterZoom.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function addPoster(art, w) {
+    var src = String(w.poster || '').trim();
+    if (!/^photos\/[A-Za-z0-9._-]+$/.test(src)) return;
+    var alt = w.poster_alt || ((w.title || '행사') + ' 포스터');
+    var btn = el('button', 'w-poster-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', alt + ' 크게 보기');
+    var img = document.createElement('img');
+    img.src = src;
+    img.width = w.poster_w || 720;
+    img.height = w.poster_h || 1080;
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    btn.appendChild(img);
+    btn.addEventListener('click', function () { openPosterZoom(src, alt); });
+    art.appendChild(btn);
+    art.appendChild(el('p', 'w-poster-cap', '👆 포스터를 누르면 크게 볼 수 있어요'));
+  }
+
   function buildCard(w, st, today) {
     if (st.key === 'closed') return null; /* 종료된 항목은 카드 자체를 만들지 않는다 (2026-12-27 회장님 지시) */
     var kindCls = (w.kind === 'event' || w.kind === 'hyangwoo') ? 'k-event' : (w.kind === 'special' ? 'k-special' : (w.kind === 'obituary' ? 'k-obit' : 'k-wedding'));
@@ -2782,6 +2939,8 @@
 
     if (w.kind === 'event' || w.kind === 'special' || w.kind === 'hyangwoo') {
       art.appendChild(el('h2', 'w-head', w.title || ''));
+      if (w.volunteer_call) art.appendChild(el('p', 'w-vol-call', '🙋 ' + w.volunteer_call));
+      if (w.poster) addPoster(art, w);
       var rowE = rowsOf(art);
       var dWhen = rowE('일시');
       var evEnd = eventEndDate(w);
