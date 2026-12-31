@@ -531,12 +531,12 @@
   /* ── 2026-12-31 v155: 남해 김치문화 나눔축제 — 자원봉사 참여 독려 배너 + 포스터(누르면 크게 보기) ── */
   .w-vol-call {
     margin: 0;
-    padding: 10px 12px;
-    border-radius: 13px;
+    padding: 12px 13px;
+    border-radius: 14px;
     background: var(--note-bg);
-    border: 1.5px solid var(--note-bd);
+    border: 2px solid #C2701A;
     color: var(--note-ink);
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 900;
     line-height: 1.45;
     word-break: keep-all;
@@ -560,12 +560,12 @@
   /* ── 2026-12-31 v157: 상주 해넘이·해맞이 & 물메기 축제 현장 소식 — 떡국 나눔 배너 + 현장 사진 2×2 그리드(누르면 크게 보기) ── */
   .w-live-call {
     margin: 0;
-    padding: 11px 13px;
-    border-radius: 13px;
+    padding: 12px 13px;
+    border-radius: 14px;
     background: var(--ks-bg);
-    border: 1.5px solid var(--ks-bd);
+    border: 2px solid #C2701A;
     color: var(--ks-ink);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 900;
     line-height: 1.45;
     word-break: keep-all;
@@ -942,18 +942,20 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 52px;
-    padding: 10px 12px;
+    min-height: 56px;
+    padding: 11px 14px;
     border-radius: 15px;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--accent-deep);
     background: var(--card);
     color: var(--accent-deep);
-    font-size: clamp(16.5px, 4.6vw, 18.5px);
+    font-size: clamp(17px, 4.8vw, 19px);
     font-weight: 900;
     letter-spacing: -.01em;
-    line-height: 1.2;
+    line-height: 1.25;
     text-decoration: none;
     text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     -webkit-tap-highlight-color: transparent;
   }
   .report-btn:active { background: var(--chip-bg); }
@@ -962,16 +964,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 10px 14px;
+    min-height: 56px;
+    padding: 11px 14px;
     border-radius: 16px;
-    border: 2px solid var(--accent);
+    border: 2px solid var(--accent-deep);
     background: var(--card);
     color: var(--accent-deep);
-    font-size: 17px;
+    font-size: 18.5px;
     font-weight: 900;
     letter-spacing: -.01em;
-    line-height: 1.2;
+    line-height: 1.25;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
@@ -998,32 +1000,57 @@
   }
 
   /* 2027-01-01 v178: 아래 2열 빠른 탭(#quickTabs) 제거 — 위 큰 1줄 메뉴(#seniorMenuList) 하나로 통일 */
-  /* 📰 남해·농사 뉴스 링크 배너 (v126) */
+  /* 2027-01-01 v179: 맨 아래 중복 배너 #lifeLinkBanner(병원·약국·쓰레기 배출요일)는 위 큰 1줄 메뉴와 겹쳐 제거,
+     #newsLinkBanner(남해·농사 뉴스)는 큰 메뉴에서 빼고 이 배너 하나로 — 더 크고 눈에 띄게(제목 20px·금테 2px·열기 44px) */
   #newsLinkBanner {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    min-height: 48px; padding: 10px 14px; border-radius: 14px;
-    background: #0F2B46; border: 1.5px solid #1E4976; color: #FFFFFF;
-    text-decoration: none; box-shadow: 0 4px 12px rgba(15,43,70,.14); min-width: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 78px; padding: 12px 14px 12px 16px; border-radius: 16px;
+    background: linear-gradient(135deg, #0B2A4A 0%, #123E6B 100%);
+    border: 2px solid #F2C14E; color: #FFFFFF;
+    text-decoration: none; min-width: 0;
+    box-shadow: 0 0 0 2px rgba(242,193,78,.22), 0 6px 16px rgba(15,43,70,.22);
     -webkit-tap-highlight-color: transparent;
   }
-  #newsLinkBanner .nlb-txt { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; min-width: 0; font-size: 15px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; }
-  #newsLinkBanner .nlb-sub { font-size: 12.5px; font-weight: 700; color: #C7E3FA; }
-  #newsLinkBanner .nlb-go { flex: none; font-size: 12.5px; font-weight: 900; background: #FFFFFF; color: #0F2B46; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  #newsLinkBanner .nlb-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #newsLinkBanner .nlb-ttl { font-size: 20px; font-weight: 900; letter-spacing: -.03em; line-height: 1.25; color: #FFFFFF; word-break: keep-all; }
+  #newsLinkBanner .nlb-sub { font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: #FFE9A8; word-break: keep-all; }
+  #newsLinkBanner .nlb-go {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    font-size: 16px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap;
+    background: #F7D774; color: #0B2240; box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  #newsLinkBanner:active { filter: brightness(.96); transform: scale(.995); }
   #newsLinkBanner:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   html.nh-large #newsLinkBanner { flex-wrap: wrap; }
-  /* 🏥 병원·약국 · ♻️ 쓰레기 배출요일 링크 배너 (v135) */
-  #lifeLinkBanner {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    min-height: 48px; padding: 10px 14px; border-radius: 14px; margin-top: 8px;
-    background: #0B4F5E; border: 1.5px solid #1A7D8F; color: #FFFFFF;
-    text-decoration: none; box-shadow: 0 4px 12px rgba(11,79,94,.18); min-width: 0;
+  @media (prefers-color-scheme: dark) {
+    #newsLinkBanner { background: linear-gradient(135deg, #10365E 0%, #1A5488 100%); }
+  }
+  /* ── 2027-01-01 v179: 취미 게시판·파크골프 안내 배너 — 글씨·테두리·패딩 키워 눈에 띄게 ── */
+  .hh-banner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px;
+    min-height: 84px; padding: 15px 16px; margin-bottom: 12px; border-radius: 16px;
+    border: 2px solid #F2C14E; color: #FFFFFF; text-decoration: none; min-width: 0;
+    box-shadow: 0 8px 20px rgba(15,43,70,.22);
     -webkit-tap-highlight-color: transparent;
   }
-  #lifeLinkBanner .nlb-txt { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; min-width: 0; font-size: 15px; font-weight: 900; letter-spacing: -.02em; line-height: 1.3; }
-  #lifeLinkBanner .nlb-sub { font-size: 12.5px; font-weight: 700; color: #C9F0F5; }
-  #lifeLinkBanner .nlb-go { flex: none; font-size: 12.5px; font-weight: 900; background: #FFFFFF; color: #0B4F5E; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  #lifeLinkBanner:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-  html.nh-large #lifeLinkBanner { flex-wrap: wrap; }
+  .hh-banner--blue { background: linear-gradient(135deg, #0B2A4A 0%, #12406B 100%); }
+  .hh-banner--green { background: linear-gradient(135deg, #0B4F34 0%, #12693F 100%); }
+  .hh-banner:active { filter: brightness(.96); }
+  .hh-banner:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .hh-banner .hh-txt { flex: 1 1 100%; min-width: 0; }
+  .hh-banner .hh-ttl { display: block; font-size: 19.5px; font-weight: 900; letter-spacing: -.03em; line-height: 1.26; word-break: keep-all; }
+  .hh-banner .hh-sub { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 800; line-height: 1.38; color: #EAF3FF; word-break: keep-all; overflow-wrap: anywhere; }
+  .hh-banner--green .hh-sub { color: #EAFBF0; }
+  .hh-banner .hh-go {
+    flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    font-size: 15px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  .hh-banner--blue .hh-go { background: #F7D774; color: #0B2240; }
+  .hh-banner--green .hh-go { background: #FDE68A; color: #0B3D27; }
+  html.nh-large .hh-banner { flex-wrap: wrap; }
   /* ── 🌾 어르신 친화 큰 1줄 메뉴 (2026-12-30 v139) — 헤더 바로 아래 · 56px↑ · 18px/800 · 대비 12:1↑ ── */
   .senior-menu {
     display: flex;
@@ -1437,13 +1464,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 10px 12px;
+    min-height: 56px;
+    padding: 11px 14px;
     border-radius: 15px;
-    border: 2px solid var(--line-strong);
+    border: 2px solid var(--accent-deep);
     background: var(--bg);
     color: var(--ink);
-    font-size: clamp(16px, 4.4vw, 18px);
+    font-size: clamp(17px, 4.8vw, 19px);
     font-weight: 900;
     letter-spacing: -.01em;
     line-height: 1.25;
@@ -1722,9 +1749,9 @@
   .job-vol {
     display: block;
     margin: 0;
-    padding: 13px 14px;
-    border-radius: 15px;
-    border: 1.5px solid var(--note-bd);
+    padding: 15px 15px;
+    border-radius: 16px;
+    border: 2px solid #C2701A;
     background: var(--note-bg);
     color: var(--note-ink);
     text-decoration: none;
@@ -1732,17 +1759,17 @@
   }
   .job-vol-k {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
     background: #B3261E;
     color: #FFFFFF;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 900;
     line-height: 1.3;
   }
-  .job-vol-t { display: block; margin-top: 7px; font-size: 18px; font-weight: 900; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
-  .job-vol-s { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-  .job-vol-go { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
+  .job-vol-t { display: block; margin-top: 8px; font-size: 19.5px; font-weight: 900; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .job-vol-s { display: block; margin-top: 6px; font-size: 15px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .job-vol-go { display: block; margin-top: 9px; font-size: 15.5px; font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
   .jobs-form {
     display: flex;
     flex-direction: column;
@@ -1982,29 +2009,28 @@
     <p class="tagline">보물초 시세 · 경조사 · 모임 · 체육 · 향우 소식 · 군정공지 · 구인</p>
   </header>
 
-  <!-- 🌾 어르신 친화 큰 1줄 메뉴 단일 통일 (2026-12-30 v139 · 2027-01-01 v178 아래 빠른 탭 제거, 위 큰 메뉴로 통일) — 헤더 바로 아래 · 보물초 시세·경조사·군정공지·구인·일손·취미·동우회·병원·약국·생활전화·장날·쓰레기 요일·버스 시간 (+ 스크립트로 지원금·마감·동네가게·날씨·물때) -->
+  <!-- 🌾 어르신 친화 큰 1줄 메뉴 단일 통일 (2026-12-30 v139 · 2027-01-01 v178 아래 빠른 탭 제거 · 2027-01-01 v179 중복 배너 #lifeLinkBanner 제거·일상 필수순 13개 정렬, 남해·농사 뉴스는 아래 배너로) — 헤더 바로 아래 · 13개 전부 화살표(›) 통일 -->
   <nav class="senior-menu" id="seniorMenuList" aria-label="남해군민 큰 메뉴">
+    <!-- 일상 필수 — 주부·독거생활자 최상단 -->
+    <a class="sm-item sm-go" href="./life.html#med"><span class="sm-ic" aria-hidden="true">🏥</span><span class="sm-tx">병원·약국</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./life.html#waste"><span class="sm-ic" aria-hidden="true">♻️</span><span class="sm-tx">쓰레기 요일</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./index.html?open=market"><span class="sm-ic" aria-hidden="true">🧺</span><span class="sm-tx">장날</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./index.html#wxCard"><span class="sm-ic" aria-hidden="true">🌦️</span><span class="sm-tx">날씨·물때</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./index.html?open=phone"><span class="sm-ic" aria-hidden="true">🚨</span><span class="sm-tx">생활전화</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./traffic.html#bus"><span class="sm-ic" aria-hidden="true">🚌</span><span class="sm-tx">버스 시간</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./shops.html"><span class="sm-ic" aria-hidden="true">🏪</span><span class="sm-tx">동네가게</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-go" href="./support.html"><span class="sm-ic" aria-hidden="true">💰</span><span class="sm-tx">지원금·마감</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <!-- 남해 소식·경제·모임 -->
     <a class="sm-item sm-jump" href="#sec-price" data-sm-tab="sec-price"><span class="sm-ic" aria-hidden="true">🥬</span><span class="sm-tx">보물초 시세</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-news" data-sm-tab="sec-news"><span class="sm-ic" aria-hidden="true">💍</span><span class="sm-tx">경조사</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-gov" data-sm-tab="sec-gov"><span class="sm-ic" aria-hidden="true">🏛️</span><span class="sm-tx">군정공지</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-jobs" data-sm-tab="sec-jobs"><span class="sm-ic" aria-hidden="true">💼</span><span class="sm-tx">구인·일손</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-hobby" data-sm-tab="sec-hobby"><span class="sm-ic" aria-hidden="true">⚽</span><span class="sm-tx">취미·동우회</span><span class="sm-arr" aria-hidden="true">›</span></a>
-    <a class="sm-item sm-go" href="./life.html#med"><span class="sm-ic" aria-hidden="true">🏥</span><span class="sm-tx">병원·약국</span><span class="sm-arr" aria-hidden="true">›</span></a>
-    <a class="sm-item sm-go" href="./index.html?open=phone"><span class="sm-ic" aria-hidden="true">🚨</span><span class="sm-tx">생활전화</span><span class="sm-arr" aria-hidden="true">›</span></a>
-    <a class="sm-item sm-go" href="./index.html?open=market"><span class="sm-ic" aria-hidden="true">🧺</span><span class="sm-tx">장날</span><span class="sm-arr" aria-hidden="true">›</span></a>
-    <a class="sm-item sm-go" href="./life.html#waste"><span class="sm-ic" aria-hidden="true">♻️</span><span class="sm-tx">쓰레기 요일</span><span class="sm-arr" aria-hidden="true">›</span></a>
-    <a class="sm-item sm-go" href="./traffic.html#bus"><span class="sm-ic" aria-hidden="true">🚌</span><span class="sm-tx">버스 시간</span><span class="sm-arr" aria-hidden="true">›</span></a>
   </nav>
 
-  <!-- 📰 남해·농사 뉴스 링크 배너 (v126) -->
+  <!-- 📰 남해·농사 뉴스 링크 배너 (v126 → 2027-01-01 v179 크게·고대비 강화 — 큰 메뉴의 남해·농사 뉴스 줄을 빼고 이 배너 하나로) -->
   <a id="newsLinkBanner" href="./news.html">
-    <span class="nlb-txt"><span>📰 남해·농사 뉴스 보기</span><span class="nlb-sub">· 6시간마다 갱신</span></span>
-    <span class="nlb-go">열기 ›</span>
-  </a>
-
-  <!-- 🏥 병원·약국 · ♻️ 쓰레기 배출요일 링크 배너 (v135) -->
-  <a id="lifeLinkBanner" href="./life.html">
-    <span class="nlb-txt"><span>🏥 병원·약국 · ♻️ 쓰레기 배출요일</span><span class="nlb-sub">· 응급실 24시간 · 당번약국 · 읍·면 수거일</span></span>
+    <span class="nlb-txt"><span class="nlb-ttl">📰 남해·농사 뉴스 보기</span><span class="nlb-sub">· 보도자료·언론 소식 6시간마다 갱신</span></span>
     <span class="nlb-go">열기 ›</span>
   </a>
 
@@ -2069,8 +2095,8 @@
     <p class="dui-source">경찰청 · 경남경찰청 · 남해경찰서</p>
     <p class="dui-period">연말연시 특별단속: 2026. 12. 1. ~ 2027. 1. 31.<span class="dui-period-sub">주·야간 불문 · 매주 금 전국 동시 · 숙취/이동식 병행</span></p>
     <div class="dui-actions">
-      <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener noreferrer">경찰청 안내 ↗</a>
-      <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener noreferrer">남해경찰서 ↗</a>
+      <a class="dui-btn solid" href="https://police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&amp;q_bbscttSn=20261204140533868" target="_blank" rel="noopener noreferrer">경찰청 안내&nbsp;↗</a>
+      <a class="dui-btn" href="https://www.gnpolice.go.kr/nh/" target="_blank" rel="noopener noreferrer">남해경찰서&nbsp;↗</a>
     </div>
   </section>
 
@@ -2264,7 +2290,7 @@
       <p class="tun-note"><b id="tunProgSrc">남해안신문 보도 기준</b> · <span id="tunProgNote">2026-12-24 남해미래신문 강연 보도에는 약 8%로 인용 · 발주처(부산지방국토관리청) 연말 공식 집계 대기</span></p>
 
       <div class="ms-actions">
-        <a class="ms-btn solid" id="tunSrcLink" href="https://www.nhanews.com/news/articleView.html?idxno=94035" target="_blank" rel="noopener noreferrer">남해안신문 원문 ↗</a>
+        <a class="ms-btn solid" id="tunSrcLink" href="https://www.nhanews.com/news/articleView.html?idxno=94035" target="_blank" rel="noopener noreferrer">남해안신문 원문&nbsp;↗</a>
       </div>
     </div>
     <!-- 🏛️ 군정공지 카드 3건 — 남해군청 공식 누리집(namhae.go.kr) 원문 기준 · 2027.1.1 시행 → 12.31 인사 → 1.4 장학생 접수 순 -->
@@ -2281,7 +2307,7 @@
         <li><b>문의</b> 남해군 경제과 <b>055-860-3192~3195</b></li>
       </ul>
       <div class="ms-actions">
-        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281033&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281033&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기&nbsp;↗</a>
       </div>
     </div>
 
@@ -2501,7 +2527,7 @@
         </div>
       </details>
       <div class="ms-actions">
-        <a class="ms-btn solid" href="https://www.namhae.go.kr/news/pgnews/View.do?seq=35209&amp;pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/news/pgnews/View.do?seq=35209&amp;pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기&nbsp;↗</a>
       </div>
     </div>
 
@@ -2516,13 +2542,13 @@
         <li>세부 선발 기준·제출 서류는 공식 공고문 확인</li>
       </ul>
       <div class="ms-actions">
-        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281097&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281097&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기&nbsp;↗</a>
       </div>
     </div>
 
     <div class="link-btns">
-      <a class="link-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 홈페이지 바로 보기 ↗</a>
-      <a class="link-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">보도자료 바로 보기 ↗</a>
+      <a class="link-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 홈페이지 바로 보기&nbsp;↗</a>
+      <a class="link-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">보도자료 바로 보기&nbsp;↗</a>
     </div>
     <p class="sec-empty" id="govEmpty" hidden>아직 올라온 군정공지가 없습니다.</p>
   </section>
@@ -2551,7 +2577,7 @@
       </ul>
       <p>제보방에 <b>업체/농가명 · 업무 · 근무지 · 급여/조건 · 연락처</b>를 보내 주시면 확인 후 이곳에 올려 드립니다.</p>
     </div>
-    <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 남해한판 제보방으로 접수하기 ↗</a>
+    <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 남해한판 제보방으로 접수하기&nbsp;↗</a>
     <p class="sec-empty" id="jobsEmpty">아직 등록된 구인·일손 글이 없습니다.<br>제보방으로 접수된 구인·일손 소식을 확인한 뒤 이곳에 올려 드립니다.</p>
   </section>
 
@@ -2561,21 +2587,21 @@
       <div class="sec-title-row"><span class="sec-num" aria-hidden="true">5</span><h2 class="sec-title" id="secHobbyTitle">🎯 취미 (파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회)</h2></div>
       <p class="sec-sub">파크골프 · 축구(40·50·60대) · 족구 · 음악동우회 · 댄스동우회 등 남해 취미·동호회</p>
     </div>
-    <a href="./board.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#0F2B46 0%,#1E4976 100%);color:#FFFFFF;text-decoration:none;box-shadow:0 6px 16px rgba(15,43,70,.18);margin-bottom:10px;">
-      <span style="min-width:0;">
-        <strong style="display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;">💬 동호인 실시간 자유 게시판</strong>
-        <span style="display:block;font-size:13px;opacity:.93;font-weight:700;margin-top:2px;">파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회 직접 글쓰기</span>
+    <a class="hh-banner hh-banner--blue" href="./board.html">
+      <span class="hh-txt">
+        <strong class="hh-ttl">💬 동호인 실시간 자유 게시판</strong>
+        <span class="hh-sub">파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회 직접 글쓰기</span>
       </span>
-      <span style="flex:none;font-size:13px;font-weight:900;background:#FDE68A;color:#78350F;padding:6px 11px;border-radius:999px;white-space:nowrap;">게시판 안내 보기 ›</span>
+      <span class="hh-go">게시판 안내 보기 ›</span>
     </a>
-    <a href="./parkgolf.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-radius:14px;background:linear-gradient(135deg,#0F6B4E 0%,#15803D 100%);color:#FFFFFF;text-decoration:none;box-shadow:0 6px 16px rgba(15,107,78,.18);margin-bottom:10px;">
-      <span style="min-width:0;">
-        <strong style="display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;">⛳ 남해 파크골프 (108홀)</strong>
-        <span style="display:block;font-size:13.5px;opacity:.94;font-weight:700;margin-top:2px;">오늘 열린 구장 · 예약 · 스케줄 · 모임 에피소드</span>
+    <a class="hh-banner hh-banner--green" href="./parkgolf.html">
+      <span class="hh-txt">
+        <strong class="hh-ttl">⛳ 남해 파크골프 (108홀)</strong>
+        <span class="hh-sub">오늘 열린 구장 · 예약 · 스케줄 · 모임 에피소드</span>
       </span>
-      <span style="flex:none;font-size:14px;font-weight:900;background:rgba(6,46,32,.5);padding:6px 12px;border-radius:999px;white-space:nowrap;">열기 ›</span>
+      <span class="hh-go">열기 ›</span>
     </a>
-    <a class="report-btn" style="margin:0 0 12px" href="./board.html?cat=parkgolf">✍️ 파크골프 게시판 안내 보기 ›</a>
+    <a class="report-btn" style="margin:0 0 12px" href="./board.html?cat=parkgolf">✍️ 파크골프 게시판 안내 보기&nbsp;›</a>
         <div style="border:1.5px solid #CBD5E1;border-radius:14px;padding:14px 15px;background:#F8FAFC;margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
         <strong style="font-size:17px;font-weight:900;color:#0F2B46;">⚽ 남해 축구 동호인 게시판</strong>
@@ -2598,7 +2624,7 @@
       <p style="margin:0 0 10px;font-size:13.5px;color:#475569;line-height:1.5;">
         <b>연령대(40/50/60대) · 팀명 · 구장/일시 · 친선경기/회원모집 내용 · 연락처</b>를 제보방으로 보내 주시면 바로 올려 드립니다.
       </p>
-      <a class="report-btn" style="margin:0" href="./board.html?cat=football40">✍️ 축구 게시판 안내 보기 ›</a>
+      <a class="report-btn" style="margin:0" href="./board.html?cat=football40">✍️ 축구 게시판 안내 보기&nbsp;›</a>
     </div>
         <div style="border:1.5px solid #FDE68A;border-radius:14px;padding:14px 15px;background:#FFFBEB;margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
@@ -2608,7 +2634,7 @@
       <p style="margin:0 0 10px;font-size:13.5px;color:#78350F;line-height:1.5;">
         <b>팀명 · 족구장/일시 · 친선경기/회원모집 · 연락처</b>를 제보방으로 보내 주시면 바로 올려 드립니다.
       </p>
-      <a class="report-btn" style="margin:0" href="./board.html?cat=jokgu">✍️ 족구 게시판 안내 보기 ›</a>
+      <a class="report-btn" style="margin:0" href="./board.html?cat=jokgu">✍️ 족구 게시판 안내 보기&nbsp;›</a>
     </div>
         <div style="border:1.5px solid #FECDD3;border-radius:14px;padding:14px 15px;background:#FFF1F2;margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
@@ -2618,7 +2644,7 @@
       <p style="margin:0 0 10px;font-size:13.5px;color:#881337;line-height:1.5;">
         <b>단체/팀명 · 연습장소/시간 · 공연 일정 · 회원모집 · 연락처</b>를 제보방으로 보내 주시면 바로 올려 드립니다.
       </p>
-      <a class="report-btn" style="margin:0" href="./board.html?cat=taak">✍️ 음악동우회 게시판 안내 보기 ›</a>
+      <a class="report-btn" style="margin:0" href="./board.html?cat=taak">✍️ 음악동우회 게시판 안내 보기&nbsp;›</a>
     </div>
         <div style="border:1.5px solid #DDD6FE;border-radius:14px;padding:14px 15px;background:#F5F3FF;margin-bottom:10px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
@@ -2628,7 +2654,7 @@
       <p style="margin:0 0 10px;font-size:13.5px;color:#5B21B6;line-height:1.5;">
         <b>단체/팀명 · 연습장소/시간 · 공연·행사 일정 · 회원모집 · 연락처</b>를 제보방으로 보내 주시면 바로 올려 드립니다.
       </p>
-      <a class="report-btn" style="margin:0" href="./board.html?cat=dance">✍️ 댄스동우회 게시판 안내 보기 ›</a>
+      <a class="report-btn" style="margin:0" href="./board.html?cat=dance">✍️ 댄스동우회 게시판 안내 보기&nbsp;›</a>
     </div>
     <p class="sec-empty" style="margin-top:4px">취미(낚시 · 사진 · 등산 · 배드민턴 · 탁구 등)<br>다른 동호회 소식과 이야기도 제보방으로 보내 주세요.</p>
   </section>
@@ -2636,7 +2662,7 @@
   <section class="card report" aria-label="제보 안내">
     <h2>📣 남해한판! 남해 제보방</h2>
     <p>남해한판 각종 행사·자원봉사·소식·추천·경조사·오류 제보방입니다.<br>· 사진제보 : 상호·메뉴판·가격·영업시간 등<br>· 링크(URL): 모바일 청첩장·부고장<br>· 행사: 띠별 연합회·자원봉사·각종 체육행사</p>
-    <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 행사·봉사·소식·오류 제보하기 ↗</a>
+    <a class="report-btn" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener noreferrer">💬 행사·봉사·소식·오류 제보하기&nbsp;↗</a>
   
     <div style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF8EB;border:1.5px solid #F2D29B;color:#5A3800;font-size:13.5px;line-height:1.55;text-align:left"><strong style="display:block;margin-bottom:4px">⚠️ 경조사·모바일청첩장 제보 안내</strong>1. 개인 휴대전화번호·계좌번호는 남해한판 화면에 옮겨 적지 않습니다. (유출·보이스피싱 방지)<br>2. 연락 안내는 당사자가 만든 모바일청첩장 링크나 공식 대표번호·행사장 번호만 연결합니다.<br>3. 외부 청첩장·부고장 링크 안의 개인정보는 당사자·가족 동의하에 담긴 것으로 남해한판과 무관하며 책임지지 않습니다. (삭제 요청 시 즉시 내림)</div>
   </section>
@@ -4098,7 +4124,7 @@
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261231b"></script>
 <script id="nhSeniorMenuV139">
-/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139 · 2027-01-01 v178 단일 통일) — 페이지 안 섹션 이동 + 큰 메뉴 활성화 */
+/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139 · 2027-01-01 v178 단일 통일 · v179 13개 정식 항목) — 페이지 안 섹션 이동 + 큰 메뉴 활성화 */
 (function () {
   'use strict';
   var IDS = ['sec-price', 'sec-news', 'sec-gov', 'sec-jobs', 'sec-hobby'];
@@ -4241,6 +4267,3 @@
 </script>
 </body>
 </html>
-<script>(function(){var a=document.querySelector('a[href="hos.html"]');if(!a||document.querySelector('a[href="support.html"]'))return;var p=a.parentNode;[["support.html","💰","지원금·마감"],["shops.html","🏪","동네가게"],["index.html#wxCard","🌦️","날씨·물때"]].forEach(function(m){var l=document.createElement("a");l.className="sm-item";l.href=m[0];l.innerHTML='<span class="sm-ic" aria-hidden="true">'+m[1]+'</span><span class="sm-tx" style="font-size:20px;font-weight:900;letter-spacing:-.02em">'+m[2]+"</span>";p.appendChild(l);});})();</script>
-
-<script>(function(){if(document.querySelector('a[href="support.html"]'))return;var a=document.querySelector('a[href="hos.html"]')||document.querySelector('.sm-item');if(!a)return;var p=a.parentNode;[["support.html","💰","지원금·마감"],["shops.html","🏪","동네가게"],["index.html#wxCard","🌦️","날씨·물때"]].forEach(function(m){var l=document.createElement("a");l.className="sm-item";l.href=m[0];l.innerHTML='<span class="sm-ic" aria-hidden="true">'+m[1]+'</span><span class="sm-tx" style="font-size:20px;font-weight:900;letter-spacing:-.02em">'+m[2]+"</span>";p.appendChild(l);});})();</script>
