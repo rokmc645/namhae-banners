@@ -1,0 +1,35 @@
+{
+  "project": "국도 77호선 남해~여수 해저터널 (남해 서면~여수 신덕)",
+  "updated": "2026-12-31",
+  "progressPct": 14,
+  "progressLabel": "약 14%",
+  "progressDate": "2026-12-03",
+  "progressSource": "남해안신문 보도 기준",
+  "progressNote": "2026-12-24 남해미래신문 강연 보도에는 약 8%로 인용 · 발주처(부산지방국토관리청) 연말 공식 집계 대기",
+  "landCompPct": 70.8,
+  "landCompDetail": "756필지 중 549필지 (2026년 6월 말 기준)",
+  "namhaeExcavated": "2.3~2.5km 이상 (본선+연결로, 2026년 7월 보도 기준)",
+  "yeosuStatus": "신덕천 하천 이설·수로암거 등 기반 작업 후 굴착 단계 전환 추진",
+  "lengthMainKm": 8.08,
+  "lengthUnderseaKm": 5.8,
+  "lengthRampKm": 2.71,
+  "lengthTotalKm": 10.79,
+  "budgetTotal": "총사업비 국비 8,067억 원",
+  "contractUpdate": "2026-12-24 태영건설 정정 공시 기준 총 공사계약 7,149억 → 7,613억 원",
+  "startDate": "2023-07-10",
+  "contractCompletionDate": "2031-10-25",
+  "targetCompletion": "2031년 12월 (연말 목표)",
+  "underseaExcavationStart": "2025-09",
+  "period": "2023-07-10 ~ 2031-10-25 (2031년 말 준공 목표)",
+  "history": [
+    {"date": "2026-05", "pct": 7.9, "src": "남해신문"},
+    {"date": "2026-07", "pct": 8.0, "src": "남해미래신문·경남신문"},
+    {"date": "2026-09", "pct": 9.0, "src": "여수MBC"},
+    {"date": "2026-12", "pct": 14.0, "src": "남해안신문"}
+  ],
+  "sourceUrl": "https://www.nhanews.com/news/articleView.html?idxno=94035",
+  "issues": [
+    "서상~연죽 군도 6호선(2차선) 병목 우려 → 국도 승격·확장 협의 중",
+    "감사원 지적에 따른 조기개통(기본설계 13개월 단축안 복원) 검토"
+  ]
+}

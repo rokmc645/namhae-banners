@@ -1621,6 +1621,103 @@
     height: 5px !important;
     background: linear-gradient(90deg, #8B0A1E, #D91E36, #8B0A1E) !important;
   }
+
+  /* ── 🚇 남해~여수 해저터널 공사 진척률 카드 (hanpan-v154 · 2026-12-31) ── */
+  .tun-card {
+    --tun-sky-1: #BFE6FF; --tun-sky-2: #EAF7FF;
+    --tun-cloud: rgba(255, 255, 255, .95);
+    --tun-horizon: rgba(15, 70, 120, .35);
+    --tun-sea-1: #3F9AD0; --tun-sea-2: #1B6AA3;
+    --tun-wave: rgba(255, 255, 255, .55);
+    --tun-sea-ink: #FFFFFF;
+    --tun-sand-1: #EEDFB8; --tun-sand-2: #DCC792;
+    --tun-dim-ink: #5A4515;
+    --tun-land-l: #93A9A6;
+    --tun-land-r: #2E9A57;
+    --tun-tube: #A9B4C4; --tun-tube-d: #6F7D92; --tun-tube-in: #F2F6FB;
+    --tun-fill-1: #FF6A00; --tun-fill-2: #FFA630;
+    --tun-badge-bg: #C2410C; --tun-badge-bd: #7C2D06; --tun-badge-ink: #FFFFFF;
+    --tun-pill-l: #E4EBED; --tun-pill-l-bd: #9FB2B7; --tun-pill-l-ink: #2E4249;
+    --tun-pill-r: #C2410C; --tun-pill-r-bd: #7C2D06; --tun-pill-r-ink: #FFFFFF;
+    --tun-goal-bg: #1C2B4A; --tun-goal-ink: #FFFFFF;
+    --tun-sub-l: #334A52; --tun-sub-r: #B23A08;
+    --tun-hot: #C2410C; --tun-hot-bg: #FFF1E2; --tun-hot-bd: #F0A868;
+    gap: 11px;
+    box-shadow: 0 8px 22px rgba(29, 95, 168, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    .tun-card {
+      --tun-sky-1: #0C1F35; --tun-sky-2: #16324D;
+      --tun-cloud: rgba(190, 220, 255, .16);
+      --tun-horizon: rgba(160, 210, 255, .35);
+      --tun-sea-1: #1E5680; --tun-sea-2: #0E3252;
+      --tun-wave: rgba(190, 225, 255, .30);
+      --tun-sea-ink: #EAF6FF;
+      --tun-sand-1: #2E394C; --tun-sand-2: #1E2634;
+      --tun-dim-ink: #D3C39E;
+      --tun-land-l: #4A5E6E;
+      --tun-land-r: #1E8A50;
+      --tun-tube: #3E4D63; --tun-tube-d: #62789A; --tun-tube-in: #8FA6C2;
+      --tun-fill-1: #FF8A1F; --tun-fill-2: #FFC15C;
+      --tun-badge-bg: #FFA24A; --tun-badge-bd: #FFD08F; --tun-badge-ink: #1B0E00;
+      --tun-pill-l: #3C4D5B; --tun-pill-l-bd: #5C7486; --tun-pill-l-ink: #E6F0F5;
+      --tun-pill-r: #FFA24A; --tun-pill-r-bd: #FFD08F; --tun-pill-r-ink: #1B0E00;
+      --tun-goal-bg: #E2C27E; --tun-goal-ink: #1A1408;
+      --tun-sub-l: #C6D6DE; --tun-sub-r: #FFB56B;
+      --tun-hot: #FFB066; --tun-hot-bg: #3A2A12; --tun-hot-bd: #7A5A28;
+    }
+  }
+  .tun-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .tun-title { margin: 0; color: var(--ms-ink); font-size: clamp(19px, 5.4vw, 22px); font-weight: 900; letter-spacing: -.02em; line-height: 1.28; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-upd { flex: none; display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--ms-chip-bg); border: 1px solid var(--ms-chip-bd); color: var(--ms-chip-ink); font-size: 12.5px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+  .tun-project { margin: 0; color: var(--ms-sub); font-size: 14px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-svg-wrap { border-radius: 14px; overflow: hidden; border: 2px solid var(--ms-bd); background: var(--tun-sky-1); line-height: 0; }
+  .tun-svg { display: block; width: 100%; height: auto; }
+  .tun-svg text { font-family: inherit; }
+  .tun-t-label { font-size: 15px; font-weight: 900; letter-spacing: -.03em; }
+  .tun-t-sub { font-size: 12px; font-weight: 900; letter-spacing: -.01em; }
+  .tun-t-sea { font-size: 14px; font-weight: 900; letter-spacing: -.01em; }
+  .tun-t-dim { font-size: 13px; font-weight: 900; letter-spacing: -.01em; }
+  .tun-t-badge { font-size: 21px; font-weight: 900; letter-spacing: -.02em; }
+  .tun-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tun-cell { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px 10px; border-radius: 13px; background: var(--card); border: 1.5px solid var(--ms-chip-bd); min-width: 0; }
+  .tun-cell-main { background: var(--tun-hot-bg); border-color: var(--tun-hot-bd); }
+  .tun-k { color: var(--ms-sub); font-size: 13px; font-weight: 900; letter-spacing: -.01em; line-height: 1.3; }
+  .tun-v { color: var(--ms-ink); font-size: clamp(21px, 6vw, 25px); font-weight: 900; letter-spacing: -.02em; line-height: 1.18; }
+  .tun-cell-main .tun-v { color: var(--tun-hot); }
+  .tun-s { color: var(--ms-sub); font-size: 12px; font-weight: 800; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-sched { display: flex; flex-direction: column; gap: 4px; padding: 9px 11px 9px; border-radius: 13px; background: var(--card); border: 1.5px solid var(--ms-chip-bd); min-width: 0; }
+  .tun-sched-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .tun-sched-k { flex: 0 0 78px; color: var(--ms-sub); font-size: 13px; font-weight: 900; line-height: 1.35; }
+  .tun-sched-v { color: var(--ms-ink); font-size: 16px; font-weight: 900; letter-spacing: -.01em; line-height: 1.3; }
+  .tun-sched-v.tun-goal { color: var(--tun-hot); }
+  .tun-sched-note { margin: 2px 0 0; color: var(--ms-sub); font-size: 12px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-tl-box { display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 9px; border-radius: 13px; background: var(--card); border: 1.5px solid var(--ms-chip-bd); min-width: 0; }
+  .tun-tl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .tun-tl-title { color: var(--ms-ink); font-size: 14.5px; font-weight: 900; }
+  .tun-tl-unit { color: var(--ms-sub); font-size: 12px; font-weight: 800; }
+  .tun-tl { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; justify-content: space-between; gap: 2px; min-width: 0; }
+  .tun-tl-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 5px 2px 6px; border-radius: 10px; background: var(--ms-chip-bg); border: 1.5px solid var(--ms-chip-bd); }
+  .tun-tl-m { color: var(--ms-chip-ink); font-size: 11.5px; font-weight: 900; line-height: 1.2; }
+  .tun-tl-p { color: var(--ms-ink); font-size: 16px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+  .tun-tl-arr { flex: none; align-self: center; width: 10px; text-align: center; color: var(--ms-accent); font-size: 13px; font-weight: 900; }
+  .tun-tl-item.is-now { background: var(--tun-hot); border-color: var(--tun-hot-bd); }
+  .tun-tl-item.is-now .tun-tl-m, .tun-tl-item.is-now .tun-tl-p { color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .tun-tl-item.is-now .tun-tl-m, .tun-tl-item.is-now .tun-tl-p { color: #1B0E00; }
+  }
+  .tun-tl-src { margin: 0; color: var(--ms-sub); font-size: 11.5px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+  .tun-facts li { display: flex; flex-direction: column; gap: 1px; padding: 7px 2px 7px; border-top: 1px solid var(--ms-chip-bd); min-width: 0; }
+  .tun-facts li:first-child { border-top: 0; padding-top: 1px; }
+  .tun-facts b { color: var(--ms-accent); font-size: 12.5px; font-weight: 900; line-height: 1.3; }
+  .tun-facts span { color: var(--ms-ink); font-size: 14.5px; font-weight: 800; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-issues-box { padding: 9px 11px 10px; border-radius: 13px; background: var(--note-bg); border: 1.5px solid var(--note-bd); min-width: 0; }
+  .tun-issues-h { margin: 0 0 5px; color: var(--note-ink); font-size: 13px; font-weight: 900; }
+  .tun-issues { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
+  .tun-issues li { color: var(--ink); font-size: 13.5px; font-weight: 800; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-note { margin: 0; color: var(--ms-sub); font-size: 12.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .tun-note b { color: var(--ms-ink); font-weight: 900; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -1803,6 +1900,148 @@
     <div class="sec-head">
       <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2></div>
       <p class="sec-sub">남해군청 주요 공지·고시·지원사업 소식을 정리해 올리는 공간</p>
+    </div>
+
+    <!-- 🚇 남해~여수 해저터널 공사 진척률 (hanpan-v154) — 군정공지 최상단 · data/tunnel_progress.json 동적 반영 -->
+    <div class="ms-card tun-card" id="tunnelProgressCard" role="article" aria-label="남해~여수 해저터널 공사 진척률">
+      <div class="tun-top">
+        <h3 class="tun-title">🚇 남해~여수 해저터널 공사 진척률</h3>
+        <span class="tun-upd" id="tunUpdated">2026.12.31 기준</span>
+      </div>
+      <p class="tun-project" id="tunProject">국도 77호선 남해~여수 해저터널 (남해 서면~여수 신덕)</p>
+
+      <div class="tun-svg-wrap">
+        <svg class="tun-svg" viewBox="0 0 360 170" role="img" aria-labelledby="tunSvgT tunSvgD">
+          <title id="tunSvgT">남해~여수 해저터널 공정률 약 14% · 2031년 완공예정</title>
+          <desc id="tunSvgD">남해 서면 예계 쪽에서 여수 신덕 쪽으로 해저터널 14% 구간을 굴착한 모습. 바다 아래 터널 튜브 위에 14% 말풍선 배지가 있고, 위쪽에 2031년 완공예정을 표시한다.</desc>
+          <defs>
+            <linearGradient id="tunSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tun-sky-1)"/><stop offset="1" style="stop-color:var(--tun-sky-2)"/></linearGradient>
+            <linearGradient id="tunSeaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tun-sea-1)"/><stop offset="1" style="stop-color:var(--tun-sea-2)"/></linearGradient>
+            <linearGradient id="tunSandG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tun-sand-1)"/><stop offset="1" style="stop-color:var(--tun-sand-2)"/></linearGradient>
+            <linearGradient id="tunFillG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--tun-fill-1)"/><stop offset="1" style="stop-color:var(--tun-fill-2)"/></linearGradient>
+          </defs>
+
+          <!-- 하늘 · 바다 · 바다 밑 모래 -->
+          <rect x="0" y="0" width="360" height="62" fill="url(#tunSkyG)"/>
+          <rect x="0" y="62" width="360" height="54" fill="url(#tunSeaG)"/>
+          <line x1="0" y1="62" x2="360" y2="62" stroke="var(--tun-horizon)" stroke-width="1.6"/>
+          <rect x="0" y="116" width="360" height="54" fill="url(#tunSandG)"/>
+
+          <!-- 구름 -->
+          <g fill="var(--tun-cloud)">
+            <ellipse cx="168" cy="44" rx="13" ry="4.5"/>
+            <ellipse cx="180" cy="40" rx="9" ry="4.5"/>
+            <ellipse cx="207" cy="46" rx="11" ry="4"/>
+          </g>
+
+          <!-- 왼쪽 땅: 여수 신덕 (회녹색 · 기반작업 후 굴착 전환) / 오른쪽 땅: 남해 서면 예계 (초록 강조 · 굴착 진행 중) -->
+          <path d="M0 52 Q14 46 26 54 L46 62 L46 170 L0 170 Z" fill="var(--tun-land-l)"/>
+          <path d="M360 48 Q344 46 334 56 L316 62 L316 170 L360 170 Z" fill="var(--tun-land-r)"/>
+
+          <!-- 바다 파도 -->
+          <path d="M52 92 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="var(--tun-wave)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M52 106 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="var(--tun-wave)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+
+          <!-- 남해·여수 앞바다 -->
+          <text x="176" y="81" text-anchor="middle" class="tun-t-sea" fill="var(--tun-sea-ink)">남해·여수 앞바다</text>
+
+          <!-- 상단 마커: 여수 신덕 · 2031년 완공예정 · 남해 서면 예계 -->
+          <rect x="6" y="4" width="80" height="24" rx="12" fill="var(--tun-pill-l)" stroke="var(--tun-pill-l-bd)" stroke-width="1.2"/>
+          <text x="46" y="21" text-anchor="middle" class="tun-t-label" fill="var(--tun-pill-l-ink)">여수 신덕</text>
+          <text x="6" y="43" class="tun-t-sub" fill="var(--tun-sub-l)">기반작업 후 굴착 전환</text>
+
+          <rect x="100" y="4" width="140" height="24" rx="12" fill="var(--tun-goal-bg)"/>
+          <text x="170" y="21" text-anchor="middle" class="tun-t-label" fill="var(--tun-goal-ink)">2031년 완공예정</text>
+
+          <rect x="250" y="4" width="104" height="24" rx="12" fill="var(--tun-pill-r)" stroke="var(--tun-pill-r-bd)" stroke-width="1.2"/>
+          <text x="302" y="21" text-anchor="middle" class="tun-t-label" fill="var(--tun-pill-r-ink)">남해 서면 예계</text>
+          <text x="354" y="43" text-anchor="end" class="tun-t-sub" fill="var(--tun-sub-r)">굴착 진행 중</text>
+
+          <!-- 해저터널 튜브 (미완성 회색) -->
+          <rect x="46" y="124" width="270" height="24" rx="12" fill="var(--tun-tube)" stroke="var(--tun-tube-d)" stroke-width="2"/>
+          <line x1="60" y1="136" x2="302" y2="136" stroke="var(--tun-tube-in)" stroke-width="2" stroke-dasharray="5 7" opacity=".75"/>
+          <!-- 굴착 진행 구간: 남해 서면 예계(오른쪽)에서 여수 신덕(왼쪽) 쪽으로 progressPct 만큼 -->
+          <rect id="tunFill" x="276" y="127" width="37" height="18" rx="9" fill="url(#tunFillG)"/>
+          <!-- 터널 입구 -->
+          <rect x="42" y="121" width="9" height="30" rx="4" fill="var(--tun-pill-l)" stroke="var(--tun-tube-d)" stroke-width="1.2"/>
+          <rect x="311" y="121" width="9" height="30" rx="4" fill="var(--tun-fill-1)"/>
+
+          <!-- 공정률 말풍선 배지 -->
+          <g id="tunBadge">
+            <path d="M267 108 L285 108 L276 124 Z" fill="var(--tun-badge-bg)"/>
+            <rect x="244" y="80" width="64" height="30" rx="15" fill="var(--tun-badge-bg)" stroke="var(--tun-badge-bd)" stroke-width="1.5"/>
+            <text id="tunBadgePct" x="276" y="102.5" text-anchor="middle" class="tun-t-badge" fill="var(--tun-badge-ink)">14%</text>
+          </g>
+
+          <!-- 해저 구간 길이 -->
+          <text x="180" y="164" text-anchor="middle" class="tun-t-dim" fill="var(--tun-dim-ink)">약 5.8km 해저 · 본선 8.08km</text>
+        </svg>
+      </div>
+
+      <div class="tun-grid">
+        <div class="tun-cell tun-cell-main">
+          <span class="tun-k">전체 공정률</span>
+          <b class="tun-v" id="tunValPct">약 14%</b>
+          <span class="tun-s" id="tunSubPct">12/3 보도 · 강연 인용 8% 병기</span>
+        </div>
+        <div class="tun-cell">
+          <span class="tun-k">토지보상률</span>
+          <b class="tun-v" id="tunValLand">70.8%</b>
+          <span class="tun-s" id="tunSubLand">549 / 756필지</span>
+        </div>
+        <div class="tun-cell">
+          <span class="tun-k">준공·완공예정</span>
+          <b class="tun-v" id="tunValGoal">2031년 말</b>
+          <span class="tun-s" id="tunSubGoal">완공예정 2031년 12월 (연말 목표)</span>
+          <span class="tun-s" id="tunSubGoal2">계약 준공일 2031-10-25</span>
+        </div>
+        <div class="tun-cell">
+          <span class="tun-k">총사업비</span>
+          <b class="tun-v" id="tunValBudget">8,067억 원</b>
+          <span class="tun-s" id="tunSubBudget">계약 7,613억</span>
+        </div>
+      </div>
+
+      <div class="tun-sched">
+        <div class="tun-sched-row"><span class="tun-sched-k">착공(시작)</span><b class="tun-sched-v" id="tunStartDate">2023-07-10</b></div>
+        <div class="tun-sched-row"><span class="tun-sched-k">계약 준공</span><b class="tun-sched-v" id="tunContractDate">2031-10-25</b></div>
+        <div class="tun-sched-row"><span class="tun-sched-k">완공예정</span><b class="tun-sched-v tun-goal" id="tunTargetDate">2031년 12월 (연말 목표)</b></div>
+        <p class="tun-sched-note" id="tunSchedNote">사업기간 2023-07-10 ~ 2031-10-25 (2031년 말 준공 목표) · 해저부 본선 굴착 시작 2025년 9월</p>
+      </div>
+
+      <div class="tun-tl-box">
+        <div class="tun-tl-head"><span class="tun-tl-title" id="tunTlTitle">2026년 진척 타임라인</span><span class="tun-tl-unit">보도별 공정률</span></div>
+        <ol class="tun-tl" id="tunTimeline">
+          <li class="tun-tl-item" title="남해신문"><span class="tun-tl-m">5월</span><b class="tun-tl-p">7.9%</b></li>
+          <li class="tun-tl-arr" aria-hidden="true">→</li>
+          <li class="tun-tl-item" title="남해미래신문·경남신문"><span class="tun-tl-m">7월</span><b class="tun-tl-p">8%</b></li>
+          <li class="tun-tl-arr" aria-hidden="true">→</li>
+          <li class="tun-tl-item" title="여수MBC"><span class="tun-tl-m">9월</span><b class="tun-tl-p">9%</b></li>
+          <li class="tun-tl-arr" aria-hidden="true">→</li>
+          <li class="tun-tl-item is-now" title="남해안신문"><span class="tun-tl-m">12월</span><b class="tun-tl-p">14%</b></li>
+        </ol>
+        <p class="tun-tl-src" id="tunTlSrc">5월 남해신문 · 7월 남해미래신문·경남신문 · 9월 여수MBC · 12월 남해안신문</p>
+      </div>
+
+      <ul class="tun-facts">
+        <li><b>남해측 굴착</b><span id="tunFactNamhae">2.3~2.5km 이상 (본선+연결로, 2026년 7월 보도 기준)</span></li>
+        <li><b>여수측</b><span id="tunFactYeosu">신덕천 하천 이설·수로암거 등 기반 작업 후 굴착 단계 전환 추진</span></li>
+        <li><b>구간</b><span id="tunFactLen">총 10.79km · 해저 5.8km · 본선 8.08km · 연결로 2.71km</span></li>
+      </ul>
+
+      <div class="tun-issues-box">
+        <p class="tun-issues-h">📌 알아둘 점</p>
+        <ul class="tun-issues" id="tunIssues">
+          <li>서상~연죽 군도 6호선(2차선) 병목 우려 → 국도 승격·확장 협의 중</li>
+          <li>감사원 지적에 따른 조기개통(기본설계 13개월 단축안 복원) 검토</li>
+        </ul>
+      </div>
+
+      <p class="tun-note"><b id="tunProgSrc">남해안신문 보도 기준</b> · <span id="tunProgNote">2026-12-24 남해미래신문 강연 보도에는 약 8%로 인용 · 발주처(부산지방국토관리청) 연말 공식 집계 대기</span></p>
+
+      <div class="ms-actions">
+        <a class="ms-btn solid" id="tunSrcLink" href="https://www.nhanews.com/news/articleView.html?idxno=94035" target="_blank" rel="noopener noreferrer">남해안신문 원문 ↗</a>
+      </div>
     </div>
     <!-- 🏛️ 군정공지 카드 3건 — 남해군청 공식 누리집(namhae.go.kr) 원문 기준 · 2027.1.1 시행 → 12.31 인사 → 1.4 장학생 접수 순 -->
     <div class="ms-card" id="gov-20270101-hwajeon" role="article" aria-label="2027년 남해사랑상품권 화전 발행 정책 변경 안내 (2027년 1월 1일 시행)">
@@ -3185,6 +3424,145 @@
         loading.textContent = '시세를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
       }
     });
+})();
+</script>
+<script>
+/* 🚇 남해~여수 해저터널 공사 진척률 — ./data/tunnel_progress.json?v=154 동적 반영 (실패 시 인라인 기본값 그대로 · 빈 화면 없음) */
+(function () {
+  'use strict';
+  var card = document.getElementById('tunnelProgressCard');
+  if (!card) return;
+  var TUBE_X0 = 46, TUBE_X1 = 316, TUBE_PAD = 3, BADGE_CX = 276, BADGE_W = 64;
+  var FB_PCT = 14;
+
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, t) { var n = byId(id); if (n && t != null && t !== '') n.textContent = t; }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function fmtPct(v) { return String(Math.round(v * 100) / 100) + '%'; }
+  function ymdDot(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (m[1] + '.' + m[2] + '.' + m[3]) : ''; }
+  function mdShort(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (parseInt(m[2], 10) + '/' + parseInt(m[3], 10)) : ''; }
+  function ymKo(s) { var m = /^(\d{4})-(\d{2})/.exec(String(s || '')); return m ? (parseInt(m[1], 10) + '년 ' + parseInt(m[2], 10) + '월') : ''; }
+
+  /* 그림: 진행 바(오른쪽 남해 서면 예계 → 왼쪽 여수 신덕)와 공정률 말풍선 배지 */
+  function drawFigure(pct, label) {
+    var p = isNum(pct) ? Math.max(0, Math.min(100, pct)) : FB_PCT;
+    var innerW = (TUBE_X1 - TUBE_PAD) - (TUBE_X0 + TUBE_PAD);
+    var w = Math.max(innerW * p / 100, 0.5);
+    var x = TUBE_X1 - TUBE_PAD - w;
+    var fill = byId('tunFill');
+    if (fill) { fill.setAttribute('x', x.toFixed(1)); fill.setAttribute('width', w.toFixed(1)); }
+    var cx = Math.max(BADGE_W / 2 + 2, Math.min(360 - BADGE_W / 2 - 2, x));
+    var badge = byId('tunBadge');
+    if (badge) badge.setAttribute('transform', 'translate(' + (cx - BADGE_CX).toFixed(1) + ',0)');
+    setText('tunBadgePct', fmtPct(p));
+    setText('tunSvgT', '남해~여수 해저터널 공정률 ' + (label || fmtPct(p)) + ' · 2031년 완공예정');
+  }
+
+  function drawTimeline(hist) {
+    var tl = byId('tunTimeline');
+    if (!tl || !hist || !hist.length) return;
+    while (tl.firstChild) tl.removeChild(tl.firstChild);
+    var srcs = [];
+    hist.forEach(function (h, i) {
+      if (i) {
+        var a = document.createElement('li');
+        a.className = 'tun-tl-arr'; a.setAttribute('aria-hidden', 'true'); a.textContent = '→';
+        tl.appendChild(a);
+      }
+      var li = document.createElement('li');
+      li.className = 'tun-tl-item' + (i === hist.length - 1 ? ' is-now' : '');
+      if (h && h.src) li.title = String(h.src);
+      var mm = /^(\d{4})-(\d{2})/.exec(String((h && h.date) || ''));
+      var m = document.createElement('span'); m.className = 'tun-tl-m';
+      m.textContent = mm ? (parseInt(mm[2], 10) + '월') : String((h && h.date) || '');
+      var pv = document.createElement('b'); pv.className = 'tun-tl-p';
+      pv.textContent = (h && isNum(h.pct)) ? fmtPct(h.pct) : '–';
+      li.appendChild(m); li.appendChild(pv);
+      tl.appendChild(li);
+      if (mm && h && h.src) srcs.push(parseInt(mm[2], 10) + '월 ' + h.src);
+    });
+    if (srcs.length) setText('tunTlSrc', srcs.join(' · '));
+    var y = /^(\d{4})/.exec(String((hist[0] && hist[0].date) || ''));
+    if (y) setText('tunTlTitle', y[1] + '년 진척 타임라인');
+  }
+
+  function drawIssues(list) {
+    var ul = byId('tunIssues');
+    if (!ul || !list || !list.length) return;
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = String(t);
+      ul.appendChild(li);
+    });
+  }
+
+  function apply(d) {
+    if (!d || typeof d !== 'object') return;
+    var pct = isNum(d.progressPct) ? d.progressPct : FB_PCT;
+    var lbl = d.progressLabel || ('약 ' + fmtPct(pct));
+    drawFigure(pct, lbl);
+
+    var upd = ymdDot(d.updated);
+    if (upd) setText('tunUpdated', upd + ' 기준');
+    setText('tunProject', d.project);
+
+    /* 1) 전체 공정률 */
+    setText('tunValPct', lbl);
+    var md = mdShort(d.progressDate);
+    var sub = md ? (md + ' 보도') : '';
+    if (String(d.progressNote || '').indexOf('8%') !== -1) sub += (sub ? ' · ' : '') + '강연 인용 8% 병기';
+    setText('tunSubPct', sub);
+    setText('tunProgSrc', d.progressSource);
+    setText('tunProgNote', d.progressNote);
+
+    /* 2) 토지보상률 */
+    if (isNum(d.landCompPct)) setText('tunValLand', fmtPct(d.landCompPct));
+    var lm = /(\d[\d,]*)\s*필지\s*중\s*(\d[\d,]*)\s*필지/.exec(String(d.landCompDetail || ''));
+    if (lm) setText('tunSubLand', lm[2] + ' / ' + lm[1] + '필지');
+
+    /* 3) 준공·완공예정 — 계약 준공일과 완공예정일을 둘 다 표시 */
+    var g = /(\d{4}년\s*말)/.exec(String(d.period || ''));
+    if (g) setText('tunValGoal', g[1].replace(/\s+/g, ' '));
+    if (d.targetCompletion) setText('tunSubGoal', '완공예정 ' + d.targetCompletion);
+    if (d.contractCompletionDate) setText('tunSubGoal2', '계약 준공일 ' + d.contractCompletionDate);
+
+    /* 4) 총사업비 */
+    var bt = /([\d,]+억\s*원)/.exec(String(d.budgetTotal || ''));
+    if (bt) setText('tunValBudget', bt[1].replace(/\s+/g, ' '));
+    var cm = String(d.contractUpdate || '').match(/[\d,]+억/g);
+    if (cm && cm.length) setText('tunSubBudget', '계약 ' + cm[cm.length - 1]);
+
+    /* 일정 줄: 착공(시작) · 계약 준공 · 완공예정 */
+    if (d.startDate) setText('tunStartDate', d.startDate);
+    if (d.contractCompletionDate) setText('tunContractDate', d.contractCompletionDate);
+    if (d.targetCompletion) setText('tunTargetDate', d.targetCompletion);
+    var note = [];
+    if (d.period) note.push('사업기간 ' + d.period);
+    if (d.underseaExcavationStart) note.push('해저부 본선 굴착 시작 ' + ymKo(d.underseaExcavationStart));
+    if (note.length) setText('tunSchedNote', note.join(' · '));
+
+    /* 주요 사실 */
+    setText('tunFactNamhae', d.namhaeExcavated);
+    setText('tunFactYeosu', d.yeosuStatus);
+    if (isNum(d.lengthTotalKm)) {
+      var parts = ['총 ' + d.lengthTotalKm + 'km'];
+      if (isNum(d.lengthUnderseaKm)) parts.push('해저 ' + d.lengthUnderseaKm + 'km');
+      if (isNum(d.lengthMainKm)) parts.push('본선 ' + d.lengthMainKm + 'km');
+      if (isNum(d.lengthRampKm)) parts.push('연결로 ' + d.lengthRampKm + 'km');
+      setText('tunFactLen', parts.join(' · '));
+    }
+
+    drawTimeline(d.history);
+    drawIssues(d.issues);
+
+    if (d.sourceUrl) { var a = byId('tunSrcLink'); if (a) a.href = String(d.sourceUrl); }
+  }
+
+  fetch('./data/tunnel_progress.json?v=154', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('터널 진척 자료 조회 지연'); return r.json(); })
+    .then(function (d) { apply(d); })
+    .catch(function () { /* 인라인 기본값 유지 */ });
 })();
 </script>
 <!-- HP_COUNTER_START pv_wedding -->
