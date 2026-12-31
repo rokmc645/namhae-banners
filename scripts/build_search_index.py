@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v163"
+VERSION = "hanpan-v172"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -181,8 +181,11 @@ for e in json_script(wed, "weddingData"):
         kw += " 김치축제 김장축제 김치문화 나눔축제"
     if "해맞이" in title or "해넘이" in title:
         kw += " 해맞이 해넘이 일출 새해"
+    if "로컬푸드" in title or "수요특가" in title:
+        kw += " 로컬푸드 수요특가 로컬프레시 로컬데이 직매장 먹깨비 당일배송 농어촌 기본소득 남해사랑상품권"
     sub = " · ".join([x for x in [date, kind, clean(venue, 34)] if x])
-    add("local", title, sub, kw, "wedding.html#sec-news")
+    url = "wedding.html#event-namhae-localfood-wed" if e.get("id") == "event-namhae-localfood-wed" else "wedding.html#sec-news"
+    add("local", title, sub, kw, url)
 
 for e in json_script(wed, "hyangwooData"):
     org = e.get("org", "")
