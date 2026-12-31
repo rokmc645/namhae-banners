@@ -500,12 +500,14 @@
 })();
 </script>
 <!-- GA4_END -->
+<link rel="stylesheet" href="./css/global-search.css?v=163">
+<script src="./js/global-search.js?v=163"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="top-nav">
     <a class="btn-pill" href="./wedding.html" aria-label="남해 우리동네 소식으로 돌아가기">← 우리동네 소식</a>
-    <span class="date-pill" id="todayPill">오늘 기준</span>
+    <span class="nh-bar-right"><button type="button" class="nh-search-btn" data-gs-open aria-haspopup="dialog" aria-controls="gsModal"><span aria-hidden="true">🔍</span> 찾기</button><span class="date-pill" id="todayPill">오늘 기준</span></span>
   </div>
 
   <header class="hero">
@@ -798,7 +800,7 @@
       var jh = [
         { k: '진료과목', v: js.subject },
         { k: '진료요일', v: js.days, confirm: !!js.confirm },
-        { k: '운영시간', v: ' (공공데이터 신고 평일 09:00~18:00)', confirm: true }
+        { k: '운영시간', v: ' (공공데이터 신고 평일 09:00~18:00)' }
       ];
       pb += fullCard({ name: js.name, addr: js.addr, tel: js.tel, hours: jh, note: js.note, confirm: false });
     }
@@ -1143,8 +1145,7 @@
 <!-- waste-type-picker -->
 <style>
 .wtp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.wtp-title{font-size:17px;margin:0 0 6px}
-.wtp-hint{margin:0 0 12px;opacity:.75;font-size:14px}
+.wtp-title{font-size:17px;margin:0 0 6px}.wtp-hint{margin:0 0 12px;opacity:.75;font-size:14px}
 .wtp-result{margin-top:14px;padding:14px;border-radius:12px;background:rgba(11,90,138,.08);font-size:16px;line-height:1.6}
 .wtp-days{font-size:20px;color:#0b5a8a}
 </style>
@@ -1236,8 +1237,7 @@ new MutationObserver(build).observe(document.body,{childList:true,subtree:true})
 }).catch(function(){});
 })();
 </script>
-</body>
-</html>
+</body></html>
 <!-- 회장님 요청: 쓰레기 배출 요일을 화면에서 가장 눈에 띄게 -->
 <style>.wtp-days{display:block!important;margin-top:10px;padding:16px 10px;border-radius:14px;background:#000!important;color:#ffe600!important;font-size:clamp(38px,10vw,54px)!important;font-weight:900!important;line-height:1.3;text-align:center;word-break:keep-all;box-shadow:0 0 0 4px #ffe600}</style>
 <script>
