@@ -3479,6 +3479,175 @@
   .sr-wx .sr-wx-l2 { font-size: 13px; color: #5A2A06; }
   .sr-wx .sr-wx-l3 { font-size: 12.5px; color: #7A4A12; }
   .sr-wx .sr-wx-src { font-size: 11.5px; font-weight: 700; line-height: 1.4; color: #8A5A2B; word-break: keep-all; }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     🔠 v180 주·부 폰트 크기 전체 통일 (2027-01-01 회장님 "전체적으로 들쑥날쑥한 주.부 폰트 크기 맞추기")
+     · 기준 5단계 — hero 24/900 · title 20/900 · val 18/900 · sub 14/700 · label 13/700
+     · '크게'(html.nh-large) 모드는 글자마다 계산 크기 ×1.45 로 커지므로(zoom-helper.js) 이 기준에서 자동 연동
+     ═══════════════════════════════════════════════════════════════════════════ */
+  :root {
+    --fs-hero: 24px;    /* 대형 카드 메인 타이틀 — 어디갈래? · 뭐먹을래? · 어디서 잘래? */
+    --fs-title: 20px;   /* 카드·배너·섹션 주 제목 */
+    --fs-val: 18px;     /* 타일 핵심 수치 · 타일 제목 · 주요 버튼 라벨 */
+    --fs-sub: 14px;     /* 부제 · 설명 · 본문 · 보조문구 */
+    --fs-label: 13px;   /* 작은 라벨 · 칩 · 날짜 · 출처 */
+    --fw-black: 900;
+    --fw-bold: 700;
+  }
+
+  /* ⓪ 히어로 머리말 — 브랜드 h1(34px) 아래 라벨·슬로건·요약칩을 기준 단계로 정리 */
+  .hero .eyebrow { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .hero .tagline { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .hero .hero-sub { font-weight: var(--fw-bold); }
+  .hero .hs-stats,
+  .hero .hs-transit,
+  .hero .hs-local,
+  .hero .hs-cctv { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ① 상단 바로가기 CTA */
+  .install-cta-main { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .install-cta-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ② 남해여행 · 남해군민소식 */
+  .aud-btn-main { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .aud-btn-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .aud-btn-local .aud-btn-main img { width: 44px !important; height: 34px !important; margin-right: 4px !important; }
+
+  /* ③ 📌 오늘 남해 — 2×2 균형 그리드 + 라벨 13 / 수치 18 / 제목 20 */
+  .today-bar .tb-head { padding: 2px 5px 0; }
+  .today-bar .tb-title { font-size: var(--fs-title); font-weight: var(--fw-black); line-height: 1.25; }
+  .today-bar .tb-date { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .today-bar .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .today-bar .tb-cell { min-height: 52px; padding: 7px 9px 8px 10px; gap: 2px; }
+  .today-bar .tb-k { font-size: var(--fs-label); font-weight: var(--fw-bold); line-height: 1.25; }
+  .today-bar .tb-v { font-size: var(--fs-val); font-weight: var(--fw-black); line-height: 1.22; }
+
+  /* ④ ☀️ 오늘(1/1) 일출 날씨 알림 배너 */
+  .sr-wx-alert { padding: 12px 14px 12px; gap: 4px; }
+  .sr-wx-alert .sr-wx-em { font-size: 20px; }
+  .sr-wx-alert .sr-wx-l1 { font-size: var(--fs-title); font-weight: var(--fw-black); line-height: 1.3; }
+  .sr-wx-alert .sr-wx-go { font-size: var(--fs-title); }
+  .sr-wx-alert .sr-wx-l2,
+  .sr-wx-alert .sr-wx-l3 { font-size: var(--fs-sub); font-weight: var(--fw-bold); line-height: 1.45; }
+
+  /* ⑤ 어디갈래? · 뭐먹을래? · 어디서 잘래? — 메인 타이틀 24/900 통일 */
+  #tourQuickStart .app-card .app-name { font-size: var(--fs-hero); font-weight: var(--fw-black); }
+  #tourQuickStart .app-card .app-kicker { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  #tourQuickStart .app-card .app-desc { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  #tourQuickStart .app-card .app-cta { font-size: var(--fs-sub); font-weight: var(--fw-black); }
+
+  /* ⑥ 🧭 남해 생활 · 편의 */
+  .card.life-card .life-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .life-sub { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .life-desc { font-size: var(--fs-sub); font-weight: var(--fw-bold); line-height: 1.45; }
+  .life-news-main { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .life-news-main .lnm-arr { font-size: var(--fs-title); }
+  .life-news-q { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .life-tile { font-size: var(--fs-val); font-weight: var(--fw-black); gap: 6px; padding: 10px 9px 11px 10px; }
+  .life-tile .lt-arr { font-size: var(--fs-title); }
+  .life-mini { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .life-mini .lm-go { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  #parkgolfStrip, #newsStrip { height: auto; min-height: 0; padding: 10px 14px; }
+
+  /* ⑦ 🌅 2027 새해 해맞이 특집 */
+  .sr-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .sr-time { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .sr-wx .sr-wx-l1 { font-size: var(--fs-title); font-weight: var(--fw-black); line-height: 1.3; }
+  .sr-wx .sr-wx-l2,
+  .sr-wx .sr-wx-l3 { font-size: var(--fs-sub); font-weight: var(--fw-bold); line-height: 1.45; }
+  .sr-wx .sr-wx-src { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .sr-pic figcaption { font-size: var(--fs-label); font-weight: var(--fw-bold); white-space: normal; padding: 12px 5px 4px; line-height: 1.2; word-break: keep-all; }
+  .sr-cap-note { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .sr-spots, .sr-tip { font-size: var(--fs-sub); font-weight: var(--fw-bold); line-height: 1.5; }
+  .sr-event p { font-weight: var(--fw-bold); }
+  .sr-short-link { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .sr-short-arr { font-size: var(--fs-sub); }
+  .sr-btn { font-size: var(--fs-sub); font-weight: var(--fw-black); }
+
+  /* ⑧ 🌤️ 오늘 날씨 · 남해 (+ 물때) */
+  .wx-card .wx-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .wx-head { gap: 4px; }
+  .wx-date { font-size: var(--fs-label); font-weight: var(--fw-bold); padding: 2px 6px; }
+  .wx-cond { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-range { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-feel { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .wx-chip { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .wx-chip b { font-weight: var(--fw-bold); }
+  .wx-chip-sub { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-r12-k { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-chip .wx-r12-v { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-warn { font-size: var(--fs-sub); font-weight: var(--fw-black); }
+  .wx-toggle { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .wx-hour { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-hour b { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-foot { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-wk-date { height: 16px; line-height: 16px; font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-wk-day { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-wk-pp { height: 16px; line-height: 16px; font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-wk-hi { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-wk-lo { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .wx-tide-tab { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-lunar { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-k { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-v { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .wx-tide-v small { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-msg { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .wx-tide-foot { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .wx-tide-link { font-weight: var(--fw-bold); }
+
+  /* ⑨ 🚌 교통 시간표 바로가기 */
+  .transit-date { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .t-badge { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .transit-hint { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ⑩ 🗺️ 추천 여행 코스 3선 · 청춘존 */
+  .card .cc-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .cc-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .cc-name { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .cc-for { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .cc-badge { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .cc-day { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .cc-day b { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .cc-go { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .cc-tue, .cc-drive { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .yzone .yz-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .yzone .yz-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ⑪ 🎬 남해 쇼츠·영상 */
+  .card .shorts-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .shorts-badge { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .shorts-main { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .shorts-sub, .shorts-empty-slim .shorts-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .shorts-report { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .short-title { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .short-src { font-size: var(--fs-label); font-weight: var(--fw-bold); white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; word-break: keep-all; }
+
+  /* ⑫ 📰 남해 소식 */
+  .card .news-kicker { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .news-tag, .news-date { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .news-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .news-summary { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .news-src { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .news-more-btn { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .news-sunrise { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .news-guide { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ⑬ 🛵 먹깨비 · ▶️ 유튜브 */
+  .mk-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .mk-title .mk-tag { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .mk-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .mk-btn { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .yt-ch-name { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .yt-ch-tag { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .yt-ch-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ⑭ 📤 공유 · 제보 */
+  .card h2 { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .share-btn { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .copy-btn, .report-btn { font-size: var(--fs-val); font-weight: var(--fw-black); }
+  .report-btn .report-room { font-size: var(--fs-label); font-weight: var(--fw-bold); }
+  .report-hint { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3521,9 +3690,9 @@
     <p class="hero-sub"><span class="hs-stats">관광 60 · 맛집 64 · 카페 6 · 숙소 28</span><span class="hs-transit">KTX · 사천 · 여수공항 · 버스</span><span class="hs-local">📰 우리동네 소식 · 🥬 보물초 시세</span><span class="hs-cctv">📹 도로·날씨 CCTV</span></p>
     <button type="button" class="nh-search-btn nh-search-btn-hero" id="nhGlobalSearchBtn" data-gs-open aria-haspopup="dialog" aria-controls="gsModal" aria-label="남해한판 통합 찾기 — 관광·맛집·숙소·소식·생활·교통 검색"><span class="nh-sb-main">🔍 찾기</span><span class="nh-sb-sub">관광·맛집·숙소·소식·생활·교통</span><span class="nh-sb-arrow" aria-hidden="true">›</span></button>
   </header>
-<section class="card nh-newyear-2027" aria-label="2027년 정미년 새해 인사" style="position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0%,#FFFDF7 0%,#F6EEDB 58%,#ECE0C4 100%);color:#1E1A16;border:2px solid #B8860B;border-radius:16px;padding:7px;margin:0 0 12px;box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px rgba(212,175,55,.28);"><div style="position:relative;border:1px solid rgba(166,124,26,.55);border-radius:10px;padding:18px 8px 16px;"><span aria-hidden="true" style="position:absolute;top:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;top:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px"><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,transparent,#B8860B)"></span><span style="display:inline-block;background:#9E2424;color:#FAF3E0;font-family:'Noto Serif KR',Georgia,serif;font-size:13.5px;font-weight:700;letter-spacing:.1em;padding:4px 11px;border-radius:4px;border:1px solid rgba(250,243,224,.35);box-shadow:inset 0 0 0 1px rgba(158,36,36,.3)">2027 · 丁未年</span><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,#B8860B,transparent)"></span></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#1C1612;word-break:keep-all">새해 복 많이 받으세요</div><div style="margin:10px auto 9px;width:54px;height:1.5px;background:linear-gradient(90deg,transparent,#9E2424,transparent)"></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:17px;font-weight:700;line-height:1.5;color:#4A3728;letter-spacing:-.02em;word-break:keep-all">건강과 평안이 함께하는 한 해 되시길 기원합니다</div><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px"><span style="font-family:'Noto Serif KR',serif;font-size:15px;font-weight:800;color:#6B4F1A;letter-spacing:.03em">남해한판 드림</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#A62426;color:#FFFDF7;font-family:'Noto Serif KR',serif;font-size:12px;font-weight:900;border-radius:3px;line-height:1">福</span></div></div></section>
+<section class="card nh-newyear-2027" aria-label="2027년 정미년 새해 인사" style="position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0%,#FFFDF7 0%,#F6EEDB 58%,#ECE0C4 100%);color:#1E1A16;border:2px solid #B8860B;border-radius:16px;padding:7px;margin:0 0 12px;box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px rgba(212,175,55,.28);"><div style="position:relative;border:1px solid rgba(166,124,26,.55);border-radius:10px;padding:18px 8px 16px;"><span aria-hidden="true" style="position:absolute;top:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;top:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px"><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,transparent,#B8860B)"></span><span style="display:inline-block;background:#9E2424;color:#FAF3E0;font-family:'Noto Serif KR',Georgia,serif;font-size:var(--fs-label);font-weight:700;letter-spacing:.1em;padding:4px 11px;border-radius:4px;border:1px solid rgba(250,243,224,.35);box-shadow:inset 0 0 0 1px rgba(158,36,36,.3)">2027 · 丁未年</span><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,#B8860B,transparent)"></span></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:var(--fs-hero);font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#1C1612;word-break:keep-all">새해 복 많이 받으세요</div><div style="margin:10px auto 9px;width:54px;height:1.5px;background:linear-gradient(90deg,transparent,#9E2424,transparent)"></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:var(--fs-sub);font-weight:700;line-height:1.5;color:#4A3728;letter-spacing:-.02em;word-break:keep-all">건강과 평안이 함께하는 한 해 되시길 기원합니다</div><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px"><span style="font-family:'Noto Serif KR',serif;font-size:var(--fs-label);font-weight:700;color:#6B4F1A;letter-spacing:.03em">남해한판 드림</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#A62426;color:#FFFDF7;font-family:'Noto Serif KR',serif;font-size:12px;font-weight:900;border-radius:3px;line-height:1">福</span></div></div></section>
   <!-- 🌾 남해군민소식 · 🧳 남해여행 빠른 전환 버튼 (2026-12-29) -->
-  <!-- 📹 CCTV 메인 (2026-12-30 회장님 요청: 첫 화면에서 CCTV를 가장 먼저) --><a class="cctv-main" href="./cctv.html" aria-label="남해 CCTV 실시간 보기" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0B3D5C,#0E7490);color:#fff;text-decoration:none;border:2px solid #22D3EE;box-shadow:0 8px 20px rgba(8,145,178,.28)"><span style="font-size:34px;line-height:1" aria-hidden="true">📹</span><span style="flex:1;min-width:0"><span style="display:block;font-size:20px;font-weight:900;letter-spacing:-.02em">남해 CCTV 실시간</span><span style="display:block;margin-top:3px;font-size:13.5px;font-weight:700;color:#CFFAFE">실시간 교통 카메라 공식 연결 · 지금 보기</span></span><span style="font-size:22px;font-weight:900" aria-hidden="true">›</span></a><nav class="aud-switch" aria-label="남해 CCTV · 남해여행 · 남해군민소식 빠른 메뉴">
+  <!-- 📹 CCTV 메인 (2026-12-30 회장님 요청: 첫 화면에서 CCTV를 가장 먼저) --><a class="cctv-main" href="./cctv.html" aria-label="남해 CCTV 실시간 보기" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0B3D5C,#0E7490);color:#fff;text-decoration:none;border:2px solid #22D3EE;box-shadow:0 8px 20px rgba(8,145,178,.28)"><span style="font-size:34px;line-height:1" aria-hidden="true">📹</span><span style="flex:1;min-width:0"><span style="display:block;font-size:var(--fs-title);font-weight:900;letter-spacing:-.02em">남해 CCTV 실시간</span><span style="display:block;margin-top:3px;font-size:var(--fs-sub);font-weight:700;color:#CFFAFE">실시간 교통 카메라 공식 연결 · 지금 보기</span></span><span style="font-size:var(--fs-title);font-weight:900" aria-hidden="true">›</span></a><nav class="aud-switch" aria-label="남해 CCTV · 남해여행 · 남해군민소식 빠른 메뉴">
     <a data-hp-clk="clk_aud_travel" class="aud-btn aud-btn-travel" href="#tourQuickStart" id="audTravelBtn">
       <span class="aud-btn-main">🧳 남해여행</span>
       <span class="aud-btn-sub">관광 · 맛집 · 숙소 · 교통 ↓</span>
@@ -3557,7 +3726,7 @@
         <span class="tb-k">보물초 시세</span>
         <span class="tb-v" id="tbPriceVal">–</span>
       </a>
-      <a class="tb-cell" style="grid-column:2/4" id="tbTraffic" href="./traffic.html#bus" data-hp-clk="clk_traffic" aria-label="교통 시간표 — 버스·KTX 바로가기">
+      <a class="tb-cell" style="grid-column:1/-1" id="tbTraffic" href="./traffic.html#bus" data-hp-clk="clk_traffic" aria-label="교통 시간표 — 버스·KTX 바로가기">
         <span class="tb-k">교통 시간표</span>
         <span class="tb-v">버스·KTX ›</span>
       </a>
@@ -3633,18 +3802,18 @@
     </div>
     <button type="button" class="life-mini" id="lifeParkBtn" aria-haspopup="dialog" aria-controls="parkModal"><span>🅿️ 주차·화장실 팁</span><span class="lm-go">열기 ›</span></button>
     <a id="parkgolfStrip" href="./parkgolf.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#0F6B4E;border:1.5px solid #22C55E;color:#FFFFFF;text-decoration:none;box-shadow:0 4px 12px rgba(15,107,78,.14);">
-      <span style="min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-        <strong style="font-size:14.5px;font-weight:900;letter-spacing:-.02em;">⛳ 남해 파크골프 108홀</strong>
-        <span style="font-size:12px;color:#DCFCE7;font-weight:700;">· 열린구장·예약·에피소드</span>
+      <span style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;">
+        <strong style="font-size:var(--fs-title);font-weight:900;letter-spacing:-.02em;line-height:1.2;">⛳ 남해 파크골프 108홀</strong>
+        <span style="font-size:var(--fs-sub);color:#DCFCE7;font-weight:700;line-height:1.3;">· 열린구장·예약·에피소드</span>
       </span>
-      <span style="flex:none;font-size:12px;font-weight:900;background:#FFFFFF;color:#0F6B4E;padding:4px 9px;border-radius:999px;white-space:nowrap;">열기 ›</span>
+      <span style="flex:none;font-size:var(--fs-label);font-weight:900;background:#FFFFFF;color:#0F6B4E;padding:4px 9px;border-radius:999px;white-space:nowrap;">열기 ›</span>
     </a>
     <a id="newsStrip" data-hp-clk="clk_news" href="./news.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:9px 14px;border-radius:14px;background:#0F2B46;border:1.5px solid #1E4976;color:#FFFFFF;text-decoration:none;box-shadow:0 4px 12px rgba(15,43,70,.14);">
-      <span style="min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-        <strong style="font-size:14.5px;font-weight:900;letter-spacing:-.02em;">📰 남해 · 농사 뉴스</strong>
-        <span style="font-size:12px;color:#C7E3FA;font-weight:700;">· 6시간마다 갱신</span>
+      <span style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;">
+        <strong style="font-size:var(--fs-title);font-weight:900;letter-spacing:-.02em;line-height:1.2;">📰 남해 · 농사 뉴스</strong>
+        <span style="font-size:var(--fs-sub);color:#C7E3FA;font-weight:700;line-height:1.3;">· 6시간마다 갱신</span>
       </span>
-      <span style="flex:none;font-size:12px;font-weight:900;background:#FFFFFF;color:#0F2B46;padding:4px 9px;border-radius:999px;white-space:nowrap;">열기 ›</span>
+      <span style="flex:none;font-size:var(--fs-label);font-weight:900;background:#FFFFFF;color:#0F2B46;padding:4px 9px;border-radius:999px;white-space:nowrap;">열기 ›</span>
     </a>
   </section>
 
@@ -3689,11 +3858,11 @@
     <p class="sr-spots">📍 명소 6곳: 금산 보리암 · 상주은모래비치 · 다랭이마을 · 망운산 정상·망운사 · 선소해안산책로 · 금해정</p>
     <p class="sr-tip">🧥 인기 명소는 <b>06:30 전 도착</b> 권장 · 새벽 영하·바닷바람 대비 목도리·장갑·핫팩 챙기세요!</p>
     <p class="sr-tip">🚗 <b>주차·이동 안내:</b> 해맞이 장소로 많은 차량이 몰려 도로변 주차가 불가피하고, 주차 후 도보 이동 구간이 길어질 수 있으니 여유 있게 출발하시고 편한 신발·방한복을 준비하세요!</p>
-    <div style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,248,232,.92);border:1px solid rgba(234,158,36,.35);color:#2b2113;font-size:13.5px;line-height:1.5">
-      <p style="margin:0 0 4px;font-weight:800;font-size:14px;color:#92400E">🎉 상주은모래비치 해맞이 행사 · 떡국 무료나눔</p>
+    <div class="sr-event" style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,248,232,.92);border:1px solid rgba(234,158,36,.35);color:#2b2113;font-size:var(--fs-sub);font-weight:700;line-height:1.5">
+      <p style="margin:0 0 4px;font-weight:700;font-size:var(--fs-sub);color:#92400E">🎉 상주은모래비치 해맞이 행사 · 떡국 무료나눔</p>
       <p style="margin:0">· <b>12/31(목)</b> 상주은모래비치 주차장: 16:00 전통놀이 · <b>17:00~18:00 떡국 무료나눔</b> · 18:50 개막식·공연 · 23:50 카운트다운·<b>불꽃놀이</b></p>
       <p style="margin:2px 0 0">· <b>1/1(금)</b> 상주 해양레저스테이션: <b>06:30~08:00 떡·음료 나눔</b> · 07:20~07:50 일출 관람(07:36)</p>
-      <p style="margin:2px 0 0;font-size:12px;color:#6b5539">물메기탕·전·회 먹거리 &amp; 지역 농·특산물 부스 (일정 변동 가능)</p>
+      <p style="margin:2px 0 0;font-size:var(--fs-label);color:#6b5539">물메기탕·전·회 먹거리 &amp; 지역 농·특산물 부스 (일정 변동 가능)</p>
     </div>
     <div class="sr-shorts-list" aria-label="남해 해맞이 쇼츠 목록">
       <a class="sr-short-link" href="https://youtube.com/shorts/drRkEYBy1jQ" target="_blank" rel="noopener noreferrer">
@@ -4003,7 +4172,7 @@
       <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </div>
   
-    <div style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF8EB;border:1.5px solid #F2D29B;color:#5A3800;font-size:13.5px;line-height:1.55;text-align:left"><strong style="display:block;margin-bottom:4px">⚠️ 경조사·모바일청첩장 제보 안내</strong>1. 개인 휴대전화번호·계좌번호는 남해한판 화면에 옮겨 적지 않습니다. (유출·보이스피싱 방지)<br>2. 연락 안내는 당사자가 만든 모바일청첩장 링크나 공식 대표번호·행사장 번호만 연결합니다.<br>3. 외부 청첩장·부고장 링크 안의 개인정보는 당사자·가족 동의하에 담긴 것으로 남해한판과 무관하며 책임지지 않습니다. (삭제 요청 시 즉시 내림)</div>
+    <div style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF8EB;border:1.5px solid #F2D29B;color:#5A3800;font-size:var(--fs-sub);font-weight:700;line-height:1.55;text-align:left"><strong style="display:block;margin-bottom:4px">⚠️ 경조사·모바일청첩장 제보 안내</strong>1. 개인 휴대전화번호·계좌번호는 남해한판 화면에 옮겨 적지 않습니다. (유출·보이스피싱 방지)<br>2. 연락 안내는 당사자가 만든 모바일청첩장 링크나 공식 대표번호·행사장 번호만 연결합니다.<br>3. 외부 청첩장·부고장 링크 안의 개인정보는 당사자·가족 동의하에 담긴 것으로 남해한판과 무관하며 책임지지 않습니다. (삭제 요청 시 즉시 내림)</div>
   </section>
 
   <footer>남해한판 · 남해 CCTV · 관광·맛집·숙소·교통 한 번에 <span class="since">Since 2026.12.23</span><div style="margin:10px 0 8px"><a href="./privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보·게시 기준</a></div><span class="copy">© 남해한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</span></footer>
