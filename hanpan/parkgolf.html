@@ -164,12 +164,14 @@
   footer { text-align: center; color: var(--sub); font-size: 12.5px; padding: 10px 0 6px; }
   footer a { color: var(--sub); }
 </style>
+<link rel="stylesheet" href="./css/global-search.css?v=163">
+<script src="./js/global-search.js?v=163"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="top-nav">
     <a class="btn-home" href="./wedding.html" aria-label="남해 우리동네 소식으로 돌아가기">← 우리동네 소식</a>
-    <button type="button" class="btn-big" id="bigToggle" aria-pressed="false">🔍 크게</button>
+    <span class="nh-bar-right"><button type="button" class="nh-search-btn" data-gs-open aria-haspopup="dialog" aria-controls="gsModal"><span aria-hidden="true">🔍</span> 찾기</button><button type="button" class="btn-big" id="bigToggle" aria-pressed="false">🔍 크게</button></span>
   </div>
 
   <header class="hero">
