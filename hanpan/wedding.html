@@ -1754,6 +1754,55 @@
       <div class="sec-title-row"><span class="sec-num" aria-hidden="true">3</span><h2 class="sec-title" id="secGovTitle">🏛️ 군정공지</h2></div>
       <p class="sec-sub">남해군청 주요 공지·고시·지원사업 소식을 정리해 올리는 공간</p>
     </div>
+    <!-- 🏛️ 군정공지 카드 3건 — 남해군청 공식 누리집(namhae.go.kr) 원문 기준 · 2027.1.1 시행 → 12.31 인사 → 1.4 장학생 접수 순 -->
+    <div class="ms-card" id="gov-20270101-hwajeon" role="article" aria-label="2027년 남해사랑상품권 화전 발행 정책 변경 안내 (2027년 1월 1일 시행)">
+      <div class="ms-top">
+        <h3 class="ms-title">💳 2027년 남해사랑상품권 화전 발행 정책 변경 안내</h3>
+        <span class="ms-badge">2027.1.1 시행</span>
+      </div>
+      <p class="ms-source">남해군청 새소식 · 2026.12.27</p>
+      <p class="ms-period">2027년 1월 1일부터 시행<span class="ms-period-sub">할인율 14% · 월 구매한도 최대 70만 원</span></p>
+      <ul class="ms-list">
+        <li><b>할인율</b> 12% → <b>14%</b></li>
+        <li><b>월 구매한도</b> 40만 원 → <b>70만 원</b> (모바일 30→50만 원 · 지류·카드형 10→20만 원)</li>
+        <li><b>문의</b> 남해군 경제과 <b>055-860-3192~3195</b></li>
+      </ul>
+      <div class="ms-actions">
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281033&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+      </div>
+    </div>
+
+    <div class="ms-card" id="gov-20261231-org" role="article" aria-label="남해군, 민선 9기 조직개편 및 정기인사 단행 (2026년 12월 31일 보도자료)">
+      <div class="ms-top">
+        <h3 class="ms-title">🏛️ 남해군, 민선 9기 조직개편 및 정기인사 단행</h3>
+        <span class="ms-badge sub">2026.12.31</span>
+      </div>
+      <p class="ms-source">남해군청 보도자료 · 2026.12.31</p>
+      <p class="ms-period">승진 34명 · 신규보직 2명 · 전보 145명<span class="ms-period-sub">4급 3 · 5급 6 · 6급 4 · 7급 18 · 8급 3</span></p>
+      <ul class="ms-list">
+        <li><b>조직개편</b> 본청 3국 1실 2단 16과 체제로 전환</li>
+        <li><b>신설</b> 부군수 직속 정원섬추진단 · 데이터AI TF팀 · 행정과 인사팀 · 남해읍 거리활성화팀</li>
+      </ul>
+      <div class="ms-actions">
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/news/pgnews/View.do?seq=35209&amp;pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+      </div>
+    </div>
+
+    <div class="ms-card" id="gov-20270104-scholarship" role="article" aria-label="2027학년도 남해군인재육성재단 장학생 선발계획 (접수 2027년 1월 4일~22일)">
+      <div class="ms-top">
+        <h3 class="ms-title">🎓 2027학년도 남해군인재육성재단 장학생 선발계획</h3>
+        <span class="ms-badge sub">2026.12.30</span>
+      </div>
+      <p class="ms-source">남해군청 새소식 · 2026.12.30</p>
+      <p class="ms-period">접수기간 2027. 1. 4.(월) ~ 1. 22.(금)</p>
+      <ul class="ms-list">
+        <li>세부 선발 기준·제출 서류는 공식 공고문 확인</li>
+      </ul>
+      <div class="ms-actions">
+        <a class="ms-btn solid" href="https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&amp;idx=281097&amp;pageCd=SM010101000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
+      </div>
+    </div>
+
     <div class="link-btns">
       <a class="link-btn solid" href="https://www.namhae.go.kr/" target="_blank" rel="noopener noreferrer">남해군청 홈페이지 바로 보기 ↗</a>
       <a class="link-btn" href="https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">보도자료 바로 보기 ↗</a>
@@ -2171,12 +2220,12 @@
   var summaryLine = document.getElementById('summaryLine');
   var todayNote = document.getElementById('todayNote');
 
-  /* ③ 군정공지 — 남해군청 공식 공지(남해에서 한 달 살기 안내)는 연중 상시 고정(2026-12-27 회장님 지시, 자동 삭제 없음).
+  /* ③ 군정공지 — 남해군청 공식 공지 카드는 #sec-gov 안에 .ms-card 로 올린다.
      군정공지 카드가 있는 동안에는 빈 안내 문구를 숨긴다. 나중에 카드를 내리면 빈 안내가 다시 보인다.
      (음주운전 단속 안내는 경찰서 공지로 군정공지 바깥 위쪽에 분리했다) */
   (function syncGovEmpty() {
     var govEmpty = document.getElementById('govEmpty');
-    if (govEmpty) govEmpty.hidden = !!document.getElementById('monthStayCard');
+    if (govEmpty) govEmpty.hidden = !!document.querySelector('#sec-gov .ms-card');
   })();
 
   function el(tag, cls, text) {
