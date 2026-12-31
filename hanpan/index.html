@@ -91,6 +91,44 @@
   .sr-short-arr { flex: 0 0 auto; font-size: 14px; opacity: .9; }
   .sr-btn:focus-visible { outline: 3px solid #FEF08A; outline-offset: 2px; }
 
+  /* ── 📷 v182 현장 사진 — ① 2027.1.1 다랭이마을 오늘 아침 2장 ② 전년도 남해 해맞이 일출 3연작 (2027-01-01) ── */
+  .sr-live { margin-top: 10px; }
+  .sr-live-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sr-live-badge {
+    flex: none; padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 900; line-height: 1.35; white-space: nowrap;
+  }
+  .sr-live-badge-now { background: #FEF08A; color: #7C2D12; border: 1px solid #FFFFFF; }
+  .sr-live-badge-prev { background: rgba(15, 23, 42, 0.55); color: #FFEDD5; border: 1px solid rgba(255, 255, 255, 0.55); }
+  .sr-live-h { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; color: #FFFFFF; word-break: keep-all; }
+  .sr-live-sub { margin: 3px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: #FFEDD5; word-break: keep-all; }
+  .sr-live-grid-now { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  .sr-live-grid-prev { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .sr-live-fig { margin: 0; min-width: 0; }
+  .sr-live-btn {
+    display: block; width: 100%; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 12px; overflow: hidden; background: #431407; cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; appearance: none; -webkit-appearance: none;
+  }
+  .sr-live-btn:active { opacity: .9; }
+  .sr-live-btn:focus-visible { outline: 3px solid #FEF08A; outline-offset: 2px; }
+  .sr-live-btn img { display: block; width: 100%; height: auto; }
+  .sr-live-cap { margin: 5px 2px 0; font-size: 12px; font-weight: 800; line-height: 1.3; color: #FFF7ED; word-break: keep-all; }
+  .sr-live-grid-prev .sr-live-cap { text-align: center; }
+  /* 사진 크게 보기(라이트박스) */
+  .sr-lb {
+    position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 8px calc(14px + env(safe-area-inset-bottom)); background: rgba(8, 6, 4, 0.93);
+  }
+  .sr-lb[hidden] { display: none; }
+  .sr-lb img { display: block; max-width: 100%; max-height: 76vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: #000; }
+  .sr-lb-cap { margin: 0; padding: 0 10px; font-size: var(--fs-sub); font-weight: var(--fw-bold); line-height: 1.4; color: #FFF7ED; text-align: center; word-break: keep-all; }
+  .sr-lb-hint { margin: 0; font-size: var(--fs-label); font-weight: var(--fw-bold); color: #FDBA74; }
+  .sr-lb-close {
+    position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,.6); background: rgba(15, 23, 42, .6); color: #FFFFFF; font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer;
+  }
+
   /* v113 whole-page rhythm polish */
   .wrap > section, .wrap > .card, .wrap > a { box-sizing: border-box; }
   main .card, .wrap .card { border-radius: 18px; }
@@ -3253,6 +3291,8 @@
       border-radius: 26px;
     }
     .hero h1 { font-size: clamp(40px, 3.8vw, 52px); }
+    .sr-live-grid-now { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sr-live-grid-prev { gap: 12px; }
     .sr-gallery-top {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
@@ -3564,6 +3604,10 @@
   .sr-short-link { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
   .sr-short-arr { font-size: var(--fs-sub); }
   .sr-btn { font-size: var(--fs-sub); font-weight: var(--fw-black); }
+  .sr-live-h { font-size: var(--fs-title); font-weight: var(--fw-black); }
+  .sr-live-sub { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+  .sr-live-badge { font-size: var(--fs-label); font-weight: var(--fw-black); }
+  .sr-live-cap { font-size: var(--fs-label); font-weight: var(--fw-bold); }
 
   /* ⑧ 🌤️ 오늘 날씨 · 남해 (+ 물때) */
   .wx-card .wx-title { font-size: var(--fs-title); font-weight: var(--fw-black); }
@@ -3830,6 +3874,55 @@
       <p class="sr-wx-l2">07시 -4℃ · 북서풍 8.5m/s(강풍) · 서리·결빙구간 주의 · 방한 필수</p>
       <p class="sr-wx-l3">⛰️ 금산 보리암·망운산 등 높은 산은 예보보다 기온이 더 낮고 바람이 셀 수 있습니다.</p>
       <p class="sr-wx-src">기상청 12/31 17:00 발표 기준 · 미세먼지 좋음</p>
+    </div>
+    <!-- 📷 v182 현장 사진 (2027-01-01 · 회장님 지시 "다랭이마을 1.2는 지금 그외는 전년도") — 오늘 아침 2장 + 전년도 일출 3연작, 시점 배지로 구분 · 누르면 크게 보기 -->
+    <div class="sr-live" id="srLiveNow" aria-label="2027년 1월 1일 다랭이마을 오늘 아침 현장 사진">
+      <div class="sr-live-head">
+        <span class="sr-live-badge sr-live-badge-now">오늘 아침</span>
+        <h3 class="sr-live-h">📷 2027.1.1 다랭이마을 오늘 아침</h3>
+      </div>
+      <p class="sr-live-sub">오늘(1/1) 아침 다랭이마을에서 담은 해맞이 풍경 2장입니다. 사진을 누르면 크게 보입니다.</p>
+      <div class="sr-live-grid-now">
+        <figure class="sr-live-fig">
+          <button type="button" class="sr-live-btn" data-sr-lb="img/sunrise2027/darangi_20270101_1.jpg" data-sr-cap="2027.1.1 다랭이마을 오늘 아침 ①" aria-label="2027년 1월 1일 다랭이마을 오늘 아침 사진 ① 크게 보기">
+            <img src="img/sunrise2027/darangi_20270101_1.jpg" width="1200" height="900" alt="2027년 1월 1일 아침 다랭이마을에서 바라본 붉게 물든 새벽 구름과 바다" loading="eager" decoding="async">
+          </button>
+          <figcaption class="sr-live-cap">다랭이마을 · 2027.1.1 오늘 아침 ①</figcaption>
+        </figure>
+        <figure class="sr-live-fig">
+          <button type="button" class="sr-live-btn" data-sr-lb="img/sunrise2027/darangi_20270101_2.jpg" data-sr-cap="2027.1.1 다랭이마을 오늘 아침 ②" aria-label="2027년 1월 1일 다랭이마을 오늘 아침 사진 ② 크게 보기">
+            <img src="img/sunrise2027/darangi_20270101_2.jpg" width="1200" height="900" alt="2027년 1월 1일 아침 다랭이마을 바다를 바라보며 해맞이를 기다리는 모습" loading="eager" decoding="async">
+          </button>
+          <figcaption class="sr-live-cap">다랭이마을 · 2027.1.1 오늘 아침 ②</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="sr-live" id="srLivePrev" aria-label="전년도 남해 해맞이 일출 사진 3장">
+      <div class="sr-live-head">
+        <span class="sr-live-badge sr-live-badge-prev">전년도</span>
+        <h3 class="sr-live-h">🌅 전년도 남해 해맞이 일출 3연작</h3>
+      </div>
+      <p class="sr-live-sub">오늘 사진이 아니라 전년도 해맞이에 남해 바다에서 담은 일출 사진 3장입니다.</p>
+      <div class="sr-live-grid-prev">
+        <figure class="sr-live-fig">
+          <button type="button" class="sr-live-btn" data-sr-lb="img/sunrise2027/namhae_prev_sunrise_1.jpg" data-sr-cap="전년도 남해 해맞이 일출 ①" aria-label="전년도 남해 해맞이 일출 사진 ① 크게 보기">
+            <img src="img/sunrise2027/namhae_prev_sunrise_1.jpg" width="1200" height="675" alt="전년도 해맞이 남해 바다 수평선 위로 떠오르는 일출" loading="eager" decoding="async">
+          </button>
+          <figcaption class="sr-live-cap">남해 해맞이 ①</figcaption>
+        </figure>
+        <figure class="sr-live-fig">
+          <button type="button" class="sr-live-btn" data-sr-lb="img/sunrise2027/namhae_prev_sunrise_2.jpg" data-sr-cap="전년도 남해 해맞이 일출 ②" aria-label="전년도 남해 해맞이 일출 사진 ② 크게 보기">
+            <img src="img/sunrise2027/namhae_prev_sunrise_2.jpg" width="1200" height="675" alt="전년도 해맞이 남해 바다 위 붉은 노을과 해돋이" loading="eager" decoding="async">
+          </button>
+          <figcaption class="sr-live-cap">남해 해맞이 ②</figcaption>
+        </figure>
+        <figure class="sr-live-fig">
+          <button type="button" class="sr-live-btn" data-sr-lb="img/sunrise2027/namhae_prev_sunrise_3.jpg" data-sr-cap="전년도 남해 해맞이 일출 ③" aria-label="전년도 남해 해맞이 일출 사진 ③ 크게 보기">
+            <img src="img/sunrise2027/namhae_prev_sunrise_3.jpg" width="1200" height="675" alt="전년도 해맞이 남해 바다 수평선에 걸린 해" loading="eager" decoding="async">
+          </button>
+          <figcaption class="sr-live-cap">남해 해맞이 ③</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="sr-gallery-top" aria-label="남해 해맞이 실사 사진 대표 명소">
       <figure class="sr-pic">
@@ -4402,6 +4495,38 @@
   </div>
 </div>
 
+<!-- 🔍 v182 현장 사진 크게 보기 (라이트박스 · 2027-01-01) -->
+<div class="sr-lb" id="srLightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button type="button" class="sr-lb-close" id="srLbClose" aria-label="사진 크게 보기 닫기">✕</button>
+  <img id="srLbImg" alt="">
+  <p class="sr-lb-cap" id="srLbCap"></p>
+  <p class="sr-lb-hint">화면을 누르면 닫힙니다</p>
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('srLightbox'), img = document.getElementById('srLbImg'), cap = document.getElementById('srLbCap');
+  if (!lb || !img) return;
+  function srLbOpen(btn) {
+    var im = btn.querySelector('img');
+    img.src = btn.getAttribute('data-sr-lb') || (im ? im.currentSrc || im.src : '');
+    img.alt = im ? im.alt : '';
+    cap.textContent = btn.getAttribute('data-sr-cap') || '';
+    lb.hidden = false;
+  }
+  function srLbClose() {
+    lb.hidden = true;
+    img.removeAttribute('src');
+    cap.textContent = '';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest('[data-sr-lb]') : null;
+    if (b) { srLbOpen(b); return; }
+    if (!lb.hidden && t && lb.contains(t)) srLbClose();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) srLbClose(); });
+})();
+</script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js" integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1" crossorigin="anonymous"></script>
 <script>
 (function () {
