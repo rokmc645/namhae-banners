@@ -185,6 +185,11 @@
   h1 .brand-sub{font-size:21px; color:var(--brand); letter-spacing:-.2px}
   .update-pill{display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:14.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--line); border-radius:999px; padding:2px 12px; letter-spacing:-.01em}
   .update-pill .live{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block}
+  /* ── 🌅 1/1 해맞이 날씨·일출 알림 띠 (2026-12-31 v160 · 기상청 12/31 17:00 발표 기준 · 2027-01-01 12:00 자동 숨김) ── */
+  .tour-wx-alert{display:flex; flex-direction:column; gap:2px; margin:8px 0 0; padding:8px 12px 9px; border-radius:14px; border:1.5px solid #D97706; background:linear-gradient(135deg,#FFF8E1 0%,#FFE4B5 100%); color:#4A2205; box-shadow:0 4px 12px rgba(194,65,12,.14)}
+  .tour-wx-alert[hidden]{display:none !important}
+  .tour-wx-main{margin:0; font-size:14.5px; font-weight:900; line-height:1.4; letter-spacing:-.02em; color:#4A2205; word-break:keep-all; overflow-wrap:anywhere}
+  .tour-wx-high{margin:0; font-size:12.5px; font-weight:800; line-height:1.4; letter-spacing:-.02em; color:#7A4A12; word-break:keep-all; overflow-wrap:anywhere}
   .guide{margin:8px 0 0; font-size:15px; color:var(--muted); line-height:1.5; word-break:keep-all}
   .top-row{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
   .top-row h1{flex:1; min-width:0; font-size:clamp(29px, 8.2vw, 37px)}
@@ -1290,6 +1295,13 @@
     </div>
     <div class="update-pill"><span class="live" aria-hidden="true"></span>관광지 60곳 · 남해바래길 24코스</div>
   </header>
+
+  <!-- 🌅 1/1 해맞이 날씨·일출 알림 띠 (2026-12-31 v160 · 기상청 단기예보 12/31 17:00 발표 기준 · 2027-01-01 12:00 자동 숨김) -->
+  <div class="tour-wx-alert" id="tourSunriseWxAlert" role="note" aria-label="1월 1일 일출 날씨 안내" data-expire="2027-01-01T12:00:00+09:00">
+    <p class="tour-wx-main">🌅 1/1(금) 아침 맑음 · 일출 보기 좋음(07:36) · -4℃ 강풍(8.5m/s) · 서리·결빙구간 주의 · 방한 필수</p>
+    <p class="tour-wx-high">⛰️ 금산 보리암·망운산 등 높은 산은 예보보다 기온이 더 낮고 바람이 셀 수 있습니다.</p>
+  </div>
+  <script>(function(){var e=document.getElementById('tourSunriseWxAlert');if(!e)return;function run(){var exp=Date.parse(e.getAttribute('data-expire')||'');if(exp&&Date.now()>=exp)e.hidden=true;}run();setInterval(run,60000);})();</script>
 
   <section class="hero-gallery" id="heroGallery" aria-label="남해 대표 풍경 사진">
     <div class="hero-grid">

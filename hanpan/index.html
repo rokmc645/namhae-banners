@@ -3442,6 +3442,43 @@
   .today-bar .tb-k { max-width: 100%; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--tb-sub); }
   .today-bar .tb-v { max-width: 100%; font-size: 15.5px; font-weight: 900; line-height: 1.2; letter-spacing: -.03em; color: var(--tb-ink); overflow-wrap: anywhere; }
   html.nh-large .today-bar .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+
+  /* ── ☀️ 1/1 해맞이 날씨·일출 알림 (2026-12-31 v160 · 기상청 단기예보 12/31 17:00 발표 · 2027-01-01 12:00 자동 숨김) ── */
+  .sr-wx-alert {
+    display: flex; flex-direction: column; gap: 3px;
+    margin: 0; padding: 9px 12px 10px;
+    border-radius: 16px;
+    border: 2px solid #D97706;
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFE4B5 100%);
+    color: #4A2205;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(194, 65, 12, .18);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .1s ease;
+  }
+  .sr-wx-alert:active { transform: scale(.985); }
+  .sr-wx-alert:focus-visible { outline: 3px solid #92400E; outline-offset: 2px; }
+  .sr-wx-alert[hidden] { display: none; }
+  .sr-wx-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sr-wx-em { flex: none; font-size: 17px; line-height: 1.2; }
+  .sr-wx-l1 { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 900; line-height: 1.3; letter-spacing: -.03em; color: #4A2205; word-break: keep-all; overflow-wrap: anywhere; }
+  .sr-wx-go { flex: none; font-size: 19px; font-weight: 900; line-height: 1; color: #92400E; }
+  .sr-wx-l2 { font-size: 13.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: #5F2B08; word-break: keep-all; overflow-wrap: anywhere; }
+  .sr-wx-l3 { font-size: 12.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: #7A4A12; word-break: keep-all; overflow-wrap: anywhere; }
+  /* 해맞이 특집 카드 안 날씨·일출 배지 */
+  .sr-wx {
+    display: flex; flex-direction: column; gap: 3px;
+    margin: 9px 0 0; padding: 9px 11px 10px;
+    border-radius: 12px;
+    background: #FFF8E7; border: 1.5px solid #FDBA74; color: #4A2205;
+  }
+  .sr-wx[hidden] { display: none; }
+  .sr-wx p { margin: 0; }
+  .sr-wx .sr-wx-l1 { flex: none; font-size: 14.5px; line-height: 1.35; color: #7C2D12; }
+  .sr-wx .sr-wx-l2 { font-size: 13px; color: #5A2A06; }
+  .sr-wx .sr-wx-l3 { font-size: 12.5px; color: #7A4A12; }
+  .sr-wx .sr-wx-src { font-size: 11.5px; font-weight: 700; line-height: 1.4; color: #8A5A2B; word-break: keep-all; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3523,6 +3560,17 @@
     </div>
   </section>
 
+  <!-- ☀️ 1/1 해맞이 날씨·일출 알림 (2026-12-31 v160 · 기상청 단기예보 12/31 17:00 발표 · 2027-01-01 12:00 자동 숨김 · 누르면 해맞이 특집 카드로) -->
+  <a class="sr-wx-alert" id="sunriseWxAlert" data-expire="2027-01-01T12:00:00+09:00" href="#sunrise2027Card" aria-label="1월 1일 일출 날씨 — 해맞이 특집 카드로 이동">
+    <span class="sr-wx-top">
+      <span class="sr-wx-em" aria-hidden="true">☀️</span>
+      <span class="sr-wx-l1"><span class="sr-wx-when">내일(1/1)</span> 맑음 · 일출 보기 좋음! (07:36)</span>
+      <span class="sr-wx-go" aria-hidden="true">›</span>
+    </span>
+    <span class="sr-wx-l2">07시 -4℃ · 북서풍 8.5m/s(강풍) · 서리·결빙구간 주의 · 방한 필수</span>
+    <span class="sr-wx-l3">⛰️ 금산 보리암·망운산 등 높은 산은 예보보다 기온이 더 낮고 바람이 셀 수 있습니다.</span>
+  </a>
+
   <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
   <section class="apps" id="tourQuickStart" style="scroll-margin-top:96px;margin-bottom:10px;" aria-label="남해 3개 앱 바로가기">
     <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
@@ -3602,6 +3650,13 @@
       <h2 class="sr-title">🌅 2027 새해 해맞이 특집</h2>
       <span class="sr-time">일출 07:36 · 여명 07:08</span>
     </div>
+    <!-- ☀️ 1/1 일출 날씨 배지 (2026-12-31 v160 · 기상청 12/31 17:00 발표 기준 · 2027-01-01 12:00 자동 숨김) -->
+    <div class="sr-wx" id="sunriseWxBadge" data-expire="2027-01-01T12:00:00+09:00" aria-label="1월 1일 일출 날씨 전망">
+      <p class="sr-wx-l1">☀️ <span class="sr-wx-when">내일(1/1)</span> 05시부터 맑음 · 일출 보기 좋음! (07:36)</p>
+      <p class="sr-wx-l2">07시 -4℃ · 북서풍 8.5m/s(강풍) · 서리·결빙구간 주의 · 방한 필수</p>
+      <p class="sr-wx-l3">⛰️ 금산 보리암·망운산 등 높은 산은 예보보다 기온이 더 낮고 바람이 셀 수 있습니다.</p>
+      <p class="sr-wx-src">기상청 12/31 17:00 발표 기준 · 미세먼지 좋음</p>
+    </div>
     <div class="sr-gallery-top" aria-label="남해 해맞이 실사 사진 대표 명소">
       <figure class="sr-pic">
         <img src="assets/sunrise-2027-daraengi.webp" width="800" height="500" alt="가천 다랭이마을 새해 첫날 일출" loading="eager" decoding="async">
@@ -3673,7 +3728,7 @@
       <a class="sr-btn sr-btn-ghost" href="#shortsSec">전체 영상 목록 보기 ↓</a>
     </div>
   </section>
-  <script>(function(){var e=document.getElementById('sunrise2027Card');if(!e)return;var exp=Date.parse(e.getAttribute('data-expire')||'');if(exp&&Date.now()>=exp)e.hidden=true;})();</script>
+  <script>(function(){var els=document.querySelectorAll('[data-expire]');function run(){var now=Date.now();for(var i=0;i<els.length;i++){var e=els[i];var exp=Date.parse(e.getAttribute('data-expire')||'');if(exp&&now>=exp)e.hidden=true;}var kstDate=new Date(Date.now()+9*3600000).toISOString().slice(0,10);if(kstDate==='2027-01-01'){var ws=document.querySelectorAll('.sr-wx-when');for(var j=0;j<ws.length;j++){ws[j].textContent='오늘(1/1)';}}}run();setInterval(run,60000);})();</script>
 
   <!-- 🌤️ 오늘 날씨 — 남해 기준 · 기상청 공식 예보(weather.go.kr) · data/weather_kma.json 자동 갱신 -->
   <section class="card wx-card" id="wxCard" aria-label="오늘 날씨 · 남해">
