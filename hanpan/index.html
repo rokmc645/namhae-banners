@@ -1719,6 +1719,79 @@
     color: var(--life-desc);
     word-break: keep-all;
   }
+  /* ── 📣 남해소식 · 행사 직행 블록 (2026-12-31 v159) — 생활·편의 맨 위에서 소식·행사·군정공지·해저터널로 한 번에 ── */
+  .life-news-direct {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .life-news-main {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 11px 14px 12px 15px;
+    border-radius: 14px;
+    border: 2px solid #FDE68A;
+    background: linear-gradient(135deg, #9A3412 0%, #C2410C 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: clamp(15px, 4.25vw, 17px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.22;
+    text-decoration: none;
+    word-break: keep-all;
+    box-shadow: 0 5px 14px rgba(154, 52, 18, .32);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .life-news-main .lnm-ic { flex: none; font-size: 20px; line-height: 1; }
+  .life-news-main .lnm-tx { flex: 1 1 auto; min-width: 0; }
+  .life-news-main .lnm-arr { flex: none; font-size: 22px; font-weight: 900; line-height: 1; opacity: .95; }
+  .life-news-main:active { transform: scale(.985); filter: brightness(1.08); }
+  .life-news-main:focus-visible { outline: 3px solid #B45309; outline-offset: 2px; }
+  .life-news-quick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    min-width: 0;
+  }
+  .life-news-q {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    border: 1.5px solid #7DD3FC;
+    background: linear-gradient(160deg, #12305A 0%, #1B4472 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 3px 9px rgba(8, 36, 70, .22), inset 0 1px 0 rgba(255, 255, 255, .16);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .life-news-q .lnq-em { flex: none; font-size: 15px; line-height: 1; }
+  .life-news-q .lnq-tx { min-width: 0; }
+  .life-news-q:active { transform: scale(.98); filter: brightness(1.12); }
+  .life-news-q:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .life-news-main { border-color: #FCD34D; background: linear-gradient(135deg, #9A3412 0%, #C2410C 100%); }
+    .life-news-q { border-color: #38BDF8; background: linear-gradient(160deg, #0F2947 0%, #17406B 100%); }
+  }
   /* ── 🌾 군민 큰 메뉴 — 2열 큰 버튼 타일 (2026-12-30 v139 · 쉬운 이름 · min-height 56px · 16.5px/800 · 흰 글씨 대비 9:1↑) ── */
   .life-grid2 {
     display: grid;
@@ -3155,6 +3228,10 @@
   html.nh-large .life-sub { white-space: normal; }
   html.nh-large .life-tile { padding: 10px 8px 11px 9px; gap: 6px; }
   html.nh-large .life-tile .lt-arr { display: none; }
+  html.nh-large .life-news-main { padding: 11px 12px 12px 13px; gap: 7px; }
+  html.nh-large .life-news-main .lnm-tx { white-space: normal; }
+  html.nh-large .life-news-q { flex-direction: column; gap: 2px; padding: 5px 2px; }
+  html.nh-large .life-news-q .lnq-em { font-size: 18px; }
   html.nh-large #parkgolfStrip > span:first-child,
   html.nh-large #newsStrip > span:first-child { white-space: normal; flex-wrap: wrap; }
 
@@ -3478,7 +3555,20 @@
       <h2 class="life-title">🧭 남해 생활 · 편의</h2>
       <span class="life-sub">남해군민 · 향우 전용</span>
     </div>
-    <p class="life-desc">경조사 · 병원·약국 · 생활전화 · 장날 · 쓰레기 · 버스 · 시세 · 구인</p>
+    <p class="life-desc">남해소식 · 행사 · 경조사 · 병원·약국 · 생활전화 · 장날 · 쓰레기 · 버스 · 시세 · 구인</p>
+    <!-- 📣 남해소식 · 행사 바로가기 (2026-12-31 v159 · 회장님 지시: 생활·편의에서 소식·행사 카드로 바로) -->
+    <div class="life-news-direct" id="lifeNewsDirect" aria-label="남해소식 · 행사 바로가기">
+      <a id="lifeNewsMainBtn" data-hp-clk="clk_wedding" class="life-news-main" href="./wedding.html" title="남해 우리동네 소식 — 오늘 행사 · 경조사 · 군정공지">
+        <span class="lnm-ic" aria-hidden="true">📣</span>
+        <span class="lnm-tx">남해소식 · 오늘 행사 바로가기</span>
+        <span class="lnm-arr" aria-hidden="true">›</span>
+      </a>
+      <div class="life-news-quick" role="group" aria-label="남해소식 바로 이동">
+        <a id="lifeQuickEvents" class="life-news-q" href="./wedding.html#sec-news" title="오늘 행사·축제 소식 보기"><span class="lnq-em" aria-hidden="true">🎉</span><span class="lnq-tx">행사·축제</span></a>
+        <a id="lifeQuickGov" class="life-news-q" href="./wedding.html#sec-gov" title="남해군 군정공지 보기"><span class="lnq-em" aria-hidden="true">🏛️</span><span class="lnq-tx">군정공지</span></a>
+        <a id="lifeQuickTunnel" class="life-news-q" href="./wedding.html#tunnelProgressCard" title="남해~여수 해저터널 공사 진척률 보기"><span class="lnq-em" aria-hidden="true">🚇</span><span class="lnq-tx">해저터널</span></a>
+      </div>
+    </div>
     <div class="life-grid2">
       <a data-hp-clk="clk_wedding" class="life-tile lt-cele" href="./wedding.html" title="남해 우리동네 소식 — 경조사·모임·체육"><span class="lt-ic" aria-hidden="true">💍</span><span class="lt-tx">경조사</span><span class="lt-arr" aria-hidden="true">›</span></a>
       <a class="life-tile lt-med" href="./life.html#med" title="남해 병원·약국 — 응급실·당번약국"><span class="lt-ic" aria-hidden="true">🏥</span><span class="lt-tx">병원·약국</span><span class="lt-arr" aria-hidden="true">›</span></a>
