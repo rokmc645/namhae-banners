@@ -44,7 +44,7 @@
     tour: '관광', eat: '맛집', stay: '숙소', local: '소식',
     news: '뉴스', life: '생활', traffic: '교통', parkgolf: '파크골프'
   };
-  var POPULAR = ['해맞이', '맛집', '떡국', '보물초', '김치축제', '해저터널', '버스', '온뷰펜션', '병원', '약국'];
+  var POPULAR = ['해맞이', '맛집', '떡국', '보물초', '로컬푸드', '김치축제', '해저터널', '버스', '온뷰펜션', '병원', '약국'];
   var MAX_SHOW = 60;
 
   var state = {
@@ -337,7 +337,7 @@
       ui.status.textContent = '찾고 싶은 곳을 입력하거나 위 인기·분야 버튼을 눌러 보세요.';
       var hint = el('li', 'gs-empty');
       hint.appendChild(document.createTextNode('관광지 · 맛집 · 카페 · 숙소 · 행사 · 뉴스 · 병원·약국 · 버스 · 파크골프를 한 번에 찾아요.'));
-      var sm = el('small', null, '예: 해맞이 · 맛집 · 떡국 · 보물초 · 김치축제 · 해저터널 · 버스 · 온뷰펜션 · 병원 · 약국');
+      var sm = el('small', null, '예: 해맞이 · 맛집 · 떡국 · 보물초 · 로컬푸드 · 김치축제 · 해저터널 · 버스 · 온뷰펜션 · 병원 · 약국');
       hint.appendChild(sm);
       ui.results.appendChild(hint);
       return;
