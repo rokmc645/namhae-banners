@@ -997,57 +997,7 @@
     .w-card { padding: 18px 18px 18px; }
   }
 
-  /* ───────── 2026-12-27 남해 우리동네 소식 개편 ─────────
-     ① 경조사·모임·체육  ② 보물초 시세  ③ 군정공지  ④ 구인·일손 */
-  .quick-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    min-width: 0;
-  }
-  .qt {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 52px;
-    padding: 8px 10px;
-    border-radius: 15px;
-    border: 2px solid var(--line-strong);
-    background: var(--card);
-    color: var(--ink);
-    font-size: clamp(13.5px, 3.75vw, 15px);
-    font-weight: 900;
-    letter-spacing: -.02em;
-    line-height: 1.25;
-    text-decoration: none;
-    word-break: keep-all;
-    box-shadow: 0 4px 12px rgba(90, 62, 15, .08);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .qt .qt-num {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .qt:active { filter: brightness(.95); }
-  .qt:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-  .qt.qt-price {
-    border-color: #2E7D32;
-    background: #EEF8EC;
-    color: #14532D;
-  }
-  .qt.qt-price .qt-num { background: #1F7A34; color: #FFFFFF; }
-  /* 퀵탭 5 부제(✍️ 게시판 안내 보기) — 밝은 카드 위에선 진한 황토색, 다크에선 밝은 노랑 (2026-12-30 v116) */
-  .qt .qt-sub { font-size: 12.5px; font-weight: 800; color: #92400E; }
+  /* 2027-01-01 v178: 아래 2열 빠른 탭(#quickTabs) 제거 — 위 큰 1줄 메뉴(#seniorMenuList) 하나로 통일 */
   /* 📰 남해·농사 뉴스 링크 배너 (v126) */
   #newsLinkBanner {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1074,12 +1024,6 @@
   #lifeLinkBanner .nlb-go { flex: none; font-size: 12.5px; font-weight: 900; background: #FFFFFF; color: #0B4F5E; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   #lifeLinkBanner:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
   html.nh-large #lifeLinkBanner { flex-wrap: wrap; }
-  @media (prefers-color-scheme: dark) {
-    .qt.qt-price { border-color: #4CAF6A; background: #123322; color: #C6F6D5; }
-    .qt.qt-price .qt-num { background: #4CAF6A; color: #08210F; }
-    .qt .qt-sub { color: #FDE68A; }
-  }
-
   /* ── 🌾 어르신 친화 큰 1줄 메뉴 (2026-12-30 v139) — 헤더 바로 아래 · 56px↑ · 18px/800 · 대비 12:1↑ ── */
   .senior-menu {
     display: flex;
@@ -1120,8 +1064,8 @@
   @media (prefers-color-scheme: dark) {
     .sm-item { box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
   }
-  /* 2026-12-30 v139: 위쪽 빠른 탭 활성 표시 (어르신 메뉴에서 섹션으로 이동하면 해당 탭 강조) */
-  .qt.is-active {
+  /* 2026-12-30 v139: 큰 메뉴 활성 표시 (보고 있는 섹션의 메뉴 항목 강조) — 2027-01-01 v178 위 큰 메뉴 전용 */
+  .sm-item.is-active {
     border-color: var(--accent-deep);
     background: var(--chip-bg);
     box-shadow: 0 0 0 2.5px var(--accent-deep), 0 4px 12px rgba(90, 62, 15, .14);
@@ -1129,7 +1073,7 @@
   html.nh-large .sm-item { padding: 8px 12px 8px 10px; gap: 8px; }
 
   .news-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  #sec-news, #sec-price, #sec-gov, #sec-jobs { scroll-margin-top: 10px; }
+  #sec-news, #sec-price, #sec-gov, #sec-jobs, #sec-hobby { scroll-margin-top: 10px; }
 
   /* 섹션 머리글 */
   .sec-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 2px 2px 0; }
@@ -2038,22 +1982,18 @@
     <p class="tagline">보물초 시세 · 경조사 · 모임 · 체육 · 향우 소식 · 군정공지 · 구인</p>
   </header>
 
-  <!-- 🌾 어르신 친화 큰 1줄 메뉴 (2026-12-30 v139 · 2027-01-01 v177 중복 3개 제거) — 헤더 바로 아래 · 병원·약국·생활전화·장날·쓰레기 요일·버스 시간 (+ 스크립트로 지원금·마감·동네가게·날씨·물때) -->
+  <!-- 🌾 어르신 친화 큰 1줄 메뉴 단일 통일 (2026-12-30 v139 · 2027-01-01 v178 아래 빠른 탭 제거, 위 큰 메뉴로 통일) — 헤더 바로 아래 · 보물초 시세·경조사·군정공지·구인·일손·취미·동우회·병원·약국·생활전화·장날·쓰레기 요일·버스 시간 (+ 스크립트로 지원금·마감·동네가게·날씨·물때) -->
   <nav class="senior-menu" id="seniorMenuList" aria-label="남해군민 큰 메뉴">
+    <a class="sm-item sm-jump" href="#sec-price" data-sm-tab="sec-price"><span class="sm-ic" aria-hidden="true">🥬</span><span class="sm-tx">보물초 시세</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-news" data-sm-tab="sec-news"><span class="sm-ic" aria-hidden="true">💍</span><span class="sm-tx">경조사</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-gov" data-sm-tab="sec-gov"><span class="sm-ic" aria-hidden="true">🏛️</span><span class="sm-tx">군정공지</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-jobs" data-sm-tab="sec-jobs"><span class="sm-ic" aria-hidden="true">💼</span><span class="sm-tx">구인·일손</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <a class="sm-item sm-jump" href="#sec-hobby" data-sm-tab="sec-hobby"><span class="sm-ic" aria-hidden="true">⚽</span><span class="sm-tx">취미·동우회</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-go" href="./life.html#med"><span class="sm-ic" aria-hidden="true">🏥</span><span class="sm-tx">병원·약국</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-go" href="./index.html?open=phone"><span class="sm-ic" aria-hidden="true">🚨</span><span class="sm-tx">생활전화</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-go" href="./index.html?open=market"><span class="sm-ic" aria-hidden="true">🧺</span><span class="sm-tx">장날</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-go" href="./life.html#waste"><span class="sm-ic" aria-hidden="true">♻️</span><span class="sm-tx">쓰레기 요일</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-go" href="./traffic.html#bus"><span class="sm-ic" aria-hidden="true">🚌</span><span class="sm-tx">버스 시간</span><span class="sm-arr" aria-hidden="true">›</span></a>
-  </nav>
-
-  <!-- 상단 바로가기 탭: ① 경조사·모임·체육 ② 보물초 시세 ③ 군정공지 ④ 구인·일손 -->
-  <nav class="quick-tabs" id="quickTabs" aria-label="남해 우리동네 소식 바로가기">
-    <a class="qt qt-price" href="#sec-price"><span class="qt-num" aria-hidden="true">1</span><span>보물초 시세</span></a>
-    <a class="qt" href="#sec-news"><span class="qt-num" aria-hidden="true">2</span><span>경조사·모임·체육</span></a>
-    <a class="qt" href="#sec-gov"><span class="qt-num" aria-hidden="true">3</span><span>군정공지</span></a>
-    <a class="qt" href="#sec-jobs"><span class="qt-num" aria-hidden="true">4</span><span>구인·일손</span></a>
-    <a class="qt" href="#sec-hobby" style="grid-column:1/-1;align-items:center;"><span class="qt-num" aria-hidden="true">5</span><span style="display:flex;flex-direction:column;gap:2px;"><span>취미 (파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회)</span><span class="qt-sub">✍️ 게시판 안내 보기</span></span></a>
   </nav>
 
   <!-- 📰 남해·농사 뉴스 링크 배너 (v126) -->
@@ -4158,14 +4098,15 @@
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261231b"></script>
 <script id="nhSeniorMenuV139">
-/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139) — 페이지 안 섹션 이동 + 위쪽 빠른 탭 활성화 */
+/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139 · 2027-01-01 v178 단일 통일) — 페이지 안 섹션 이동 + 큰 메뉴 활성화 */
 (function () {
   'use strict';
   var IDS = ['sec-price', 'sec-news', 'sec-gov', 'sec-jobs', 'sec-hobby'];
   function setActive(id) {
-    var qts = document.querySelectorAll('#quickTabs .qt');
+    var qts = document.querySelectorAll('#seniorMenuList .sm-jump');
     for (var i = 0; i < qts.length; i++) {
-      var on = qts[i].getAttribute('href') === '#' + id;
+      var tid = qts[i].getAttribute('data-sm-tab') || (qts[i].getAttribute('href') || '').replace('#', '');
+      var on = tid === id;
       qts[i].classList.toggle('is-active', on);
       if (on) qts[i].setAttribute('aria-current', 'true'); else qts[i].removeAttribute('aria-current');
     }
@@ -4190,11 +4131,11 @@
       });
     })(items[i]);
   }
-  var qts = document.querySelectorAll('#quickTabs .qt');
+  var qts = document.querySelectorAll('#seniorMenuList .sm-jump');
   for (var q = 0; q < qts.length; q++) {
     (function (a) {
       a.addEventListener('click', function () {
-        var id = (a.getAttribute('href') || '').replace('#', '');
+        var id = a.getAttribute('data-sm-tab') || (a.getAttribute('href') || '').replace('#', '');
         if (IDS.indexOf(id) >= 0) setActive(id);
       });
     })(qts[q]);
@@ -4206,7 +4147,7 @@
   window.addEventListener('hashchange', fromHash);
   window.addEventListener('load', fromHash);
   fromHash();
-  /* 스크롤 위치에 맞춰 빠른 탭 자동 활성화 (가벼운 스크롤 스파이) */
+  /* 스크롤 위치에 맞춰 큰 메뉴 자동 활성화 (가벼운 스크롤 스파이) */
   var ticking = false;
   function spy() {
     ticking = false;
@@ -4225,11 +4166,11 @@
   }, { passive: true });
 })();
 </script>
-<button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="4개 메뉴로 돌아가기">← 메뉴로</button>
+<button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="위 큰 메뉴로 돌아가기">← 메뉴로</button>
 <script>
 (function () {
   'use strict';
-  var nav = document.getElementById('quickTabs');
+  var nav = document.getElementById('seniorMenuList');
   var fbtn = document.getElementById('floatBackMenu');
   if (!nav) return;
   function goMenu(e) {
