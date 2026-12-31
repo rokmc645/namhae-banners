@@ -1464,6 +1464,57 @@
   .ms-btn.solid { background: var(--ms-accent); border-color: var(--ms-accent); color: var(--ms-on-accent); }
   .ms-btn:active { filter: brightness(.95); }
   .ms-btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  /* ③-1 군정공지 — 2027. 1. 4일자 인사발령(6급 이상) 전체 명단 접기/펼치기 (2026.12.31 추가) */
+  .gov-appt {
+    margin-top: 2px;
+    border: 1.5px solid var(--ms-chip-bd);
+    border-radius: 13px;
+    background: var(--ms-chip-bg);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .gov-appt > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    cursor: pointer;
+    color: var(--ms-ink);
+    font-size: clamp(15px, 4.2vw, 17px);
+    font-weight: 900;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gov-appt > summary::-webkit-details-marker { display: none; }
+  .gov-appt > summary::after {
+    content: "▼";
+    flex: none;
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ms-accent);
+    transition: transform .15s ease;
+  }
+  .gov-appt[open] > summary::after { transform: rotate(180deg); }
+  .gov-appt[open] > summary { border-bottom: 1.5px solid var(--ms-chip-bd); }
+  .gov-appt > summary:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .gov-appt-body { display: flex; flex-direction: column; gap: 14px; padding: 12px 11px 13px; background: var(--ms-bg); min-width: 0; }
+  .ap-note { margin: 0; color: var(--ms-sub); font-size: 13px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .ap-note b { color: var(--ms-ink); font-weight: 900; }
+  .ap-sec { min-width: 0; }
+  .ap-h2 { margin: 0 0 5px; color: var(--ms-ink); font-size: clamp(16px, 4.4vw, 18px); font-weight: 900; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .ap-h2 small { margin-left: 4px; color: var(--ms-accent); font-size: 13px; font-weight: 900; }
+  .ap-list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+  .ap-list li { padding: 7px 2px; border-top: 1px solid var(--ms-chip-bd); color: var(--ink); font-size: 14.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .ap-list li:first-child { border-top: 0; }
+  .ap-list b { color: var(--ms-ink); font-size: 15px; font-weight: 900; }
+  .ap-from { color: var(--ms-sub); font-size: 13px; font-weight: 800; }
+  .ap-arrow { margin: 0 3px; color: var(--ms-accent); font-weight: 900; }
+  .ap-to { color: var(--ms-ink); font-weight: 900; }
+  .ap-foot { margin: 5px 0 0; color: var(--ms-sub); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .ap-foot b { color: var(--ms-ink); font-weight: 900; }
   .jobs-form {
     display: flex;
     flex-direction: column;
@@ -1782,6 +1833,210 @@
         <li><b>조직개편</b> 본청 3국 1실 2단 16과 체제로 전환</li>
         <li><b>신설</b> 부군수 직속 정원섬추진단 · 데이터AI TF팀 · 행정과 인사팀 · 남해읍 거리활성화팀</li>
       </ul>
+      <details class="gov-appt" id="gov-20270104-appt">
+        <summary>📋 2027. 1. 4일자 인사발령 전체 명단 보기 (6급 이상)</summary>
+        <div class="gov-appt-body">
+          <p class="ap-note">남해군 공식 <b>「인사발령사항 – 2027. 1. 4일자 (6급이상) –」</b> 원문 6장을 그대로 옮겼습니다. <b>소속·직급 성명 ⇒ 발령 내용</b> 순.</p>
+        <div class="ap-sec">
+          <h4 class="ap-h2">국장급 승진(4급) <small>3명</small></h4>
+          <ul class="ap-list">
+          <li><b>이창용</b> <span class="ap-from">남해읍 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">행정복지국장(지방서기관)</span></li>
+          <li><b>이채현</b> <span class="ap-from">민원지적과 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광경제국장(지방서기관)</span></li>
+          <li><b>정현포</b> <span class="ap-from">보건행정과 보건5급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건소장(지방과학기술서기관)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">과장급 승진(5급) <small>6명</small></h4>
+          <ul class="ap-list">
+          <li><b>김은숙</b> <span class="ap-from">주민행복과 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">주민행복과장 직무대리</span></li>
+          <li><b>김태석</b> <span class="ap-from">상하수도과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상하수도과장 직무대리</span></li>
+          <li><b>김향숙</b> <span class="ap-from">보건행정과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건행정과장 직무대리</span></li>
+          <li><b>류진희</b> <span class="ap-from">보건행정과 간호6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건강증진과장 직무대리</span></li>
+          <li><b>정성화</b> <span class="ap-from">재무과 전산6급</span><span class="ap-arrow">⇒</span><span class="ap-to">남면장 직무대리</span></li>
+          <li><b>김효성</b> <span class="ap-from">도시건축과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">창선면장 직무대리</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">일반승진(6급) <small>4명</small></h4>
+          <ul class="ap-list">
+          <li><b>류시현</b> <span class="ap-from">주민행복과 사회복지7급</span><span class="ap-arrow">⇒</span><span class="ap-to">주민행복과(사회복지6급)</span></li>
+          <li><b>박정곤</b> <span class="ap-from">재무과 행정7급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과(행정6급)</span></li>
+          <li><b>정윤오</b> <span class="ap-from">재무과 시설7급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과(시설6급)</span></li>
+          <li><b>윤성찬</b> <span class="ap-from">농축산과 행정7급</span><span class="ap-arrow">⇒</span><span class="ap-to">문화체육과(행정6급)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">5급 전보 <small>원문 제목 9명 · 표기 7명</small></h4>
+          <ul class="ap-list">
+          <li><b>이석근</b> <span class="ap-from">경제과 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">정원섬추진단장</span></li>
+          <li><b>조혜은</b> <span class="ap-from">문화체육과 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">인구청년정책단장</span></li>
+          <li><b>박정선</b> <span class="ap-from">남해군의회(파견) 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">민원지적과장</span></li>
+          <li><b>안성필</b> <span class="ap-from">인구청년정책단 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과장</span></li>
+          <li><b>이연주</b> <span class="ap-from">관광진흥과 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">경제과장</span></li>
+          <li><b>김영근</b> <span class="ap-from">상하수도과 공업5급</span><span class="ap-arrow">⇒</span><span class="ap-to">문화체육과장</span></li>
+          <li><b>이준표</b> <span class="ap-from">창선면 행정5급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과장</span></li>
+          </ul>
+          <p class="ap-foot">※ 원문 이미지 표에는 7명만 인쇄되어 있습니다(원문 제목은 9명). 12/30 언론 보도 기준 나머지 2명은 <b>남해읍장 박봉숙 · 남해군의회 박종건</b>입니다.</p>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">6급 전보 및 기구발령(팀장요원) <small>원문 제목 79명 · 수록 82건 (26+28+28)</small></h4>
+          <ul class="ap-list">
+          <li><b>이기성</b> <span class="ap-from">행정과 전산6급</span><span class="ap-arrow">⇒</span><span class="ap-to">기획조정실 예산팀장</span></li>
+          <li><b>김영지</b> <span class="ap-from">인구청년정책단 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">기획조정실 감사팀장</span></li>
+          <li><b>권영배</b> <span class="ap-from">재무과 전산6급</span><span class="ap-arrow">⇒</span><span class="ap-to">기획조정실 데이터AI TF팀장</span></li>
+          <li><b>류인수</b> <span class="ap-from">기획조정실 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">정원섬추진단 정원정책팀장</span></li>
+          <li><b>최지영</b> <span class="ap-from">산림공원과 녹지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">정원섬추진단 정원조성팀장</span></li>
+          <li><b>오점미</b> <span class="ap-from">재무과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">정원섬추진단 산학협력팀장</span></li>
+          <li><b>지호진</b> <span class="ap-from">경제과 공업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">정원섬추진단 에너지자립팀장</span></li>
+          <li><b>차화정</b> <span class="ap-from">행정과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">인구청년정책단 인구정책팀장</span></li>
+          <li><b>신지은</b> <span class="ap-from">인구청년정책단 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">인구청년정책단 청년정책팀장</span></li>
+          <li><b>김기태</b> <span class="ap-from">기획조정실 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">인구청년정책단 주거지원팀장</span></li>
+          <li><b>박보혜</b> <span class="ap-from">인구청년정책단 사서6급</span><span class="ap-arrow">⇒</span><span class="ap-to">인구청년정책단 평생교육팀장</span></li>
+          <li><b>하현주</b> <span class="ap-from">행정과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">행정과 행정팀장</span></li>
+          <li><b>박순범</b> <span class="ap-from">경제과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">행정과 인사팀장</span></li>
+          <li><b>장서윤</b> <span class="ap-from">재난안전과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">행정과 정보전산팀장</span></li>
+          <li><b>류덕실</b> <span class="ap-from">복지정책과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">복지정책과 희망드림팀장</span></li>
+          <li><b>정연주</b> <span class="ap-from">주민행복과 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">복지정책과 통합조사팀장</span></li>
+          <li><b>정우철</b> <span class="ap-from">문화체육과 세무6급</span><span class="ap-arrow">⇒</span><span class="ap-to">복지정책과 장사문화팀장</span></li>
+          <li><b>김혜화</b> <span class="ap-from">남해읍 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">주민행복과 노인복지팀장</span></li>
+          <li><b>이정화</b> <span class="ap-from">고현면 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">주민행복과 아동복지팀장</span></li>
+          <li><b>박정신</b> <span class="ap-from">남해읍 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">민원지적과 민원행정팀장</span></li>
+          <li><b>김경숙</b> <span class="ap-from">민원지적과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">민원지적과 지적관리팀장</span></li>
+          <li><b>정성주</b> <span class="ap-from">창선면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">민원지적과 부동산관리팀장</span></li>
+          <li><b>박미애</b> <span class="ap-from">문화체육과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과 세정팀장</span></li>
+          <li><b>지언석</b> <span class="ap-from">기획조정실 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과 경리팀장</span></li>
+          <li><b>김선미</b> <span class="ap-from">농업기술과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과 재산관리팀장</span></li>
+          <li><b>서승용</b> <span class="ap-from">관광진흥과 세무6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재무과 세입관리팀장</span></li>
+          <li><b>하영이</b> <span class="ap-from">재난안전과 세무6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과 관광정책팀장</span></li>
+          <li><b>조나진</b> <span class="ap-from">문화체육과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과 축제팀장</span></li>
+          <li><b>정동관</b> <span class="ap-from">재난안전과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과 관광개발팀장</span></li>
+          <li><b>최찬호</b> <span class="ap-from">해양발전과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과 관광산업팀장</span></li>
+          <li><b>김경아</b> <span class="ap-from">이동면 세무6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과 남해군관광문화재단 경영지원팀장(파견)</span></li>
+          <li><b>이애다</b> <span class="ap-from">관광진흥과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">경제과 기본사회팀장</span></li>
+          <li><b>류정욱</b> <span class="ap-from">남면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">경제과 일자리지원팀장</span></li>
+          <li><b>강창순</b> <span class="ap-from">삼동면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">경제과 투자전략팀장</span></li>
+          <li><b>박성국</b> <span class="ap-from">창선면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">문화체육과 체육행정팀장</span></li>
+          <li><b>김경아</b> <span class="ap-from">서면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">문화체육과 문화예술팀장</span></li>
+          <li><b>고희식</b> <span class="ap-from">건설교통과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">문화체육과 문화유산팀장</span></li>
+          <li><b>박문두</b> <span class="ap-from">도시건축과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">도시건축과 도시계획팀장</span></li>
+          <li><b>이은영</b> <span class="ap-from">건설교통과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건설교통과 건설행정팀장</span></li>
+          <li><b>조성재</b> <span class="ap-from">서면 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건설교통과 농업기반팀장</span></li>
+          <li><b>박기업</b> <span class="ap-from">민원지적과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건설교통과 교통팀장</span></li>
+          <li><b>이동하</b> <span class="ap-from">경제과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">해양발전과 해양레저팀장</span></li>
+          <li><b>김윤심</b> <span class="ap-from">삼동면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">수산자원과 자원조성팀장</span></li>
+          <li><b>김도연</b> <span class="ap-from">남면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">환경과 자원순환팀장</span></li>
+          <li><b>최선혜</b> <span class="ap-from">재무과 세무6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과 안전기획팀장</span></li>
+          <li><b>조진갑</b> <span class="ap-from">관광진흥과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과 자연재난팀장</span></li>
+          <li><b>백창주</b> <span class="ap-from">건설교통과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과 하천관리팀장</span></li>
+          <li><b>황경미</b> <span class="ap-from">복지정책과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과 중대재해예방팀장</span></li>
+          <li><b>신미옥</b> <span class="ap-from">고현면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상하수도과 관리운영팀장</span></li>
+          <li><b>윤한진</b> <span class="ap-from">관광진흥과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상하수도과 상수도팀장</span></li>
+          <li><b>장선익</b> <span class="ap-from">재난안전과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상하수도과 하수도팀장</span></li>
+          <li><b>하상균</b> <span class="ap-from">미조면 녹지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">산림공원과 공원녹지팀장</span></li>
+          <li><b>고봉점</b> <span class="ap-from">상하수도과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건행정과 보건행정팀장</span></li>
+          <li><b>최미선</b> <span class="ap-from">보건행정과 의료기술6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건행정과 감염병관리팀장</span></li>
+          <li><b>서한경</b> <span class="ap-from">환경과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건행정과 위생안전팀장</span></li>
+          <li><b>양성규</b> <span class="ap-from">보건행정과 간호6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건행정과 공공의약팀장</span></li>
+          <li><b>박준영</b> <span class="ap-from">건강증진과 보건6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건강증진과 건강생활팀장</span></li>
+          <li><b>위수화</b> <span class="ap-from">건강증진과 의료기술6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건강증진과 정신건강팀장</span></li>
+          <li><b>박현숙</b> <span class="ap-from">농축산과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농축산과 인력지원팀장</span></li>
+          <li><b>김종훈</b> <span class="ap-from">유통지원과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농업지원과 유통식품산업팀장</span></li>
+          <li><b>조화성</b> <span class="ap-from">유통지원과 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">농업지원과 여성농업인팀장</span></li>
+          <li><b>박은경</b> <span class="ap-from">농업기술과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농업지원과 농업인재육성팀장</span></li>
+          <li><b>김현숙</b> <span class="ap-from">상주면 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">농업지원과 마늘연구소 경영기획전략실장(파견)</span></li>
+          <li><b>조은화</b> <span class="ap-from">유통지원과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농업기술과 식량작물팀장</span></li>
+          <li><b>천상용</b> <span class="ap-from">농업기술과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농업기술과 특화작물팀장</span></li>
+          <li><b>정현정</b> <span class="ap-from">농업기술과 농촌지도사</span><span class="ap-arrow">⇒</span><span class="ap-to">농업기술과 마늘산업팀장</span></li>
+          <li><b>오수택</b> <span class="ap-from">복지정책과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">남해읍 부읍장</span></li>
+          <li><b>김은영</b> <span class="ap-from">도시건축과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">남해읍(팀장요원)</span></li>
+          <li><b>윤경목</b> <span class="ap-from">이동면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">이동면(팀장요원)</span></li>
+          <li><b>류광호</b> <span class="ap-from">유통지원과 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">이동면(팀장요원)</span></li>
+          <li><b>박수열</b> <span class="ap-from">상주면 공업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상주면(팀장요원)</span></li>
+          <li><b>조광원</b> <span class="ap-from">남면 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상주면(팀장요원)</span></li>
+          <li><b>권홍엽</b> <span class="ap-from">인구청년정책단 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">삼동면(팀장요원)</span></li>
+          <li><b>강동수</b> <span class="ap-from">인구청년정책단 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">미조면(팀장요원)</span></li>
+          <li><b>이광형</b> <span class="ap-from">미조면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">미조면(팀장요원)</span></li>
+          <li><b>최종기</b> <span class="ap-from">미조면 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">남면(팀장요원)</span></li>
+          <li><b>박희송</b> <span class="ap-from">서면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">서면(팀장요원)</span></li>
+          <li><b>윤우식</b> <span class="ap-from">고현면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">서면(팀장요원)</span></li>
+          <li><b>박혜경</b> <span class="ap-from">고현면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">고현면(팀장요원)</span></li>
+          <li><b>최영훈</b> <span class="ap-from">이동면 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">고현면(팀장요원)</span></li>
+          <li><b>박정미</b> <span class="ap-from">설천면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">창선면(팀장요원)</span></li>
+          <li><b>황용철</b> <span class="ap-from">행정과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">창선면(팀장요원)</span></li>
+          </ul>
+          <p class="ap-foot">※ 원문 이미지 3장에 인쇄된 행을 그대로 옮긴 결과 82건입니다(원문 제목 표기는 79명). <b>김경아</b>는 이동면(세무6급)과 서면(행정6급) 두 곳으로 각각 표기되어 있습니다.</p>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">6급(보직) <small>2명</small></h4>
+          <ul class="ap-list">
+          <li><b>이일영</b> <span class="ap-from">건강증진과 보건6급</span><span class="ap-arrow">⇒</span><span class="ap-to">건강증진과 치매예방팀장</span></li>
+          <li><b>류수정</b> <span class="ap-from">서면 사회복지6급</span><span class="ap-arrow">⇒</span><span class="ap-to">미조면(팀장요원)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">6급(무보직) 전보 <small>9명</small></h4>
+          <ul class="ap-list">
+          <li><b>김종호</b> <span class="ap-from">문화체육과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">기획조정실</span></li>
+          <li><b>박성현</b> <span class="ap-from">기획조정실 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">민원지적과</span></li>
+          <li><b>김창현</b> <span class="ap-from">도시건축과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과</span></li>
+          <li><b>윤영식</b> <span class="ap-from">인구청년정책단 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">도시건축과</span></li>
+          <li><b>정찬식</b> <span class="ap-from">상하수도과 공업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">수산자원과</span></li>
+          <li><b>이승은</b> <span class="ap-from">해양발전과 해양수산6급</span><span class="ap-arrow">⇒</span><span class="ap-to">수산자원과</span></li>
+          <li><b>손은정</b> <span class="ap-from">설천면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">재난안전과</span></li>
+          <li><b>이경재</b> <span class="ap-from">유통지원과 농업6급</span><span class="ap-arrow">⇒</span><span class="ap-to">보건소</span></li>
+          <li><b>양기섭</b> <span class="ap-from">도시건축과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">미조면</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">교육훈련파견 <small>4명</small></h4>
+          <ul class="ap-list">
+          <li><b>서재희</b> <span class="ap-from">민원지적과 시설6급</span><span class="ap-arrow">⇒</span><span class="ap-to">6급 장기교육 파견(경상남도인재개발원)</span></li>
+          <li><b>최경아</b> <span class="ap-from">관광진흥과(관광문화재단 파견) 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">6급 장기교육 파견(경상남도인재개발원)</span></li>
+          <li><b>구가영</b> <span class="ap-from">수산자원과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">6급 장기교육 파견(경상남도인재개발원)</span></li>
+          <li><b>신재욱</b> <span class="ap-from">상하수도과 환경6급</span><span class="ap-arrow">⇒</span><span class="ap-to">6급 장기교육 파견(경상남도인재개발원)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">공로연수 <small>3명</small></h4>
+          <ul class="ap-list">
+          <li><b>김경주</b> <span class="ap-from">주민행복과 사회복지5급</span><span class="ap-arrow">⇒</span><span class="ap-to">공로연수 파견(2027.1.1.~2027.12.31.)</span></li>
+          <li><b>강영선</b> <span class="ap-from">건강증진과 의료기술5급</span><span class="ap-arrow">⇒</span><span class="ap-to">공로연수 파견(2027.1.1.~2027.12.31.)</span></li>
+          <li><b>이미경</b> <span class="ap-from">보건행정과 간호6급</span><span class="ap-arrow">⇒</span><span class="ap-to">공로연수 파견(2027.1.1.~2027.12.31.)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">특별승진 <small>2명</small></h4>
+          <ul class="ap-list">
+          <li><b>하순철</b> <span class="ap-from">행정복지국 지방서기관</span><span class="ap-arrow">⇒</span><span class="ap-to">지방부이사관(2026.12.31.)</span></li>
+          <li><b>김명순</b> <span class="ap-from">건강증진과 지방의료기술주사</span><span class="ap-arrow">⇒</span><span class="ap-to">지방의료기술사무관(2026.12.31.)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">명예퇴직 <small>4명</small></h4>
+          <ul class="ap-list">
+          <li><b>하순철</b> <span class="ap-from">행정복지국 지방서기관</span><span class="ap-arrow">⇒</span><span class="ap-to">명예퇴직(2026.12.31.)</span></li>
+          <li><b>손미경</b> <span class="ap-from">관광경제국 지방서기관</span><span class="ap-arrow">⇒</span><span class="ap-to">명예퇴직(2026.12.31.)</span></li>
+          <li><b>곽기두</b> <span class="ap-from">보건소 지방보건사무관</span><span class="ap-arrow">⇒</span><span class="ap-to">명예퇴직(2026.12.31.)</span></li>
+          <li><b>김명순</b> <span class="ap-from">건강증진과 지방의료기술주사</span><span class="ap-arrow">⇒</span><span class="ap-to">명예퇴직(2026.12.31.)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">휴직 <small>1명</small></h4>
+          <ul class="ap-list">
+          <li><b>이용범</b> <span class="ap-from">미조면 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">휴직(2027.1.4.~2027.6.30.)</span></li>
+          </ul>
+        </div>
+        <div class="ap-sec">
+          <h4 class="ap-h2">복직 <small>4명</small></h4>
+          <ul class="ap-list">
+          <li><b>김희진</b> <span class="ap-from">재난안전과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">도시건축과 도시재생팀장</span></li>
+          <li><b>박미량</b> <span class="ap-from">행정과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">관광진흥과</span></li>
+          <li><b>정희정</b> <span class="ap-from">해양발전과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상하수도과</span></li>
+          <li><b>김미진</b> <span class="ap-from">관광진흥과 행정6급</span><span class="ap-arrow">⇒</span><span class="ap-to">상주면</span></li>
+          </ul>
+        </div>
+        </div>
+      </details>
       <div class="ms-actions">
         <a class="ms-btn solid" href="https://www.namhae.go.kr/news/pgnews/View.do?seq=35209&amp;pCate1=1000&amp;pageCd=SM0102010000&amp;siteGubun=socialm" target="_blank" rel="noopener noreferrer">공식 원문 보기 ↗</a>
       </div>
