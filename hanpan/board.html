@@ -368,7 +368,41 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.error || '신고 실패');
-          alert(res.hidden ? '</script>
+          alert(res.hidden ? '신고 3회 누적으로 자동 숨김 처리됐습니다.' : '신고가 접수됐습니다.');
+          loadPosts();
+        })
+        .catch(function (err) { alert(err.message); });
+    }
+  });
+
+  var bigBtn = document.getElementById('bigToggle');
+  function applyBig(on) {
+    document.body.classList.toggle('big-text', on);
+    bigBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bigBtn.textContent = on ? '🔍 보통' : '🔍 크게';
+  }
+  var saved = false;
+  try { saved = localStorage.getItem('hanpan_board_big') === '1'; } catch (e) {}
+  applyBig(saved);
+  bigBtn.addEventListener('click', function () {
+    var next = !document.body.classList.contains('big-text');
+    try { localStorage.setItem('hanpan_board_big', next ? '1' : '0'); } catch (e) {}
+    applyBig(next);
+  });
+
+  // URL 해시/쿼리(?cat=football40) 자동 선택
+  var qs = new URLSearchParams(location.search);
+  var qCat = qs.get('cat');
+  if (qCat && CAT_LABELS[qCat]) {
+    curCat = qCat;
+    document.querySelectorAll('#cats .cat').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-cat') === curCat);
+    });
+  }
+
+  loadPosts();
+})();
+</script>
 
 <script src="./assets/nh-back.js?v=20270101a"></script>
 <script id="nhSmartBackV114">
