@@ -3072,7 +3072,8 @@
   .install-steps li::marker { font-weight: 900; font-size: 1.1em; color: var(--accent); }
   .install-steps b { font-weight: 900; }
   /* ── 안드로이드 바로가기 안내: 삼성 인터넷 · Chrome 둘 다 항상 표시 (v141 · 2026-12-30) ── */
-  .android-guide {
+  /* v201 아이폰(iPhone): 같은 카드 모양(.ios-guide)으로 '카톡·앱 안에서 열었을 때 → Safari에서 열기 먼저' / 'Safari가 열리면 → 홈 화면에 추가'를 나눠 보여 준다 */
+  .android-guide, .ios-guide {
     margin: 0;
     padding: 12px 13px 13px;
     border-radius: 14px;
@@ -3082,7 +3083,8 @@
     flex-direction: column;
     gap: 8px;
   }
-  .android-guide.is-current {
+  .ios-guide[hidden] { display: none; }
+  .android-guide.is-current, .ios-guide.is-current {
     border: 2.5px solid var(--accent);
     background: var(--chip-bg);
   }
@@ -3109,7 +3111,7 @@
     white-space: nowrap;
   }
   .android-guide-now[hidden] { display: none; }
-  .android-guide .install-steps { font-size: 17px; gap: 8px; }
+  .android-guide .install-steps, .ios-guide .install-steps { font-size: 17px; gap: 8px; }
   .android-guide-note {
     display: block;
     margin-top: 2px;
@@ -4415,10 +4417,10 @@
 
     <div class="install-warn" id="installKakao" hidden>
       <p class="install-warn-title">🚫 카톡 안에서는<br>홈 화면 추가가 안 돼요!</p>
-      <p class="install-warn-desc">아래 버튼을 누르면 <b>Safari·Chrome</b>으로 바로 열려요.</p>
+      <p class="install-warn-desc" id="kakaoWarnDesc">아래 버튼을 누르면 <b>Safari·Chrome</b>으로 바로 열려요.</p>
       <a class="install-open-btn" id="kakaoOpenBtn" href="#" role="button">🌐 외부 브라우저로 열기</a>
       <button type="button" class="install-copy-mini" id="kakaoCopyBtn">🔗 주소 복사</button>
-      <p class="install-tip">안 열리면 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>를 누르세요.</p>
+      <p class="install-tip" id="kakaoTip">안 열리면 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>를 누르세요.</p>
     </div>
 
     <p class="install-inapp" id="installInapp" hidden>밴드·네이버 등 앱 안에서는 바로 추가할 수 없어요. 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>로 Safari 또는 Chrome에서 다시 열어 주세요.</p>
@@ -4433,12 +4435,22 @@
       <button type="button" class="install-tab" id="installTabAndroid" role="tab" aria-selected="false" aria-controls="installPanelAndroid"><span>🤖 안드로이드</span><small id="androidBrowserLabel">삼성·Chrome</small></button>
     </div>
     <div class="install-panel" id="installPanelIphone" role="tabpanel" aria-labelledby="installTabIphone">
-      <ol class="install-steps">
-        <li>하단 가운데 <b>공유 (□↑)</b> 버튼을 누릅니다</li>
-        <li>아래로 내려 <b>홈 화면에 추가</b>를 누릅니다</li>
-        <li>오른쪽 위 <b>추가</b>를 누릅니다</li>
-      </ol>
-      <p class="install-tip">💡 최신 iOS Safari는 아래쪽 <b>⋯</b> → <b>공유</b> → <b>홈 화면에 추가</b> 순서예요.</p>
+      <!-- v201 (2027-01-01): 아이폰 카톡·앱 안 브라우저에서는 공유 시트에 '홈 화면에 추가'가 안 보인다 → 공유(□↑) → 'Safari에서 열기' 먼저 -->
+      <section class="ios-guide is-current" id="guideIphoneInapp" aria-label="아이폰 카톡·앱 안에서 열었을 때" hidden>
+        <h3 class="android-guide-head">📱 카톡·앱 안에서 열었을 때</h3>
+        <ol class="install-steps">
+          <li>공유 <b>(□↑)</b> → <b>Safari에서 열기</b> 먼저!</li>
+        </ol>
+        <p class="android-guide-tip">💡 여기선 <b>홈 화면에 추가</b>가 안 보여요</p>
+      </section>
+      <section class="ios-guide" id="guideIphoneSafari" aria-label="아이폰 Safari 홈 화면 추가 방법">
+        <h3 class="android-guide-head" id="guideIphoneSafariHead">🧭 Safari에서 홈 화면 추가</h3>
+        <ol class="install-steps" id="stepsIphoneSafari">
+          <li>맨 아래 <b>공유 (□↑)</b> → <b>홈 화면에 추가</b></li>
+          <li>오른쪽 위 <b>추가</b>를 누릅니다</li>
+        </ol>
+      </section>
+      <p class="install-tip" id="iphoneIosTip">💡 최신 iOS Safari는 아래쪽 <b>⋯</b> → <b>공유</b> → <b>홈 화면에 추가</b> 순서예요.</p>
     </div>
     <div class="install-panel" id="installPanelAndroid" role="tabpanel" aria-labelledby="installTabAndroid" hidden>
       <section class="android-guide" id="guideAndroidSamsung" aria-label="삼성 인터넷 바로가기 방법">
@@ -4803,6 +4815,12 @@
   var kakaoOpenBtn = document.getElementById('kakaoOpenBtn');
   var kakaoCopyBtn = document.getElementById('kakaoCopyBtn');
   var inappNote = document.getElementById('installInapp');
+  var iosInappGuide = document.getElementById('guideIphoneInapp');
+  var iosSafariHead = document.getElementById('guideIphoneSafariHead');
+  var iphoneIosTip = document.getElementById('iphoneIosTip');
+  var kakaoWarnDesc = document.getElementById('kakaoWarnDesc');
+  var kakaoTip = document.getElementById('kakaoTip');
+  var ctaSub = installCta ? installCta.querySelector('.install-cta-sub') : null;
   var pcNote = document.getElementById('installPc');
   var nativeBtn = document.getElementById('nativeInstallBtn');
   var nativeTip = document.getElementById('nativeInstallTip');
@@ -4934,8 +4952,18 @@
     var isSamsung = /SamsungBrowser/i.test(ua);
     var isPC = !isAndroid && !isIOS;
 
+    var iosInapp = isIOS && isInApp;
+
     if (kakaoBox) kakaoBox.hidden = !isKakao;
-    if (inappNote) inappNote.hidden = !(isInApp && !isKakao);
+    /* v201: 아이폰은 카톡·앱 안 브라우저(공유 시트에 '홈 화면에 추가'가 안 보임) → 공유(□↑) → 'Safari에서 열기' 먼저 → Safari에서 홈 화면에 추가 */
+    if (kakaoWarnDesc) kakaoWarnDesc.innerHTML = isIOS ? '아래 버튼을 누르면 <b>Safari</b>로 바로 열려요.' : '아래 버튼을 누르면 <b>Safari·Chrome</b>으로 바로 열려요.';
+    if (kakaoTip) kakaoTip.hidden = isIOS;
+    if (kakaoOpenBtn) kakaoOpenBtn.textContent = isIOS ? '🧭 Safari에서 열기' : '🌐 외부 브라우저로 열기';
+    if (iosInappGuide) iosInappGuide.hidden = !iosInapp;
+    if (iosSafariHead) iosSafariHead.textContent = iosInapp ? '🧭 Safari가 열리면' : '🧭 Safari에서 홈 화면 추가';
+    if (iphoneIosTip) iphoneIosTip.hidden = iosInapp;
+    if (ctaSub) ctaSub.textContent = iosInapp ? '카톡·앱에선 Safari에서 열기 먼저 · 3단계면 끝' : '홈 화면에 아이콘 만들고 앱처럼 바로 열기 · 3단계면 끝';
+    if (inappNote) inappNote.hidden = !(isInApp && !isKakao && !isIOS);
     if (pcNote) pcNote.hidden = !isPC;
     var isAndroidChrome = isAndroid && !isSamsung && /Chrome/i.test(ua);
     if (tabAndroidLabel) tabAndroidLabel.textContent = '삼성·Chrome';
@@ -4956,7 +4984,7 @@
     detect();
     modal.hidden = false;
     document.body.classList.add('install-open');
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
   function closeModal() {
@@ -5001,6 +5029,7 @@
   if (tabAndroid) tabAndroid.addEventListener('click', function () { selectTab('android'); });
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (backdrop) backdrop.addEventListener('click', closeModal);
+  detect();
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Escape' || e.key === 'Esc') && modal && !modal.hidden) closeModal();
   });
