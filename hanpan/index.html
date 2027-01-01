@@ -3693,6 +3693,103 @@
   .copy-btn, .report-btn { font-size: var(--fs-val); font-weight: var(--fw-black); }
   .report-btn .report-room { font-size: var(--fs-label); font-weight: var(--fw-bold); }
   .report-hint { font-size: var(--fs-sub); font-weight: var(--fw-bold); }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     🌊 v194 여수 | 삼천포 물때 전환 토글 — 크게·선명하게 + 형광 불빛·은은한 깜빡임
+     (2027-01-01 회장님 "꺼져있는 여수 또는 반대로 폰트가 작고 눈에 띄지 않으니
+      깜빡여 준다든지 형광.불빛이 켜져 있다든지하게")
+     · 양쪽 모두 16px / 900 · 꺼진 쪽도 진한 글씨(명암비 라이트·다크 모두 5:1 이상)
+     · 켜진 쪽: 남해 바다 진청 바탕 + 청록·하늘 형광 테두리 빛(켜진 불빛)
+     · 꺼진 쪽: 민트·하늘 불빛 점(●)과 얇은 형광 테두리가 2초 주기로 숨 쉬듯 깜빡임
+     ═══════════════════════════════════════════════════════════════════════════ */
+  .wx-tide-tabs {
+    position: relative;
+    max-width: 100%;
+    gap: 5px;
+    padding: 3px;
+    background: #DDF2FC;
+    border: 1.5px solid #7CC7EA;
+    box-shadow: inset 0 1px 3px rgba(10,94,158,.12);
+  }
+  .wx-tide-tab {
+    position: relative;
+    min-height: 46px;
+    padding: 0 15px;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    color: #062437;
+    background: transparent;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, color .15s ease, box-shadow .2s ease, border-color .2s ease, transform .1s ease;
+  }
+  .wx-tide-tab:active { transform: scale(.97); }
+  .wx-tide-tab:focus-visible { outline: 3px solid #0A5E9E; outline-offset: 2px; }
+  /* 꺼진(눌러 볼) 쪽 — 형광 불빛 점(●) */
+  .wx-tide-tab::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0EA5E9;
+    box-shadow: 0 0 5px 1.5px rgba(14,165,233,.85), 0 0 10px 3px rgba(56,189,248,.45);
+    animation: nhTideBlink 2s ease-in-out infinite;
+  }
+  @keyframes nhTideBlink {
+    0%, 100% { opacity: .30; transform: scale(.82); box-shadow: 0 0 1px 0 rgba(14,165,233,.30); }
+    50% { opacity: 1; transform: scale(1.10); box-shadow: 0 0 6px 2px rgba(14,165,233,.95), 0 0 14px 5px rgba(56,189,248,.55); }
+  }
+  .wx-tide-tab[aria-pressed="false"] {
+    background: rgba(255,255,255,.55);
+    border-color: rgba(14,165,233,.55);
+    animation: nhTideBreathe 2s ease-in-out infinite;
+  }
+  @keyframes nhTideBreathe {
+    0%, 100% { border-color: rgba(14,165,233,.40); box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+    50% { border-color: rgba(14,165,233,.95); box-shadow: 0 0 8px 1px rgba(56,189,248,.60); }
+  }
+  /* 켜진(선택된) 쪽 — 남해 바다 진청 + 청록·하늘 형광 테두리 빛(정지) */
+  .wx-tide-tab[aria-pressed="true"] {
+    background: linear-gradient(180deg, #12406B 0%, #0B2A49 100%);
+    color: #FFFFFF;
+    border-color: #4FD1E8;
+    box-shadow: 0 0 0 1.5px rgba(79,209,232,.90), 0 0 10px 1px rgba(56,189,248,.75), 0 0 20px 3px rgba(45,212,191,.42), inset 0 0 10px rgba(125,211,252,.30);
+    text-shadow: 0 0 8px rgba(125,211,252,.65);
+  }
+  .wx-tide-tab[aria-pressed="true"]::before {
+    background: #A7F3E4;
+    box-shadow: 0 0 6px 2px rgba(167,243,228,.95), 0 0 14px 5px rgba(56,189,248,.65);
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .wx-tide-tabs { background: #0A2638; border-color: #2B7196; box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
+    .wx-tide-tab { color: #EAF7FC; }
+    .wx-tide-tab:focus-visible { outline-color: #7DD3FC; }
+    .wx-tide-tab::before { background: #5EEAD4; box-shadow: 0 0 5px 1.5px rgba(94,234,212,.90), 0 0 10px 3px rgba(56,189,248,.55); }
+    .wx-tide-tab[aria-pressed="false"] { background: rgba(56,189,248,.10); border-color: rgba(103,232,249,.55); }
+    .wx-tide-tab[aria-pressed="true"] {
+      background: linear-gradient(180deg, #15517F 0%, #0C3151 100%);
+      color: #FFFFFF;
+      border-color: #67E8F9;
+      box-shadow: 0 0 0 1.5px rgba(103,232,249,.95), 0 0 12px 2px rgba(56,189,248,.85), 0 0 24px 4px rgba(45,212,191,.50), inset 0 0 12px rgba(125,211,252,.35);
+      text-shadow: 0 0 8px rgba(165,243,252,.70);
+    }
+    .wx-tide-tab[aria-pressed="true"]::before { background: #CCFBF1; box-shadow: 0 0 6px 2px rgba(204,251,241,1), 0 0 14px 5px rgba(56,189,248,.75); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wx-tide-tab,
+    .wx-tide-tab::before,
+    .wx-tide-tab[aria-pressed="false"],
+    .wx-tide-tab[aria-pressed="true"]::before { animation: none; transition: none; }
+    .wx-tide-tab::before { opacity: 1; transform: none; }
+    .wx-tide-tab[aria-pressed="false"] { border-color: rgba(14,165,233,.85); box-shadow: 0 0 6px 1px rgba(56,189,248,.45); }
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
