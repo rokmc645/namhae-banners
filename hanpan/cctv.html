@@ -12,6 +12,13 @@
 .back:active{background:#eaf5ef}
 h1{font-size:28px;margin:0 0 8px}.sub{color:#4c665c;line-height:1.6;margin:0 0 18px}
 h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.fchip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #0b6e4f;background:#fff;color:#0b3d2c;font-family:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px rgba(11,110,79,.15);white-space:nowrap}
+.fchip:active{background:#eaf5ef}
+.fchip[aria-pressed="true"]{background:#0b6e4f;color:#fff}
+.fchip:focus-visible{outline:3px solid #0b6e4f;outline-offset:2px}
+.fmsg{margin:10px 0 0;color:#1d4436;font-size:15px;font-weight:800;line-height:1.45}
+.fmsg:empty{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .pt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #0b6e4f;box-shadow:0 2px 8px rgba(11,110,79,.15);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;font-family:inherit;color:inherit;cursor:pointer}
 .pt:active{background:#eaf5ef}.pt small{display:block;color:#6b857a;font-weight:500;margin-top:2px}
@@ -29,6 +36,11 @@ h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 <a class="back" href="wedding.html">← 우리동네 소식</a>
 <h1>📹 남해 도로·날씨 CCTV</h1>
 <p class="sub">남해군 내 <b>65개 지점</b> — 날씨·안개·결빙·교통 정체·바다 풍경을 바로 확인하세요. 지점 이름을 누르면 실시간 영상이 바로 나오며, 영상은 국토교통부 ITS(국가교통정보센터)가 제공합니다.</p>
+<div class="filters" id="filters" role="group" aria-label="CCTV 지점 필터">
+<button type="button" class="fchip" data-filter="all" aria-pressed="true">전체 <span id="cntAll">65</span>곳</button>
+<button type="button" class="fchip" data-filter="breakwater" aria-pressed="false">🌊 방파제·항구·해변</button>
+</div>
+<p class="fmsg" id="fmsg" aria-live="polite"></p>
 <div id="list"></div>
 <p class="note">안내: 지점 목록과 영상 연결은 2026-12-30에 확인했습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.</p>
 </main>
@@ -46,16 +58,30 @@ var G=[
 ['국도77',105470,['관음포 연꽃마을','달실 버스정류장','방파제','자활운동장','화전마을']],
 ['국도77',105516,['정포리방파제','정포리방파제 북측']]
 ];
-var box=document.getElementById('list'),viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),title=document.getElementById('vtitle');
+var box=document.getElementById('list'),viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),title=document.getElementById('vtitle'),fmsg=document.getElementById('fmsg');
+var BW=['은점방파제','지족방파제','정포리방파제','방파제','정포리방파제 북측','항도항','원천항 입구','상주해수욕장','초전몽돌해수욕장','천하몽돌해변','갱문동산 해안도로'];
+var filter='all';
 function openCam(name,route,id){title.textContent='['+route+'] '+name;frame.src='https://allcctv.netlify.app/cctv/cctv-'+id;viewer.className='on';document.body.style.overflow='hidden';}
 function closeCam(){viewer.className='';frame.src='about:blank';document.body.style.overflow='';}
 document.getElementById('vclose').onclick=closeCam;
-G.forEach(function(g){
- var h=document.createElement('h2');h.innerHTML=g[0]+' <span class="cnt">'+g[2].length+'곳</span>';box.appendChild(h);
- var d=document.createElement('div');d.className='grid';
- g[2].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='pt';b.innerHTML=n+'<small>['+g[0]+'] 남해군 · ▶ 눌러서 바로 영상 보기</small>';b.onclick=(function(name,route,id){return function(){openCam(name,route,id);};})(n,g[0],g[1]+i);d.appendChild(b);});
- box.appendChild(d);
-});
+function render(){
+ box.innerHTML='';
+ var total=0;
+ G.forEach(function(g){
+  var items=[];
+  g[2].forEach(function(n,i){if(filter==='breakwater'&&BW.indexOf(n)<0)return;items.push([n,i]);});
+  if(!items.length)return;
+  total+=items.length;
+  var h=document.createElement('h2');h.innerHTML=g[0]+' <span class="cnt">'+items.length+'곳</span>';box.appendChild(h);
+  var d=document.createElement('div');d.className='grid';
+  items.forEach(function(it){var n=it[0],i=it[1];var b=document.createElement('button');b.type='button';b.className='pt';b.innerHTML=n+'<small>['+g[0]+'] 남해군 · ▶ 눌러서 바로 영상 보기</small>';b.onclick=(function(name,route,id){return function(){openCam(name,route,id);};})(n,g[0],g[1]+i);d.appendChild(b);});
+  box.appendChild(d);
+ });
+ fmsg.textContent=filter==='breakwater'?('🌊 방파제·항구·해변 카메라 '+total+'곳만 보고 있습니다.'):'';
+}
+var fbtns=document.querySelectorAll('#filters .fchip');
+fbtns.forEach(function(b){b.onclick=function(){filter=b.getAttribute('data-filter');fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();};});
+render();
 </script>
 <script src="./assets/zoom-helper.js?v=20261231b"></script>
 <script src="./assets/nh-back.js"></script>
