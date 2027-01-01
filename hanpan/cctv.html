@@ -41,7 +41,7 @@ h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 </head>
 <body>
 <main class="wrap">
-<a class="back" href="wedding.html">← 우리동네 소식</a>
+<a class="back" href="./" aria-label="남해한판 홈 맨 위로 가기">🏠 남해한판 홈</a>
 <h1>📹 남해 도로·날씨 CCTV</h1>
 <p class="sub">남해군 내 <b>65개 지점</b> — 날씨·안개·결빙·교통 정체·바다 풍경을 바로 확인하세요. 지점 이름을 누르면 실시간 영상이 바로 나오며, 영상은 국토교통부 ITS(국가교통정보센터)가 제공합니다.</p>
 <div class="filters" id="filters" role="group" aria-label="CCTV 지점 필터">
@@ -97,7 +97,7 @@ var fbtns=document.querySelectorAll('#filters .fchip');
 fbtns.forEach(function(b){b.onclick=function(){filter=b.getAttribute('data-filter');fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();};});
 render();
 </script>
-<script src="./assets/zoom-helper.js?v=20261231b"></script>
-<script src="./assets/nh-back.js"></script>
+<script src="./assets/zoom-helper.js?v=20270101a"></script>
+<script src="./assets/nh-back.js?v=20270101a"></script>
 </body>
 </html>

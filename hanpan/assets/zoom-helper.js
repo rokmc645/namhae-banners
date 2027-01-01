@@ -8,6 +8,9 @@
  *     — 직전 /hanpan/ 페이지가 있으면 history.back() 으로 그 화면(스크롤 위치 포함)으로 돌아가고,
  *       버튼 글자도 '← 관광' · '← 맛집' · '← 우리동네' · '← 교통' … 직전 메뉴 이름으로 바꾼다.
  *       직접 들어왔으면 HTML 에 적힌 기본값(← 우리동네 소식 → wedding.html)을 그대로 둔다.
+ *     — 2027-01-01 v196 (회장님 지시): 왼쪽 위 버튼이 '남해한판'으로 돌아가는 버튼이면
+ *       이전 스크롤 위치로 내려가는 history.back() 대신 '🏠 남해한판 홈' 맨 위로 바로 간다.
+ *       (버튼 href 가 허브 맨 위를 가리키거나, 직전 페이지가 허브 index 일 때)
  * 공용 대상: hanpan/index.html · hanpan/tour/ · hanpan/eat/ · hanpan/stay/ · hanpan/traffic.html · hanpan/wedding.html · hanpan/shop/ · hanpan/bomulseom/
  */
 (function () {
@@ -186,27 +189,56 @@
         default: return '';
       }
     }
-    var canUseBack = !!(refRel !== null && window.history && window.history.length > 1);
-    if (canUseBack) {
-      var selfKey = String(rel || '').replace(/index\.html?$/i, '').replace(/^\/+|\/+$/g, '');
-      var backName = /^wedding\.html?$/i.test(selfKey) ? '이전 메뉴' : backNameFor(refRel);
-      if (backName) {
-        backEl.textContent = '← ' + backName;
-        backEl.setAttribute('aria-label', backName + ' 메뉴로 돌아가기');
-      }
-      /* 같은 사이트 직전 페이지로 — 각 페이지의 nhSmartBackV114(다른 capture 리스너)가 두 번 실행되지 않게 즉시 멈춤 */
+    /* 2027-01-01 v196 회장님 지시: 왼쪽 위 버튼이 '남해한판'으로 돌아가는 버튼이면
+       이전 스크롤 위치로 내려가는 history.back() 대신 '🏠 남해한판 홈' 맨 위로 바로 간다.
+       브라우저 자체 뒤로가기(스와이프)는 건드리지 않고 이 화면 버튼만 처리한다. */
+    function isHubPath(p) { return p === hubRoot || p === hubRoot + 'index.html'; }
+    var hrefHome = false;
+    try {
+      var hURL = new URL(backEl.getAttribute('href') || '', location.href);
+      hrefHome = hURL.origin === location.origin && isHubPath(hURL.pathname);
+    } catch (e) { hrefHome = false; }
+    var refIsHub = refRel === '' || /^index\.html?$/i.test(String(refRel || ''));
+    if (hrefHome || refIsHub) {
+      backEl.textContent = '🏠 남해한판 홈';
+      backEl.setAttribute('aria-label', '남해한판 홈 맨 위로 가기');
+      backEl.setAttribute('href', hubRoot);
+      backEl.setAttribute('data-nh-home', '1');
       doc.addEventListener('click', function (e) {
         if (e.defaultPrevented) return;
         if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var t = e.target;
         var a = t && t.closest ? t.closest(BACK_SEL) : null;
         if (a !== backEl) return;
-        var href = a.getAttribute('href') || '';
-        if (href.charAt(0) === '#') return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        window.history.back();
+        /* 허브의 스크롤 복원(nhScrollBackV114)이 맨 위로 가도록 표시 — 하단 도크 '홈' 탭과 같은 방식 */
+        try { sessionStorage.setItem('nh_dock_home', '1'); } catch (err) {}
+        location.href = hubRoot;
       }, true);
+    } else {
+      var canUseBack = !!(refRel !== null && window.history && window.history.length > 1);
+      if (canUseBack) {
+        var selfKey = String(rel || '').replace(/index\.html?$/i, '').replace(/^\/+|\/+$/g, '');
+        var backName = /^wedding\.html?$/i.test(selfKey) ? '이전 메뉴' : backNameFor(refRel);
+        if (backName) {
+          backEl.textContent = '← ' + backName;
+          backEl.setAttribute('aria-label', backName + ' 메뉴로 돌아가기');
+        }
+        /* 같은 사이트 직전 페이지로 — 각 페이지의 nhSmartBackV114(다른 capture 리스너)가 두 번 실행되지 않게 즉시 멈춤 */
+        doc.addEventListener('click', function (e) {
+          if (e.defaultPrevented) return;
+          if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var t = e.target;
+          var a = t && t.closest ? t.closest(BACK_SEL) : null;
+          if (a !== backEl) return;
+          var href = a.getAttribute('href') || '';
+          if (href.charAt(0) === '#') return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.history.back();
+        }, true);
+      }
     }
   }
 
