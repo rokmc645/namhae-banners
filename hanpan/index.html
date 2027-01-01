@@ -3844,12 +3844,13 @@
 	#tourQuickStart .app-tour .app-kicker, #tourQuickStart .app-tour .app-desc { font-size: 17px; }
 	#tourQuickStart .app-tour .app-desc { color: #ecfeff; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 	#tourQuickStart .app-tour .app-desc { background: rgba(6,44,73,.55); padding: 3px 10px; border-radius: 999px; }
-	#installCta { position: sticky !important; top: max(8px, env(safe-area-inset-top)) !important; z-index: 999 !important; }
+	#installCta { position: sticky !important; top: calc(max(8px, env(safe-area-inset-top)) + 14px) !important; z-index: 999 !important; }
 	/* v216 첫 화면 상단 대표 배너 교체 (2027-01-02 회장님 지시) */
-	.hero { padding: 10px 10px 0; overflow: hidden; background: #062c49; }
+	.hero { padding: 8px 8px 0; height: auto !important; min-height: 0 !important; overflow: hidden; background: #062c49; }
 	.hero .hero-wave, .hero .eyebrow, .hero h1, .hero .tagline, .hero .hero-sub { display: none !important; }
 	.hero::before { content: ""; display: block; width: 100%; aspect-ratio: 1200 / 630; background: url("./banner.png?v=20270102") center / contain no-repeat; }
-	.hero .nh-search-btn-hero { margin: 10px 12px 12px; width: calc(100% - 24px); }
+	.hero .nh-search-btn-hero { margin: 6px 4px 8px; width: calc(100% - 8px); }
+	#tourQuickStart { margin-top: 18px !important; scroll-margin-top: 96px !important; }
 	html body .hero::before { flex: 0 0 auto !important; padding-top: 0 !important; }
 	html body .hero::before { content: "" !important; position: relative !important; display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 630 !important; background: url("./banner.png?v=20270102") center / contain no-repeat !important; }
 </style>
