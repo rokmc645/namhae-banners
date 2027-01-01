@@ -2,7 +2,7 @@
   "id": "./",
   "name": "남해한판 — 남해 여행 통합 안내",
   "short_name": "남해한판",
-  "description": "남해 여행, 한 곳에서 한 판에! 관광 60곳 · 현지인 추천 맛집 64곳 · 카페 7곳 · 숙소 28곳 · KTX·사천·여수공항·버스 시간표 한 번에!",
+  "description": "남해 여행, 한 곳에서 한 판에! 관광 60곳 · 현지인 추천 맛집 66곳 · 카페 7곳 · 숙소 28곳 · KTX·사천·여수공항·버스 시간표 한 번에!",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./?utm_source=homescreen&utm_medium=pwa&utm_campaign=namhaehanpan",
