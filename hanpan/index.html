@@ -6045,7 +6045,7 @@
     .catch(function () {});
 })();
 </script>
-<script>(function(){var s=document.createElement('style');s.textContent='.install-cta{position:static!important;top:auto!important}section[id]{scroll-margin-top:16px!important}';document.head.appendChild(s);var seen={};document.querySelectorAll('a[href*="youtube.com/shorts/"]').forEach(function(a){var h=a.href.split('?')[0];if(seen[h]){a.remove();}else{seen[h]=1;}});document.querySelectorAll('a[href$="cctv.html"]').forEach(function(a){if(a.textContent.trim()==='CCTV')a.remove();});document.querySelectorAll('a[href*="traffic.html"]').forEach(function(a){if(/버스·KTX/.test(a.textContent)&&/교통 시간표/.test(a.textContent))a.remove();});var cards=[];document.querySelectorAll('a').forEach(function(a){if(/열기/.test(a.textContent)&&/(tour|eat|stay)\//.test(a.getAttribute('href')||''))cards.push(a);});cards.slice(0,3).forEach(function(c){c.style.minHeight='168px';c.style.display='flex';c.style.flexDirection='column';c.style.boxSizing='border-box';var b=null;c.querySelectorAll('*').forEach(function(e){if(!b&&e.children.length===0&&/열기/.test(e.textContent))b=e;});if(b){b.style.marginTop='auto';b.style.width='100%';b.style.textAlign='center';b.style.boxSizing='border-box';}});})();</script><script src="./assets/zoom-helper.js?v=20261231b"></script>
+<script>(function(){var s=document.createElement('style');s.textContent='.install-cta{position:static!important;top:auto!important}section[id]{scroll-margin-top:16px!important}';document.head.appendChild(s);var seen={};document.querySelectorAll('a[href*="youtube.com/shorts/"]').forEach(function(a){var h=a.href.split('?')[0];if(seen[h]){a.remove();}else{seen[h]=1;}});document.querySelectorAll('a[href$="cctv.html"]').forEach(function(a){if(a.textContent.trim()==='CCTV')a.remove();});document.querySelectorAll('a[href*="traffic.html"]').forEach(function(a){if(/버스·KTX/.test(a.textContent)&&/교통 시간표/.test(a.textContent))a.remove();});var cards=[];document.querySelectorAll('a').forEach(function(a){if(/열기/.test(a.textContent)&&/(tour|eat|stay)\//.test(a.getAttribute('href')||''))cards.push(a);});cards.slice(0,3).forEach(function(c){c.style.minHeight='168px';c.style.display='flex';c.style.flexDirection='column';c.style.boxSizing='border-box';var b=null;c.querySelectorAll('*').forEach(function(e){if(!b&&e.children.length===0&&/열기/.test(e.textContent))b=e;});if(b){b.style.marginTop='auto';b.style.width='100%';b.style.textAlign='center';b.style.boxSizing='border-box';}});})();</script><script src="./assets/zoom-helper.js?v=20270101a"></script>
 <script>
 (function(){
   var btn = document.getElementById('audTravelBtn');
@@ -6065,10 +6065,10 @@
 <script id="nhScrollBackV114">
 (function () {
   var key = 'nh_scroll_' + location.pathname;
-  var dockHome = false;
+  /* 2027-01-01 v196: '🏠 남해한판 홈' 버튼으로 들어올 때도 이전 스크롤을 복원하지 않고 맨 위로 (?home=1 또는 nh_dock_home) */
+  var dockHome = /[?&]home=1(?:&|$)/.test(location.search || '');
   try {
-    dockHome = sessionStorage.getItem('nh_dock_home') === '1';
-    if (dockHome) sessionStorage.removeItem('nh_dock_home');
+    if (sessionStorage.getItem('nh_dock_home') === '1') { dockHome = true; sessionStorage.removeItem('nh_dock_home'); }
   } catch (e) {}
   try {
     if (dockHome) {

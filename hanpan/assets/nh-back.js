@@ -1,5 +1,5 @@
 /*!
- * 남해한판 — 상단 뒤로 버튼 통일 (nh-back.js) · 2026-12-30 v140
+ * 남해한판 — 상단 뒤로 버튼 통일 (nh-back.js) · 2026-12-30 v140 · 2027-01-01 v196
  *   zoom-helper.js 를 쓰지 않는 페이지(parkgolf.html · privacy.html · board.html)에 붙인다.
  *   (공통 하단 도크가 있는 8개 페이지는 zoom-helper.js 안에 같은 규칙이 들어 있다)
  *   서브 페이지 맨 위 왼쪽 버튼 = '바로 앞 메뉴로 가기'
@@ -8,11 +8,15 @@
  *       traffic → 교통 · life → 병원·생활 · news → 뉴스 · parkgolf → 파크골프 · privacy → 개인정보 ·
  *       board → 취미 게시판 · index → 남해한판 · shop/bomulseom → 시금치 판매
  *     · 직접 들어왔으면 HTML 에 적힌 기본값(← 우리동네 소식 → wedding.html)을 그대로 따른다.
+ *  2027-01-01 v196 (회장님 지시): 왼쪽 위 버튼이 '남해한판'으로 돌아가는 버튼이면
+ *     이전 스크롤 위치로 내려가는 history.back() 대신 '🏠 남해한판 홈' 맨 위로 바로 간다.
+ *     (버튼 href 가 허브 맨 위를 가리키거나, 직전 페이지가 허브 index 일 때 · 브라우저 뒤로가기는 그대로)
  */
 (function () {
   'use strict';
   if (window.__nhBackUnify) return;
   window.__nhBackUnify = true;
+  if (window.__nhZoomHelper) return;   /* zoom-helper.js 가 같은 버튼을 이미 처리한다 */
   var doc = document;
   var SEL = 'a.back-btn, a.back, a.home-back, a.back-home, a.btn-home, .top-nav a.btn-pill:first-child';
   var a = doc.querySelector(SEL);
@@ -21,7 +25,7 @@
   var hubRoot = '';
   try {
     var me = doc.currentScript;
-    if (me && me.src) hubRoot = new URL(me.src, location.href).pathname.replace(/assets\/nh-back\.js(?:\?.*)?$/, '');
+    if (me && me.src) hubRoot = new URL(me.src, location.href).pathname.replace(/assets\/nh-back\.js(?:[?#].*)?$/, '');
   } catch (e) { hubRoot = ''; }
   if (!hubRoot || hubRoot.charAt(0) !== '/' || hubRoot.slice(-1) !== '/') hubRoot = (location.pathname || '').replace(/\/[^\/]*$/, '/');
 
@@ -38,6 +42,33 @@
       }
     }
   } catch (e) { refRel = null; }
+
+  /* 2027-01-01 v196: 왼쪽 위 버튼이 '남해한판 홈'으로 가는 버튼이면 언제나 홈 맨 위로 */
+  function isHubPath(p) { return p === hubRoot || p === hubRoot + 'index.html'; }
+  var hrefHome = false;
+  try {
+    var hURL = new URL(a.getAttribute('href') || '', location.href);
+    hrefHome = hURL.origin === location.origin && isHubPath(hURL.pathname);
+  } catch (e) { hrefHome = false; }
+  var refIsHub = refRel === '' || /^index\.html?$/i.test(String(refRel || ''));
+  if (hrefHome || refIsHub) {
+    a.textContent = '🏠 남해한판 홈';
+    a.setAttribute('aria-label', '남해한판 홈 맨 위로 가기');
+    a.setAttribute('href', hubRoot);
+    a.setAttribute('data-nh-home', '1');
+    doc.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var t = e.target;
+      var hit = t && t.closest ? t.closest(SEL) : null;
+      if (hit !== a) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try { sessionStorage.setItem('nh_dock_home', '1'); } catch (err) {}
+      location.href = hubRoot;
+    }, true);
+    return;
+  }
 
   function nameFor(r) {
     var k = String(r || '').replace(/index\.html?$/i, '').replace(/\/+$/, '');
