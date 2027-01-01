@@ -2209,6 +2209,60 @@
     word-break: keep-all;
   }
   .gr-note { margin: 2px 2px 0; color: var(--sub); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* ── 2027-01-01 v190: 화랑갈비 문을 닫았습니다 — 지역소식 (2027-01-11 00:00 KST 자동 숨김 · data-expire) ── */
+  .w-card.hw-farewell {
+    border: 2px solid #B33A32;
+    box-shadow: 0 10px 26px rgba(138, 30, 26, .20), 0 2px 6px rgba(32, 24, 8, .08);
+  }
+  .w-card.hw-farewell::before { background: linear-gradient(90deg, #7A1F1F 0%, #D14A40 50%, #7A1F1F 100%); }
+  .hw-date {
+    display: inline-flex; align-items: center;
+    font-size: 14px; font-weight: 900; line-height: 1.3;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--chip-bg); color: var(--chip-ink);
+    white-space: nowrap;
+  }
+  .hw-title { font-size: clamp(21px, 5.9vw, 24px); line-height: 1.34; }
+  .hw-period {
+    margin: -4px 0 0;
+    font-size: clamp(15px, 4.3vw, 17px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.45;
+    color: #8A2620;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .hw-photos { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .hw-photo {
+    display: block; width: 100%; margin: 0; padding: 0;
+    border: 0; border-radius: 14px; overflow: hidden;
+    background: var(--chip-bg);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 12px rgba(32, 24, 8, .16);
+  }
+  .hw-photo img { display: block; width: 100%; height: auto; }
+  .hw-photo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .hw-body { display: flex; flex-direction: column; gap: 12px; margin: 2px 0 0; }
+  .hw-body p {
+    margin: 0;
+    font-size: clamp(16.5px, 4.55vw, 18px);
+    font-weight: 800;
+    line-height: 1.62;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .hw-body .hw-lead { font-size: clamp(17.5px, 4.8vw, 19px); font-weight: 900; line-height: 1.55; }
+  .hw-body .hw-years { display: block; margin-top: 2px; font-size: clamp(16px, 4.4vw, 17.5px); font-weight: 900; color: #8A2620; }
+  .hw-body b { font-weight: 900; color: #8A2620; }
+  @media (prefers-color-scheme: dark) {
+    .w-card.hw-farewell { border-color: #B8554C; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+    .hw-period, .hw-body .hw-years, .hw-body b { color: #FFB9B0; }
+  }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -2342,6 +2396,36 @@
     <div class="sec-title-row"><span class="sec-num" aria-hidden="true">2</span><h2 class="sec-title" id="secNewsTitle">💍 경조사·모임·체육</h2></div>
     <p class="sec-sub">결혼·피로연 · 특별행사 · 띠별 연합회·체육행사 · 향우회 소식 · 조사(부고)</p>
   </div>
+
+  <!-- 🕯️ 2027-01-01 v190: 화랑갈비 문을 닫았습니다 — 지역소식 (2027-01-11 00:00 KST 자동 숨김 · data-expire) -->
+  <article class="w-card hw-farewell" id="notice-hwarang-farewell" data-expire="2027-01-11T00:00:00+09:00" aria-label="화랑갈비 문을 닫았습니다 — 남해읍 지역소식">
+    <div class="w-top">
+      <span class="reg-chip">남해읍</span>
+      <span class="kind-chip">🕯️ 지역소식</span>
+      <span class="hw-date">2027.1.1</span>
+    </div>
+    <h2 class="w-head hw-title">🕯️ 회나무 거리의 연탄불, 화랑갈비가 문을 닫았습니다</h2>
+    <p class="hw-period">함께한 시간 1983년 1월 ~ 2026년 11월 (43년 10개월)</p>
+    <div class="hw-photos">
+      <button type="button" class="hw-photo" data-hw-lb="img/hwarang2026/hwarang_1.jpg" aria-label="화랑갈비 붉은 간판 사진 크게 보기">
+        <img src="img/hwarang2026/hwarang_1.jpg" width="1200" height="1600" alt="남해읍 회나무 거리 화랑갈비 붉은 간판" loading="eager" decoding="async">
+      </button>
+      <div class="hw-photo-row">
+        <button type="button" class="hw-photo" data-hw-lb="img/hwarang2026/hwarang_2.jpg" aria-label="화랑갈비 드럼통 불판과 의자 사진 크게 보기">
+          <img src="img/hwarang2026/hwarang_2.jpg" width="1200" height="900" alt="화랑갈비 드럼통 불판과 플라스틱 의자" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="hw-photo" data-hw-lb="img/hwarang2026/hwarang_3.jpg" aria-label="화랑갈비 실내 천장과 풍경 사진 크게 보기">
+          <img src="img/hwarang2026/hwarang_3.jpg" width="1200" height="1600" alt="화랑갈비 실내 천장과 테이블 풍경" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </div>
+    <p class="w-poster-cap">👆 사진을 누르면 크게 볼 수 있어요</p>
+    <div class="hw-body">
+      <p class="hw-lead">남해읍 회나무 거리, 그 붉은 간판 불이 이제 꺼졌습니다. <span class="hw-years">1983년부터 43년 10개월.</span></p>
+      <p>퇴근길 소주 한 잔 기울이던 드럼통 불판, 지글지글 익던 갈비, <b>변함없던 어머니의 손맛</b>까지.<br>이제는 그저 사진과 기억으로만 남는다는 게 참 아쉽습니다.</p>
+      <p>긴 세월, 남해의 밤과 한 끼를 지켜 주셔서 정말 고마웠습니다. 부디 건강하세요.</p>
+    </div>
+  </article>
 
   <section class="card filters" aria-label="종류 필터 · 검색">
     <div class="chips kind-chips" id="chips" role="group" aria-label="종류 필터"></div>
@@ -4742,6 +4826,62 @@
       window.history.back();
     }
   }, true);
+})();
+</script>
+<script>
+/* 2027-01-01 v190: 화랑갈비 지역소식 — 사진 크게 보기 · 2027-01-11 00:00 KST 자동 숨김(data-expire) */
+(function () {
+  var card = document.getElementById('notice-hwarang-farewell');
+  if (!card) return;
+  var exp = Date.parse(card.getAttribute('data-expire') || '');
+  var zoom = null;
+  function closeZoom() {
+    if (!zoom) return;
+    zoom.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  function openZoom(src, alt) {
+    if (!zoom) {
+      zoom = document.createElement('div');
+      zoom.className = 'w-poster-zoom';
+      zoom.id = 'hwarangZoom';
+      zoom.hidden = true;
+      zoom.setAttribute('role', 'dialog');
+      zoom.setAttribute('aria-modal', 'true');
+      zoom.setAttribute('aria-label', '화랑갈비 사진 크게 보기');
+      var cbtn = document.createElement('button');
+      cbtn.type = 'button';
+      cbtn.className = 'w-poster-zoom-close';
+      cbtn.textContent = '✕ 닫기';
+      cbtn.addEventListener('click', closeZoom);
+      zoom.appendChild(cbtn);
+      zoom.appendChild(document.createElement('img'));
+      zoom.addEventListener('click', function (e) { if (e.target === zoom) closeZoom(); });
+      document.body.appendChild(zoom);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+    }
+    var zimg = zoom.querySelector('img');
+    zimg.src = src;
+    zimg.alt = alt || '화랑갈비 사진';
+    zoom.scrollTop = 0;
+    zoom.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  var btns = card.querySelectorAll('.hw-photo');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var img = this.querySelector('img');
+      openZoom(this.getAttribute('data-hw-lb'), img ? img.alt : '');
+    });
+  }
+  function run() {
+    if (!isNaN(exp) && Date.now() >= exp) {
+      card.hidden = true;
+      closeZoom();
+    }
+  }
+  run();
+  setInterval(run, 30000);
 })();
 </script>
 </body>
