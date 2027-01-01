@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v188"
+VERSION = "hanpan-v189"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -128,7 +128,7 @@ for c in js_json_var(tour_html, "BARAEGIL"):
         c.get("code", ""), c.get("region", ""), c.get("dist") or (str(c.get("km", "")) + "km"))
     add("tour", c["name"], sub, kw, "tour/?tab=baraegil&q=" + q(c["name"]))
 
-# ───────────────────────── 2. 뭐먹을래? (식당·카페 72) ─────────────────────────
+# ───────────────────────── 2. 뭐먹을래? (식당·카페 71) ─────────────────────────
 eat_html = read("eat/index.html")
 for r in js_json_var(eat_html, "RESTAURANTS"):
     is_cafe = r.get("category") == "카페"
