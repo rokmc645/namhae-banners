@@ -2926,11 +2926,11 @@
   </section>
 
   <!-- ④ 정부·지자체 공모사업 (hanpan-v184 · 2027-01-01 · 군정공지 바로 아래) — data/gov_grants.json 동적 렌더링
-       · 매월 1·15일 갱신: JSON만 갈아 끼우면 목록·D-day·건수 자동 반영 · 마감(시각 포함) 지난 공모는 아예 그리지 않음 -->
+       · 매일 오전 10시 갱신: JSON만 갈아 끼우면 목록·D-day·건수 자동 반영 · 마감(시각 포함) 지난 공모는 아예 그리지 않음 -->
   <section class="card grants-card" id="sec-grants" aria-labelledby="secGrantsTitle">
     <div class="sec-head">
       <div class="sec-title-row"><span class="sec-num gr-num" aria-hidden="true">4</span><h2 class="sec-title" id="secGrantsTitle">🏛️ 정부·지자체 공모사업</h2></div>
-      <p class="sec-sub">남해군 대상 국비·지원사업 · 매월 1·15일 갱신 · <span id="grantsBase">2027-01-01 기준</span></p>
+      <p class="sec-sub">남해군 대상 국비·지원사업 · 매일 오전 10시 갱신 · <span id="grantsBase">2027-01-01 기준</span></p>
     </div>
 
     <h3 class="gr-h3" id="grantsCoreH"><span id="grantsCoreT">🎯 남해군이 바로 노릴 핵심 공모</span><span class="gr-cnt" id="grantsCoreCnt"></span></h3>
@@ -2944,7 +2944,7 @@
       <div class="gr-more-body" id="grantsMore"></div>
     </details>
 
-    <p class="gr-empty" id="grantsEmpty" hidden>지금 접수 중인 공모사업이 없습니다. 매월 1·15일 새로 정리해 올립니다.</p>
+    <p class="gr-empty" id="grantsEmpty" hidden>지금 접수 중인 공모사업이 없습니다. 매일 오전 10시 갱신합니다.</p>
     <p class="gr-loading" id="grantsLoading">공모사업 정보를 불러오고 있습니다…</p>
     <p class="gr-note" id="grantsNote">부처·산하기관 공고와 보도자료 원문 기준입니다. 개수 제한 없이 공고일부터 마감일까지 전체 게시하며, 접수 마감이 지난 공모는 화면에서 자동으로 내려갑니다. 신청 전 공고문 원문을 꼭 확인하세요.</p>
   </section>
@@ -4590,7 +4590,7 @@
 </script>
 <script id="nhGovGrantsV184">
 /* 🏛️ 정부·지자체 공모사업 (hanpan-v184 · 2027-01-01 · 군정공지 바로 아래) — data/gov_grants.json 동적 렌더링
-   · 매월 1·15일 갱신: JSON만 갈아 끼우면 목록·D-day·건수가 자동 반영
+   · 매일 오전 10시 갱신: JSON만 갈아 끼우면 목록·D-day·건수가 자동 반영
    · D-day는 한국시간(Asia/Seoul) 오늘 날짜 기준 자동 계산 · 마감(시각 포함)이 지난 공모는 '종료'로 남기지 않고 아예 그리지 않는다
    · 모든 항목이 비면 안내 1줄만 남긴다 */
 (function () {

@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v202"
+VERSION = "hanpan-v204"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -251,7 +251,7 @@ except Exception:
 add(
     "local",
     "정부·지자체 공모사업 — 남해군 대상 국비·지원사업",
-    "남해 우리동네 소식 · %s · %s" % (gg.get("cadence", "매월 1·15일 갱신"), gg.get("updated_label", "")),
+    "남해 우리동네 소식 · %s · %s" % (gg.get("cadence", "매일 오전 10시 갱신"), gg.get("updated_label", "")),
     "소식 공모사업 공모 정부지자체 정부 지자체 국비 지원사업 보조금 남해군 공고 마감 "
     + " ".join("%s %s" % (g.get("label_prefix", ""), g.get("label", "")) for g in gg.get("groups", [])),
     "wedding.html#sec-grants",
