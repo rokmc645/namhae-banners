@@ -50,9 +50,17 @@
       <a class="btn" href="sms:01023629633">문자 보내기</a>
       <a class="btn" href="./kim-taehun.vcf" download>연락처 저장</a>
     </nav>
+    <button class="btn primary" id="shareBtn" type="button" style="width:100%;margin-top:14px;border:0;cursor:pointer;font-family:inherit">카톡·링크 공유하기</button>
     <p class="desc">남해의 소식 · 생활정보 · 맛집 · 관광 · 행사<br>남해의 오늘을 한곳에서 만나보세요.</p>
   </section>
   <footer class="foot">NAMHAEHANPAN · DIGITAL BUSINESS CARD</footer>
 </main>
+<script>
+document.getElementById('shareBtn').addEventListener('click', async function(){
+  var data={title:'김태훈 · 남해한판 디지털 명함',text:'남해한판 운영자 김태훈 디지털 명함입니다.',url:'https://rokmc645.github.io/namhae-banners/hanpan/card/'};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(data.url);this.textContent='링크가 복사됐습니다';}catch(e){prompt('아래 링크를 복사하세요',data.url);}}
+});
+</script>
 </body>
 </html>
