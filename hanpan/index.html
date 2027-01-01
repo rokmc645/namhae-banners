@@ -3802,6 +3802,14 @@
 	#tourQuickStart { gap: 10px; }
 	#tourQuickStart .app-card { border-radius: 19px; box-shadow: 0 8px 20px rgba(15,43,70,.13); }
 	.today-bar .tb-cell, .life-tile { border-radius: 16px; }
+ /* v206 글자 균형 (2027-01-01 회장님 지시): 작은 부 글자와 날짜만 약간 크게, 주 제목 크기는 유지 */
+ :root { --fs-sub: 15px; --fs-label: 14px; }
+ .today-bar .tb-date, .wx-date, .transit-date, .sr-time { font-size: var(--fs-label); }
+ .hero .tagline, .hero .hs-stats, .hero .hs-transit, .hero .hs-local, .hero .hs-cctv { line-height: 1.45; }
+ #tourQuickStart .app-card .app-desc, #tourQuickStart .app-card .app-cta, .life-desc, .life-mini { line-height: 1.45; }
+	button.nh-search-btn.nh-search-btn-hero .nh-sb-sub { font-size: 15px; font-weight: 900; color: #075985; }
+	.gs-chiplabel { font-size: 14px; color: #234A61; }
+	.gs-chip { font-size: 15px; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
