@@ -63,8 +63,8 @@
 })();
 </script>
 <title>남해 우리동네 소식 (경조사·모임·생활) — 남해한판</title>
-<meta name="description" content="남해 우리동네 소식 — 남해 결혼·피로연, 띠별 연합회·체육행사, 조사(부고), 재경남해군향우회·재부남해군향우회 신년하례회, 보물초 가락시장 경매시세·, 남해군 군정공지, 구인·일손을 한눈에 — 남해한판.">
-<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판, 남해 우리동네 소식, 재경남해군향우회, 재부남해군향우회, 남해군향우회 신년하례회, 보물초 시세, 가락시장 보물초, 남해 시금치 가격, 남해 시금치 마트, 남해한달살기, 남해에서한달살기, 남해한달살이, 경남한달살기, 남해여행지원금">
+<meta name="description" content="남해 우리동네 소식 — 남해 결혼·피로연, 띠별 연합회·체육행사, 조사(부고), 재경남해군향우회·재부남해군향우회 신년하례회, 보물초 가락시장 경매시세·, 남해군 군정공지, 정부·지자체 공모사업(국비·지원사업), 구인·일손을 한눈에 — 남해한판.">
+<meta name="keywords" content="남해 결혼소식, 남해 피로연, 남해 청첩장, 남해 부고, 남해 조사, 남해 체육행사, 띠별 연합회 행사, 남해 모임, 남해한판, 남해 한판, 남해 우리동네 소식, 재경남해군향우회, 재부남해군향우회, 남해군향우회 신년하례회, 보물초 시세, 가락시장 보물초, 남해 시금치 가격, 남해 시금치 마트, 남해한달살기, 남해에서한달살기, 남해한달살이, 경남한달살기, 남해여행지원금, 남해군 공모사업, 정부·지자체 공모사업, 국비 지원사업, 어촌뉴딜3.0, 노지 스마트농업 육성지구, 청년마을, 햇빛소득마을">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/wedding.html">
 <meta name="theme-color" content="#1E3357" media="(prefers-color-scheme: light)">
@@ -1100,7 +1100,7 @@
   html.nh-large .sm-item { padding: 8px 12px 8px 10px; gap: 8px; }
 
   .news-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  #sec-news, #sec-price, #sec-gov, #sec-jobs, #sec-hobby { scroll-margin-top: 10px; }
+  #sec-news, #sec-price, #sec-gov, #sec-grants, #sec-jobs, #sec-hobby { scroll-margin-top: 10px; }
 
   /* 섹션 머리글 */
   .sec-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 2px 2px 0; }
@@ -1975,6 +1975,240 @@
   .tun-note b { color: var(--ms-ink); font-weight: 900; }
   /* 2027-01-01 v176: 하단 도크 활성 탭 '우리동네' 명암비 3.15:1 → 6.2:1 (라이트) — 골드 톤 유지, 크게 버튼과 같은 딥 골드(--nh-zoom-ink) 사용. 다크 모드 9.4:1 */
   #nh-gnav .nh-gnav-a.on { color: var(--nh-zoom-ink); border-top-color: var(--nh-zoom-ink); }
+
+  /* ══ 🏛️ 정부·지자체 공모사업 섹션 (hanpan-v184 · 2027-01-01) — 군정공지 바로 아래 · data/gov_grants.json 동적 렌더링 ══ */
+  .grants-card {
+    --gr-bg: #EEF8F2;
+    --gr-bd: #86C8AC;
+    --gr-accent: #0E6047;
+    --gr-on-accent: #FFFFFF;
+    --gr-ink: #0B3B2A;
+    --gr-sub: #1F5440;
+    --gr-chip-bg: #D5EEE1;
+    --gr-chip-ink: #0B4231;
+    --gr-chip-bd: #86C8AC;
+    --gr-pill-bg: #0E6047;
+    --gr-pill-ink: #FFFFFF;
+    --gr-urgent-bg: #A61B14;
+    --gr-urgent-ink: #FFFFFF;
+    --gr-plan-bg: #3D3A8C;
+    --gr-plan-ink: #FFFFFF;
+    --gr-num-bg: #0E6047;
+    --gr-num-ink: #FFFFFF;
+    --gr-row-line: #B7DCCB;
+  }
+  @media (prefers-color-scheme: dark) {
+    .grants-card {
+      --gr-bg: #0C2A21;
+      --gr-bd: #2C6B54;
+      --gr-accent: #79D7B0;
+      --gr-on-accent: #04231A;
+      --gr-ink: #E2F7EC;
+      --gr-sub: #A8D6C3;
+      --gr-chip-bg: #12382C;
+      --gr-chip-ink: #C6EFDB;
+      --gr-chip-bd: #2C6B54;
+      --gr-pill-bg: #79D7B0;
+      --gr-pill-ink: #04231A;
+      --gr-urgent-bg: #FF9A8C;
+      --gr-urgent-ink: #2B0703;
+      --gr-plan-bg: #B9B4FF;
+      --gr-plan-ink: #16124A;
+      --gr-num-bg: #79D7B0;
+      --gr-num-ink: #04231A;
+      --gr-row-line: #24594A;
+    }
+  }
+  .grants-card .sec-num.gr-num { background: var(--gr-num-bg); color: var(--gr-num-ink); }
+  .gr-h3 {
+    margin: 6px 2px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-width: 0;
+    color: var(--ink);
+    font-size: clamp(17px, 4.7vw, 19px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .gr-cnt {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    border: 1px solid var(--line-strong);
+    color: var(--chip-ink);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .gr-cnt:empty { display: none; }
+  .gr-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .gr-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px 12px 12px;
+    border-radius: 16px;
+    background: var(--gr-bg);
+    border: 2px solid var(--gr-bd);
+    border-left: 6px solid var(--gr-accent);
+    min-width: 0;
+    word-break: keep-all;
+    scroll-margin-top: 10px;
+  }
+  .gr-more-body .gr-card { background: var(--card); }
+  .gr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; min-width: 0; }
+  .gr-org { color: var(--gr-ink); font-size: clamp(14.5px, 4vw, 16px); font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+  .gr-notice { color: var(--gr-sub); font-size: 12.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .gr-badge {
+    flex: none;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .gr-badge--open { background: var(--gr-accent); color: var(--gr-on-accent); }
+  .gr-badge--pre { background: var(--gr-chip-bg); color: var(--gr-chip-ink); border: 1.5px solid var(--gr-chip-bd); padding: 2.5px 8.5px; }
+  .gr-badge--urgent { background: var(--gr-urgent-bg); color: var(--gr-urgent-ink); }
+  .gr-badge--plan { background: var(--gr-plan-bg); color: var(--gr-plan-ink); }
+  .gr-title {
+    margin: 0;
+    color: var(--gr-ink);
+    font-size: clamp(18px, 5vw, 20.5px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+  .gr-when {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--gr-chip-bg);
+    border: 1.5px solid var(--gr-chip-bd);
+    min-width: 0;
+  }
+  .gr-dday {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--gr-pill-bg);
+    color: var(--gr-pill-ink);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .gr-dday.is-urgent { background: var(--gr-urgent-bg); color: var(--gr-urgent-ink); }
+  .gr-when-tx {
+    flex: 1 1 180px;
+    min-width: 0;
+    color: var(--gr-ink);
+    font-size: clamp(14.5px, 4vw, 16px);
+    font-weight: 800;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+  }
+  .gr-rows { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .gr-row { display: flex; flex-direction: column; gap: 1px; padding: 7px 2px; border-top: 1px solid var(--gr-row-line); min-width: 0; }
+  .gr-row:first-child { border-top: 0; padding-top: 2px; }
+  .gr-row dt { color: var(--gr-sub); font-size: 12.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1.3; }
+  .gr-row dd { margin: 0; color: var(--ink); font-size: clamp(14.5px, 4.05vw, 16px); font-weight: 800; line-height: 1.46; overflow-wrap: anywhere; }
+  .gr-row.gr-row--fit dd { color: var(--gr-ink); font-weight: 900; }
+  .gr-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    border: 2px solid var(--gr-accent);
+    background: var(--gr-accent);
+    color: var(--gr-on-accent);
+    font-size: clamp(15.5px, 4.2vw, 17px);
+    font-weight: 900;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gr-link:active { filter: brightness(.95); }
+  .gr-link:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .gr-src { margin: -2px 2px 0; color: var(--gr-sub); font-size: 12px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .gr-more {
+    border: 2px solid var(--gr-bd);
+    border-radius: 16px;
+    background: var(--gr-bg);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .gr-more > summary {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-height: 54px;
+    padding: 11px 12px;
+    cursor: pointer;
+    color: var(--gr-ink);
+    font-size: clamp(15.5px, 4.3vw, 17px);
+    font-weight: 900;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gr-more > summary > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .gr-more > summary::-webkit-details-marker { display: none; }
+  .gr-more > summary::after {
+    content: "▼";
+    flex: none;
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--gr-accent);
+    transition: transform .15s ease;
+  }
+  .gr-more[open] > summary::after { transform: rotate(180deg); }
+  .gr-more[open] > summary { border-bottom: 2px solid var(--gr-bd); }
+  .gr-more > summary:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: -3px; }
+  .gr-more-body { display: flex; flex-direction: column; gap: 10px; padding: 11px 10px 12px; min-width: 0; }
+  .gr-loading, .gr-empty {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--gr-chip-bg);
+    border: 1.5px solid var(--gr-chip-bd);
+    color: var(--gr-ink);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .gr-note { margin: 2px 2px 0; color: var(--sub); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -2006,10 +2240,10 @@
     </div>
     <p class="eyebrow">🌺 남해한판</p>
     <h1><a href="./index.html" style="color:inherit;text-decoration:none">📌 오늘 남해 우리동네 소식</a></h1>
-    <p class="tagline">보물초 시세 · 경조사 · 모임 · 체육 · 향우 소식 · 군정공지 · 구인</p>
+    <p class="tagline">보물초 시세 · 경조사 · 모임 · 체육 · 향우 소식 · 군정공지 · 공모사업 · 구인</p>
   </header>
 
-  <!-- 🌾 어르신 친화 큰 1줄 메뉴 단일 통일 (2026-12-30 v139 · 2027-01-01 v178 아래 빠른 탭 제거 · 2027-01-01 v179 중복 배너 #lifeLinkBanner 제거·일상 필수순 13개 정렬, 남해·농사 뉴스는 아래 배너로) — 헤더 바로 아래 · 13개 전부 화살표(›) 통일 -->
+  <!-- 🌾 어르신 친화 큰 1줄 메뉴 단일 통일 (2026-12-30 v139 · 2027-01-01 v178 아래 빠른 탭 제거 · 2027-01-01 v179 중복 배너 #lifeLinkBanner 제거·일상 필수순 13개 정렬 · v184 정부·지자체 공모사업 추가로 14개, 남해·농사 뉴스는 아래 배너로) — 헤더 바로 아래 · 14개 전부 화살표(›) 통일 -->
   <nav class="senior-menu" id="seniorMenuList" aria-label="남해군민 큰 메뉴">
     <!-- 일상 필수 — 주부·독거생활자 최상단 -->
     <a class="sm-item sm-go" href="./life.html#med"><span class="sm-ic" aria-hidden="true">🏥</span><span class="sm-tx">병원·약국</span><span class="sm-arr" aria-hidden="true">›</span></a>
@@ -2024,6 +2258,8 @@
     <a class="sm-item sm-jump" href="#sec-price" data-sm-tab="sec-price"><span class="sm-ic" aria-hidden="true">🥬</span><span class="sm-tx">보물초 시세</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-news" data-sm-tab="sec-news"><span class="sm-ic" aria-hidden="true">💍</span><span class="sm-tx">경조사</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-gov" data-sm-tab="sec-gov"><span class="sm-ic" aria-hidden="true">🏛️</span><span class="sm-tx">군정공지</span><span class="sm-arr" aria-hidden="true">›</span></a>
+    <!-- 2027-01-01 v184: 정부·지자체 공모사업 — 군정공지 바로 아래 -->
+    <a class="sm-item sm-jump" href="#sec-grants" data-sm-tab="sec-grants"><span class="sm-ic" aria-hidden="true">🏛️</span><span class="sm-tx">정부·지자체 공모사업</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-jobs" data-sm-tab="sec-jobs"><span class="sm-ic" aria-hidden="true">💼</span><span class="sm-tx">구인·일손</span><span class="sm-arr" aria-hidden="true">›</span></a>
     <a class="sm-item sm-jump" href="#sec-hobby" data-sm-tab="sec-hobby"><span class="sm-ic" aria-hidden="true">⚽</span><span class="sm-tx">취미·동우회</span><span class="sm-arr" aria-hidden="true">›</span></a>
   </nav>
@@ -2553,10 +2789,34 @@
     <p class="sec-empty" id="govEmpty" hidden>아직 올라온 군정공지가 없습니다.</p>
   </section>
 
-  <!-- ④ 구인·일손 -->
+  <!-- ④ 정부·지자체 공모사업 (hanpan-v184 · 2027-01-01 · 군정공지 바로 아래) — data/gov_grants.json 동적 렌더링
+       · 매월 1·15일 갱신: JSON만 갈아 끼우면 목록·D-day·건수 자동 반영 · 마감(시각 포함) 지난 공모는 아예 그리지 않음 -->
+  <section class="card grants-card" id="sec-grants" aria-labelledby="secGrantsTitle">
+    <div class="sec-head">
+      <div class="sec-title-row"><span class="sec-num gr-num" aria-hidden="true">4</span><h2 class="sec-title" id="secGrantsTitle">🏛️ 정부·지자체 공모사업</h2></div>
+      <p class="sec-sub">남해군 대상 국비·지원사업 · 매월 1·15일 갱신 · <span id="grantsBase">2027-01-01 기준</span></p>
+    </div>
+
+    <h3 class="gr-h3" id="grantsCoreH"><span id="grantsCoreT">🎯 남해군이 바로 노릴 핵심 공모</span><span class="gr-cnt" id="grantsCoreCnt"></span></h3>
+    <div class="gr-list" id="grantsCore" aria-live="polite"></div>
+
+    <h3 class="gr-h3" id="grantsLocalH"><span id="grantsLocalT">🏘️ 남해군 자체 모집</span><span class="gr-cnt" id="grantsLocalCnt"></span></h3>
+    <div class="gr-list" id="grantsLocal"></div>
+
+    <details class="gr-more" id="grantsMoreBox">
+      <summary><span id="grantsMoreT">📋 그 외 유효·예정 공모</span><span class="gr-cnt" id="grantsMoreCnt"></span></summary>
+      <div class="gr-more-body" id="grantsMore"></div>
+    </details>
+
+    <p class="gr-empty" id="grantsEmpty" hidden>지금 접수 중인 공모사업이 없습니다. 매월 1·15일 새로 정리해 올립니다.</p>
+    <p class="gr-loading" id="grantsLoading">공모사업 정보를 불러오고 있습니다…</p>
+    <p class="gr-note" id="grantsNote">부처·산하기관 공고와 보도자료 원문 기준입니다. 접수 마감이 지난 공모는 화면에서 자동으로 내려갑니다. 신청 전 공고문 원문을 꼭 확인하세요.</p>
+  </section>
+
+  <!-- ⑤ 구인·일손 -->
   <section class="card jobs-card" id="sec-jobs" aria-labelledby="secJobsTitle">
     <div class="sec-head">
-      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">4</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2></div>
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">5</span><h2 class="sec-title" id="secJobsTitle">💼 구인·일손</h2></div>
       <p class="sec-sub">남해 지역 가게·농가·업체 구인 및 일손 모집 소식을 무료로 올릴 수 있는 공간</p>
     </div>
     <!-- 🤲 2027-01-05 남해 김치문화 나눔축제 자원봉사자 모집 (2026-12-31 v155) — 행사 종료(2027-01-05 15:00 KST) 뒤 자동 숨김 -->
@@ -2581,10 +2841,10 @@
     <p class="sec-empty" id="jobsEmpty">아직 등록된 구인·일손 글이 없습니다.<br>제보방으로 접수된 구인·일손 소식을 확인한 뒤 이곳에 올려 드립니다.</p>
   </section>
 
-  <!-- ⑤ 취미 — 동호회·생활체육·모임 소식 -->
+  <!-- ⑥ 취미 — 동호회·생활체육·모임 소식 -->
   <section class="card" id="sec-hobby" aria-labelledby="secHobbyTitle">
     <div class="sec-head">
-      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">5</span><h2 class="sec-title" id="secHobbyTitle">🎯 취미 (파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회)</h2></div>
+      <div class="sec-title-row"><span class="sec-num" aria-hidden="true">6</span><h2 class="sec-title" id="secHobbyTitle">🎯 취미 (파크골프 · 축구 · 족구 · 음악동우회 · 댄스동우회)</h2></div>
       <p class="sec-sub">파크골프 · 축구(40·50·60대) · 족구 · 음악동우회 · 댄스동우회 등 남해 취미·동호회</p>
     </div>
     <a class="hh-banner hh-banner--blue" href="./board.html">
@@ -4124,10 +4384,10 @@
 <!-- HP_COUNTER_END -->
 <script src="./assets/zoom-helper.js?v=20261231b"></script>
 <script id="nhSeniorMenuV139">
-/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139 · 2027-01-01 v178 단일 통일 · v179 13개 정식 항목) — 페이지 안 섹션 이동 + 큰 메뉴 활성화 */
+/* 🌾 어르신 큰 1줄 메뉴(2026-12-30 v139 · 2027-01-01 v178 단일 통일 · v179 13개 → v184 14개 정식 항목) — 페이지 안 섹션 이동 + 큰 메뉴 활성화 */
 (function () {
   'use strict';
-  var IDS = ['sec-price', 'sec-news', 'sec-gov', 'sec-jobs', 'sec-hobby'];
+  var IDS = ['sec-price', 'sec-news', 'sec-gov', 'sec-grants', 'sec-jobs', 'sec-hobby'];
   function setActive(id) {
     var qts = document.querySelectorAll('#seniorMenuList .sm-jump');
     for (var i = 0; i < qts.length; i++) {
@@ -4190,6 +4450,173 @@
     ticking = true;
     setTimeout(spy, 90);
   }, { passive: true });
+})();
+</script>
+<script id="nhGovGrantsV184">
+/* 🏛️ 정부·지자체 공모사업 (hanpan-v184 · 2027-01-01 · 군정공지 바로 아래) — data/gov_grants.json 동적 렌더링
+   · 매월 1·15일 갱신: JSON만 갈아 끼우면 목록·D-day·건수가 자동 반영
+   · D-day는 한국시간(Asia/Seoul) 오늘 날짜 기준 자동 계산 · 마감(시각 포함)이 지난 공모는 '종료'로 남기지 않고 아예 그리지 않는다
+   · 모든 항목이 비면 안내 1줄만 남긴다 */
+(function () {
+  'use strict';
+  var sec = document.getElementById('sec-grants');
+  if (!sec) return;
+  var KST = 9 * 3600 * 1000;
+  var els = {
+    core: document.getElementById('grantsCore'),
+    coreH: document.getElementById('grantsCoreH'),
+    coreT: document.getElementById('grantsCoreT'),
+    coreCnt: document.getElementById('grantsCoreCnt'),
+    local: document.getElementById('grantsLocal'),
+    localH: document.getElementById('grantsLocalH'),
+    localT: document.getElementById('grantsLocalT'),
+    localCnt: document.getElementById('grantsLocalCnt'),
+    more: document.getElementById('grantsMore'),
+    moreBox: document.getElementById('grantsMoreBox'),
+    moreT: document.getElementById('grantsMoreT'),
+    moreCnt: document.getElementById('grantsMoreCnt'),
+    loading: document.getElementById('grantsLoading'),
+    note: document.getElementById('grantsNote'),
+    base: document.getElementById('grantsBase'),
+    empty: document.getElementById('grantsEmpty')
+  };
+
+  function kstNow() {
+    var d = new Date(Date.now() + KST);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+  function dayNum(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return null;
+    return Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+  }
+  function minutesOf(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ''));
+    return m ? (+m[1]) * 60 + (+m[2]) : null;
+  }
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  var now = kstNow();
+  var todayNum = Math.round(Date.UTC(now.y, now.m - 1, now.d) / 86400000);
+
+  /* 오늘(KST) 기준 상태 — 마감이 지났으면 null(그리지 않음) */
+  function stateOf(it) {
+    if (it.status === 'upcoming' || !it.deadline) {
+      return { badgeText: it.status_label ? '공고 ' + it.status_label : '공고 예정', badgeCls: 'gr-badge--plan', ddayText: '', ddayCls: '' };
+    }
+    var dl = dayNum(it.deadline);
+    if (dl === null) return null;
+    var left = dl - todayNum;
+    if (left < 0) return null;
+    if (left === 0) {
+      var tmin = minutesOf(it.deadline_time);
+      if (tmin !== null && now.min > tmin) return null; /* 마감 시각이 지난 날이면 삭제 */
+    }
+    var op = it.opens ? dayNum(it.opens) : null;
+    var beforeOpen = op !== null && todayNum < op;
+    var urgent = left <= 7;
+    var badgeText = left === 0 ? '오늘 마감' : (urgent ? '마감 임박' : (beforeOpen ? '접수 전' : '접수중'));
+    var badgeCls = urgent ? 'gr-badge--urgent' : (beforeOpen ? 'gr-badge--pre' : 'gr-badge--open');
+    return { badgeText: badgeText, badgeCls: badgeCls,
+      ddayText: left === 0 ? 'D-DAY' : 'D-' + left, ddayCls: urgent ? ' is-urgent' : '' };
+  }
+
+  function buildCard(it, st) {
+    var art = mk('article', 'gr-card');
+    if (it.id) art.id = it.id;
+    var top = mk('div', 'gr-top');
+    top.appendChild(mk('span', 'gr-org', it.org || ''));
+    if (it.notice) top.appendChild(mk('span', 'gr-notice', it.notice));
+    top.appendChild(mk('span', 'gr-badge ' + st.badgeCls, st.badgeText));
+    art.appendChild(top);
+    art.appendChild(mk('h3', 'gr-title', it.title || ''));
+    var when = mk('p', 'gr-when');
+    if (st.ddayText) when.appendChild(mk('span', 'gr-dday' + (st.ddayCls || ''), st.ddayText));
+    when.appendChild(mk('span', 'gr-when-tx', it.period || ''));
+    art.appendChild(when);
+    var rows = [
+      ['지원규모', it.support, 'gr-row--support'],
+      ['신청 주체', it.applicant, 'gr-row--who'],
+      ['자격', it.eligibility, 'gr-row--elig'],
+      ['남해군 포인트', it.fit, 'gr-row--fit']
+    ];
+    var dl = mk('dl', 'gr-rows');
+    var n = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var v = rows[i][1];
+      if (!v) continue;
+      var row = mk('div', 'gr-row ' + rows[i][2]);
+      row.appendChild(mk('dt', null, rows[i][0]));
+      row.appendChild(mk('dd', null, v));
+      dl.appendChild(row);
+      n++;
+    }
+    if (n) art.appendChild(dl);
+    if (it.url) {
+      var a = mk('a', 'gr-link', '공고 보기 ↗');
+      a.href = it.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', (it.title || '공모사업') + ' 공고 보기 (새 창)');
+      art.appendChild(a);
+    }
+    if (it.source) art.appendChild(mk('p', 'gr-src', '출처: ' + it.source));
+    return art;
+  }
+
+  function render(data) {
+    var groups = (data && data.groups) || [];
+    if (data && data.updated_label && els.base) els.base.textContent = data.updated_label;
+    if (data && data.note && els.note) els.note.textContent = data.note;
+    var total = 0;
+    var slot = {
+      core: [els.core, els.coreH, els.coreT, els.coreCnt],
+      local: [els.local, els.localH, els.localT, els.localCnt],
+      more: [els.more, els.moreBox, els.moreT, els.moreCnt]
+    };
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var s = slot[grp.key] || slot.more;
+      var box = s[0], head = s[1], labelEl = s[2], cntEl = s[3];
+      if (!box) continue;
+      box.textContent = '';
+      var items = grp.items || [];
+      var shown = 0;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < items.length; i++) {
+        var st = stateOf(items[i]);
+        if (!st) continue; /* 기간 지난 공모는 아예 그리지 않음 */
+        frag.appendChild(buildCard(items[i], st));
+        shown++;
+      }
+      box.appendChild(frag);
+      total += shown;
+      if (labelEl) labelEl.textContent = (grp.label_prefix ? grp.label_prefix + ' ' : '') + (grp.label || '');
+      if (cntEl) cntEl.textContent = shown + '건';
+      if (head) head.hidden = shown === 0;
+      if (box === els.more && els.moreBox) els.moreBox.hidden = shown === 0;
+    }
+    if (els.loading) els.loading.hidden = true;
+    if (els.empty) els.empty.hidden = total > 0;
+    if (total === 0 && els.note) els.note.hidden = true; /* 다 비면 안내 1줄만 */
+    /* 주소에 #grant-… 가 붙어 들어오면 그 카드로 */
+    if (location.hash && location.hash.indexOf('#grant-') === 0) {
+      var t = document.getElementById(location.hash.slice(1));
+      if (t) { try { t.scrollIntoView(); } catch (e) {} }
+    }
+  }
+
+  fetch('./data/gov_grants.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('공모사업 자료 조회 지연'); return r.json(); })
+    .then(function (d) { render(d); })
+    .catch(function () {
+      if (els.loading) els.loading.textContent = '공모사업 정보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+    });
 })();
 </script>
 <button type="button" class="float-back-menu" id="floatBackMenu" hidden aria-label="위 큰 메뉴로 돌아가기">← 메뉴로</button>
