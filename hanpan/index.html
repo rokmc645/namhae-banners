@@ -3790,6 +3790,9 @@
     .wx-tide-tab::before { opacity: 1; transform: none; }
     .wx-tide-tab[aria-pressed="false"] { border-color: rgba(14,165,233,.85); box-shadow: 0 0 6px 1px rgba(56,189,248,.45); }
   }
+  /* v194 추가 지시: 히어로 .hs-stats '관광 60 · 현지인 추천 맛집 64 · 카페 7 · 숙소 28'
+     — 390px에서는 1줄, 좁은 화면(360px 이하)에서 두 줄이 될 때는 어중간하게 잘리지 않고 균형 있게 중앙 정렬 */
+  .hero .hs-stats { text-wrap: balance; }
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
