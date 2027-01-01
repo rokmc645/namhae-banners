@@ -5,7 +5,7 @@
 
 · hanpan/ 안의 실제 데이터에서 자동으로 뽑는다.
   관광(tour PLACES·BARAEGIL) · 맛집(eat RESTAURANTS) · 숙소(stay STAYS)
-  소식(wedding.html: 보물초 시세·경조사/행사·향우·군정공지·해저터널·구인·취미)
+  소식(wedding.html: 보물초 시세·경조사/행사·향우·군정공지·정부·지자체 공모사업(gov_grants.json)·해저터널·구인·취미)
   뉴스(data/news_links.json) · 생활(data/life_data.json + 주요 섹션)
   교통(traffic.html 노선·주요 섹션) · 파크골프(parkgolf.html)
 · 개인정보 보호: 경조사 연락처·계좌·전화번호는 절대 넣지 않는다.
@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v174"
+VERSION = "hanpan-v184"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -243,6 +243,32 @@ for m in re.finditer(r'<div class="ms-card" id="(gov-[^"]+)"[^>]*aria-label="([^
     tm = re.search(r'<h3 class="ms-title">(.*?)</h3>', seg)
     gtitle = strip_lead_emoji(re.sub(r"<[^>]+>", "", tm.group(1))) if tm else clean(aria, 60)
     add("local", gtitle, "남해군 군정공지 · " + clean(aria, 46), "소식 군정공지 남해군 공지 " + aria, "wedding.html#" + gid)
+# 정부·지자체 공모사업 (v184 — hanpan/data/gov_grants.json)
+try:
+    gg = json.loads(read("data/gov_grants.json"))
+except Exception:
+    gg = {"groups": []}
+add(
+    "local",
+    "정부·지자체 공모사업 — 남해군 대상 국비·지원사업",
+    "남해 우리동네 소식 · %s · %s" % (gg.get("cadence", "매월 1·15일 갱신"), gg.get("updated_label", "")),
+    "소식 공모사업 공모 정부지자체 정부 지자체 국비 지원사업 보조금 남해군 공고 마감 "
+    + " ".join("%s %s" % (g.get("label_prefix", ""), g.get("label", "")) for g in gg.get("groups", [])),
+    "wedding.html#sec-grants",
+)
+for g in gg.get("groups", []):
+    for it in g.get("items", []):
+        if not it.get("id") or not it.get("title"):
+            continue
+        kw = " ".join([
+            "소식 공모사업 공모 정부 지자체 국비 지원사업 신청",
+            g.get("label", ""),
+            it.get("org", ""), it.get("title", ""), it.get("notice", ""),
+            it.get("applicant", ""), it.get("support", ""),
+            it.get("eligibility", ""), it.get("fit", ""),
+        ])
+        sub = " · ".join([x for x in ["정부·지자체 공모사업", it.get("org", ""), clean(it.get("period", ""), 40)] if x])
+        add("local", it.get("title", ""), sub, kw, "wedding.html#" + it["id"])
 # 구인·일손
 add(
     "local",
