@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v234"
+VERSION = "hanpan-v235"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -248,7 +248,7 @@ add(
         "총사업비 %s" % (tun.get("budgetTotal", "") or ""),
         "%.2fkm" % float(tun.get("lengthMainKm") or 0),
     ]),
-    "wedding.html#tunnelProgressCard",
+    "wedding.html#sec-tunnel",
 )
 # 군정공지
 add(
