@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T12:16:52+09:00",
+ "updatedAt": "2027-01-02T13:16:59+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -34,12 +34,12 @@
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2027-01-02 12:11",
+  "time": "2027-01-02 13:11",
   "temp": 2.7,
-  "feelsLike": -0.9,
-  "windSpeed": 3.8,
+  "feelsLike": -2.0,
+  "windSpeed": 5.9,
   "windDir": "서북서",
-  "gust": 3.2,
+  "gust": 4.3,
   "humidity": 53,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
@@ -47,13 +47,13 @@
   "precip": "X"
  },
  "now": {
-  "obsTime": "2027-01-02 12:11",
+  "obsTime": "2027-01-02 13:11",
   "fcstTime": "2027-01-02T13:00",
   "temp": 2.7,
-  "feelsLike": -0.9,
-  "windSpeed": 3.8,
+  "feelsLike": -2.0,
+  "windSpeed": 5.9,
   "windDir": "서북서",
-  "gust": 3.2,
+  "gust": 4.3,
   "humidity": 53,
   "sky": 3,
   "skyText": "구름많음",
@@ -65,20 +65,20 @@
  },
  "todayDate": "2027-01-02",
  "todayMin": -1.8,
- "todayMax": 3.0,
+ "todayMax": 3.1,
  "todayRange": {
   "date": "2027-01-02",
   "min": -1.8,
   "minSource": "aws-day",
   "minTime": "00:13",
-  "max": 3.0,
-  "maxSource": "kma-tmx",
-  "maxTime": null,
+  "max": 3.1,
+  "maxSource": "aws-day",
+  "maxTime": "12:19",
   "note": "오늘 하루 전체(00:00~23:59 KST) 최저·최고 — 기상청 AWS 남해(295) 일극값 우선, 없으면 단기예보 tmn/tmx·같은 날짜 기존 저장값·현재 AWS 관측 기온과 비교해 하루 중 유지·갱신"
  },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2027-01-02 12:11",
+  "obsTime": "2027-01-02 13:11",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
@@ -1355,12 +1355,12 @@
    "pop": 20,
    "popText": null,
    "min": -1.8,
-   "max": 3.0,
+   "max": 3.1,
    "minNote": null,
    "maxNote": null,
    "index": 0,
    "minSource": "aws-day",
-   "maxSource": "kma-tmx"
+   "maxSource": "aws-day"
   },
   {
    "date": "2027-01-03",
