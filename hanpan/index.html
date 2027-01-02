@@ -3862,6 +3862,64 @@
 	footer { margin-top: 0 !important; }
 	.cctv-main > span:nth-child(2) > span:nth-child(2) { white-space: nowrap; }
 
+	/* ── 🙋 자원봉사자 모집 배너 (2027-01-02 v233 · 회장님 지시) — 진행 중일 때만 표시, 없으면 완전히 숨김(빈 자리·간격 0) ── */
+	.vol-card {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  justify-content: center;
+	  gap: 3px;
+	  box-sizing: border-box;
+	  padding: 13px 14px 12px;
+	  border-radius: 18px;
+	  background: linear-gradient(180deg, #FFF9EC 0%, #F5ECD4 100%);
+	  border: 2px solid #5B8C3E;
+	  box-shadow: 0 6px 16px rgba(91, 140, 62, .18);
+	  color: #3B6B24;
+	  text-align: center;
+	  text-decoration: none;
+	  -webkit-tap-highlight-color: transparent;
+	}
+	.vol-card[hidden] { display: none !important; }
+	.vol-card:active { transform: scale(.99); }
+	.vol-card:focus-visible { outline: 3px solid #3B6B24; outline-offset: 2px; }
+	.vol-title {
+	  display: block;
+	  font-size: 30px;
+	  font-weight: 900;
+	  letter-spacing: -.045em;
+	  line-height: 1.15;
+	  color: #3B6B24;
+	  text-shadow: 0 1px 0 #FFFFFF;
+	  white-space: nowrap;
+	}
+	.vol-title .vol-emoji { font-size: 23px; letter-spacing: 0; margin-right: 2px; vertical-align: 2px; }
+	.vol-event {
+	  display: block;
+	  margin-top: 3px;
+	  font-size: 15px;
+	  font-weight: 900;
+	  line-height: 1.35;
+	  color: #2F5A1E;
+	  word-break: keep-all;
+	  text-wrap: balance;
+	}
+	.vol-sub {
+	  display: block;
+	  font-size: 13px;
+	  font-weight: 900;
+	  line-height: 1.35;
+	  color: #3B6B24;
+	  word-break: keep-all;
+	  text-wrap: balance;
+	}
+	@media (prefers-color-scheme: dark) {
+	  .vol-card { background: linear-gradient(180deg, #FFF9EC 0%, #F5ECD4 100%); border-color: #6FA24C; }
+	  .vol-title { color: #2F5A1E; }
+	  .vol-event { color: #234A16; }
+	  .vol-sub { color: #2F5A1E; }
+	}
+
 </style>
 <!-- GA4_START G-MTG8W9KWMS -->
 <!-- Google tag (gtag.js) — GA4 G-MTG8W9KWMS · 운영 도메인(rokmc645.github.io)에서만 로드, ?pv=0 이면 끔 -->
@@ -3937,7 +3995,46 @@
   </header>
 <section class="card nh-newyear-2027" aria-label="2027년 정미년 새해 인사" style="position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0%,#FFFDF7 0%,#F6EEDB 58%,#ECE0C4 100%);color:#1E1A16;border:2px solid #B8860B;border-radius:16px;padding:7px;margin:0 0 12px;box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px rgba(212,175,55,.28);"><div style="position:relative;border:1px solid rgba(166,124,26,.55);border-radius:10px;padding:18px 8px 16px;"><span aria-hidden="true" style="position:absolute;top:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;top:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px"><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,transparent,#B8860B)"></span><span style="display:inline-block;background:#9E2424;color:#FAF3E0;font-family:'Noto Serif KR',Georgia,serif;font-size:13.5px;font-weight:700;letter-spacing:.1em;padding:4px 11px;border-radius:4px;border:1px solid rgba(250,243,224,.35);box-shadow:inset 0 0 0 1px rgba(158,36,36,.3)">2027 · 丁未年</span><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,#B8860B,transparent)"></span></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#1C1612;word-break:keep-all">새해 복 많이 받으세요</div><div style="margin:10px auto 9px;width:54px;height:1.5px;background:linear-gradient(90deg,transparent,#9E2424,transparent)"></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:17px;font-weight:700;line-height:1.5;color:#4A3728;letter-spacing:-.02em;word-break:keep-all">건강과 평안이 함께하는 한 해 되시길 기원합니다</div><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px"><span style="font-family:'Noto Serif KR',serif;font-size:15px;font-weight:800;color:#6B4F1A;letter-spacing:.03em">남해한판 드림</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#A62426;color:#FFFDF7;font-family:'Noto Serif KR',serif;font-size:12px;font-weight:900;border-radius:3px;line-height:1">福</span></div></div></section>
   <!-- 🌾 남해군민소식 · 🧳 남해여행 빠른 전환 버튼 (2026-12-29) -->
-  <!-- 📹 CCTV 메인 (2026-12-30 회장님 요청: 첫 화면에서 CCTV를 가장 먼저) --><a class="cctv-main" href="./cctv.html" aria-label="남해 CCTV 실시간 보기" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0B3D5C,#0E7490);color:#fff;text-decoration:none;border:2px solid #22D3EE;box-shadow:0 8px 20px rgba(8,145,178,.28)"><span style="font-size:34px;line-height:1" aria-hidden="true">📹</span><span style="flex:1;min-width:0"><span style="display:block;font-size:var(--fs-title);font-weight:900;letter-spacing:-.02em">남해 CCTV 실시간</span><span style="display:block;margin-top:3px;font-size:var(--fs-sub);font-weight:700;color:#CFFAFE">교통 카메라 공식 연결 · 지금 보기</span></span><span style="font-size:var(--fs-title);font-weight:900" aria-hidden="true">›</span></a><nav class="aud-switch" aria-label="남해 CCTV · 남해여행 · 남해군민소식 빠른 메뉴">
+  <!-- 📹 CCTV 메인 (2026-12-30 회장님 요청: 첫 화면에서 CCTV를 가장 먼저) --><a class="cctv-main" href="./cctv.html" aria-label="남해 CCTV 실시간 보기" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0B3D5C,#0E7490);color:#fff;text-decoration:none;border:2px solid #22D3EE;box-shadow:0 8px 20px rgba(8,145,178,.28)"><span style="font-size:34px;line-height:1" aria-hidden="true">📹</span><span style="flex:1;min-width:0"><span style="display:block;font-size:var(--fs-title);font-weight:900;letter-spacing:-.02em">남해 CCTV 실시간</span><span style="display:block;margin-top:3px;font-size:var(--fs-sub);font-weight:700;color:#CFFAFE">교통 카메라 공식 연결 · 지금 보기</span></span><span style="font-size:var(--fs-title);font-weight:900" aria-hidden="true">›</span></a>
+  <!-- 🙋 자원봉사자 모집 배너 (2027-01-02 v233 · 회장님 지시) — 진행 중인 자원봉사만 표시, 없으면 완전히 숨김(빈 자리 0) -->
+  <a class="vol-card" id="volunteerBanner" href="./wedding.html#event-20270105-kimchi-festival" data-hp-clk="clk_volunteer" aria-label="자원봉사자 모집 — 남해 김치문화 나눔축제 상세 보기" hidden>
+    <span class="vol-title"><span class="vol-emoji" aria-hidden="true">🙋</span> 자원봉사자 모집</span>
+    <span class="vol-event"><span id="volEventTitle">남해 김치문화 나눔축제</span> · <span id="volEventWhen">2027.1.5(화) 09:30~15:00</span></span>
+    <span class="vol-sub" id="volEventSub">김장·김치담그기 봉사 참여 안내 · 상세 보기 →</span>
+  </a>
+  <script>
+  /* 🙋 자원봉사자 모집 배너 자동 표시·숨김 (2027-01-02 v233)
+     · 기준은 아래 VOLUNTEER_NOTICES 배열 하나: endDate(한국시간 날짜 YYYY-MM-DD)가 오늘 이상이면 표시, 지나면 숨김
+     · 진행 중인 항목이 0개면 hidden + display:none → .wrap(간격 10px flex)에 빈 자리도 남지 않음
+     · 새 자원봉사 행사가 생기면 배열에 { id, title, when, sub, endDate, href } 한 줄만 추가 */
+  (function () {
+    var VOLUNTEER_NOTICES = [
+      { id: 'event-20270105-kimchi-festival', title: '남해 김치문화 나눔축제', when: '2027.1.5(화) 09:30~15:00', sub: '김장·김치담그기 봉사 참여 안내 · 상세 보기 →', endDate: '2027-01-05', href: './wedding.html#event-20270105-kimchi-festival' }
+    ];
+    var box = document.getElementById('volunteerBanner');
+    if (!box) return;
+    function kstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+    function setText(id, v) { var e = document.getElementById(id); if (e && v) e.textContent = v; }
+    function render() {
+      var today = kstToday();
+      var active = VOLUNTEER_NOTICES.filter(function (it) { return it && it.endDate && today <= it.endDate; })
+        .sort(function (a, b) { return a.endDate < b.endDate ? -1 : (a.endDate > b.endDate ? 1 : 0); });
+      if (!active.length) { box.hidden = true; box.style.display = 'none'; return; }
+      var it = active[0];
+      box.href = it.href;
+      setText('volEventTitle', it.title);
+      setText('volEventWhen', it.when);
+      setText('volEventSub', it.sub);
+      box.setAttribute('aria-label', '자원봉사자 모집 — ' + (it.title || '') + ' 상세 보기');
+      box.style.display = '';
+      box.hidden = false;
+    }
+    render();
+    setInterval(render, 60000);
+    document.addEventListener('visibilitychange', render);
+  })();
+  </script>
+  <nav class="aud-switch" aria-label="남해 CCTV · 남해여행 · 남해군민소식 빠른 메뉴">
     <a data-hp-clk="clk_aud_travel" class="aud-btn aud-btn-travel" href="#tourQuickStart" id="audTravelBtn">
       <span class="aud-btn-main">🧳 남해여행</span>
       <span class="aud-btn-sub">관광 · 맛집 · 숙소 · 교통 ↓</span>
