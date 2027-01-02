@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v204"
+VERSION = "hanpan-v231"
 KST = timezone(timedelta(hours=9))
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
@@ -198,6 +198,27 @@ for e in json_script(wed, "hyangwooData"):
                    " ".join(e.get("badges") or []), e.get("scale", "")])
     sub = " · ".join([x for x in [date, org, venue] if x])
     add("local", title, sub, kw, "wedding.html#sec-hyangwoo")
+
+# 메인 첫 페이지 「📰 남해 소식」 카드 (index.html news-card)
+idx_html = read("index.html")
+m_news = re.search(r'<section class="card news-card"[^>]*>(.*?)</section>', idx_html, re.S)
+if m_news:
+    for am in re.finditer(r'<article class="news-item">(.*?)</article>', m_news.group(1), re.S):
+        art = am.group(1)
+        tm = re.search(r'<h3 class="news-title">(.*?)</h3>', art, re.S)
+        if not tm:
+            continue
+        ntitle = clean(re.sub(r"<[^>]+>", "", tm.group(1)).replace("&amp;", "&"))
+        dm = re.search(r'<span class="news-date">(.*?)</span>', art, re.S)
+        ndate = clean(re.sub(r"<[^>]+>", "", dm.group(1))) if dm else ""
+        gm = re.search(r'<span class="news-tag[^"]*">(.*?)</span>', art, re.S)
+        ntag = clean(re.sub(r"<[^>]+>", "", gm.group(1))) if gm else ""
+        sm = re.search(r'<p class="news-summary">(.*?)</p>', art, re.S)
+        nsum = clean(re.sub(r"<[^>]+>", "", sm.group(1)).replace("&amp;", "&")) if sm else ""
+        nsum = PHONE_RE.sub(" ", nsum)
+        kw = " ".join(["소식 남해 우리동네 첫페이지", ntag, ndate, ntitle, nsum])
+        sub = " · ".join([x for x in ["남해 소식", ndate, ntag] if x])
+        add("local", ntitle, sub, kw, "index.html")
 
 # 보물초 시세
 add(
