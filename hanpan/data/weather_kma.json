@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T17:17:07+09:00",
+ "updatedAt": "2027-01-02T18:16:42+09:00",
  "source": "기상청",
  "sourceName": "기상청 날씨누리(weather.go.kr)",
  "zone": {
@@ -9,8 +9,8 @@
   "ny": 68
  },
  "pubDateShort": "2027-01-02 17:00",
- "pubDateMid": "2027-01-01 18:00",
- "midTermNote": "중기예보(01.06~)는 기상청 경남남서부 권역 값",
+ "pubDateMid": "2027-01-02 18:00",
+ "midTermNote": "중기예보(01.07~)는 기상청 경남남서부 권역 값",
  "short": {
   "url": "https://www.weather.go.kr/w/rss/dfs/hr1-forecast.do?zone=4884025000",
   "tm": "202701021700",
@@ -21,40 +21,40 @@
   "stnId": "159",
   "region": "경남남서부",
   "regionGroup": "부산·울산·경상남도",
-  "pubDate": "2027-01-01 18:00",
+  "pubDate": "2027-01-02 18:00",
   "dates": [
-   "2027-01-06",
    "2027-01-07",
    "2027-01-08",
    "2027-01-09",
    "2027-01-10",
-   "2027-01-11"
+   "2027-01-11",
+   "2027-01-12"
   ]
  },
  "obs": {
   "station": "남해(경상남도 남해군 이동면 다정리)",
   "stnId": "295",
-  "time": "2027-01-02 17:11",
-  "temp": 2.0,
-  "feelsLike": -1.8,
-  "windSpeed": 4.0,
-  "windDir": "서북서",
-  "gust": 4.6,
-  "humidity": 49,
+  "time": "2027-01-02 18:11",
+  "temp": 0.8,
+  "feelsLike": -2.2,
+  "windSpeed": 2.6,
+  "windDir": "북서",
+  "gust": 3.9,
+  "humidity": 53,
   "rainPast12h": 0.0,
   "rain1h": 0.0,
   "rainDay": null,
   "precip": "X"
  },
  "now": {
-  "obsTime": "2027-01-02 17:11",
+  "obsTime": "2027-01-02 18:11",
   "fcstTime": "2027-01-02T19:00",
-  "temp": 2.0,
-  "feelsLike": -1.8,
-  "windSpeed": 4.0,
-  "windDir": "서북서",
-  "gust": 4.6,
-  "humidity": 49,
+  "temp": 0.8,
+  "feelsLike": -2.2,
+  "windSpeed": 2.6,
+  "windDir": "북서",
+  "gust": 3.9,
+  "humidity": 53,
   "sky": 1,
   "skyText": "맑음",
   "pty": 0,
@@ -78,7 +78,7 @@
  },
  "rainPast12h": {
   "mm": 0.0,
-  "obsTime": "2027-01-02 17:11",
+  "obsTime": "2027-01-02 18:11",
   "source": "기상청 AWS 남해(경상남도 남해군 이동면 다정리)"
  },
  "hourly": [
@@ -1707,7 +1707,7 @@
    "pop": null,
    "popText": "거의없음",
    "min": -3.0,
-   "max": 2.0,
+   "max": 1.0,
    "minNote": null,
    "maxNote": null,
    "index": 5
@@ -1723,7 +1723,7 @@
    "pop": null,
    "popText": "거의없음",
    "min": -4.0,
-   "max": 4.0,
+   "max": 3.0,
    "minNote": null,
    "maxNote": null,
    "index": 6
@@ -1738,8 +1738,8 @@
    "wf": "맑음",
    "pop": null,
    "popText": "거의없음",
-   "min": 1.0,
-   "max": 7.0,
+   "min": -1.0,
+   "max": 5.0,
    "minNote": null,
    "maxNote": null,
    "index": 7
