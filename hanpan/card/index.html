@@ -23,34 +23,38 @@
 <meta name="twitter:description" content="남해한판 운영자 김태훈 · 오늘 남해, 한판에!">
 <meta name="twitter:image" content="https://rokmc645.github.io/namhae-banners/hanpan/card/og-card.png">
 <meta name="theme-color" content="#082f4e">
+<link rel="preload" href="./fonts/GmarketSansBold.woff2?v=20270102" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/GmarketSansMedium.woff2?v=20270102" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'GmarketSans';font-style:normal;font-weight:700;font-display:swap;src:url('./fonts/GmarketSansBold.woff2?v=20270102') format('woff2')}
+@font-face{font-family:'GmarketSans';font-style:normal;font-weight:500;font-display:swap;src:url('./fonts/GmarketSansMedium.woff2?v=20270102') format('woff2')}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100dvh;display:flex;align-items:center;padding:12px 14px;background:linear-gradient(160deg,#dff3f7,#eef6fb 55%,#fff4d6);color:#082f4e;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;padding:12px 14px;background:linear-gradient(160deg,#dff3f7,#eef6fb 55%,#fff4d6);color:#082f4e;font-family:'GmarketSans',Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:500;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .card{width:100%;max-width:560px;margin:0 auto;background:#fff;border:4px solid #0a3a5c;border-radius:34px;overflow:hidden;box-shadow:0 18px 44px rgba(8,47,78,.22);outline:2px solid #d9a441;outline-offset:-12px}
 .head{background:linear-gradient(135deg,#062c49,#0b6fa4 62%,#0f766e);color:#fff;padding:20px 30px 18px}
-.eyebrow{font-size:15px;font-weight:900;letter-spacing:.12em;color:#ffd77a}
-.brand{font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-.04em;margin:10px 0 0;-webkit-text-stroke:.8px currentColor;text-shadow:0 1px 0 rgba(3,25,45,.28)}
-.brand::after{content:"";display:block;width:56px;height:4px;margin:10px 0 8px;border-radius:999px;background:linear-gradient(90deg,#f6c445,#d9a441)}
-.slogan{font-size:21px;font-weight:900;letter-spacing:-.02em}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:.12em;color:#ffd77a}
+.brand{margin:9px 0 0;line-height:0}
+.logo-img{display:block;width:clamp(192px,60vw,248px);height:auto;filter:drop-shadow(0 3px 6px rgba(3,22,40,.38))}
+.brand::after{content:"";display:block;width:56px;height:4px;margin:9px 0 8px;border-radius:999px;background:linear-gradient(90deg,#f6c445,#d9a441)}
+.slogan{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
 .body{padding:18px 30px 16px}
-.role{font-size:18px;font-weight:900;color:#5a748c}
-.name{font-size:36px;font-weight:900;letter-spacing:-.04em;margin:8px 0;-webkit-text-stroke:.7px currentColor;text-shadow:0 1px 0 rgba(8,47,78,.16)}
-.phone{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:4px 0 14px;-webkit-text-stroke:.3px currentColor}
+.role{font-size:18px;line-height:1.3;font-weight:500;color:#5a748c}
+.name{font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:6px 0 4px}
+.phone{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:2px 0 14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:18px;border:2px solid #c9dcea;background:#f2f8fb;color:#082f4e;text-decoration:none;font-family:inherit;font-size:20px;font-weight:900;letter-spacing:-.03em;text-align:center;padding:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:18px;border:2px solid #c9dcea;background:#f2f8fb;color:#082f4e;text-decoration:none;font-family:inherit;font-size:clamp(15.5px,4.87vw,19px);font-weight:700;letter-spacing:-.03em;text-align:center;padding:10px}
 .btn.primary{background:linear-gradient(135deg,#0b6fa4,#0f766e);border-color:#0b6fa4;color:#fff}
-.desc{border-top:1px solid #dbe7f0;margin-top:10px;padding-top:12px;font-size:16px;line-height:1.45;color:#5a748c;font-weight:800}
-.foot{padding:10px 14px 12px;background:#f4f8fb;color:#7a93a8;font-size:12px;font-weight:900;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.desc{border-top:1px solid #dbe7f0;margin-top:10px;padding-top:12px;font-size:clamp(13.5px,4.1vw,16px);line-height:1.5;color:#5a748c;font-weight:500}
+.foot{padding:10px 14px 12px;background:#f4f8fb;color:#7a93a8;font-size:clamp(9.6px,3vw,12px);font-weight:500;letter-spacing:.02em;text-align:center;white-space:nowrap}
 @media(max-width:420px){
   .head,.body{padding-left:28px;padding-right:28px}
-  .brand{font-size:50px}
   .name{font-size:44px}
   .phone{font-size:28px}
-  .btn{font-size:19px}
 }
-@media(max-width:340px){
-  .foot{font-size:11px;letter-spacing:.02em}
+@media(max-width:360px){
+  .head,.body{padding-left:20px;padding-right:20px}
+  .grid{gap:12px}
 }
 </style>
 </head>
@@ -58,7 +62,7 @@ body{margin:0;min-height:100dvh;display:flex;align-items:center;padding:12px 14p
 <main class="card">
   <section class="head">
     <div class="eyebrow">NAMHAE LOCAL INFO</div>
-    <div class="brand">남해한판</div>
+    <h1 class="brand"><img class="logo-img" src="./hanpan-logo.png?v=20270102" width="718" height="191" alt="남해한판"></h1>
     <div class="slogan">오늘 남해, 한판에!</div>
   </section>
   <section class="body">
