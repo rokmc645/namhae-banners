@@ -4563,7 +4563,31 @@
     <div style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF8EB;border:1.5px solid #F2D29B;color:#5A3800;font-size:var(--fs-sub);font-weight:700;line-height:1.55;text-align:left"><strong style="display:block;margin-bottom:4px">⚠️ 경조사·모바일청첩장 제보 안내</strong>1. 개인 휴대전화번호·계좌번호는 남해한판 화면에 옮겨 적지 않습니다. (유출·보이스피싱 방지)<br>2. 연락 안내는 당사자가 만든 모바일청첩장 링크나 공식 대표번호·행사장 번호만 연결합니다.<br>3. 외부 청첩장·부고장 링크 안의 개인정보는 당사자·가족 동의하에 담긴 것으로 남해한판과 무관하며 책임지지 않습니다. (삭제 요청 시 즉시 내림)</div>
   </section>
 
-  <footer>남해한판 · 남해 CCTV · 관광·맛집·숙소·교통 한 번에 <span class="since">Since 2026.12.23</span><div style="margin:10px 0 8px"><a href="./privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보 처리방침</a></div><span class="copy">© 남해한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</span></footer>
+  <!-- 🌊 남해한판 소개 (v243 · 2027-01-02 회장님 지시: 맨 아래 하단에 소개글) -->
+  <style id="nh-about-css">
+    .nh-about { border:2px solid var(--accent); background:linear-gradient(165deg,var(--card) 0%,var(--card) 58%,var(--chip-bg) 100%); gap:8px; }
+    .nh-about-kicker { margin:0; font-size:var(--fs-label); font-weight:var(--fw-bold); color:var(--chip-ink); letter-spacing:.02em; text-align:left; }
+    .nh-about-title { margin:0; font-size:var(--fs-title); font-weight:var(--fw-black); color:var(--ink); letter-spacing:-.02em; line-height:1.3; word-break:keep-all; }
+    .nh-about-key { margin:0; font-size:var(--fs-val); font-weight:var(--fw-black); color:var(--accent-deep); letter-spacing:-.02em; line-height:1.45; word-break:keep-all; }
+    .nh-about-line { margin:0; font-size:var(--fs-sub); font-weight:var(--fw-bold); color:var(--sub); line-height:1.6; word-break:keep-all; }
+    .nh-about-line b { color:var(--ink); font-weight:var(--fw-black); }
+    .nh-about-more { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; margin-top:2px; padding:10px 16px; border-radius:14px; background:var(--accent); color:#fff; font-size:var(--fs-val); font-weight:var(--fw-black); letter-spacing:-.01em; text-decoration:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    .nh-about-more:active { transform:scale(.98); }
+    .nh-about-more:focus-visible { outline:3px solid #FFBF47; outline-offset:2px; }
+    @media (prefers-color-scheme: dark) { .nh-about-more { color:#04212F; } }
+    /* 맨 아래로 내렸을 때 떠 있는 버튼(맨 위로·홈화면 추가)이 푸터 링크를 가리지 않도록 푸터 아래 여백 확보 (v243) */
+    #nhAbout + footer { padding-bottom: 124px; }
+  </style>
+  <section class="card nh-about" id="nhAbout" aria-labelledby="nhAboutTitle">
+    <p class="nh-about-kicker">🌊 남해한판 소개</p>
+    <h2 class="nh-about-title" id="nhAboutTitle">아침에 눈 뜨면 남해한판부터</h2>
+    <p class="nh-about-key">남해군민의 일상이 편리해지게, 관광객들도 찾기 쉽게.</p>
+    <p class="nh-about-line">남해에서 나고 자란 사람이 매일 아침 직접 보고 고치는 <b>남해 생활·여행 안내판</b>입니다.</p>
+    <p class="nh-about-line">날씨·물때·CCTV·보물초 시세·군정공지부터 관광지·맛집·숙소·교통까지 한 화면에 담았습니다. 공식 출처 위주로 정리하고, 틀린 곳은 바로 고칩니다.</p>
+    <a class="nh-about-more" href="./about.html">남해한판 소개 자세히 보기 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <footer>남해한판 · 남해 CCTV · 관광·맛집·숙소·교통 한 번에 <span class="since">Since 2026.12.23</span><div style="margin:10px 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px"><a href="./about.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🌊 남해한판 소개</a><a href="./privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보 처리방침</a></div><span class="copy">© 남해한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</span></footer>
 </main>
 
 <!-- 홈 화면에 앱처럼 추가 안내 시트 -->

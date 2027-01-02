@@ -1,12 +1,12 @@
 /*!
- * 남해한판 — 상단 뒤로 버튼 통일 (nh-back.js) · 2026-12-30 v140 · 2027-01-01 v196
- *   zoom-helper.js 를 쓰지 않는 페이지(parkgolf.html · privacy.html · board.html)에 붙인다.
+ * 남해한판 — 상단 뒤로 버튼 통일 (nh-back.js) · 2026-12-30 v140 · 2027-01-01 v196 · 2027-01-02 v243(about → 소개)
+ *   zoom-helper.js 를 쓰지 않는 페이지(parkgolf.html · privacy.html · about.html · board.html)에 붙인다.
  *   (공통 하단 도크가 있는 8개 페이지는 zoom-helper.js 안에 같은 규칙이 들어 있다)
  *   서브 페이지 맨 위 왼쪽 버튼 = '바로 앞 메뉴로 가기'
  *     · 같은 사이트 /hanpan/ 직전 페이지가 있으면 history.back() (그 페이지의 스크롤 복원 그대로 유지)
  *     · 버튼 글자는 직전 메뉴 이름으로: wedding → 우리동네 · tour → 관광 · eat → 맛집 · stay → 숙소 ·
  *       traffic → 교통 · life → 병원·생활 · news → 뉴스 · parkgolf → 파크골프 · privacy → 개인정보 ·
- *       board → 취미 게시판 · index → 남해한판 · shop/bomulseom → 시금치 판매
+ *       about → 소개 · board → 취미 게시판 · index → 남해한판 · shop/bomulseom → 시금치 판매
  *     · 직접 들어왔으면 HTML 에 적힌 기본값(← 우리동네 소식 → wedding.html)을 그대로 따른다.
  *  2027-01-01 v196 (회장님 지시): 왼쪽 위 버튼이 '남해한판'으로 돌아가는 버튼이면
  *     이전 스크롤 위치로 내려가는 history.back() 대신 '🏠 남해한판 홈' 맨 위로 바로 간다.
@@ -83,6 +83,7 @@
       case 'news.html': return '뉴스';
       case 'parkgolf.html': return '파크골프';
       case 'privacy.html': return '개인정보';
+      case 'about.html': return '소개';
       case 'board.html': return '취미 게시판';
       case 'shop': case 'bomulseom': return '시금치 판매';
       default: return '';
