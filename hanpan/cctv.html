@@ -62,12 +62,13 @@ h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 <p class="chint">열린 연안포털 목록에서 <b>'상주'</b>를 선택하면 상주 해변 실시간 화면이 나옵니다.</p>
 </div>
 <div id="list"></div>
-<p class="note">안내: 지점 목록과 영상 연결은 2026-12-30에 확인했습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.</p>
+<p class="note">안내: 지점 목록과 영상 연결은 2026-12-30에 확인했습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.<br>영상 출처: 국토교통부 ITS · 경유: allcctv.netlify.app</p>
+<p style="text-align:center;margin:16px 0 0"><a href="./privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보 처리방침</a></p>
 </main>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="실시간 도로·날씨 영상 뷰어">
 <div id="vhead"><div id="vtitle"></div><a id="vopen" href="https://allcctv.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="원본 CCTV 페이지를 새 창으로 열기">↗ 새 창</a><button id="vclose" type="button" aria-label="영상 닫기">✕ 닫기</button></div>
 <div id="vbody"><iframe id="vframe" title="실시간 도로·날씨 영상" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-<p id="vhint">KT ITS 영상(HLS)이라 일부 네트워크·와이파이에서는 안 나올 수 있습니다. 안 나오면 <b>↗ 새 창</b>으로 원본을 열어 보세요.</p>
+<p id="vhint">KT ITS 영상(HLS)이라 일부 네트워크·와이파이에서는 안 나올 수 있습니다. 안 나오면 <b>↗ 새 창</b>으로 원본을 열어 보세요.<br><span id="vsource">영상 출처: 국토교통부 ITS · 경유: allcctv.netlify.app</span></p>
 </div>
 <script>
 var G=[

@@ -26,7 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v241"
+VERSION = "hanpan-v242"
 KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
 TODAY = NOW.date().isoformat()

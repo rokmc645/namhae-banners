@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F2B46">
-<title>개인정보·게시 기준 — 남해한판</title>
-<meta name="description" content="남해한판 개인정보 보호 원칙, 모바일청첩장·경조사 게시 기준 및 한계, 저작권·출처 기준, 정정·삭제 요청 안내">
+<title>개인정보 처리방침 — 남해한판</title>
+<meta name="description" content="남해한판 개인정보 처리방침 — 수집 항목, GA4·Abacus·Meta 픽셀 쿠키와 국외 이전, 보유기간·파기, 이용자 권리, 보호책임자, 권익침해 구제, 모바일청첩장·경조사 게시 기준, 저작권·출처 기준, 정정·삭제 요청 안내">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="개인정보·게시 기준 — 남해한판">
-<meta property="og:description" content="남해한판의 개인정보 보호 및 경조사·모바일청첩장 게시 기준">
+<meta property="og:title" content="개인정보 처리방침 — 남해한판">
+<meta property="og:description" content="남해한판의 개인정보 처리방침 — 수집 항목·쿠키·국외 이전·보유기간·이용자 권리·보호책임자 안내">
 <link rel="icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,8 @@
   .hero p{margin:0;font-size:14px;opacity:.92}
   .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px;margin-bottom:14px}
   .card h2{margin:0 0 10px;font-size:18px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:7px}
+  .card h3{margin:14px 0 6px;font-size:15.5px;font-weight:900;color:var(--navy)}
+  .card h3:first-child{margin-top:0}
   .card ul{margin:0;padding-left:18px}
   .card li{margin:0 0 8px;font-size:15px}
   .card li:last-child{margin-bottom:0}
@@ -40,6 +42,7 @@
   .tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
   .tbl th,.tbl td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
   .tbl th{background:var(--soft);color:var(--navy);font-weight:800;width:30%}
+  .tbl + .tbl{margin-top:14px}
   .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;flex:1 1 200px}
   .cta-primary{background:#FEE500;color:#191919}
@@ -56,6 +59,7 @@
   body.big-text .hero h1{font-size:30px}
   body.big-text .hero p{font-size:17px}
   body.big-text .card h2{font-size:22px}
+  body.big-text .card h3{font-size:18px}
   body.big-text .card li, body.big-text .card p, body.big-text .tbl, body.big-text .callout-warn, body.big-text .callout-ok{font-size:18px;line-height:1.75}
   body.big-text .cta-btn{font-size:17px}
   body.big-text .meta{font-size:15px}
@@ -69,9 +73,9 @@
   </nav>
 
   <header class="hero">
-    <span class="hero-badge">남해한판 · 법적 기준 안내</span>
-    <h1>🔒 개인정보 · 게시 기준</h1>
-    <p>남해한판은 「개인정보 보호법」에 따라 꼭 필요한 정보만 다루며, 방문 통계와 광고 성과 측정에 쓰이는 정보를 아래와 같이 투명하게 안내합니다.</p>
+    <span class="hero-badge">남해한판 · 개인정보 처리방침</span>
+    <h1>🔒 개인정보 처리방침</h1>
+    <p>남해한판은 「개인정보 보호법」에 따라 꼭 필요한 정보만 다루며, 방문 통계와 광고 성과 측정에 쓰이는 쿠키·정보를 아래와 같이 투명하게 안내합니다.</p>
   </header>
 
   <section class="card" aria-labelledby="sec1">
@@ -85,7 +89,226 @@
   </section>
 
   <section class="card" aria-labelledby="sec2">
-    <h2 id="sec2">2. 모바일청첩장 · 경조사 게시 기준 및 한계</h2>
+    <h2 id="sec2">2. 처리하는 개인정보 항목 · 수집 방법</h2>
+    <p>남해한판은 회원가입 절차가 없으며, 이름·전화번호·주민등록번호 같은 정보를 서버에 저장하지 않습니다. 다만 아래와 같은 정보가 처리될 수 있습니다.</p>
+    <table class="tbl">
+      <tr>
+        <th>구분</th>
+        <th>항목 · 수집 방법</th>
+      </tr>
+      <tr>
+        <th>자동 수집<br>(방문 통계)</th>
+        <td>접속 기록·기기·브라우저 정보, 접속 URL(방문 페이지), 대략적 접속 지역, 쿠키(<strong>_ga</strong>, <strong>_ga_*</strong>, <strong>_fbp</strong>, <strong>_fbc</strong> 등) — 이용자가 페이지를 열 때 자동으로 수집됩니다.</td>
+      </tr>
+      <tr>
+        <th>제보 · 문의</th>
+        <td>이용자가 카카오 오픈채팅·문자·전화로 자발적으로 남긴 내용(요청 내용, 답장을 위한 연락처). 화면에 공개하지 않고 처리 목적 달성 후 지체 없이 파기합니다.</td>
+      </tr>
+      <tr>
+        <th>청첩장 · 경조사 게시</th>
+        <td>당사자·가족이 공개를 요청한 행사 일시·장소, 공개에 동의한 성함·관계 안내, 당사자가 제공한 공식 모바일청첩장 외부 링크. 주민등록번호·개인 휴대전화번호·개인 계좌번호는 옮겨 적지 않습니다.</td>
+      </tr>
+      <tr>
+        <th>문자 주문 판매 페이지<br>(파란바람)</th>
+        <td>주문을 위해 입력한 이름·연락처·주소는 <strong>서버로 전송되지 않고 고객님 휴대폰 브라우저(localStorage)에만 저장</strong>됩니다. 주문 문자는 이용자가 직접 보내며, 주문 처리 후 개인정보는 주문 처리 목적 범위에서만 사용합니다.</td>
+      </tr>
+    </table>
+    <div class="callout-ok">
+      <strong>🔒 디지털 명함 페이지 안내</strong><br>
+      남해한판 디지털 명함(`/hanpan/card/`)에는 운영자 본인(김태훈)이 공개를 선택한 이름·연락처만 게시되어 있으며, 검색엔진에는 노출되지 않도록(noindex) 설정되어 있습니다.
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sec3">
+    <h2 id="sec3">3. 개인정보의 처리 목적</h2>
+    <ul>
+      <li><strong>방문 통계 분석</strong>: 어떤 페이지가 많이 보이는지 비식별 집계로 파악해 서비스를 개선합니다.</li>
+      <li><strong>광고 성과 측정</strong>: 남해한판 광고의 유입·전환을 측정합니다(개인을 특정하는 정보는 전송하지 않음).</li>
+      <li><strong>제보 · 정정 · 삭제 요청 처리</strong>: 요청 내용 확인과 답장을 위해서만 사용합니다.</li>
+      <li><strong>경조사 · 지역 소식 게시</strong>: 당사자가 공개를 원하는 내용을 게시하고, 행사 종료 후 내립니다.</li>
+      <li><strong>문자 주문 처리</strong>: 판매 페이지에서 이용자가 보낸 주문 문자를 확인하고 발송·결제 확인에 사용합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec4">
+    <h2 id="sec4">4. 쿠키 · 외부 도구 (행태정보 수집 및 거부)</h2>
+    <p>남해한판은 아래 외부 도구를 사용합니다. 각 도구는 이용자의 기기에 쿠키를 저장하거나 접속 정보를 해당 사업자에게 전송할 수 있습니다.</p>
+
+    <h3>① Google Analytics 4 (GA4)</h3>
+    <table class="tbl" aria-label="GA4 수집·전송 안내">
+      <tr>
+        <th>서비스 · ID</th>
+        <td><strong>Google Analytics 4</strong> (측정 ID: <strong>G-MTG8W9KWMS</strong>) — Google LLC</td>
+      </tr>
+      <tr>
+        <th>수집 항목</th>
+        <td>방문 페이지(접속 URL), 기기·브라우저 정보, 접속 지역(대략적 위치), 접속 시각, 쿠키(<strong>_ga</strong>, <strong>_ga_*</strong>)</td>
+      </tr>
+      <tr>
+        <th>이용 목적</th>
+        <td>방문 통계 분석 및 서비스 개선</td>
+      </tr>
+      <tr>
+        <th>국외 이전</th>
+        <td>받는 자: <strong>Google LLC</strong>(미국) · 이전 항목: 위 수집 항목 및 쿠키 · 이전 방법: 인터넷(네트워크) 전송 · 이전 목적: 방문 통계 분석 · 보유기간: 14개월(Google Analytics 속성 보관 설정 기준)</td>
+      </tr>
+      <tr>
+        <th>보유기간</th>
+        <td>Google Analytics 데이터 14개월 보관 후 자동 삭제 · 쿠키는 브라우저 설정에 따라 기기에 남으며, 삭제하거나 차단할 수 있습니다.</td>
+      </tr>
+      <tr>
+        <th>거부 방법</th>
+        <td>브라우저 설정에서 쿠키 차단·삭제, Google의 <strong>Google Analytics 차단 브라우저 부가기능</strong>(옵트아웃) 설치</td>
+      </tr>
+    </table>
+
+    <h3>② Abacus 방문 카운터</h3>
+    <table class="tbl" aria-label="Abacus 방문 카운터 안내">
+      <tr>
+        <th>서비스</th>
+        <td><strong>Abacus</strong> (<strong>abacus.jasoncameron.dev</strong>) — 비식별 단순 방문 숫자 카운터</td>
+      </tr>
+      <tr>
+        <th>이용 목적</th>
+        <td>페이지별 방문 횟수를 1씩 올리는 <strong>비식별 단순 숫자 카운트</strong>에만 사용합니다. 이름·전화번호·주문정보 등 개인을 특정하는 정보를 보내지 않습니다.</td>
+      </tr>
+      <tr>
+        <th>전송되는 정보</th>
+        <td>카운터 주소 호출 시 접속 IP·브라우저 정보 등 통상적인 웹 요청 정보가 해당 서버로 전송될 수 있습니다. 운영자는 카운트 숫자만 받습니다.</td>
+      </tr>
+      <tr>
+        <th>거부 방법</th>
+        <td>브라우저 쿠키 차단 또는 광고·추적 차단 확장 프로그램 사용</td>
+      </tr>
+    </table>
+
+    <h3>③ Meta 픽셀</h3>
+    <table class="tbl" aria-label="Meta 픽셀 수집·전송 안내">
+      <tr>
+        <th>서비스 · ID</th>
+        <td><strong>Meta 픽셀</strong> (데이터 세트 ID: <strong>1724275292426278</strong>) — Meta Platforms, Inc.</td>
+      </tr>
+      <tr>
+        <th>수집 · 전송 항목</th>
+        <td>페이지 조회(PageView) · 바탕화면 바로가기 실행(<strong>HomescreenOpen</strong>) 이벤트, 기기·브라우저 정보, 접속 URL, 쿠키(<strong>_fbp</strong>, <strong>_fbc</strong> 등)</td>
+      </tr>
+      <tr>
+        <th>이용 목적</th>
+        <td>광고 성과 측정 및 바탕화면 바로가기 유입 분석</td>
+      </tr>
+      <tr>
+        <th>전송하지 않는 정보</th>
+        <td>개인 이름·전화번호·주문정보 등 개인을 특정하는 정보는 전송하지 않습니다.</td>
+      </tr>
+      <tr>
+        <th>국외 이전</th>
+        <td>받는 자: <strong>Meta Platforms, Inc.</strong>(미국) · 이전 항목: 위 수집·전송 항목 및 쿠키 · 이전 방법: 인터넷(네트워크) 전송 · 이전 목적: 광고 성과 측정 및 바탕화면 바로가기 유입 분석 · 보유기간: Meta 개인정보 처리방침(정책) 기준</td>
+      </tr>
+      <tr>
+        <th>거부 방법</th>
+        <td>브라우저의 쿠키 차단·추적 방지 설정, Meta 계정의 광고 설정에서 맞춤 광고 끄기</td>
+      </tr>
+    </table>
+
+    <h3>④ 그 밖의 외부 연결</h3>
+    <ul>
+      <li><strong>Kakao SDK · Daum 우편번호</strong>: 카카오톡으로 공유하기, 주소 찾기 기능을 쓸 때만 불러오며, 해당 기능을 누르지 않으면 동작하지 않습니다.</li>
+      <li><strong>Google Fonts · jsDelivr</strong>: 글꼴을 불러오기 위한 정적 파일 요청이며, 이 과정에서 접속 IP·브라우저 정보가 각 CDN 사업자에게 전달될 수 있습니다.</li>
+      <li><strong>CCTV 영상</strong>: 도로·날씨 CCTV는 국토교통부 ITS 영상을 <strong>allcctv.netlify.app</strong>을 경유해 iframe으로 표시하며, 영상을 열면 해당 사이트가 쿠키·접속기록을 받을 수 있습니다.</li>
+      <li><strong>외부 링크</strong>: 카카오맵·네이버지도·공식 홈페이지 등 외부 사이트로 이동하면 그 사이트의 개인정보 처리방침이 적용됩니다.</li>
+    </ul>
+    <div class="callout-ok">
+      <strong>🛡️ Meta 픽셀은 운영 도메인(rokmc645.github.io)에서만 동작합니다.</strong><br>
+      바탕화면 바로가기로 열었을 때는 세션당 1회만 <strong>HomescreenOpen</strong> 이벤트를 보내며, 방문자는 브라우저 설정으로 언제든 수집을 거부할 수 있습니다.
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sec5">
+    <h2 id="sec5">5. 제3자 제공 · 처리 위탁</h2>
+    <ul>
+      <li><strong>제3자 제공 없음</strong>: 남해한판은 이용자의 개인정보를 제3자에게 판매·대여·제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 그에 따릅니다.</li>
+      <li><strong>처리 위탁</strong>: 서비스 운영을 위해 아래 사업자에게 처리를 위탁하고 있습니다.
+        <table class="tbl" style="margin-top:8px" aria-label="처리 위탁 현황">
+          <tr><th>수탁자</th><th>위탁 업무</th></tr>
+          <tr><td><strong>GitHub, Inc.</strong>(미국)</td><td>웹사이트 호스팅(GitHub Pages) 및 파일 보관</td></tr>
+          <tr><td><strong>Google LLC</strong>(미국)</td><td>방문 통계 분석(GA4), 글꼴 제공(Google Fonts)</td></tr>
+          <tr><td><strong>Meta Platforms, Inc.</strong>(미국)</td><td>광고 성과 측정(Meta 픽셀)</td></tr>
+          <tr><td><strong>Kakao Corp.</strong>(한국)</td><td>카카오톡 공유·주소 찾기 기능</td></tr>
+          <tr><td><strong>Abacus</strong>(abacus.jasoncameron.dev)</td><td>비식별 방문 숫자 카운트</td></tr>
+        </table>
+      </li>
+      <li><strong>국외 이전</strong>: 위 수탁자 중 GitHub·Google·Meta는 미국에 서버를 두고 있어, 서비스 이용 시 네트워크를 통해 위 4항의 항목이 국외로 이전됩니다. 이전을 원하지 않으시면 브라우저 쿠키 차단·추적 차단 프로그램으로 거부할 수 있으며, 이 경우 방문 통계 집계에서만 제외됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec6">
+    <h2 id="sec6">6. 보유기간 · 파기 절차 및 방법</h2>
+    <ul>
+      <li><strong>방문 통계 정보</strong>: GA4 14개월, Meta 픽셀은 Meta 정책 기준에 따라 보관 후 자동 삭제됩니다.</li>
+      <li><strong>제보 · 문의 내용</strong>: 처리 완료 후 지체 없이 파기합니다. 다만 게시된 지역 소식의 근거 자료는 1년간 보관 후 삭제합니다.</li>
+      <li><strong>청첩장 · 경조사 정보</strong>: 행사 종료 후 화면에서 자동으로 내리고, 저장된 관련 정보·링크는 정기 정리 시 완전 삭제합니다.</li>
+      <li><strong>주문 정보</strong>: 문자 주문 처리·정산에 필요한 기간(전자상거래법 등 관계 법령에서 정한 보존기간 포함) 동안만 보관 후 파기합니다.</li>
+      <li><strong>파기 절차</strong>: 보유기간이 지나거나 처리 목적이 달성된 정보는 내부 방침에 따라 파기 대상으로 분류해 지체 없이 파기합니다.</li>
+      <li><strong>파기 방법</strong>: 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec7">
+    <h2 id="sec7">7. 이용자(정보주체)의 권리와 행사 방법</h2>
+    <p>이용자는 언제든지 남해한판이 처리하는 본인(또는 가족)의 개인정보에 대해 <strong>열람 · 정정 · 삭제 · 처리정지</strong>를 요구할 수 있습니다.</p>
+    <ul>
+      <li><strong>행사 방법</strong>: 아래 8항의 연락처(전화·문자 010-2362-9633 또는 카카오 오픈채팅)로 알려 주시면 본인 확인 후 지체 없이 조치합니다.</li>
+      <li><strong>대리인</strong>: 법정대리인이나 위임을 받은 대리인도 권리를 행사할 수 있습니다.</li>
+      <li><strong>거부 시 조치</strong>: 쿠키·추적 거부는 브라우저 설정 또는 차단 확장 프로그램으로 언제든 하실 수 있으며, 거부해도 페이지 이용에는 제한이 없습니다.</li>
+      <li><strong>처리 결과 통지</strong>: 열람·정정·삭제·처리정지 요청은 10일 이내에 처리 결과를 알려 드립니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec8">
+    <h2 id="sec8">8. 개인정보 보호책임자 · 문의처</h2>
+    <table class="tbl" aria-label="개인정보 보호책임자">
+      <tr>
+        <th>개인정보 보호책임자</th>
+        <td><strong>김태훈</strong> (남해한판 운영자)</td>
+      </tr>
+      <tr>
+        <th>연락처</th>
+        <td>전화·문자 <strong>010-2362-9633</strong> · 카카오 오픈채팅 <a href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener">open.kakao.com/o/soHlwN2i</a></td>
+      </tr>
+      <tr>
+        <th>처리 부서</th>
+        <td>남해한판 운영자 (1인 운영)</td>
+      </tr>
+    </table>
+    <div class="cta-row">
+      <a class="cta-btn cta-primary" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener">💬 정정 · 삭제 요청하기 (오픈채팅)</a>
+      <a class="cta-btn cta-secondary" href="./">🏠 남해한판 홈으로</a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sec9">
+    <h2 id="sec9">9. 권익침해 구제 방법</h2>
+    <p>개인정보 침해로 상담이 필요하거나 구제를 받으시려면 아래 기관에 문의하실 수 있습니다.</p>
+    <ul>
+      <li><strong>개인정보분쟁조정위원회</strong>: 1833-6972 · <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
+      <li><strong>개인정보침해 신고센터 (한국인터넷진흥원)</strong>: 국번 없이 <strong>118</strong> · <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
+      <li><strong>대검찰청</strong>: 1301 · <a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a></li>
+      <li><strong>경찰청</strong>: 국번 없이 182 · <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">ecrm.police.go.kr</a></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec10">
+    <h2 id="sec10">10. 자유게시판 이용 안내 (준비 중)</h2>
+    <ul>
+      <li>남해한판 자유게시판은 현재 <strong>서버 연결 준비 중</strong>이며, 개설 전까지는 글을 <strong>제보방(카카오 오픈채팅)</strong>으로 받습니다.</li>
+      <li>정식 오픈 시 게시글은 <strong>Google Sheets · Google Apps Script</strong>(Google LLC, 미국)에 저장되며, 작성자가 입력한 <strong>닉네임 · 비밀번호(해시) · 제목 · 내용 · 신고 수</strong>가 수집·보관됩니다.</li>
+      <li>자유글은 작성일로부터 <strong>1년</strong> 보관 후 자동 삭제하고, 작성자 본인이 비밀번호로 삭제를 요청하면 지체 없이 파기합니다. 신고 3회 누적 글은 자동 숨김 처리되며, 이의 제기·정정 요청은 제보방으로 받습니다.</li>
+      <li>주민등록번호·계좌번호 등 민감한 정보, 욕설·비방·허위사실, 불법정보는 게시할 수 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sec11">
+    <h2 id="sec11">11. 모바일청첩장 · 경조사 게시 기준 및 한계</h2>
     <p>경조사(결혼·피로연·부고 등)는 <strong>당사자 사생활 보호</strong>를 위해 아래 기준으로 운영합니다.</p>
     <table class="tbl">
       <tr>
@@ -116,16 +339,18 @@
     </div>
   </section>
 
-  <section class="card" aria-labelledby="sec3">
-    <h2 id="sec3">3. 저작권 · 출처 기준</h2>
+  <section class="card" aria-labelledby="sec12">
+    <h2 id="sec12">12. 저작권 · 출처 기준</h2>
     <ul>
-      <li><strong>저작권 보호</strong>: 남해한판에 게재된 직접 촬영 사진·편집 문구·정리 자료의 무단 복제 및 재배포를 금합니다.</li>
+      <li><strong>저작권 보호</strong>: 남해한판에 게재된 <strong>직접 촬영한 사진·자체 작성 내용·정리 자료</strong>의 무단 복제 및 재배포를 금합니다.</li>
+      <li><strong>제3자 출처 사진</strong>: 숙소·관광·맛집 안내에 쓰인 일부 사진은 지도·예약 서비스·공공기관·업체 제공 등 <strong>제3자 출처</strong>이며, 그 저작권은 각 원작자에게 있습니다. 남해한판은 이런 사진에 <strong>자체 워터마크를 넣지 않습니다</strong>. 출처가 확인되지 않은 사진은 ‘출처 확인 중’으로 표시합니다.</li>
       <li><strong>출처 준수</strong>: 행정·지역 소식은 공식 보도자료와 단체 제공 자료를 요약해 안내하며, 타 언론사 기사 원문을 무단 복제하지 않습니다.</li>
+      <li><strong>정정 · 삭제 요청</strong>: 사진·글의 저작권자나 당사자가 게시 중단·삭제를 요청하면 확인 후 즉시 내립니다.</li>
     </ul>
   </section>
 
-  <section class="card" aria-labelledby="sec3b">
-    <h2 id="sec3b">4. 법적 성격 · 출판·정보통신망법 준수</h2>
+  <section class="card" aria-labelledby="sec13">
+    <h2 id="sec13">13. 법적 성격 · 출판·정보통신망법 준수</h2>
     <ul>
       <li><strong>언론사 아님</strong>: 남해한판은 「신문 등의 진흥에 관한 법률」에 따른 등록 언론사(인터넷신문)가 아니며, 공식 보도자료·단체 제공 자료·이용자 제보를 바탕으로 한 <strong>지역 생활정보 안내 서비스</strong>입니다.</li>
       <li><strong>명예훼손 · 허위사실 금지</strong>: 「정보통신망법」 등 관련 법령에 따라 타인의 명예를 훼손하거나 사생활을 침해하는 내용, 근거 없는 허위·비방 내용은 게시하지 않습니다.</li>
@@ -134,57 +359,18 @@
     </ul>
   </section>
 
-  <section class="card" aria-labelledby="sec4">
-    <h2 id="sec4">5. 방문 통계 · 광고 성과 측정 및 보안 안내</h2>
+  <section class="card" aria-labelledby="sec14">
+    <h2 id="sec14">14. 개인정보 처리방침의 변경</h2>
     <ul>
-      <li>서비스 개선을 위해 비식별 방문 통계(GA4 · 단순 집계 카운터)를 사용하며, 방문자의 이름·전화번호 등 개인을 특정하는 정보는 수집·저장하지 않습니다.</li>
-      <li>광고 성과 측정을 위해 <strong>Meta 픽셀</strong>을 사용하며, 이름·전화번호·주문정보는 Meta로 전송하지 않습니다.</li>
-      <li>사이트의 모든 외부 연결은 보안 통신(HTTPS)을 기본으로 합니다.</li>
+      <li>이 방침을 변경할 때는 변경 사유와 시행일을 남해한판 화면에 <strong>시행 7일 전부터</strong> 공지합니다.</li>
+      <li>이용자 권리에 중요한 변경(수집 항목 추가, 제3자 제공·위탁 변경 등)은 <strong>시행 30일 전부터</strong> 공지합니다.</li>
+      <li>공지한 기간 동안 이의를 제기하지 않으시면 변경에 동의한 것으로 보며, 동의하지 않으시는 경우 관련 정보의 삭제를 요청하실 수 있습니다.</li>
     </ul>
-    <table class="tbl" aria-label="Meta 픽셀 수집·전송 안내">
-      <tr>
-        <th>서비스 · ID</th>
-        <td><strong>Meta 픽셀</strong> (데이터 세트 ID: <strong>1724275292426278</strong>) — Meta Platforms, Inc.</td>
-      </tr>
-      <tr>
-        <th>수집 · 전송 항목</th>
-        <td>페이지 조회(PageView) · 바탕화면 바로가기 실행(<strong>HomescreenOpen</strong>) 이벤트, 기기·브라우저 정보, 접속 URL, 쿠키(<strong>_fbp</strong>, <strong>_fbc</strong> 등)</td>
-      </tr>
-      <tr>
-        <th>이용 목적</th>
-        <td>광고 성과 측정 및 바탕화면 바로가기 유입 분석</td>
-      </tr>
-      <tr>
-        <th>전송하지 않는 정보</th>
-        <td>개인 이름·전화번호·주문정보 등 개인을 특정하는 정보는 전송하지 않습니다.</td>
-      </tr>
-      <tr>
-        <th>국외 이전</th>
-        <td>받는 자: <strong>Meta Platforms, Inc.</strong>(미국) · 이전 항목: 위 수집·전송 항목 및 쿠키 · 이전 목적: 광고 성과 측정 및 바탕화면 바로가기 유입 분석 · 보유기간: Meta 개인정보 처리방침(정책) 기준</td>
-      </tr>
-      <tr>
-        <th>거부 방법</th>
-        <td>브라우저의 쿠키 차단·추적 방지 설정, Meta 계정의 광고 설정에서 맞춤 광고 끄기</td>
-      </tr>
-    </table>
-    <div class="callout-ok">
-      <strong>🛡️ Meta 픽셀은 운영 도메인(rokmc645.github.io)에서만 동작합니다.</strong><br>
-      바탕화면 바로가기로 열었을 때는 세션당 1회만 <strong>HomescreenOpen</strong> 이벤트를 보내며, 방문자는 브라우저 설정으로 언제든 수집을 거부할 수 있습니다.
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="sec5">
-    <h2 id="sec5">6. 정정 · 삭제 요청 (권리 행사)</h2>
-    <p>남해한판에 올라간 정보 중 <strong>사실과 다르거나, 당사자·가족이 내림(삭제)을 원하는 내용</strong>이 있으면 아래 제보·문의 오픈채팅으로 알려 주세요. 확인 후 지체 없이 수정·완전 삭제합니다.</p>
-    <div class="cta-row">
-      <a class="cta-btn cta-primary" href="https://open.kakao.com/o/soHlwN2i" target="_blank" rel="noopener">💬 정정 · 삭제 요청하기 (오픈채팅)</a>
-      <a class="cta-btn cta-secondary" href="./">🏠 남해한판 홈으로</a>
-    </div>
   </section>
 
   <p class="meta">
-    시행일: 2026년 12월 29일 · 최종 수정일: 2027년 1월 1일 (Meta 픽셀 항목 추가) · 남해한판<br>
-    본 안내의 모든 기준은 「개인정보 보호법」 및 관련 법령·지침 변경에 맞춰 수시로 갱신됩니다.
+    시행일: 2027년 1월 2일 · 최종 수정일: 2027년 1월 2일 (GA4·Abacus·처리 위탁·보호책임자·파기·이용자 권리·구제 절차 보강) · 남해한판<br>
+    본 방침의 모든 기준은 「개인정보 보호법」 및 관련 법령·지침 변경에 맞춰 수시로 갱신됩니다.
   </p>
 </main>
 <script>

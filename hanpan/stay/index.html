@@ -1025,7 +1025,7 @@
       </div>
     </section>
   </main>
-  <footer class="copy-foot">© 남해한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</footer>
+  <footer class="copy-foot">© 남해한판 · 직접 촬영한 사진·자체 작성 내용의 무단 복제·재배포를 금합니다. 제3자 출처 사진의 저작권은 각 원작자에게 있습니다.<div style="margin-top:10px"><a href="../privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보 처리방침</a></div></footer>
 </div>
 
 <nav class="tabbar" aria-label="화면 전환">
@@ -1444,7 +1444,8 @@
     return '<div class="rcard-thumb rcard-thumb-ph"><span></span></div>';
   }
   function sheetPhotoHTML(s) {
-    var credit = esc(s.photoCredit || 'Google Maps');
+    // ⚠️ 원칙(2027-01-02): 퍼온 남의 사진(제3자 출처)에는 워터마크를 넣지 않는다. 출처를 확인하지 못한 사진에 'Google Maps'를 자동으로 붙이지 않는다.
+    var credit = esc(s.photoCredit || '출처 확인 중');
     if (s.photo && s.photo2) {
       return '<figure class="sheet-gallery" id="sheetGallery" data-count="2">' +
         '<div class="sg-wrap"><div class="sg-track" id="sgTrack">' +
