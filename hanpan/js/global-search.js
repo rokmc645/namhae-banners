@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   남해한판 통합 찾기 (global-search.js · hanpan-v163)
+   남해한판 통합 찾기 (global-search.js · hanpan-v241)
    · 상단 '🔍 찾기' 버튼 → 관광·맛집·숙소·소식·뉴스·생활·교통·파크골프 통합 검색 모달
    · 색인: data/search_index.json (제목·분류·지역·키워드·이동 주소만 · 개인 연락처 없음)
    · tour / eat / stay 자체 검색창은 건드리지 않고, ?q= 로 들어오면 그 검색창에 검색어만 채워 준다.
@@ -18,7 +18,7 @@
   var SRC = (SCRIPT && SCRIPT.getAttribute('src')) || './js/global-search.js';
   var BASE = SRC.replace(/js\/global-search\.js(?:\?.*)?$/i, '');
   if (!/\/$/.test(BASE)) BASE = BASE + '/';
-  var INDEX_URL = BASE + 'data/search_index.json?v=163';
+  var INDEX_URL = BASE + 'data/search_index.json?v=241';
 
   function getParam(name) {
     try {
@@ -44,12 +44,15 @@
     tour: '관광', eat: '맛집', stay: '숙소', local: '소식',
     news: '뉴스', life: '생활', traffic: '교통', parkgolf: '파크골프'
   };
+  /* v241: 분야 칩에 보이는 이름 — tour 는 장소 60 + 바래길 24 + 추천코스 1 + 쇼츠 1 이라 '관광·코스' */
+  var CAT_CHIP_LABEL = { tour: '관광·코스' };
   var POPULAR = ['해맞이', '맛집', '떡국', '보물초', '로컬푸드', '김치축제', '해저터널', '버스', '온뷰펜션', '병원', '약국'];
   var MAX_SHOW = 60;
 
   var state = {
     items: null, docs: null, loading: false, failed: false,
-    q: '', terms: [], open: false, lastFocus: null, catCounts: null
+    q: '', terms: [], open: false, lastFocus: null, catCounts: null,
+    cat: ''   /* v241: 분야 칩 필터(색인 항목의 c 값). 빈 문자열이면 전체 */
   };
   var ui = {};
 
@@ -119,6 +122,17 @@
       var t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('[data-gs-close]')) { closeModal(); return; }
+      /* v241: 분야 칩 — 검색어를 넣는 게 아니라 카테고리(d.it.c === state.cat)만 거른다. 다시 누르면 해제 */
+      var cchip = t.closest('[data-gs-cat]');
+      if (cchip && m.contains(cchip)) {
+        var cc = cchip.getAttribute('data-gs-cat') || '';
+        state.cat = (state.cat === cc) ? '' : cc;
+        state.q = '';
+        if (ui.input) ui.input.value = '';
+        update();
+        return;
+      }
+      /* 인기 검색어 칩 — 기존처럼 검색어를 입력창에 넣는다 */
       var chip = t.closest('[data-gs-q]');
       if (chip && m.contains(chip)) {
         setQuery(chip.getAttribute('data-gs-q') || '');
@@ -159,10 +173,12 @@
     for (var ci = 0; ci < CAT_ORDER.length; ci++) {
       var cat = CAT_ORDER[ci];
       if (!counts[cat]) continue;
+      var cname = CAT_CHIP_LABEL[cat] || CAT_LABEL[cat];
       var b = el('button', 'gs-chip');
       b.type = 'button';
-      b.setAttribute('data-gs-q', CAT_LABEL[cat]);
-      b.appendChild(document.createTextNode(CAT_LABEL[cat]));
+      b.setAttribute('data-gs-cat', cat);
+      b.setAttribute('aria-pressed', 'false');
+      b.appendChild(document.createTextNode(cname));
       b.appendChild(el('span', 'gs-chip-n', String(counts[cat])));
       ui.catChips.appendChild(b);
     }
@@ -170,6 +186,7 @@
 
   function setQuery(q) {
     state.q = q || '';
+    state.cat = '';
     ui.input.value = state.q;
     update();
     try { ui.input.focus(); } catch (e) {}
@@ -183,8 +200,14 @@
     var q = norm(state.q);
     var chips = ui.modal.querySelectorAll('[data-gs-q]');
     for (var i = 0; i < chips.length; i++) {
-      var on = norm(chips[i].getAttribute('data-gs-q')) === q && q !== '';
+      var on = q !== '' && norm(chips[i].getAttribute('data-gs-q')) === q;
       chips[i].classList.toggle('is-on', on);
+    }
+    var cchips = ui.modal.querySelectorAll('[data-gs-cat]');
+    for (var j = 0; j < cchips.length; j++) {
+      var con = !!state.cat && cchips[j].getAttribute('data-gs-cat') === state.cat;
+      cchips[j].classList.toggle('is-on', con);
+      cchips[j].setAttribute('aria-pressed', con ? 'true' : 'false');
     }
   }
 
@@ -240,10 +263,13 @@
   function search(q) {
     var terms = norm(q).split(' ').filter(function (t) { return !!t; });
     state.terms = terms;
-    if (!terms.length || !state.docs) return [];
+    if (!state.docs) return [];
+    if (!terms.length && !state.cat) return [];
     var res = [];
     for (var i = 0; i < state.docs.length; i++) {
       var d = state.docs[i];
+      /* v241: 분야 필터 — 선택한 카테고리 항목만 남긴다 */
+      if (state.cat && d.it.c !== state.cat) continue;
       var sc = 0, ok = true;
       for (var ti = 0; ti < terms.length; ti++) {
         var t = terms[ti];
@@ -331,8 +357,9 @@
       return;
     }
     var q = String(state.q || '').replace(/^\s+|\s+$/g, '');
+    var catLabel = state.cat ? (CAT_CHIP_LABEL[state.cat] || CAT_LABEL[state.cat] || '') : '';
     ui.results.textContent = '';
-    if (!q) {
+    if (!q && !state.cat) {
       state.terms = [];
       ui.status.textContent = '찾고 싶은 곳을 입력하거나 위 인기·분야 버튼을 눌러 보세요.';
       var hint = el('li', 'gs-empty');
@@ -344,15 +371,23 @@
     }
     var res = search(q);
     if (!res.length) {
-      ui.status.textContent = '‘' + q + '’ 검색 결과가 없어요.';
+      if (q) {
+        ui.status.textContent = (state.cat ? catLabel + ' · ' : '') + '‘' + q + '’ 검색 결과가 없어요.';
+      } else {
+        ui.status.textContent = '‘' + catLabel + '’ 분야 결과가 없어요.';
+      }
       var empty = el('li', 'gs-empty');
-      empty.appendChild(document.createTextNode('‘' + q + '’에 맞는 곳을 찾지 못했어요.'));
+      if (q) empty.appendChild(document.createTextNode('‘' + q + '’에 맞는 곳을 찾지 못했어요.'));
+      else empty.appendChild(document.createTextNode('‘' + catLabel + '’ 분야에 맞는 곳을 찾지 못했어요.'));
       empty.appendChild(el('small', null, '다른 말로 찾아보세요 (예: 보리암 · 멸치쌈밥 · 온뷰펜션 · 해저터널 · 병원)'));
       ui.results.appendChild(empty);
       return;
     }
     var show = Math.min(res.length, MAX_SHOW);
-    ui.status.textContent = '‘' + q + '’ 검색 결과 ' + res.length + '건' + (res.length > MAX_SHOW ? ' · 상위 ' + MAX_SHOW + '건 표시' : '');
+    var more = res.length > MAX_SHOW ? ' · 상위 ' + MAX_SHOW + '건 표시' : '';
+    if (!q) ui.status.textContent = '‘' + catLabel + '’ 분야 ' + res.length + '건' + more;
+    else if (state.cat) ui.status.textContent = catLabel + ' · ‘' + q + '’ 검색 결과 ' + res.length + '건' + more;
+    else ui.status.textContent = '‘' + q + '’ 검색 결과 ' + res.length + '건' + more;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < show; i++) frag.appendChild(buildItem(res[i].d));
     ui.results.appendChild(frag);
@@ -367,6 +402,7 @@
     ui.modal.hidden = false;
     document.documentElement.classList.add('gs-lock');
     state.q = '';
+    state.cat = '';
     ui.input.value = '';
     updateClear();
     markChips();
@@ -382,6 +418,7 @@
     document.documentElement.classList.remove('gs-lock');
     if (!keepQuery) {
       state.q = '';
+      state.cat = '';
       ui.input.value = '';
       ui.results.textContent = '';
       state.terms = [];

@@ -3853,6 +3853,12 @@
 	#tourQuickStart { margin-top: 18px !important; scroll-margin-top: 96px !important; }
 	html body .hero::before { flex: 0 0 auto !important; padding-top: 0 !important; margin: 0 auto !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 	html body .hero::before { content: "" !important; position: relative !important; display: block !important; width: calc(100% - 24px) !important; height: auto !important; aspect-ratio: 1200 / 630 !important; background: url("./banner.png?v=20270102c") center / 100% 100% no-repeat !important;  transform: translateX(-16px) !important;}
+	/* v241 (2027-01-02 회장님 지시): banner.png 위 5개 알약 버튼을 진짜 링크(투명 핫스팟)로 — 이미지 박스와 같은 비율·위치 */
+	html body .hero::before { display: none !important; content: none !important; }
+	html body .hero .hero-banner { position: relative !important; display: block !important; width: calc(100% - 24px) !important; height: auto !important; margin: 0 auto !important; padding: 0 !important; aspect-ratio: 1200 / 630 !important; background: url("./banner.png?v=20270102c") center / 100% 100% no-repeat !important; box-sizing: border-box !important; }
+	html body .hero .hero-hot { position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+	html body .hero .hero-hot:active { background: rgba(255,255,255,.18); }
+	html body .hero .hero-hot:focus-visible { outline: 3px solid #FFE14D; outline-offset: 1px; }
 	/* v231 간격·줄바꿈 정리 (2027-01-02): 카드 사이 간격 10px 통일(버튼 고정 해제 반영) · 긴 부제 줄바꿈 균형 */
 	html { scroll-padding-top: 0 !important; }
 	.install-cta-sub { text-wrap: balance; }
@@ -3861,6 +3867,14 @@
 	#tourQuickStart { margin-top: 0 !important; margin-bottom: 0 !important; scroll-margin-top: 10px !important; scroll-margin-top: max(10px, env(safe-area-inset-top)) !important; }
 	footer { margin-top: 0 !important; }
 	.cctv-main > span:nth-child(2) > span:nth-child(2) { white-space: nowrap; }
+	/* ── 📲 v241 (2027-01-02 회장님 지시): 상단 설치 버튼이 화면 밖으로 사라지면 우측 하단에 작은 플로팅 알약 버튼 ── */
+	.install-float { position: fixed; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 42px; margin: 0; padding: 0 14px; border: 2px solid #0A192F; border-radius: 999px; background: linear-gradient(180deg, #FFD166 0%, #F59E0B 100%); color: #0A192F; font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -.02em; line-height: 1; white-space: nowrap; box-shadow: 0 6px 18px rgba(10,25,47,.30), 0 2px 4px rgba(10,25,47,.18); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; opacity: 0; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease; }
+	.install-float.is-show { opacity: 1; transform: translateY(0); }
+	.install-float[hidden] { display: none !important; }
+	.install-float:active { transform: scale(.97); }
+	.install-float:focus-visible { outline: 3px solid #0E7490; outline-offset: 3px; }
+	/* 플로팅 버튼이 떠 있을 때는 '↑ 맨 위로' 버튼을 그 위로 올려 겹치지 않게 */
+	body.nh-install-float-on #backToTopBtn { bottom: calc(122px + env(safe-area-inset-bottom)) !important; }
 
 	/* ── 🙋 자원봉사자 모집 배너 (2027-01-02 v233 · 회장님 지시) — 진행 중일 때만 표시, 없으면 완전히 숨김(빈 자리·간격 0) ── */
 	.vol-card {
@@ -3970,8 +3984,8 @@
 })();
 </script>
 <!-- META_PIXEL_END -->
-<link rel="stylesheet" href="./css/global-search.css?v=163">
-<script src="./js/global-search.js?v=163"></script>
+<link rel="stylesheet" href="./css/global-search.css?v=241">
+<script src="./js/global-search.js?v=241"></script>
 <!-- 2027-01-01 v176: CSP(style-src 'self' 'unsafe-inline')에 막히던 외부 Google Fonts(Noto Serif KR) link 제거 — 새해 한지 박스는 기존 시스템 폴백 스택 그대로 사용 -->
 </head>
 <body>
@@ -3981,6 +3995,7 @@
     <span class="install-cta-main">📲 바탕화면 바로가기 추가</span>
     <span class="install-cta-sub">홈 화면에 아이콘 만들고 앱처럼 바로 열기 · 3단계면 끝</span>
   </button>
+  <button id="installFloat" class="install-float" type="button" hidden aria-haspopup="dialog" aria-controls="installModal" aria-label="홈 화면에 추가 — 바탕화면 바로가기 안내 열기"><span aria-hidden="true">📲</span> 홈화면 추가</button>
 
   <header class="hero">
     <svg class="hero-wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -3991,6 +4006,13 @@
     <h1>남해한판</h1>
     <p class="tagline">남해의 모든 것, 한 곳에서 한 판에</p>
     <p class="hero-sub"><span class="hs-stats">관광 60 · 현지인 추천 맛집 66 · 카페 7 · 숙소 28</span><span class="hs-transit">KTX · 사천 · 여수공항 · 버스</span><span class="hs-local">📰 우리동네 소식 · 🥬 보물초 시세</span><span class="hs-cctv">📹 도로·날씨 CCTV</span></p>
+    <div class="hero-banner" id="heroBanner" role="group" aria-label="빠른 메뉴 — 배너 버튼">
+      <a class="hero-hot" href="./tour/" aria-label="어디갈래? — 남해 관광지·바래길 보기" style="left:3.42%;top:63.49%;width:17.33%;height:10.00%"></a>
+      <a class="hero-hot" href="./eat/" aria-label="뭐먹을래? — 남해 맛집·카페 보기" style="left:21.75%;top:63.65%;width:17.00%;height:9.84%"></a>
+      <a class="hero-hot" href="./stay/" aria-label="어디서 잘래? — 남해 숙소 보기" style="left:39.83%;top:63.65%;width:18.17%;height:9.84%"></a>
+      <a class="hero-hot" href="./wedding.html#sec-news" aria-label="우리동네 — 남해 우리동네 소식 보기" style="left:59.00%;top:63.65%;width:16.00%;height:9.84%"></a>
+      <a class="hero-hot" href="./cctv.html" aria-label="도로·날씨 CCTV — 남해 도로·날씨 CCTV 보기" style="left:76.00%;top:63.49%;width:20.50%;height:10.00%"></a>
+    </div>
     <button type="button" class="nh-search-btn nh-search-btn-hero" id="nhGlobalSearchBtn" data-gs-open aria-haspopup="dialog" aria-controls="gsModal" aria-label="남해한판 통합 찾기 — 관광·맛집·숙소·소식·생활·교통 검색"><span class="nh-sb-main">🔍 찾기</span><span class="nh-sb-sub">관광·맛집·숙소·소식·생활·교통</span><span class="nh-sb-arrow" aria-hidden="true">›</span></button>
   </header>
 <section class="card nh-newyear-2027" aria-label="2027년 정미년 새해 인사" style="position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0%,#FFFDF7 0%,#F6EEDB 58%,#ECE0C4 100%);color:#1E1A16;border:2px solid #B8860B;border-radius:16px;padding:7px;margin:0 0 12px;box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px rgba(212,175,55,.28);"><div style="position:relative;border:1px solid rgba(166,124,26,.55);border-radius:10px;padding:18px 8px 16px;"><span aria-hidden="true" style="position:absolute;top:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;top:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;left:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><span aria-hidden="true" style="position:absolute;bottom:6px;right:8px;color:#B8860B;font-size:11px;line-height:1">◆</span><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px"><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,transparent,#B8860B)"></span><span style="display:inline-block;background:#9E2424;color:#FAF3E0;font-family:'Noto Serif KR',Georgia,serif;font-size:13.5px;font-weight:700;letter-spacing:.1em;padding:4px 11px;border-radius:4px;border:1px solid rgba(250,243,224,.35);box-shadow:inset 0 0 0 1px rgba(158,36,36,.3)">2027 · 丁未年</span><span style="display:inline-block;width:28px;height:1.5px;background:linear-gradient(90deg,#B8860B,transparent)"></span></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#1C1612;word-break:keep-all">새해 복 많이 받으세요</div><div style="margin:10px auto 9px;width:54px;height:1.5px;background:linear-gradient(90deg,transparent,#9E2424,transparent)"></div><div style="font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;font-size:17px;font-weight:700;line-height:1.5;color:#4A3728;letter-spacing:-.02em;word-break:keep-all">건강과 평안이 함께하는 한 해 되시길 기원합니다</div><div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px"><span style="font-family:'Noto Serif KR',serif;font-size:15px;font-weight:800;color:#6B4F1A;letter-spacing:.03em">남해한판 드림</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#A62426;color:#FFFDF7;font-family:'Noto Serif KR',serif;font-size:12px;font-weight:900;border-radius:3px;line-height:1">福</span></div></div></section>
@@ -4494,43 +4516,7 @@
       <p class="news-summary">국토교통부 공모에서 남면 평산마을~상주은모래비치 총 37km 구간(가천다랭이마을·앵강공원·상주은모래비치 연결)이 국가 관광도로로 최종 선정됐습니다. 전국 홍보와 경관·도로 정비로 남해 대표 드라이브 코스로 기대를 모으고 있습니다.</p>
       <p class="news-src">출처: 남해군·스마트비즈</p>
     </article>
-    <article class="news-item">
-      <div class="news-meta">
-        <span class="news-tag">축제</span>
-        <span class="news-date">12.31~1.1</span>
-      </div>
-      <h3 class="news-title">제23회 상주 해넘이·해맞이 &amp; 물메기축제</h3>
-      <p class="news-summary">12월 31일 오후 4시 상주은모래비치에서 식전공연·자정 불꽃놀이가 열리고, 1월 1일 아침에는 상주 해양레저스테이션·돌제 일원에서 해맞이(07:20~07:50 관람, 일출 예상 07:36)와 떡국 나눔이 이어집니다. 물메기탕·전·회 먹거리와 시금치·유자청·건멸치 특산물 부스도 운영됩니다.</p>
-      <details class="news-sunrise">
-        <summary><span><b>그 외 해맞이 명소</b> · 1월 1일 일출 07:36</span><span class="ns-caret" aria-hidden="true">⌄</span></summary>
-        <p class="news-sunrise-body">2027년 1월 1일 · 여명 07:08, 해발 0m 기준<br>
-        <b>물미해안전망대·설리스카이워크</b>(1/1 오전 6시~오후 3시 특별 개장) · <b>금산 보리암</b>(산 위라 몇 분 더 빠름, 새벽 버스 <a href="tel:0558626500">055-862-6500</a> 확인) · <b>망운산 정상·망운사</b>(남해 최고봉 786m, 정상 활공장에서 일출 · 산 위라 몇 분 더 빠름) · <b>가천다랭이마을</b>(세부 식순 <a href="tel:0558608601">055-860-8601</a> 확인) · <b>미조항</b></p>
-        <p class="news-sunrise-body news-sunrise-late"><b>늦잠 잔 분들께 추천</b> · 여유롭게 볼 수 있는 곳<br>
-        <b>선소해안산책로</b>(남해읍 선소항~선소207, 바다 옆 420m 평지 산책길) · <b>남해읍 곡내마을 국궁장 금해정</b>(선소로16번길 34, 강진만 내려다보는 활터)</p>
-      </details>
-      <p class="news-src">출처: 남해군·뉴시스·이뉴스투데이 · 남해관광문화재단·한국천문연구원 기준</p>
-    </article>
-    <article class="news-item">
-      <div class="news-meta">
-        <span class="news-tag news-tag-ann">안내</span>
-        <span class="news-date">12.25~1.1</span>
-      </div>
-      <h3 class="news-title">관광시설 크리스마스·새해 정상 운영 &amp; 독일마을 할인</h3>
-      <p class="news-summary">물미해안전망대·설리스카이워크·독일마을 기념품점이 12월 25일 정상 운영(09~18시)하고, 두 전망 시설은 1월 1일 일출 관람객을 위해 조기 개장(06~15시)합니다. 독일마을 기념품점은 12월 31일까지 최대 30%+ 할인과 금액별 사은품을 제공합니다.</p>
-      <p class="news-src">출처: 남해관광문화재단·뉴스핌</p>
-    </article>
-    <div class="news-more" id="newsMore" hidden>
-      <article class="news-item">
-        <div class="news-meta">
-          <span class="news-tag news-tag-show">전시</span>
-          <span class="news-date">~12.31</span>
-        </div>
-        <h3 class="news-title">바래길 작은미술관 「남해사람(人)」 개인전</h3>
-        <p class="news-summary">12월 2일부터 31일까지 바래길 작은미술관에서 하미경 서양화가의 제16회 개인전이 열립니다. 남해의 풍경과 그 안에서 살아가는 사람들의 이야기를 담은 유화 30여 점을 감상할 수 있습니다.</p>
-        <p class="news-src">출처: 남해군 보도자료</p>
-      </article>
-      
-    </div>
+    <div class="news-more" id="newsMore" hidden></div>
     <script>(function(){var now=Date.now();document.querySelectorAll('.news-item[data-archive-until]').forEach(function(el){var t=Date.parse(el.getAttribute('data-archive-until')||'');if(t&&now>t)el.remove();});})();</script>
     <button type="button" class="news-more-btn" id="newsMoreBtn" aria-expanded="false" aria-controls="newsMore">
       <span id="newsMoreLabel">📰 소식 2건 더 보기</span><span class="news-more-caret" aria-hidden="true">⌄</span>
@@ -5011,6 +4997,7 @@
 
   function markInstalled() {
     if (installCta) installCta.hidden = true;
+    if (typeof syncInstallFloat === 'function') syncInstallFloat();
     if (nativeBtn) nativeBtn.hidden = true;
     if (nativeTip) nativeTip.hidden = true;
     deferredPrompt = null;
@@ -5157,6 +5144,7 @@
     detect();
     modal.hidden = false;
     document.body.classList.add('install-open');
+    syncInstallFloat();
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
@@ -5164,13 +5152,49 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('install-open');
-    if (installCta && !installCta.hidden) installCta.focus();
+    syncInstallFloat();
+    /* v241: 플로팅 버튼으로 열었으면 그 자리(스크롤 위치)를 유지한 채 플로팅 버튼으로 초점을 돌린다 */
+    if (installFloat && !installFloat.hidden) { try { installFloat.focus({ preventScroll: true }); } catch (e) { installFloat.focus(); } }
+    else if (installCta && !installCta.hidden) installCta.focus({ preventScroll: true });
   }
 
   if (installCta) {
     installCta.addEventListener('click', function () {
       openModal();
     });
+  }
+
+  /* v241: 상단 #installCta 가 화면 밖으로 사라지면(스크롤 > 180) 우측 하단에 작은 '📲 홈화면 추가' 플로팅 알약 버튼을 띄운다.
+     · 설치된 앱(standalone) 이거나 설치 버튼이 숨겨졌으면 안 띄운다 · 설치 안내 시트가 열려 있으면 숨긴다 */
+  var installFloat = document.getElementById('installFloat');
+  var floatRaf = 0;
+  function syncInstallFloat() {
+    if (!installFloat) return;
+    var show = false;
+    if (!isStandalone() && installCta && !installCta.hidden && !document.body.classList.contains('install-open')) {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var r = installCta.getBoundingClientRect();
+      show = y > 180 && r.bottom <= 0;
+    }
+    if (show) {
+      if (installFloat.hidden) installFloat.hidden = false;
+      if (!installFloat.classList.contains('is-show')) {
+        requestAnimationFrame(function () { installFloat.classList.add('is-show'); });
+      }
+    } else {
+      installFloat.classList.remove('is-show');
+      if (!installFloat.hidden) installFloat.hidden = true;
+    }
+    document.body.classList.toggle('nh-install-float-on', show);
+  }
+  if (installFloat) {
+    installFloat.addEventListener('click', function () { openModal(); });
+    window.addEventListener('scroll', function () {
+      if (floatRaf) return;
+      floatRaf = requestAnimationFrame(function () { floatRaf = 0; syncInstallFloat(); });
+    }, { passive: true });
+    window.addEventListener('resize', syncInstallFloat);
+    syncInstallFloat();
   }
 
   if (nativeBtn) {
@@ -6054,6 +6078,8 @@
     return n > 0 ? ('📰 소식 ' + n + '건 더 보기') : '📰 소식 더 보기';
   }
   label.textContent = labelClosed();
+  /* v241: #newsMore 에 더 볼 소식이 없으면 버튼을 아예 숨긴다 */
+  if (moreCount() === 0) { btn.hidden = true; box.hidden = true; }
   btn.addEventListener('click', function () {
     var open = box.hidden;
     box.hidden = !open;
@@ -6216,9 +6242,26 @@
     var today = kstDayStr(kstNow());
     var wd = jsonOf('weddingData') || [];
     var hw = jsonOf('hyangwooData') || [];
-    var c = { wedding: 0, event: 0, hyangwoo: 0, obituary: 0 };
+    var c = { wedding: 0, event: 0, special: 0, hyangwoo: 0, obituary: 0 };
+    /* v241: wedding.html 노출 규칙과 같게 — always_open(로컬푸드 수요특가)은 늘 살아 있고,
+       show_schedule(예: 화 00:00~수 18:59)이 있으면 그 시간 밖에는 wedding.html 목록에 안 뜨므로 세지 않는다 */
+    var kn = kstNow(), kwd = kn.getUTCDay(), kmin = kn.getUTCHours() * 60 + kn.getUTCMinutes();
+    function schedVisible(x) {
+      if (!x.show_schedule || !x.show_schedule.length) return true;
+      for (var si = 0; si < x.show_schedule.length; si++) {
+        var sp = x.show_schedule[si] || {};
+        if (+sp.dow !== kwd) continue;
+        var hm = /^(\d{1,2}):(\d{2})$/;
+        var am = hm.exec(sp.start || ''), bm = hm.exec(sp.end || '');
+        if (!am || !bm) continue;
+        var a = (+am[1]) * 60 + (+am[2]), b = (+bm[1]) * 60 + (+bm[2]);
+        if (kmin >= a && kmin <= b) return true;
+      }
+      return false;
+    }
     function alive(x) {
       if (!x || x.redacted === true) return false;
+      if (x.always_open === true) return schedVisible(x);
       if (x.kind === 'wedding') {
         var ea = parseMs(x.event_at);
         if (ea != null) return ea > nowMs;
@@ -6237,12 +6280,13 @@
   function paintNews(c) {
     var val = $('tbNewsVal'), a = $('tbNews');
     if (!val || !c) return;
-    var total = c.wedding + c.event + c.hyangwoo + c.obituary;
+    var total = c.wedding + c.event + c.special + c.hyangwoo + c.obituary;
     val.textContent = total > 0 ? (total + '건 ›') : '소식 보기 ›';
     if (a) {
       var parts = [];
       if (c.wedding) parts.push('결혼 ' + c.wedding);
       if (c.event) parts.push('행사 ' + c.event);
+      if (c.special) parts.push('특별행사 ' + c.special);
       if (c.hyangwoo) parts.push('향우회 ' + c.hyangwoo);
       if (c.obituary) parts.push('부고 ' + c.obituary);
       a.setAttribute('aria-label', '오늘 우리동네 소식 — 예정 ' + total + '건' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + '. 소식 바로보기');

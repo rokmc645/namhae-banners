@@ -26,8 +26,10 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 HP = ROOT / "hanpan"
 OUT = HP / "data" / "search_index.json"
-VERSION = "hanpan-v240"
+VERSION = "hanpan-v241"
 KST = timezone(timedelta(hours=9))
+NOW = datetime.now(KST)
+TODAY = NOW.date().isoformat()
 
 FORBIDDEN = ["직거래", "수수료", "남해 한 판", "연중 고정", "연중고정"]
 PHONE_RE = re.compile(r"(?<!\d)(?:0\d{1,2}-\d{3,4}-\d{4}|01\d-\d{3,4}-\d{4}|15\d{2}-\d{4})(?!\d)")
@@ -77,6 +79,56 @@ def json_script(text: str, sid: str):
 
 def q(s: str) -> str:
     return quote(str(s), safe="")
+
+
+def parse_kst_iso(s):
+    if not isinstance(s, str) or not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt
+
+
+def event_alive(e) -> bool:
+    """v241: wedding.html 과 같은 자동 만료 규칙 — 지난 행사(상주 해넘이·선소 떡국 등)는 색인에서 뺀다.
+    · wedding: event_at(본식 +2시간) 지나면 제외, 없으면 ceremony_date·reception_date 기준
+    · obituary: funeral_date 지나면 제외
+    · event·special·hyangwoo: event_end_at 지나면 제외, 없으면 event_date 지나면 제외
+    · always_open(로컬푸드 수요특가)은 기간 없이 늘 안내하므로 유지"""
+    if not isinstance(e, dict) or e.get("redacted") is True:
+        return False
+    if e.get("always_open") is True:
+        return True
+    kind = e.get("kind")
+    if kind == "wedding":
+        ea = parse_kst_iso(e.get("event_at"))
+        if ea is not None:
+            return ea > NOW
+        d = e.get("ceremony_date") or e.get("reception_date") or ""
+        return bool(d) and str(d)[:10] >= TODAY
+    if kind == "obituary":
+        d = e.get("funeral_date") or ""
+        return bool(d) and str(d)[:10] >= TODAY
+    end = parse_kst_iso(e.get("event_end_at"))
+    if end is not None:
+        return end > NOW
+    d = e.get("event_date") or ""
+    return bool(d) and str(d)[:10] >= TODAY
+
+
+def attr_alive(attrs: str) -> bool:
+    """v241: 기사 태그의 만료 속성(data-expire·data-archive-until)이 지났으면 색인에서 뺀다."""
+    for name in ("data-expire", "data-archive-until"):
+        m = re.search(name + r'="([^"]+)"', attrs or "")
+        if m:
+            dt = parse_kst_iso(m.group(1))
+            if dt is not None and NOW >= dt:
+                return False
+    return True
 
 
 def add(cat: str, title: str, sub: str, kw: str, url: str, ext: bool = False) -> None:
@@ -171,6 +223,8 @@ KIND_LABEL = {
     "special": "특별행사·축제",
 }
 for e in json_script(wed, "weddingData"):
+    if not event_alive(e):
+        continue
     kind = KIND_LABEL.get(e.get("kind"), "소식")
     date = e.get("event_date") or e.get("ceremony_date") or ""
     venue = e.get("event_venue") or e.get("ceremony_venue") or e.get("venue") or ""
@@ -189,6 +243,8 @@ for e in json_script(wed, "weddingData"):
     add("local", title, sub, kw, url)
 
 for e in json_script(wed, "hyangwooData"):
+    if not event_alive(e):
+        continue
     org = e.get("org", "")
     date = e.get("event_date", "")
     venue = e.get("venue", "")
@@ -203,8 +259,10 @@ for e in json_script(wed, "hyangwooData"):
 idx_html = read("index.html")
 m_news = re.search(r'<section class="card news-card"[^>]*>(.*?)</section>', idx_html, re.S)
 if m_news:
-    for am in re.finditer(r'<article class="news-item">(.*?)</article>', m_news.group(1), re.S):
-        art = am.group(1)
+    for am in re.finditer(r'<article class="news-item"([^>]*)>(.*?)</article>', m_news.group(1), re.S):
+        if not attr_alive(am.group(1)):
+            continue
+        art = am.group(2)
         tm = re.search(r'<h3 class="news-title">(.*?)</h3>', art, re.S)
         if not tm:
             continue
@@ -298,13 +356,14 @@ add(
     "소식 구인 구직 일손 일자리 알바 아르바이트 농사 일손 봉사 자원봉사 모집",
     "wedding.html#sec-jobs",
 )
-add(
-    "local",
-    "남해 김치문화 나눔축제 자원봉사자 모집",
-    "2027-01-05 (화) 09:30~15:00 · 창원대학교 남해캠퍼스 정문",
-    "소식 김치 김장 축제 김치축제 자원봉사 봉사 모집 남해 김치문화 나눔축제",
-    "wedding.html#jobVolKimchi",
-)
+if NOW < datetime(2027, 1, 5, 15, 0, tzinfo=KST):
+    add(
+        "local",
+        "남해 김치문화 나눔축제 자원봉사자 모집",
+        "2027-01-05 (화) 09:30~15:00 · 창원대학교 남해캠퍼스 정문",
+        "소식 김치 김장 축제 김치축제 자원봉사 봉사 모집 남해 김치문화 나눔축제",
+        "wedding.html#jobVolKimchi",
+    )
 # 취미·동호회
 add(
     "local",
@@ -513,7 +572,7 @@ add("traffic", "실시간 버스 위치 — 주요 마을·읍면",
     "교통 실시간 버스 위치 정류장 도착 카카오맵",
     "traffic.html#bus")
 add("traffic", "남해 도로·날씨 CCTV 실시간",
-    "교통 · 도로 CCTV 64대 실시간",
+    "교통 · 도로 CCTV 65대 실시간",
     "교통 CCTV 도로 교통 실시간 카메라 날씨 도로상황",
     "cctv.html")
 add("traffic", "여수·삼천포 물때 — 오늘 만조·간조",
