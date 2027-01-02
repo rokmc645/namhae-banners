@@ -310,6 +310,10 @@
   /* ── 지도 ── */
   .map-card{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; max-width:640px; margin:0 auto}
   .map-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; flex-wrap:wrap}
+  /* 💡 「가격 확인」 범례 (v242) — 메뉴판에 가격이 없어 방문 전 매장 확인이 필요한 항목 */
+  .price-legend{margin:8px 2px 0; font-size:13.5px; font-weight:700; color:var(--ink-2); line-height:1.5; word-break:keep-all}
+  .price-legend b{font-weight:900; color:var(--ink)}
+  .menu-legend{margin:2px 0 8px; font-size:13px; font-weight:600; color:var(--ink-2); line-height:1.5; word-break:keep-all}
   .legend{display:flex; gap:10px; flex-wrap:wrap; font-size:13.5px; font-weight:700; color:var(--ink-2)}
   .legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
   .legend i{width:13px; height:13px; border-radius:50%; display:inline-block; border:1.5px solid var(--pin-ring); box-sizing:border-box}
@@ -1098,6 +1102,7 @@
         <span class="filter-summary" id="listSummary">남해 맛집 전체</span>
         <button type="button" class="reset-btn" id="resetFilter" data-reset hidden>초기화</button>
       </div>
+      <p class="price-legend" id="priceLegend">💡 <b>가격 확인</b> = 매장 문의 필요(변동·시가 포함)</p>
       <div id="listCards" class="cards"></div>
       <div id="listEmpty" class="empty" hidden>
         <h3>조건에 맞는 맛집이 없어요</h3>
@@ -1222,7 +1227,7 @@
     </section>
 
   </main>
-  <footer class="copy-foot">© 남해한판 · 본 페이지의 사진·내용 무단 복제·재배포 금지</footer>
+  <footer class="copy-foot">© 남해한판 · 직접 촬영한 사진·자체 작성 내용의 무단 복제·재배포를 금합니다. 제3자 출처 사진의 저작권은 각 원작자에게 있습니다.<div style="margin-top:10px"><a href="../privacy.html" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;padding:7px 14px;border-radius:999px;border:1px solid rgba(15,43,70,.22);background:#fff;color:#0F2B46;text-decoration:none;font-weight:700;font-size:13px">🔒 개인정보 처리방침</a></div></footer>
 </div>
 
 <nav class="tabbar" aria-label="화면 전환">
@@ -2178,7 +2183,7 @@
     var caution = cautionOf(r);
     if (caution) h += '<p class="sect-warn">' + ICON.warn + '<span>' + esc(caution) + '</span></p>';
     h += '</section>';
-    h += '<section class="sect"><h3 class="sect-title">메뉴 <span class="sect-sub">' + (r.menus || []).length + '가지</span></h3><ul class="menu-list">' + menus + '</ul></section>';
+    h += '<section class="sect"><h3 class="sect-title">메뉴 <span class="sect-sub">' + (r.menus || []).length + '가지</span></h3>' + ((r.menus || []).some(function (m) { return menuPrice(m) === '가격 확인'; }) ? '<p class="menu-legend">‘가격 확인’ = 매장 문의 필요(변동·시가 포함)</p>' : '') + '<ul class="menu-list">' + menus + '</ul></section>';
     h += reviewSectionHTML(r);
     h += '<p class="sheet-foot">매장 정보는 조사 시점 기준이에요. 실제 운영 정보와 다를 수 있으니 방문 전 전화로 한 번 더 확인해 주세요.</p>';
     restoreSheetLinks();
