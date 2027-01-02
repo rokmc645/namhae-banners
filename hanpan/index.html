@@ -547,7 +547,7 @@
     max-width: 620px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   /* ── 상단 히어로 (남해 밤바다·에메랄드 + 해돋이 광원 + 파도 실루엣) ── */
@@ -3853,11 +3853,12 @@
 	#tourQuickStart { margin-top: 18px !important; scroll-margin-top: 96px !important; }
 	html body .hero::before { flex: 0 0 auto !important; padding-top: 0 !important; margin: 0 auto !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 	html body .hero::before { content: "" !important; position: relative !important; display: block !important; width: calc(100% - 24px) !important; height: auto !important; aspect-ratio: 1200 / 630 !important; background: url("./banner.png?v=20270102c") center / 100% 100% no-repeat !important;  transform: translateX(-16px) !important;}
-	/* v231 간격·줄바꿈 정리 (2027-01-02): 첫 화면 카드 사이 간격 12px 통일 · 긴 부제 줄바꿈 균형 */
+	/* v231 간격·줄바꿈 정리 (2027-01-02): 카드 사이 간격 10px 통일(버튼 고정 해제 반영) · 긴 부제 줄바꿈 균형 */
+	html { scroll-padding-top: 0 !important; }
 	.install-cta-sub { text-wrap: balance; }
 	.aud-switch { margin-bottom: 0 !important; }
 	.nh-newyear-2027 { margin-bottom: 0 !important; }
-	#tourQuickStart { margin-top: 0 !important; margin-bottom: 0 !important; }
+	#tourQuickStart { margin-top: 0 !important; margin-bottom: 0 !important; scroll-margin-top: 10px !important; scroll-margin-top: max(10px, env(safe-area-inset-top)) !important; }
 	footer { margin-top: 0 !important; }
 	.cctv-main > span:nth-child(2) > span:nth-child(2) { white-space: nowrap; }
 
@@ -3989,7 +3990,7 @@
   </a>
 
   <!-- 🗺️ 어디갈래? · 🍽️ 뭐먹을래? · 🛏️ 어디서 잘래? — 2026-12-27 첫 화면 3열 컴팩트 타일 (날씨 카드 위로) -->
-  <section class="apps" id="tourQuickStart" style="scroll-margin-top:96px;" aria-label="남해 3개 앱 바로가기">
+  <section class="apps" id="tourQuickStart" style="scroll-margin-top:10px;" aria-label="남해 3개 앱 바로가기">
     <a data-hp-clk="clk_tour" class="app-card app-tour" href="./tour/">
       <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
         <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
