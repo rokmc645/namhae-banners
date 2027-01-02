@@ -31,12 +31,19 @@ h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 .pt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #0b6e4f;box-shadow:0 2px 8px rgba(11,110,79,.15);border-radius:12px;padding:11px 12px;font-weight:600;font-size:15px;font-family:inherit;color:inherit;cursor:pointer}
 .pt:active{background:#eaf5ef}.pt small{display:block;color:#6b857a;font-weight:500;margin-top:2px}
 .note{background:#eaf5ef;border-radius:14px;padding:14px 16px;line-height:1.65;color:#33544a;font-size:14px;margin-top:26px}
-#viewer{position:fixed;inset:0;background:rgba(10,25,20,.92);display:none;flex-direction:column;z-index:99}
+/* v241: 뷰어가 남해한판 하단 도크(57px)를 가리지 않게 그 위에서 끝내고, iframe 안 외부 allcctv 하단 탭바(64px + 위로 솟는 원형 지도 버튼)는 overflow:hidden + iframe 높이 +96px 로 잘라 낸다 */
+#viewer{position:fixed;left:0;right:0;top:0;bottom:calc(57px + env(safe-area-inset-bottom));background:rgba(10,25,20,.95);display:none;flex-direction:column;z-index:99;overflow:hidden}
 #viewer.on{display:flex}
-#vhead{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
-#vtitle{font-size:18px;font-weight:800;flex:1}
-#vclose{background:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-family:inherit;cursor:pointer}
-#vframe{flex:1;width:100%;border:0;background:#000}
+#vhead{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff}
+#vtitle{font-size:16px;font-weight:800;flex:1;min-width:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vopen{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-size:14px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+#vopen:active{background:rgba(255,255,255,.16)}
+#vopen:focus-visible{outline:3px solid #FFE14D;outline-offset:2px}
+#vclose{flex:none;background:#fff;color:#17352b;border:0;border-radius:999px;min-height:44px;padding:0 14px;font-weight:800;font-family:inherit;font-size:14px;line-height:1.2;cursor:pointer}
+#vclose:focus-visible{outline:3px solid #FFE14D;outline-offset:2px}
+#vbody{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+#vframe{position:absolute;left:0;top:0;width:100%;height:calc(100% + 96px);border:0;background:#000;display:block}
+#vhint{flex:none;margin:0;padding:8px 12px;background:#0c1f19;color:#d7efe6;font-size:13px;font-weight:700;line-height:1.4;text-align:center;border-top:1px solid rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -57,9 +64,10 @@ h2{font-size:19px;margin:26px 0 10px}.cnt{color:#0b6e4f}
 <div id="list"></div>
 <p class="note">안내: 지점 목록과 영상 연결은 2026-12-30에 확인했습니다. 영상 제공 여부와 위치는 각 기관 사정에 따라 달라질 수 있으며, 운전 중에는 영상을 보지 마세요.</p>
 </main>
-<div id="viewer" role="dialog" aria-modal="true">
-<div id="vhead"><div id="vtitle"></div><button id="vclose" type="button">✕ 닫기</button></div>
-<iframe id="vframe" title="실시간 도로·날씨 영상" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="실시간 도로·날씨 영상 뷰어">
+<div id="vhead"><div id="vtitle"></div><a id="vopen" href="https://allcctv.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="원본 CCTV 페이지를 새 창으로 열기">↗ 새 창</a><button id="vclose" type="button" aria-label="영상 닫기">✕ 닫기</button></div>
+<div id="vbody"><iframe id="vframe" title="실시간 도로·날씨 영상" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<p id="vhint">KT ITS 영상(HLS)이라 일부 네트워크·와이파이에서는 안 나올 수 있습니다. 안 나오면 <b>↗ 새 창</b>으로 원본을 열어 보세요.</p>
 </div>
 <script>
 var G=[
@@ -71,10 +79,10 @@ var G=[
 ['국도77',105470,['관음포 연꽃마을','달실 버스정류장','방파제','자활운동장','화전마을']],
 ['국도77',105516,['정포리방파제','정포리방파제 북측']]
 ];
-var box=document.getElementById('list'),viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),title=document.getElementById('vtitle'),fmsg=document.getElementById('fmsg'),coastBox=document.getElementById('coastBox');
+var box=document.getElementById('list'),viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),title=document.getElementById('vtitle'),vopen=document.getElementById('vopen'),fmsg=document.getElementById('fmsg'),coastBox=document.getElementById('coastBox');
 var BW=['은점방파제','지족방파제','정포리방파제','방파제','정포리방파제 북측','항도항','원천항 입구','상주해수욕장','초전몽돌해수욕장','천하몽돌해변','갱문동산 해안도로'];
 var filter='all';
-function openCam(name,route,id){title.textContent='['+route+'] '+name;frame.src='https://allcctv.netlify.app/cctv/cctv-'+id;viewer.className='on';document.body.style.overflow='hidden';}
+function openCam(name,route,id){title.textContent='['+route+'] '+name;var u='https://allcctv.netlify.app/cctv/cctv-'+id;frame.src=u;if(vopen)vopen.href=u;viewer.className='on';document.body.style.overflow='hidden';}
 function closeCam(){viewer.className='';frame.src='about:blank';document.body.style.overflow='';}
 document.getElementById('vclose').onclick=closeCam;
 function render(){

@@ -880,8 +880,8 @@
 })();
 </script>
 <!-- GA4_END -->
-<link rel="stylesheet" href="../css/global-search.css?v=163">
-<script src="../js/global-search.js?v=163"></script>
+<link rel="stylesheet" href="../css/global-search.css?v=241">
+<script src="../js/global-search.js?v=241"></script>
 </head>
 <body data-tab="list">
 <div id="staticLinks" hidden>
@@ -1387,7 +1387,7 @@
   /* 전화번호 → tel: 링크용 숫자만 (하이픈 제거) */
   function telDigits(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
   function money(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
-  function menuPrice(m) { return m.priceText ? String(m.priceText) : money(m.price); }
+  function menuPrice(m) { if (m.priceText) return String(m.priceText); if (!m.price || +m.price <= 0) return '가격 확인'; return money(m.price); }
   function catClass(c) { return CAT_CLASS[c] || 'c-hansik'; }
 
   var RMAP = {};

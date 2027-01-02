@@ -6,13 +6,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.kakao.com; frame-src *.kakao.com *.daum.net; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
-<title>🏥 남해 병원·약국 · ♻️ 쓰레기 배출요일 (10개 읍·면) — 남해한판</title>
-<meta name="description" content="남해한판 생활 정보 — 119·남해병원 응급실(24시간), 공공심야약국 건강약국, 1~5주차 토·일 당번약국, 병원 2·약국 19·의원 20·치과 10·한의원 9·보건기관 25곳과 10개 읍·면(남해읍 도심·외곽 포함) 쓰레기 배출요일·대형폐기물·요금표를 남해군 공식 자료로 정리.">
+<title>🏥 남해 병원·약국 · ♻️ 쓰레기 배출요일 (10개 읍·면 · 남해읍 도심·외곽 분리) — 남해한판</title>
+<meta name="description" content="남해한판 생활 정보 — 119·남해병원 응급실(24시간), 공공심야약국 건강약국, 1~5주차 토·일 당번약국, 병원 2·약국 19·의원 20·치과 10·한의원 9·보건기관 25곳과 10개 읍·면(남해읍 도심·외곽 분리) 쓰레기 배출요일·대형폐기물·요금표를 남해군 공식 자료로 정리. 표의 요일은 수거일 기준입니다.">
 <meta name="keywords" content="남해한판, 남해 병원, 남해 약국, 남해 응급실, 남해병원 응급실, 남해 당번약국, 남해 공공심야약국, 남해 소아 야간진료, 남해 보건소, 남해 쓰레기 배출일정, 남해 쓰레기 배출요일, 남해읍 쓰레기, 남해 대형폐기물, 남해 빼기, bbegi">
 <link rel="canonical" href="https://rokmc645.github.io/namhae-banners/hanpan/life.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🏥 남해 병원·약국 · ♻️ 쓰레기 배출요일 — 남해한판">
-<meta property="og:description" content="응급실 24시간·당번약국·약국 19곳·병원·보건기관 25곳과 10개 읍·면 쓰레기 배출요일을 한 번에.">
+<meta property="og:description" content="응급실 24시간·당번약국·약국 19곳·병원·보건기관 25곳과 10개 읍·면(남해읍 도심·외곽 분리) 쓰레기 배출요일을 한 번에.">
 <meta property="og:url" content="https://rokmc645.github.io/namhae-banners/hanpan/life.html">
 <meta property="og:image" content="https://rokmc645.github.io/namhae-banners/hanpan/banner.png">
 <meta name="theme-color" content="#0B5A8A" media="(prefers-color-scheme: light)">
@@ -500,8 +500,8 @@
 })();
 </script>
 <!-- GA4_END -->
-<link rel="stylesheet" href="./css/global-search.css?v=163">
-<script src="./js/global-search.js?v=163"></script>
+<link rel="stylesheet" href="./css/global-search.css?v=241">
+<script src="./js/global-search.js?v=241"></script>
 </head>
 <body>
 <div class="wrap">
@@ -513,7 +513,7 @@
   <header class="hero">
     <p class="hero-kicker">남해한판 · 생활 정보</p>
     <h1>🏥 병원·약국 · ♻️ 쓰레기 배출요일</h1>
-    <p>응급실 · 당번약국 · 약국 19곳 / 10개 읍·면 쓰레기 배출요일 — 남해군 공식 자료 기준</p>
+    <p>응급실 · 당번약국 · 약국 19곳 / 10개 읍·면(남해읍 도심·외곽 분리) 쓰레기 배출요일 — 남해군 공식 자료 기준</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="남해 생활 정보 분류">
@@ -856,7 +856,7 @@
       var r = day.rec[i] === 'general' ? w.recGeneral : day.rec[i];
       o += '<span class="wbadge wb-rec"><span aria-hidden="true">♻️</span> 재활용 — ' + esc(r) + '</span>';
     }
-    if (day.food) o += '<span class="wbadge wb-food"><span aria-hidden="true">🍎</span> 음식물류</span>';
+    if (day.food) o += '<span class="wbadge wb-food"><span aria-hidden="true">🍎</span> 음식물류(전날 저녁)</span>';
     return o;
   }
   function shortItems(day, w) {
@@ -867,7 +867,7 @@
     for (var i = 0; i < day.rec.length; i++) {
       a.push('♻️ ' + (day.rec[i] === 'general' ? '재활용(캔·병·플라스틱·비닐·종이팩 등)' : day.rec[i]));
     }
-    if (day.food) a.push('🍎 음식물');
+    if (day.food) a.push('🍎 음식물(전날 저녁)');
     return a.join(' · ');
   }
 
@@ -878,7 +878,7 @@
     // 읍면 선택
     h += '<section class="card zone-card" aria-label="내 읍면 선택">'
       + '<h2>📍 내 읍·면 선택</h2>'
-      + '<p class="list-note">읍·면을 누르면 오늘 저녁에 내놓을 쓰레기와 내일 수거 품목을 바로 알려 드려요. (선택은 이 기기에 기억됩니다)</p>'
+      + '<p class="list-note">남해군 10개 읍·면(남해읍은 도심·외곽 2개 구역)입니다. 읍·면을 누르면 오늘 저녁에 내놓을 쓰레기와 내일 수거 품목을 바로 알려 드려요. (선택은 이 기기에 기억됩니다)</p>'
       + '<div class="zchips" id="zoneChips" role="group" aria-label="읍면 선택">';
     for (var i = 0; i < w.zones.length; i++) {
       var z = w.zones[i];
@@ -981,7 +981,7 @@
       tc += '<p class="today-lead">오늘 <b>' + mdLong(now) + ' (' + DAYKO[todayKey] + ')</b> 저녁에 내놓으면, 내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b> 수거합니다.</p>';
       tc += '<div class="today-items">' + itembadges(z.days[tmKey], w) + '</div>';
       tc += '<div class="today-meta"><p>🚚 <b>배출</b> ' + esc(z.discharge) + ' · ' + esc(z.place) + '</p><p>⏰ <b>수거</b> ' + esc(z.collect) + '</p></div>';
-      if (z.days[tmKey].food) tc += '<p class="today-food">🍎 음식물류 배출 장소: ' + esc(z.place) + ' · 배출 시간: ' + esc(z.discharge) + '</p>';
+      if (z.days[tmKey].food) tc += '<p class="today-food">🍎 음식물류(오늘 저녁 배출) 장소: ' + esc(z.place) + ' · 배출 시간: ' + esc(z.discharge) + '</p>';
     } else {
       tc += '<p class="today-lead">내일 <b>' + mdLong(tm) + ' (' + DAYKO[tmKey] + ')</b>은 <b>수거가 없습니다.</b></p>';
       var k = 2, nd = null, nk = null;
@@ -1002,8 +1002,9 @@
 
     /* 요일별 표 */
     var order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-    var dc = '<h2>📅 ' + esc(z.label) + ' 요일별 배출</h2>'
-      + '<p class="days-legend"><span>🟦 파란 테두리 = 오늘</span><span>🟩 초록 테두리 = 내일 수거</span></p>';
+    var dc = '<h2>📅 ' + esc(z.label) + ' 요일별 수거</h2>'
+      + '<p class="days-legend"><span>🟦 파란 테두리 = 오늘</span><span>🟩 초록 테두리 = 내일 수거</span></p>'
+      + '<p class="list-note days-basis" style="margin:0 0 8px"><b>표의 요일은 수거일</b>이며, <b>음식물류는 그 전날 저녁</b>에 내놓습니다. (예: 월요일 수거 → 일요일 저녁 배출)</p>';
     for (var i = 0; i < order.length; i++) {
       var key = order[i], day = z.days[key];
       var isT = key === todayKey, isN = key === tmKey;
@@ -1161,7 +1162,7 @@ zones.forEach(function(z){DAY.forEach(function(d){var it=(z.days||{})[d[0]]||{};
 if(it.burn)add('burn','가연성 종량제봉투');
 if(it.non)add('non','불연성마대');
 (it.rec||[]).forEach(function(r){add('rec:'+r,r==='general'?'재활용품 (일반)':'재활용 '+r);});
-if(it.food)add('food','음식물류');
+if(it.food)add('food','음식물류(전날 저녁)');
 });});
 var order={'burn':1,'non':2,'rec:general':3,'rec:종이류':4,'rec:스티로폼':5,'food':9};
 out.sort(function(a,b){return (order[a.key]||6)-(order[b.key]||6);});
@@ -1189,7 +1190,7 @@ var days=[];
 DAY.forEach(function(d){var it=(z.days||{})[d[0]]||{};if(hasType(it,selKey))days.push(d[1]);});
 box.innerHTML='';
 var head=document.createElement('div');
-head.textContent=zname+' · '+selLabel+' 배출 요일';
+head.textContent=selKey==='food'?(zname+' · 음식물류 수거 요일 (전날 저녁에 내놓기)'):(zname+' · '+selLabel+' 배출 요일');
 var big=document.createElement('strong');
 big.className='wtp-days';
 big.textContent=days.length?days.join(' · '):'배출 요일 없음';
